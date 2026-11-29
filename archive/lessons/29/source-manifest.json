@@ -31,11 +31,11 @@
     "examples/lesson29/colmap_text_exercise.py"
   ],
   "file_sha256": {
-    "lessons/lesson-29-camera-reconstruction-metrics.md": "2762ac726a9f3e3ae9bef83877141d810c5c2fd6179eb567564da07ab1e52fd1",
+    "lessons/lesson-29-camera-reconstruction-metrics.md": "2a0e99650eaff46a747840049b67d5f4d4ea2d2b811d599c1a75b90453604c60",
     "examples/lesson29/reconstruction_metrics_lab.py": "7b51f5424bb90b54e8dacd02d426705d736a98156eb17685f21ad2956b8a15eb",
     "examples/lesson29/README.md": "dab1082462a19d6e30efa2a621473d59e992987e924d50c84e988733f898ef77",
     "examples/lesson29/example-report.json": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
-    "archive/lessons/29/transcript.md": "2762ac726a9f3e3ae9bef83877141d810c5c2fd6179eb567564da07ab1e52fd1",
+    "archive/lessons/29/transcript.md": "2a0e99650eaff46a747840049b67d5f4d4ea2d2b811d599c1a75b90453604c60",
     "archive/lessons/29/assets/reconstruction-eval-flow.mmd": "698fe0d5c342ff3085188e6ec594012e102e27518602967afa45f66c349c807b",
     "archive/lessons/29/asset-manifest.csv": "0fc038b5cc63f15662a9974ca47835ad9354433f6b44d9e5e64809135537e62a",
     "archive/lessons/29/citation-map.json": "5a588fc898716db8c61d73ecf75699cc484815e13064e338c05557095fccfaa0",

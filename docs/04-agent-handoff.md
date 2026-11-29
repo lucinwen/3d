@@ -1,5 +1,7 @@
 # Agent Handoff Protocol
 
+The reader now connects all 51 lessons to a foundation entry, worked example and answered checkpoints. Keep the first 25 guides external to historical replies; maintain byte-identical transcript copies for lessons 26–51.
+
 ## Purpose
 Enable another AI agent to continue the academy using repository evidence, not assumptions from prior chat.
 

@@ -117,12 +117,18 @@ export function makeRenderer() {
   return (source, env) => {
     const tokens = md.parse(source, env);
     const outline = [];
+    let regularHeading = 0;
     for (let index = 0; index < tokens.length; index++) {
       const token = tokens[index];
       if (token.type !== 'heading_open') continue;
       const level = Number(token.tag.slice(1));
       const label = tokens[index + 1]?.content ?? '';
-      const id = 'section-' + (outline.length + 1);
+      const guide = env.foundationAnchors && [
+        ['入门导览', 'foundation-entry'],
+        ['跟算示例', 'foundation-example'],
+        ['检查点', 'foundation-check']
+      ].find(([prefix]) => label.startsWith(prefix + ' ·'));
+      const id = guide?.[1] ?? (env.headingPrefix ?? 'section-') + (++regularHeading);
       token.attrSet('id', id);
       outline.push({ id, label, level });
     }

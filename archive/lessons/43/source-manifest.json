@@ -20,11 +20,11 @@
   ],
   "missing_items": [],
   "file_sha256": {
-    "lessons/lesson-43-tool-calling.md": "83e1ee853c01468a5f100881acdace6607687358aed1f2d95446814ed25a6e9c",
+    "lessons/lesson-43-tool-calling.md": "4669446d52546c6b1055050d4d5dc58d6f3c5fab7ca848e9873b3bc4a00e56d8",
     "examples/lesson43/tool_contract_lab.py": "a037d15a4fa5067d642b74e5e2287ddec8da7e4f52817ea6c6f119d30a6503c3",
     "examples/lesson43/README.md": "75226d328fb3357f951c126b5925603851af87544848e5ebb5ca99ebb9ffabcb",
     "examples/lesson43/example-report.json": "0067d77ad0d24e607ee382c1b5e18cc15998602f4a810646d02c202f4ab0e4a1",
-    "archive/lessons/43/transcript.md": "83e1ee853c01468a5f100881acdace6607687358aed1f2d95446814ed25a6e9c",
+    "archive/lessons/43/transcript.md": "4669446d52546c6b1055050d4d5dc58d6f3c5fab7ca848e9873b3bc4a00e56d8",
     "archive/lessons/43/assets/tool-calling-control-flow.mmd": "100cafcf14e37c81e3979172482ea28645df5cbe53a81ab1dc196c60bbc46360",
     "archive/lessons/43/execution-verification.json": "db8f2abb190a408c95beaef450d2c0ed03125b4b444fb585712b20884fe16608"
   }

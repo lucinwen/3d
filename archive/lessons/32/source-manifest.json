@@ -19,11 +19,11 @@
     "archive/lessons/32/asset-manifest.csv"
   ],
   "file_sha256": {
-    "lessons/lesson-32-statistical-analysis.md": "30ee3426e6f6d801a8e892accbd9020f890188d15c86b1f93f97f49c091a05bf",
+    "lessons/lesson-32-statistical-analysis.md": "98c86eb592dca85b3f15d8cd5bfb28d946763cb3dacf1d093744a803615ff945",
     "examples/lesson32/statistics_lab.py": "a3cc19456275fa8b85ea9a6d173e468d4fe08042ca1ca023b45d67160e94b3ec",
     "examples/lesson32/README.md": "b8c0472cfde66ea02cbe715a6b0a952663c06cacb7677f0ab3eedc18bff12c4d",
     "examples/lesson32/example-report.json": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
-    "archive/lessons/32/transcript.md": "30ee3426e6f6d801a8e892accbd9020f890188d15c86b1f93f97f49c091a05bf",
+    "archive/lessons/32/transcript.md": "98c86eb592dca85b3f15d8cd5bfb28d946763cb3dacf1d093744a803615ff945",
     "archive/lessons/32/assets/paired-stratified-flow.mmd": "36566044c4ee8749462df784950b81682ff1ea22f5f56813139dfaa96a29935f",
     "archive/lessons/32/execution-verification.json": "3706efb9b7fda264a03ade64da1cb03165707c142a1e270b5b02af41fbcf9b01",
     "archive/lessons/32/citation-map.json": "41db2da2bbd8fed505fba560bd1fcf3b4bcb634b024378c4e3b10f9b68462f92",

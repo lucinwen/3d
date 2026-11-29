@@ -13,11 +13,11 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-48-automated-acceptance.md": "7601caa76d61b1e049e5300a69d1df69bed835a7441587e2430899f18f9cbf81",
+    "lessons/lesson-48-automated-acceptance.md": "35e54b20178e6e77ead0dc3643d710a192b2eb31a757d4e2a4b9376272a4a280",
     "examples/lesson48/verification_lab.py": "9fc271805fd1eac9aa95cfb01460f3a17001f4f475ae6e0a13e3bee2ad0dd08e",
     "examples/lesson48/README.md": "280b4b6b1c6145d76120c86e2afdbb8589f3d58d14422ec581626f6a873b3009",
     "examples/lesson48/example-report.json": "9da304b7d1a159c23e043980448fa45f71178d1e8244444e25d3602e11ec74df",
-    "archive/lessons/48/transcript.md": "7601caa76d61b1e049e5300a69d1df69bed835a7441587e2430899f18f9cbf81",
+    "archive/lessons/48/transcript.md": "35e54b20178e6e77ead0dc3643d710a192b2eb31a757d4e2a4b9376272a4a280",
     "archive/lessons/48/assets/acceptance-flow.mmd": "1f494d76b30d14f23da7feb759fb9d2c3004c27ea94aa275961f71d1fedd92f8",
     "archive/lessons/48/execution-verification.json": "8c90a2539cfe87e5baaff040e8c8a57466344f8798eb3a474c29e6e0023a5a93"
   }

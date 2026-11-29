@@ -26,21 +26,24 @@
   "missing_items": [],
   "verification_boundary": "runtime synthetic metadata only, no UE execution; publication readback is held separately",
   "file_sha256": {
-    "lessons/lesson-39-unreal-engine-asset-pipeline.md": "fd10e2561330d5186ad9e7228b86c998d816a25df7877e1030cd62d064549b25",
+    "lessons/lesson-39-unreal-engine-asset-pipeline.md": "7d03d690941f6f4db9a593147116645f434a6c0cf85204102a9de2c2074959ec",
     "examples/lesson39/README.md": "3b6762d474e354608ccdde12f19e6e79ef08f7e0983213c59a7d917daad2a5f1",
     "examples/lesson39/import_contract_lab.py": "25f391801126267c1917c48f43d5ced1ec4659e1872a76979e081caacfd06a52",
     "examples/lesson39/synthetic-imports.json": "e4ba3f06035925c67ea845eeb16f7dd0594e9257c3e38d6aaf2863dba4b54bd0",
     "examples/lesson39/example-report.json": "b27a2e9b93d12d489672f7ceb536839852dead4ee4910f2352dc0c01737da013",
     "archive/lessons/39/README.md": "b84ef90d61786636664c51cacc34ca3b26ade961daed78bbd8cb288257195a58",
-    "archive/lessons/39/transcript.md": "fd10e2561330d5186ad9e7228b86c998d816a25df7877e1030cd62d064549b25",
+    "archive/lessons/39/transcript.md": "7d03d690941f6f4db9a593147116645f434a6c0cf85204102a9de2c2074959ec",
     "archive/lessons/39/assets/unreal-asset-pipeline.mmd": "fa3006b02652cfc15d20856e64dcce338af9fad44df7bfcc5ad5e8c51f449a12",
     "archive/lessons/39/asset-manifest.csv": "2b74e87fda58e50a870a966d255085030bcf3e90bace22c1b52e2af8e9c2e17f",
     "archive/lessons/39/citation-map.json": "ba97b8417155a55407370817ae96e26cc4b4fc1adfd04e1c6d07c8b15059d891",
     "archive/lessons/39/execution-verification.json": "64d5f1ba3d8d41c8c2deff1f9e51e0fa83cfb2b3b29262f39f158608feaf4c92"
   },
   "file_bytes": {
-    "lessons/lesson-39-unreal-engine-asset-pipeline.md": 37645,
-    "archive/lessons/39/transcript.md": 37645
+    "lessons/lesson-39-unreal-engine-asset-pipeline.md": 41891,
+    "archive/lessons/39/transcript.md": 41891
   },
-  "local_source_copy_verified": true
+  "local_source_copy_verified": true,
+  "primary_source_urls": [
+    "https://www.w3.org/TR/css-color-4/#color-conversion-code"
+  ]
 }

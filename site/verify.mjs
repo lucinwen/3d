@@ -14,6 +14,8 @@ const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 assert.equal(report.curriculum, 51);
 assert.deepEqual(report.diagramErrors, []);
 assert.equal(report.mathErrors, 0);
+assert.equal(report.foundationLessons, report.rendered, 'each lesson must have the three foundation blocks');
+assert.ok(report.handbookFormulas > 10);
 const pages = (await readdir(build)).filter((file) => file.endsWith('.html'));
 assert.equal(pages.filter((file) => /^lesson-\d{2}\.html$/.test(file)).length, report.rendered);
 const targets = new Set();
@@ -27,6 +29,18 @@ for (const file of pages) {
   }
 }
 await Promise.all([...targets].map((target) => access(target)));
+const learningAnchors = ['foundation-entry', 'foundation-example', 'foundation-check'];
+for (const file of pages.filter((name) => /^lesson-\d{2}\.html$/.test(name))) {
+  const html = await readFile(path.join(build, file), 'utf8');
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  const step = html.match(/<nav class="foundation-steps"[^>]*>[^]*?<\/nav>/)?.[0];
+  assert.ok(step, 'missing foundation navigation in ' + file);
+  for (const anchor of learningAnchors) {
+    assert.equal(ids.filter((id) => id === anchor).length, 1, file + ' duplicate or missing learning target ' + anchor);
+    assert.ok(step.includes('href="#' + anchor + '"'), file + ' missing learning action ' + anchor);
+  }
+}
+
 let originals;
 if (report.originalLessons) {
   originals = JSON.parse(await readFile(path.join(build, 'web-archive-report.json'), 'utf8'));
@@ -78,6 +92,18 @@ try {
   });
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => { if (response.status() >= 400) errors.push(response.url() + ' HTTP ' + response.status()); });
+  await page.goto(server.url + '/fundamentals.html');
+  assert.ok(await page.locator('article h2').count() >= 6);
+  assert.equal(await page.locator('article .katex').count(), report.handbookFormulas);
+  await page.locator('a[href="lesson-01.html"]').first().click();
+  const starters = page.locator('.foundation-steps a');
+  assert.equal(await starters.count(), 3);
+  await page.setViewportSize({ width: 390, height: 830 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  await starters.last().click();
+  await page.waitForURL('**/lesson-01.html#foundation-check');
+  await screenshot('10-mobile-learning-check');
+  await page.setViewportSize({ width: 1370, height: 900 });
   await page.goto(server.url);
   assert.equal(await page.locator('.lesson-row').count(), 51);
   assert.equal(await page.locator('.lesson-row > a').count(), report.rendered);
@@ -167,7 +193,7 @@ try {
       await page.goto(server.url + '/lesson-24.html');
       const opening = page.locator('#lesson24-supplement');
       assert.equal(await opening.count(), 1);
-      const notice = page.locator('.supplement-notice').first();
+      const notice = page.locator('#lesson24-supplement .supplement-notice');
       assert.match(await notice.innerText(), /补写|重写|重构/);
       const position = await opening.evaluate((section, id) => {
         const original = document.querySelector('[data-message-id="' + id + '"]');
@@ -338,7 +364,7 @@ try {
   assert.deepEqual(blocked, []);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: version, catalog: 51, rendered: report.rendered,
-    localTargets: targets.size, originalLessonsChecked: report.originalLessons, originalVisual,
+    localTargets: targets.size, foundationLessons: report.foundationLessons, handbookFormulas: report.handbookFormulas, originalLessonsChecked: report.originalLessons, originalVisual,
     continuationPagesChecked: newer.length, navigation: { mapRanges, navigatorOptions: routes.length },
     interactiveLabs: { bendDegrees: 150, lbsWidthMeters: .129, standardsPercent: 80, oldRate: 85, newRate: 88.3 },
     supplement, samples, blocked, errors }, null, 2));

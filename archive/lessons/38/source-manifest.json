@@ -37,19 +37,19 @@
     "archive/lessons/38/assets/spring-bone-workflow.mmd"
   ],
   "file_sha256": {
-    "lessons/lesson-38-spring-bone-physics.md": "efb245957e82a298e4917fed574d5cd2643af40b5223435534ce155d631cf4f4",
+    "lessons/lesson-38-spring-bone-physics.md": "22083a03469054b305c84b5030b65c91e4a32853973333979f59c53e34616783",
     "examples/lesson38/spring_bone_lab.py": "3188ff8ea91942d6127108898ebf84d588fed28b3d1665b480ce9d9b7b085d09",
     "examples/lesson38/README.md": "1059befdb3f641f26ae4773c609430f84c12dadba21ce4bdb562cb4b569d5c2f",
     "examples/lesson38/example-report.json": "c7630a7f54a480d71e62147fd33c3022c1ac379d24779ed5d0ed0b37918131b1",
     "archive/lessons/38/README.md": "2a56b013a1e8a4aa5ea62b16a85d196ecb62240cd48214fecdba1630081df8b0",
-    "archive/lessons/38/transcript.md": "efb245957e82a298e4917fed574d5cd2643af40b5223435534ce155d631cf4f4",
+    "archive/lessons/38/transcript.md": "22083a03469054b305c84b5030b65c91e4a32853973333979f59c53e34616783",
     "archive/lessons/38/asset-manifest.csv": "4dbc9777357907e35857716489cfcb897bd771fbe4286cf8525ff25bc466274d",
     "archive/lessons/38/citation-map.json": "8d32390642c82fbe1ca7b50e096098c0cad337b3e6b05b7b9b5475106129ff71",
     "archive/lessons/38/execution-verification.json": "55b65e7156602688fce1096672282ad2af9a558cc2a5f7e486403bee635c3b3d",
     "archive/lessons/38/assets/spring-bone-workflow.mmd": "7e3d57fb3beceaeb10faaec4c9f011f672314073294324c11969bb80f5d8bfc8"
   },
   "file_bytes": {
-    "lessons/lesson-38-spring-bone-physics.md": 38561,
-    "archive/lessons/38/transcript.md": 38561
+    "lessons/lesson-38-spring-bone-physics.md": 42332,
+    "archive/lessons/38/transcript.md": 42332
   }
 }

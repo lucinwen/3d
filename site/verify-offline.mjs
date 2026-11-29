@@ -23,6 +23,11 @@ try {
   page.on('requestfailed', (request) => failed.push(request.url()));
   page.on('pageerror', (error) => errors.push(error.message));
   const start = pathToFileURL(path.join(root, 'index.html')).href;
+  await page.goto(new URL('fundamentals.html', start).href);
+  assert.ok(await page.locator('.handbook-body .katex').count() > 10);
+  await page.locator('a[href="lesson-01.html"]').first().click();
+  await page.locator('.foundation-steps a[href="#foundation-example"]').click();
+  assert.ok(page.url().endsWith('lesson-01.html#foundation-example'));
   await page.goto(start);
   assert.equal(await page.locator('.course-map .map-course').count(), 6);
   const fourthCourse = page.locator('.course-map a[href="#course-4"]');
@@ -34,6 +39,8 @@ try {
     await page.goto(start);
     const destination = 'lesson-' + String(lesson).padStart(2, '0') + '.html';
     await page.locator('a[href="' + destination + '"]').first().click();
+    assert.equal(await page.locator('.foundation-steps a').count(), 3);
+    assert.ok(await page.locator('#foundation-entry, #foundation-example, #foundation-check').count() === 3);
     const math = await page.locator('.lesson-body .katex').count();
     assert.ok(math > 0, destination);
     const original = data.originalLessons.find((item) => item.lesson === lesson);
@@ -50,7 +57,7 @@ try {
       });
       assert.equal(images, original.reply.imageFiles);
       if (lesson === 24 && original.missingBeginning) {
-        assert.match(await page.locator('.supplement-notice').first().innerText(), /补写|重写|重构/);
+        assert.match(await page.locator('#lesson24-supplement .supplement-notice').innerText(), /补写|重写|重构/);
       }
     } else {
       assert.equal(await page.locator('[data-message-id]').count(), 0);

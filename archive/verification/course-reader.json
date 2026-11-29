@@ -7,14 +7,18 @@
     "diagramErrors": [],
     "originalLessons": 25,
     "originalSourceMathFallbacks": 0,
+    "foundationLessons": 51,
+    "handbookFormulas": 34,
     "mathErrors": 0,
-    "formulas": 3959
+    "formulas": 4648
   },
   "browser": {
     "browser": "158.0.8127.88",
     "catalog": 51,
     "rendered": 51,
-    "localTargets": 1313,
+    "localTargets": 1321,
+    "foundationLessons": 51,
+    "handbookFormulas": 34,
     "originalLessonsChecked": 25,
     "originalVisual": {
       "lesson": 12,
@@ -22,6 +26,51 @@
       "sourceBytes": 71470
     },
     "continuationPagesChecked": 26,
+    "navigation": {
+      "mapRanges": [
+        [
+          1,
+          7
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          34,
+          42
+        ],
+        [
+          43,
+          51
+        ]
+      ],
+      "navigatorOptions": 52
+    },
+    "interactiveLabs": {
+      "bendDegrees": 150,
+      "lbsWidthMeters": 0.129,
+      "standardsPercent": 80,
+      "oldRate": 85,
+      "newRate": 88.3
+    },
+    "supplement": {
+      "present": true,
+      "replacements": [
+        "lesson-08.html",
+        "lesson-09.html",
+        "lesson-20.html",
+        "web-context.html"
+      ]
+    },
     "samples": [
       26,
       27,
@@ -39,31 +88,56 @@
     "lessonPages": 51,
     "samples": [
       {
+        "lesson": 8,
+        "math": 71,
+        "images": 31,
+        "replacements": 1
+      },
+      {
+        "lesson": 9,
+        "math": 126,
+        "images": 42,
+        "replacements": 1
+      },
+      {
         "lesson": 12,
-        "math": 131,
-        "images": 43
+        "math": 138,
+        "images": 43,
+        "replacements": 0
+      },
+      {
+        "lesson": 20,
+        "math": 39,
+        "images": 18,
+        "replacements": 1
       },
       {
         "lesson": 24,
-        "math": 18,
-        "images": 36
+        "math": 129,
+        "images": 36,
+        "replacements": 0
       },
       {
         "lesson": 25,
-        "math": 21,
-        "images": 17
+        "math": 23,
+        "images": 17,
+        "replacements": 0
       },
       {
         "lesson": 26,
-        "math": 56,
-        "images": 0
+        "math": 70,
+        "images": 0,
+        "replacements": 0
       },
       {
         "lesson": 51,
-        "math": 16,
-        "images": 0
+        "math": 19,
+        "images": 0,
+        "replacements": 0
       }
     ],
+    "contextReplacement": true,
+    "interactiveLabs": 2,
     "requests": [],
     "failed": [],
     "errors": []
@@ -84,5 +158,14 @@
       "35": "Blender 4.4.3 reopen and measured pose from extracted lab",
       "51": "exact recovered receipt from extracted OBJ/bound contract lab"
     }
+  },
+  "foundations": {
+    "lessons": 51,
+    "historicalFoundationOverlays": 25,
+    "expandedContinuationManuscripts": 26,
+    "newNavigationAnchors": 153,
+    "historicalManuscriptsModified": 0,
+    "continuationOldLinesPreservedInOrder": 26,
+    "scope": "Structured authoring and technical QA; student comprehension has not been empirically measured"
   }
 }

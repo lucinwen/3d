@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "lessons/lesson-27-geometric-metrics.md",
-      "bytes": 32116,
-      "sha256": "0b7524abb1bf1c59836080e3041ef605a2d49d14eed4f0a3b6ba6c65f92d7671"
+      "bytes": 36936,
+      "sha256": "c219b5922c597942664580427effd5058b79831cf7e74f16f9601d8fb721743d"
     },
     {
       "path": "archive/lessons/27/transcript.md",
-      "bytes": 32116,
-      "sha256": "0b7524abb1bf1c59836080e3041ef605a2d49d14eed4f0a3b6ba6c65f92d7671"
+      "bytes": 36936,
+      "sha256": "c219b5922c597942664580427effd5058b79831cf7e74f16f9601d8fb721743d"
     },
     {
       "path": "archive/lessons/27/matching-workflow.mmd",

@@ -247,3 +247,15 @@ html { scroll-padding-top: .9rem; }
   .map-course strong { font-size: .94rem; }
   .map-course span { font-size: .73rem; }
 }
+
+.foundation-steps { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.foundation-steps a { display: flex; align-items: center; gap: .52rem; padding: .34rem .62rem; border: 1px solid #c9d6f7; border-radius: .48rem; background: #eef3ff; color: #234488; text-decoration: none; font-size: .88rem; font-weight: 650; }
+.foundation-steps b { color: #4767b2; font-size: .76rem; font-variant-numeric: tabular-nums; }
+.foundation-steps a:hover { box-shadow: 0 2px 8px #28458e24; text-decoration: underline; }
+.foundation-sheet, .handbook-body { margin: 0 0 1.2rem; }
+.handbook-body { margin-top: 1.15rem; }
+.foundation-sheet { border-color: #b5c7ef; }
+.foundation-sheet > div:first-child { margin-bottom: .8rem; }
+@media (max-width: 25rem) {
+  .topbar nav a[href="visual-labs.html"] { display: none; }
+}

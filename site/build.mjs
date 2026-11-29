@@ -29,6 +29,8 @@ for (const lesson of ordered) {
 const collectedFiles = new Map();
 const diagrams = new Map();
 const prefix24 = path.join(root, 'lessons', 'supplement-24-reconstructed-opening.md');
+const foundations = path.join(root, 'lessons', 'foundations');
+const foundationPath = (lesson) => path.join(foundations, String(lesson.number).padStart(2, '0') + '.md');
 const visuals = [
   [138, 2903, 'character-three-quarter', '角色的前三分之四视角', '中性 A 姿势的原创三维角色，从斜前方展示头肩体积、躯干与手脚轮廓。'],
   [223, 2253, 'cottage-environment', '风格化游戏场景', '用木构小屋和地台示范可读轮廓，以及屋顶、墙面和环境模块的材质分区。'],
@@ -51,7 +53,7 @@ function page(title, main, pageClass) {
     '<script src="assets/reader.js" defer></script></head>' +
     '<body class="' + pageClass + '"><a class="skip" href="#main">跳到主要内容</a>' +
     '<header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a>' +
-    '<nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="visual-labs.html">交互图解</a>' +
+    '<nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a>' +
     '<a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header>' +
     main + '<footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer>' +
     (webArchive ? '<dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog>' : '') +
@@ -63,7 +65,7 @@ function lessonName(lesson) {
 }
 
 function available(lesson) {
-  return Boolean(lesson?.original || lesson?.file);
+  return Boolean(lesson && (lesson.original || lesson.file || existsSync(foundationPath(lesson))));
 }
 
 function courseMap() {
@@ -93,7 +95,7 @@ function indexPage() {
     '<p class="intro-kicker">51 讲系统课程</p><h1>3D AI Data<span>从资产到工程</span></h1>' +
     '<p class="intro-description">用三维资产、数据与评测案例，串起建模、技术美术到 Agent 工程的完整路径。</p>' +
     '<div class="intro-actions"><a class="button primary" id="resume" href="' + next.route + '">阅读第 ' +
-    next.number + ' 讲</a><a class="button secondary" href="#course-map">浏览课程地图</a></div></div>' +
+    next.number + ' 讲</a><a class="button secondary" href="fundamentals.html">零基础起步</a></div></div>' +
     '<div class="intro-art"><img src="assets/visual/course-hero.webp" alt="" width="1500" height="1000" fetchpriority="high"></div></section>' +
     courseMap() +
     '<div id="catalog" class="catalog"><div class="catalog-toolbar"><h2>课程目录</h2>' +
@@ -122,6 +124,11 @@ function resolveLink(href, origin) {
   try { local = path.resolve(path.dirname(origin), decodeURIComponent(encoded)); } catch { return href; }
   if (!local.startsWith(root + path.sep) || !existsSync(local)) return href;
   const relative = path.relative(root, local).replaceAll(path.sep, '/');
+  const guide = /^lessons\/foundations\/(\d{2})\.md$/.exec(relative);
+  if (guide) {
+    const target = ordered.find((unit) => unit.number === Number(guide[1]));
+    if (available(target)) return target.route + '#' + (fragment || 'foundation-entry');
+  }
   const lesson = ordered.find((unit) => 'lessons/' + unit.file === relative);
   if (lesson) return lesson.route + (fragment ? '#' + fragment : '');
   if (!/\.[a-z0-9]+$/i.test(local)) return 'https://github.com/lucinwen/3d/tree/main/' + relative;
@@ -155,8 +162,42 @@ async function labLinks(lessonNumber, origin) {
   return guideLink + '<a href="' + archive + '" download>下载实验 ZIP</a>';
 }
 
+async function historicalFoundation(lesson) {
+  const source = foundationPath(lesson);
+  if (!existsSync(source)) return null;
+  const env = { diagram: registerDiagram, mathErrors: [], formulaCount: 0,
+    headingPrefix: 'foundation-section-', foundationAnchors: true, resolveLink: (href) => resolveLink(href, source) };
+  const content = render(await readFile(source, 'utf8'), env);
+  const original = lesson.original ? '<a href="#reply-' + lesson.original.primary.index + '">跳到网页原回复</a>' : '';
+  return {
+    ...content, env,
+    html: '<section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title">' +
+      '<div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 ' + lesson.number +
+      ' 讲导读</b>' + original + '</div>' + content.html + '</section>'
+  };
+}
+
+function learningSteps(outline) {
+  const links = [
+    ['foundation-entry', '先懂概念'],
+    ['foundation-example', '跟着算一遍'],
+    ['foundation-check', '检查是否理解']
+  ].filter(([id]) => outline.some((item) => item.id === id));
+  if (!links.length) return '';
+  return '<nav class="foundation-steps" aria-label="从底层开始的阅读路径">' +
+    links.map(([id, label], index) => '<a href="#' + id + '"><b aria-hidden="true">0' + (index + 1) +
+      '</b><span>' + label + '</span></a>').join('') + '</nav>';
+}
+
 async function lessonPage(lesson) {
   if (lesson.original) return originalPage(lesson);
+  if (!lesson.file) {
+    const guide = await historicalFoundation(lesson);
+    const notice = '<p class="source-notice">当前构建提供本讲导读。网页原回复需要导入对话归档。</p>';
+    await writeFile(path.join(out, lesson.route), coursePage(lesson, lessonName(lesson), guide.outline, '', notice + guide.html));
+    return { lesson: lesson.number, headings: guide.outline.length, formulas: guide.env.formulaCount,
+      mathErrors: guide.env.mathErrors, auxiliaryDiagrams: 0, foundations: guide.outline.filter((item) => item.id.startsWith('foundation-') && !item.id.startsWith('foundation-section-')).length };
+  }
   const origin = path.join(root, 'lessons', lesson.file);
   const raw = await readFile(origin, 'utf8');
   const body = raw.replace(/^# .+\r?\n/, '');
@@ -164,8 +205,11 @@ async function lessonPage(lesson) {
   const source = resolveLink('../lessons/' + lesson.file, origin);
   const rawTarget = 'downloads/lessons/' + lesson.file;
   if (source === lesson.route) collectedFiles.set(rawTarget, origin);
-  const env = { diagram: registerDiagram, mathErrors: [], formulaCount: 0, resolveLink: (href) => resolveLink(href, origin) };
+  const env = { diagram: registerDiagram, mathErrors: [], formulaCount: 0,
+    foundationAnchors: lesson.number >= 26, resolveLink: (href) => resolveLink(href, origin) };
+  const guide = lesson.number <= 25 ? await historicalFoundation(lesson) : null;
   const { outline, html } = render(body, env);
+  const fullOutline = [...(guide?.outline ?? []), ...outline];
   const labLink = await labLinks(lesson.number, origin);
   const archiveDir = path.join(root, 'archive', 'lessons', String(lesson.number).padStart(2, '0'), 'assets');
   const flowFiles = [];
@@ -183,13 +227,15 @@ async function lessonPage(lesson) {
     if (preexistingDiagrams.has(id) && html.includes(id)) continue;
     extra.push(diagramFigure(id, '本讲工程流程图'));
   }
-  const htmlPage = coursePage(lesson, sourceTitle, outline,
+  const htmlPage = coursePage(lesson, sourceTitle, fullOutline,
     labLink + '<a href="' + escape(rawTarget) + '">' + (lesson.number <= 25 ? '下载仓库留存讲义' : '下载续写讲义') + '</a>',
     (lesson.number <= 25 ? '<p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p>' : '') +
-    '<article class="lesson-body">' + (extra.length ? '<details class="extra-diagram"><summary>课程流程图</summary>' +
+    (guide?.html ?? '') + '<article class="lesson-body">' + (extra.length ? '<details class="extra-diagram"><summary>课程流程图</summary>' +
       extra.join('') + '</details>' : '') + html + '</article>');
   await writeFile(path.join(out, lesson.route), htmlPage);
-  return { lesson: lesson.number, headings: outline.length, formulas: env.formulaCount, mathErrors: env.mathErrors, auxiliaryDiagrams: extra.length };
+  return { lesson: lesson.number, headings: fullOutline.length, formulas: env.formulaCount + (guide?.env.formulaCount ?? 0),
+    mathErrors: [...env.mathErrors, ...(guide?.env.mathErrors ?? [])], auxiliaryDiagrams: extra.length,
+    foundations: fullOutline.filter((item) => ['foundation-entry', 'foundation-example', 'foundation-check'].includes(item.id)).length };
 }
 
 function coursePage(lesson, sourceTitle, outline, links, content) {
@@ -214,7 +260,7 @@ function coursePage(lesson, sourceTitle, outline, links, content) {
     '<p class="lesson-position">第 ' + lesson.number + ' 讲 <span aria-hidden="true">/</span> 51</p>' +
     '<h1>' + escape(sourceTitle) + '</h1><p>' + escape(lesson.coverage) + '</p>' +
     '<div class="lesson-tools"><span class="state state-' + lesson.state + '">' + stateLabel[lesson.state] + '</span>' +
-    links + ([33, 35].includes(lesson.number) ? '<a href="visual-labs.html#lab-' + lesson.number + '">交互图解</a>' : '') + '</div></header>' +
+    links + ([33, 35].includes(lesson.number) ? '<a href="visual-labs.html#lab-' + lesson.number + '">交互图解</a>' : '') + '</div>' + learningSteps(outline) + '</header>' +
     '<div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2>' + toc + '</aside>' +
     '<div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary>' + toc + '</details>' +
     content +
@@ -270,11 +316,15 @@ async function originalPage(lesson) {
       '<div class="supplement-notice"><b>补写讲义 · 1 至 2.8 节</b><a href="' + escape(download) + '" download>下载补写稿</a></div>' +
       prefix.html + '</section><p class="original-resumes">网页原回复 · 从 2.9 节接续</p>';
   }
-  const body = opening + '<div class="lesson-body web-original">' + related + primary.fragment + fallbackFigures(primary) + '</div>';
-  await writeFile(path.join(out, lesson.route), coursePage(lesson, title, [...openingOutline, ...primary.outline], links, body));
+  const guide = await historicalFoundation(lesson);
+  const outline = [...(guide?.outline ?? []), ...openingOutline, ...primary.outline];
+  const body = (guide?.html ?? '') + opening + '<div class="lesson-body web-original">' + related + primary.fragment + fallbackFigures(primary) + '</div>';
+  await writeFile(path.join(out, lesson.route), coursePage(lesson, title, outline, links, body));
   return {
-    lesson: lesson.number, headings: primary.headings + openingOutline.length, formulas: primary.formulas + env.formulaCount,
-    mathErrors: env.mathErrors, auxiliaryDiagrams: 0, original: { ...originalRecord(primary), missingBeginning },
+    lesson: lesson.number, headings: outline.length, formulas: primary.formulas + env.formulaCount + (guide?.env.formulaCount ?? 0),
+    mathErrors: [...env.mathErrors, ...(guide?.env.mathErrors ?? [])], auxiliaryDiagrams: 0,
+    foundations: guide?.outline.filter((item) => ['foundation-entry', 'foundation-example', 'foundation-check'].includes(item.id)).length ?? 0,
+    original: { ...originalRecord(primary), missingBeginning },
     ...(missingBeginning ? { authoredOpening: { headings: openingOutline.length, formulas: env.formulaCount } } : {})
   };
 }
@@ -361,6 +411,13 @@ await cp(path.join(katex, 'dist', 'fonts'), path.join(assets, 'katex', 'fonts'),
 if (existsSync(path.join(katex, 'LICENSE'))) await cp(path.join(katex, 'LICENSE'), path.join(assets, 'katex', 'LICENSE'));
 await writeFile(path.join(out, 'index.html'), indexPage());
 await writeFile(path.join(out, 'visual-labs.html'), page('交互图解 · 3D AI Data Academy', visualLabs(), 'visual-page'));
+const handbook = path.join(foundations, 'handbook.md');
+const handbookEnv = { diagram: registerDiagram, mathErrors: [], formulaCount: 0, resolveLink: (href) => resolveLink(href, handbook) };
+const handbookBody = render(await readFile(handbook, 'utf8'), handbookEnv);
+await writeFile(path.join(out, 'fundamentals.html'), page('基础手册 · 3D AI Data Academy',
+  '<main id="main" class="visual-labs"><header class="lesson-hero"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a></nav>' +
+  '<h1>基础手册</h1><p>从任意一讲遇到的概念返回这里，补齐算式、单位、坐标和证据。</p></header>' +
+  '<article class="lesson-body handbook-body">' + handbookBody.html + '</article></main>', 'visual-page'));
 await writeFile(path.join(out, 'README.md'), '# 3D AI Data 课程阅读版\n\n解压整个目录后，用浏览器打开 `index.html`。正文、公式、已取得的图片和实验文件可离线查看。外部引用链接需要联网。\n\n' +
   (webArchive ? '网页原文的覆盖范围、缺失与校验值见 `web-archive-report.json`。第 26–51 讲为续写讲义。\n' : '此构建包含仓库讲义。\n') +
   '课程构建结果见 `build-report.json`。\n');
@@ -377,7 +434,9 @@ const summary = {
   curriculum: ordered.length, rendered: verifiedLessons.length, diagrams: diagrams.size, diagramErrors,
   originalLessons: webSources?.originalLessons.length ?? 0,
   originalSourceMathFallbacks: webSources?.originalLessons.reduce((sum, { reply }) => sum + reply.mathFallbacks, 0) ?? 0,
-  mathErrors: verifiedLessons.reduce((sum, lesson) => sum + lesson.mathErrors.length, 0),
+  foundationLessons: verifiedLessons.filter((lesson) => lesson.foundations === 3).length,
+  handbookFormulas: handbookEnv.formulaCount,
+  mathErrors: verifiedLessons.reduce((sum, lesson) => sum + lesson.mathErrors.length, handbookEnv.mathErrors.length),
   formulas: verifiedLessons.reduce((sum, lesson) => sum + lesson.formulas, 0), lessons: verifiedLessons
 };
 await writeFile(path.join(out, 'build-report.json'), JSON.stringify(summary, null, 2) + '\n');

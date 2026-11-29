@@ -13,11 +13,11 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-50-human-in-the-loop.md": "af48de513b99405de4b57a63be14305797c9706945ff22b88247fedf5a23311a",
+    "lessons/lesson-50-human-in-the-loop.md": "534ebb61bcc9e216e0d24edd907f3ff0b4a21830f17f0f3b4b84b67846f68d63",
     "examples/lesson50/review_gate_lab.py": "56b9d6f5935a0b1debe74c5dc7360300ffbc14ba144cfd565a56a626f5e190a7",
     "examples/lesson50/README.md": "5d799261cf007ef5c7d4d83eaa9aa382ec4d70646e06035a9586fba8ad9b753c",
     "examples/lesson50/example-report.json": "cdf6af30e4fc9b7159602a8a3d177d9aa4b02bc9fca1000a7cf88da37f982444",
-    "archive/lessons/50/transcript.md": "af48de513b99405de4b57a63be14305797c9706945ff22b88247fedf5a23311a",
+    "archive/lessons/50/transcript.md": "534ebb61bcc9e216e0d24edd907f3ff0b4a21830f17f0f3b4b84b67846f68d63",
     "archive/lessons/50/assets/human-review-routing.mmd": "e2df7303da2c98c36c06c7e9b3377f0bb4eab346f9256fe7b0d1fa9e375cb327",
     "archive/lessons/50/execution-verification.json": "23622420f78ba2a7f3350c99580a922b884315726d3a558282f927b775e7fa3e"
   }
