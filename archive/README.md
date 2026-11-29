@@ -73,3 +73,8 @@ For Lesson 19, `archive/lessons/19/transcript.md` retains the complete prepared 
 
 The per-lesson source and asset manifests record hashes, source scope, code, actual synthetic run results and diagram source. No external/generated image binaries are used in Lesson 19. Original image recovery for Lessons 1–18 is still incomplete. No Lesson 13 or Lesson 17 teaching file was present in the remote tree inspected for this update.
 
+
+## Lesson 23 archive gap and Lesson 24 source
+
+- Lesson 23 Hard Sample Mining was delivered in the preceding chat, but no matching lesson source or examples directory was present on the main branch inspected on 2026-11-29. Record it as taught-in-chat / archive-pending. Do not fabricate a transcript or claim publication. Recover the full prior response or a user export before archiving; label reconstructed content accurately.
+- Lesson 24 is a newly authored current-turn source. `archive/lessons/24/transcript.md` is the complete prepared teaching source copied from `lessons/lesson-24-synthetic-data-and-augmentation.md`; it is not an independently exported chat UI transcript. The experiment uses a tiny synthetic point/triangle fixture and no generated image binaries.

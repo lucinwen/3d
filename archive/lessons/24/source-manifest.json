@@ -1,0 +1,37 @@
+{
+  "schema_version": "current-lesson-source-manifest/1",
+  "lesson": 24,
+  "topic": "Synthetic Data & Data Augmentation",
+  "authored_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "source_status": "authored-current-turn",
+  "conversation_reference": "Current Lesson 24 request; platform message identifier unavailable.",
+  "exactness_scope": "Complete prepared teaching source retained in lessons/lesson-24-synthetic-data-and-augmentation.md and copied to archive/lessons/24/transcript.md. Not independently exported from chat UI.",
+  "independent_chat_ui_export_verified": false,
+  "coverage": {
+    "teaching_sections": 9,
+    "interview_questions_with_answers": 9,
+    "objective_quiz_questions_with_answers": 10,
+    "open_questions_with_answers_and_scoring": 3,
+    "practice_tasks": 6,
+    "mermaid_diagrams": 1,
+    "runnable_lab_scripts": 1,
+    "execution_reports": 1,
+    "external_image_binaries": 0,
+    "primary_references": 7
+  },
+  "verification": {
+    "execution_evidence": "archive/lessons/24/execution-verification.json",
+    "publication_evidence": "archive/lessons/24/delivery-verification.json",
+    "learner_assessment": "not verified",
+    "lesson23_archive_gap": "Lesson 23 was delivered in the preceding chat but no lesson-23 file was found on main during this update; archive pending."
+  },
+  "files": [
+    "lessons/lesson-24-synthetic-data-and-augmentation.md",
+    "examples/lesson24/synthetic_data_augmentation_lab.py",
+    "examples/lesson24/README.md",
+    "examples/lesson24/example-report.json",
+    "archive/lessons/24/transcript.md",
+    "archive/lessons/24/assets/augmentation-pipeline.mmd"
+  ]
+}

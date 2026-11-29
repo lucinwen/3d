@@ -1,0 +1,92 @@
+{
+  "experiment": "synthetic geometry/label invariants; no real dataset or model training",
+  "python_version": "3.13.5",
+  "coordinate_system": "right-handed Z-up",
+  "unit": "metres",
+  "source_asset": {
+    "asset_id": "source-chair-001",
+    "point_count": 10,
+    "face_count": 6,
+    "label_histogram": {
+      "seat": 4,
+      "left_leg": 2,
+      "right_leg": 2,
+      "back": 2
+    },
+    "bounds": {
+      "x": [
+        -0.25,
+        0.25
+      ],
+      "y": [
+        -0.22,
+        0.22
+      ],
+      "z": [
+        0,
+        0.9
+      ]
+    }
+  },
+  "augmentation_cases": {
+    "rigid": {
+      "theta_rad": 1.5707963267948966,
+      "translation_m": [
+        1,
+        2,
+        0.5
+      ],
+      "pairwise_distance_max_abs_error_m": 5.551115123125783e-17
+    },
+    "uniform_scale": {
+      "factor": 1.2,
+      "pairwise_distance_max_abs_error_m": 2.220446049250313e-16
+    },
+    "mirror_x": {
+      "label_histogram": {
+        "seat": 4,
+        "left_leg": 2,
+        "right_leg": 2,
+        "back": 2
+      },
+      "face_winding_reversed": true
+    },
+    "point_dropout": {
+      "kept_indices": [
+        0,
+        1,
+        4,
+        5,
+        8
+      ],
+      "output_point_count": 5,
+      "topology_output": "discarded; point-cloud representation"
+    }
+  },
+  "procedural_generation": {
+    "asset_id": "procedural-chair-2401",
+    "parameters": {
+      "width": 0.62,
+      "depth": 0.58,
+      "seat_height": 0.47,
+      "back_height": 0.52
+    },
+    "point_count": 10
+  },
+  "checks": {
+    "rigid_transform_preserves_pairwise_distances": true,
+    "uniform_scale_scales_distances": true,
+    "mirror_remaps_left_right_semantics": true,
+    "mirror_reverses_face_winding": true,
+    "dropout_keeps_point_label_normal_alignment": true,
+    "dropout_does_not_claim_original_mesh_topology": true,
+    "procedural_asset_has_distinct_asset_identity": true
+  },
+  "limits": [
+    "tiny hand-authored point/triangle fixture only; not a production mesh augmentation library",
+    "no self-intersection, manifoldness, collision, texture UV or physics validation",
+    "dropout invalidates mesh faces; script explicitly converts output to point-cloud representation",
+    "procedural generator is a minimal parameterized chair, not a realistic CAD/asset generator",
+    "no neural training, sim-to-real evaluation or measured generalization improvement"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 24,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.13.5",
+    "dependencies": "Python standard library only",
+    "exit_code": 0
+  },
+  "fixture": {
+    "source_asset": "source-chair-001",
+    "points": 10,
+    "triangles": 6,
+    "labels": [
+      "seat",
+      "left_leg",
+      "right_leg",
+      "back"
+    ],
+    "coordinate_system": "right-handed Z-up",
+    "unit": "m"
+  },
+  "checks": {
+    "rigid_transform_preserves_pairwise_distances": true,
+    "uniform_scale_scales_distances": true,
+    "mirror_remaps_left_right_semantics": true,
+    "mirror_reverses_face_winding": true,
+    "dropout_keeps_point_label_normal_alignment": true,
+    "dropout_does_not_claim_original_mesh_topology": true,
+    "procedural_asset_has_distinct_asset_identity": true
+  },
+  "measured": {
+    "rigid_pairwise_distance_max_abs_error_m": 5.551115123125783e-17,
+    "uniform_scale_pairwise_distance_max_abs_error_m": 2.220446049250313e-16,
+    "dropout_output_points": 5,
+    "procedural_asset_id": "procedural-chair-2401"
+  },
+  "stdout_matches_saved_json": true,
+  "limitations": [
+    "tiny hand-authored point/triangle fixture only; not a production mesh augmentation library",
+    "no self-intersection, manifoldness, collision, texture UV or physics validation",
+    "dropout invalidates mesh faces; script explicitly converts output to point-cloud representation",
+    "procedural generator is a minimal parameterized chair, not a realistic CAD/asset generator",
+    "no neural training, sim-to-real evaluation or measured generalization improvement",
+    "Local execution was performed on the equivalent source logic; remote file readback verifies stored bytes, not a separate hosted execution.",
+    "No neural training, production mesh validation or real-world generalization evaluation."
+  ]
+}

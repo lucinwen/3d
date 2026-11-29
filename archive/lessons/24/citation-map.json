@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R1",
+    "title": "PointAugment",
+    "url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Li_PointAugment_An_Auto-Augmentation_Framework_for_Point_Cloud_Classification_CVPR_2020_paper.html",
+    "supports": "Sample-aware point-cloud augmentation; shape-wise transformation and point-wise displacement."
+  },
+  {
+    "id": "R2",
+    "title": "PointWOLF",
+    "url": "https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Point_Cloud_Augmentation_With_Weighted_Local_Transformations_ICCV_2021_paper.html",
+    "supports": "Smooth local weighted transformations for point-cloud augmentation."
+  },
+  {
+    "id": "R3",
+    "title": "PointMixup",
+    "url": "https://arxiv.org/abs/2008.06374",
+    "supports": "Optimal assignment interpolation for point clouds without one-to-one point correspondence."
+  },
+  {
+    "id": "R4",
+    "title": "Domain Randomization",
+    "url": "https://arxiv.org/abs/1703.06907",
+    "supports": "Randomized simulation rendering for sim-to-real transfer."
+  },
+  {
+    "id": "R5",
+    "title": "Indoor Synthetic Data Generation systematic review",
+    "url": "https://doi.org/10.1016/j.cviu.2023.103907",
+    "supports": "Synthetic indoor data, domain randomization and sim-to-real review."
+  },
+  {
+    "id": "R6",
+    "title": "BlenderProc",
+    "url": "https://www.dlr.de/en/rm/research/publications-and-downloads/software/blenderproc",
+    "supports": "Procedural synthetic image generation and RGB/depth/class/normal modalities."
+  },
+  {
+    "id": "R7",
+    "title": "ManiPoint / Shaping Without Tearing",
+    "url": "https://ojs.aaai.org/index.php/AAAI/article/view/39052",
+    "supports": "2026 work on controllable diffeomorphic, topology-preserving point-cloud deformations."
+  }
+]

@@ -12,12 +12,13 @@ Enable another AI agent to continue the academy using repository evidence, not a
 
 ## Current handoff snapshot
 
-- Date: 2026-11-28 (Asia/Shanghai).
+- Date: 2026-11-29 (Asia/Shanghai).
 - Repository: lucinwen/3d, default branch main.
-- Active unit: Course 3, Lesson 22 — Training Dataset Construction.
-- Teaching: current nine-part lesson with a synthetic dataset-construction lab; inspect its actual report and execution evidence for supported claims and limitations.
+- Active unit: Course 3, Lesson 24 — Synthetic Data & Data Augmentation.
+- Teaching: current nine-section lesson with a tiny synthetic geometry/label invariant lab; inspect archive/lessons/24/execution-verification.json for exact evidence and limitations.
 - Learner state: taught, not individually assessed.
-- Next planned unit: Lesson 23 — Hard Sample Mining.
+- Lesson 23 Hard Sample Mining was delivered in the preceding chat, but its lesson and experiment files are absent from the main branch inspected on 2026-11-29. Treat as taught-in-chat / archive-pending; do not claim publication. Backfill from the complete chat response with honest provenance.
+- Next planned unit: Lesson 25 — 3D Data Pipeline & Automated QA.
 - Format: Concept → Principle → Data Structures → Algorithms → Engineering → Metrics → Case Study → Interview Follow-ups → Quiz.
 
 ## Lesson 20 guardrails
@@ -90,3 +91,19 @@ Lesson 22 deepens split design and sampling while reusing the immutable release 
 When continuing with Lesson 23, teach hard sample mining from training/development failures while keeping held-out test data outside the adaptive improvement loop. Preserve split identities and trace newly mined samples to their source families before admission. The standardization coverage gap and missing Lesson 13/17 sources remain open tasks.
 
 Teach exactly one requested unit. Mark taught after delivery; mark practiced/assessed/mastered only when learner evidence supports it. Read committed files back from GitHub before claiming publication success.
+
+## Lesson 24 guardrails
+
+1. Define task-specific label invariance before choosing any augmentation. A transform that preserves object class may still change pose, gravity, material or left/right part labels.
+2. For affine point transforms p' = A p + t, transform normals with normalize(A^-T n) when A is invertible; translation never applies to normals. Check determinant and triangle winding for reflections.
+3. Keep point/face labels, normals, colors, confidence, UV and instance IDs aligned with the transformed geometry. Point dropout invalidates mesh faces unless a validated mesh operation rebuilds topology.
+4. Camera changes must update or regenerate RGB, depth, normals, masks, keypoints, pose and intrinsics/extrinsics consistently. State depth and normal coordinate conventions.
+5. Separate augmentation derivatives from genuinely new procedural/synthetic assets. Preserve parent lineage, asset family and split; new seeds do not automatically imply independent real-world identities.
+6. Procedural generation must enforce structural and physical constraints. Auto-rendered labels are candidate supervision and still require QA.
+7. Domain randomization is not unlimited randomness. Constrain parameters to the target task/domain; report appearance and content gaps and evaluate on independent real data when the claim is sim-to-real.
+8. Synthetic lab assertions establish only the tested toy invariants, not mesh validity, model improvement, production quality or learner mastery.
+9. Preserve the complete authored lesson, code, report, diagram, source manifest and evidence. Authored-current-turn is not a historical chat export.
+
+## Lesson 23 archive gap
+
+The prior chat delivered Lesson 23 Hard Sample Mining, but the main branch inspected for Lesson 24 does not contain a lesson-23 source or examples directory. Do not state it was committed. Backfill from the complete prior response or a user-provided export and record exactness accurately.
