@@ -161,6 +161,11 @@ html { scroll-padding-top: .9rem; }
 .section-header { display: flex; align-items: end; justify-content: space-between; gap: .9rem; margin-bottom: .8rem; }
 .section-header h2 { margin: 0; letter-spacing: -.035em; font-size: clamp(1.35rem, 3vw, 2rem); }
 .section-header > a { flex: none; font-size: .9rem; font-weight: 650; }
+.knowledge-map { max-width: 70rem; margin: 0 auto clamp(1.75rem, 3vw, 2.75rem); }
+.knowledge-map .section-header { flex-wrap: wrap; gap: .25rem .9rem; }
+.knowledge-map .section-header span { color: var(--muted); font-size: .85rem; }
+.knowledge-map a { display: block; border-radius: .85rem; cursor: zoom-in; }
+.knowledge-map img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: inherit; }
 .course-map { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
 .course-map ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; gap: .68rem; }
 .map-course, .lesson-hero { --ribbon: #5274dc; }

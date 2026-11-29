@@ -8,6 +8,17 @@
 
 最近完成授课的是 **课程 3 · 第 25 讲 3D Data Pipeline & Automated QA**。第 26–51 讲的讲义、实验、答案及来源证据已准备，可从第 26 讲按顺序学习。测验与实践验收待学习者提交。独立的网页原文阅读版提供第 1–25 讲可取得的原回复，第 24 讲的网页快照从 2.9 节开始。
 
+## AI 3D 生成与评测知识地图
+
+[![AI 3D 生成与评测岗位知识地图。上半部分展示从输入条件到 3D 资产的生成流程和三种模型路线。下半部分展示评测基准、质量检查、生产验收和回归测试，并对应六门课程。](site/src/visual/ai-3d-evaluation-knowledge-map.png)](site/src/visual/ai-3d-evaluation-knowledge-map.png)
+
+- **生成主线（第 8–16 讲）** 从文本或图像条件出发，理解如何生成或重建三维表示，以及怎样把结果加工成可交付资产。[从第 8 讲开始](lessons/lesson-08-text-to-3d.md)
+- **评测主线（第 26–33 讲）** 从任务和测试集出发，按协议检验几何、外观、条件符合性和生产可用性，用失败样本指导改进与复测。[从第 26 讲开始](lessons/lesson-26-benchmark-design.md)
+
+四类支撑能力对应图形学与资产、数据工程、游戏生产、Agent 工程四门课。[查看完整课程大纲](docs/00-curriculum-roadmap.md)
+
+图中三种生成路线的实例来自 [DreamFusion](https://dreamfusion3d.github.io/)、[InstantMesh](https://arxiv.org/abs/2404.07191) 和 [混元 3D 2.0](https://arxiv.org/abs/2501.12202)。
+
 ## 导航
 
 - [AGENTS.md](AGENTS.md)

@@ -81,6 +81,7 @@ function courseMap() {
 
 function indexPage() {
   const next = ordered.find((lesson) => lesson.state === 'ready') ?? ordered.findLast((lesson) => lesson.file);
+  const knowledgeMapImage = 'assets/visual/ai-3d-evaluation-knowledge-map.png';
   const groups = lessons.map((course) => '<section class="course" id="course-' + course.number + '">' +
     '<header><span>课程 0' + course.number + '</span><h2>' + escape(course.title) + '</h2><p>' +
     escape(course.purpose) + '</p></header><ol>' + course.lessons.map((lesson) => {
@@ -97,6 +98,10 @@ function indexPage() {
     '<div class="intro-actions"><a class="button primary" id="resume" href="' + next.route + '">阅读第 ' +
     next.number + ' 讲</a><a class="button secondary" href="fundamentals.html">零基础起步</a></div></div>' +
     '<div class="intro-art"><img src="assets/visual/course-hero.webp" alt="" width="1500" height="1000" fetchpriority="high"></div></section>' +
+    '<section class="knowledge-map" id="knowledge-map" aria-labelledby="knowledge-map-heading">' +
+    '<div class="section-header"><h2 id="knowledge-map-heading">生成与评测知识地图</h2><span>点击图片查看原图</span></div>' +
+    '<a href="' + knowledgeMapImage + '" target="_blank" rel="noopener"><img src="' + knowledgeMapImage +
+    '" width="2240" height="2736" loading="lazy" decoding="async" alt="AI 3D 从文本或图像输入，经生成或重建得到三维表示，再按需加工成可交付资产。评测制定测试协议，检查几何、外观与语义、多视图一致性和生产可用性，再定位失败并做回归复测。"></a></section>' +
     courseMap() +
     '<div id="catalog" class="catalog"><div class="catalog-toolbar"><h2>课程目录</h2>' +
     '<label class="search">搜索讲次与主题<input type="search" id="lesson-search" placeholder="如：Chamfer、Rigging、第 26 讲"></label></div>' +
