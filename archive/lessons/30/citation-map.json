@@ -1,0 +1,29 @@
+{
+  "lesson": 30,
+  "references": [
+    {
+      "id": "R1",
+      "title": "ITU-R BT.500-15 (05/2023)",
+      "url": "https://www.itu.int/rec/R-REC-BT.500-15-202305-I/en",
+      "supports": "Test methodology for subjective picture quality; viewer and viewing environment, procedures and reporting. Transfer to 3D tasks is an adaptation."
+    },
+    {
+      "id": "R2",
+      "title": "ITU-T P.910 (10/2023)",
+      "url": "https://www.itu.int/rec/T-REC-P.910-202310-S/en",
+      "supports": "Public edition: rating methods in section 8, experimental design in section 11, training and presentation in section 12."
+    },
+    {
+      "id": "R3",
+      "title": "ITU-T P.910 version register",
+      "url": "https://www.itu.int/rec/T-REC-P.910/en",
+      "supports": "Published edition and later prepublication status; 2023 edition is cited intentionally rather than labeled current."
+    },
+    {
+      "id": "R4",
+      "title": "NIST/SEMATECH 5.3.3.2 Randomized block designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "supports": "Blocking and randomization to manage nuisance variation."
+    }
+  ]
+}

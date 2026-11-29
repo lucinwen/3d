@@ -1,0 +1,173 @@
+{
+  "report_kind": "deterministic_synthetic_teaching_fixture",
+  "protocol": {
+    "id": "lesson27.geometry.v1",
+    "frame": "canonical_xyz",
+    "coordinates": "XYZ points prealigned in the same frame",
+    "length_unit": "mm",
+    "distance": "Euclidean",
+    "alignment": "none; prealigned coordinates",
+    "sampling": "deterministic hand-specified samples",
+    "threshold_mm": 1.0,
+    "threshold_comparison": "distance < threshold",
+    "chamfer_bidirectional_reduction": "average of directed means",
+    "p95": "nearest-rank quantile per direction, then maximum",
+    "normal_ties": "lowest target sample index",
+    "normal_match_gate": "none for the teaching fixture"
+  },
+  "surface_cases": {
+    "identical": {
+      "status": "evaluated",
+      "predicted_samples": 21,
+      "reference_samples": 21,
+      "metrics": {
+        "mean_pred_to_ref_mm": 0.0,
+        "mean_ref_to_pred_mm": 0.0,
+        "chamfer_mean_l2_mm": 0.0,
+        "chamfer_mean_squared_l2_mm2": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f_score": 1.0,
+        "hausdorff_max_mm": 0.0,
+        "hausdorff_max_directed_p95_mm": 0.0,
+        "normal_consistency_oriented": 1.0,
+        "normal_consistency_unoriented": 1.0
+      }
+    },
+    "missing_tail": {
+      "status": "evaluated",
+      "predicted_samples": 11,
+      "reference_samples": 21,
+      "metrics": {
+        "mean_pred_to_ref_mm": 0.0,
+        "mean_ref_to_pred_mm": 2.619047619047619,
+        "chamfer_mean_l2_mm": 1.3095238095238095,
+        "chamfer_mean_squared_l2_mm2": 9.166666666666666,
+        "precision": 1.0,
+        "recall": 0.5238095238095238,
+        "f_score": 0.6875000000000001,
+        "hausdorff_max_mm": 10.0,
+        "hausdorff_max_directed_p95_mm": 9.0,
+        "normal_consistency_oriented": 1.0,
+        "normal_consistency_unoriented": 1.0
+      }
+    },
+    "single_outlier": {
+      "status": "evaluated",
+      "predicted_samples": 22,
+      "reference_samples": 21,
+      "metrics": {
+        "mean_pred_to_ref_mm": 0.45454545454545453,
+        "mean_ref_to_pred_mm": 0.0,
+        "chamfer_mean_l2_mm": 0.22727272727272727,
+        "chamfer_mean_squared_l2_mm2": 2.272727272727273,
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f_score": 0.9767441860465117,
+        "hausdorff_max_mm": 10.0,
+        "hausdorff_max_directed_p95_mm": 0.0,
+        "normal_consistency_oriented": 1.0,
+        "normal_consistency_unoriented": 1.0
+      }
+    },
+    "repeated_outlier": {
+      "status": "evaluated",
+      "predicted_samples": 29,
+      "reference_samples": 21,
+      "metrics": {
+        "mean_pred_to_ref_mm": 2.7586206896551726,
+        "mean_ref_to_pred_mm": 0.0,
+        "chamfer_mean_l2_mm": 1.3793103448275863,
+        "chamfer_mean_squared_l2_mm2": 13.793103448275861,
+        "precision": 0.7241379310344828,
+        "recall": 1.0,
+        "f_score": 0.8400000000000001,
+        "hausdorff_max_mm": 10.0,
+        "hausdorff_max_directed_p95_mm": 10.0,
+        "normal_consistency_oriented": 1.0,
+        "normal_consistency_unoriented": 1.0
+      }
+    },
+    "flipped_normals": {
+      "status": "evaluated",
+      "predicted_samples": 21,
+      "reference_samples": 21,
+      "metrics": {
+        "mean_pred_to_ref_mm": 0.0,
+        "mean_ref_to_pred_mm": 0.0,
+        "chamfer_mean_l2_mm": 0.0,
+        "chamfer_mean_squared_l2_mm2": 0.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f_score": 1.0,
+        "hausdorff_max_mm": 0.0,
+        "hausdorff_max_directed_p95_mm": 0.0,
+        "normal_consistency_oriented": -1.0,
+        "normal_consistency_unoriented": 1.0
+      }
+    },
+    "no_reference": {
+      "status": "not_evaluable",
+      "reason": "reference_absent",
+      "metrics": null
+    },
+    "empty_prediction": {
+      "status": "not_evaluable",
+      "reason": "prediction_empty",
+      "metrics": null
+    }
+  },
+  "grid_case": {
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pitch_mm": 1.0,
+    "shape_xyz": [
+      4,
+      1,
+      1
+    ],
+    "occupied_prediction": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "occupied_reference": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "result": {
+      "status": "evaluated",
+      "intersection_cells": 2,
+      "union_cells": 4,
+      "iou": 0.5
+    }
+  }
+}

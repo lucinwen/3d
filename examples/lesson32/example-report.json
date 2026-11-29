@@ -1,0 +1,48 @@
+{
+  "scope": "synthetic paired family-level score comparison",
+  "unit": "score points, candidate minus baseline",
+  "family_count": 12,
+  "strata": {
+    "rare": {
+      "n": 4,
+      "mean": -2.5,
+      "sample_sd": 1.2909944487358056,
+      "target_weight": 0.5
+    },
+    "routine": {
+      "n": 8,
+      "mean": 1.5,
+      "sample_sd": 0.9258200997725514,
+      "target_weight": 0.5
+    }
+  },
+  "sample_mix_mean": 0.16666666666666666,
+  "equal_stratum_target_mean": -0.5,
+  "equal_stratum_percentile_ci_95": [
+    -1.125,
+    0.125
+  ],
+  "bootstrap": {
+    "draws": 4000,
+    "seed": 32,
+    "keeps_family_pairs": true
+  },
+  "sign_flip_under_joint_sign_invariance": {
+    "extreme": 2404,
+    "assignments": 4096,
+    "two_sided_p": 0.5869140625
+  },
+  "planning_example": {
+    "sigma_paired_difference_points": 3.0,
+    "minimum_effect_points": 1.0,
+    "two_sided_alpha": 0.05,
+    "target_power": 0.8,
+    "complete_pairs_normal_approx": 71
+  },
+  "limitations": [
+    "only 12 synthetic families, with four rare families",
+    "bootstrap coverage is approximate and sign-flip exactness assumes joint sign invariance",
+    "the normal planning example is for an unweighted independent paired mean",
+    "does not estimate domain drift, missing pairs, production quality, or reviewer dependence"
+  ]
+}

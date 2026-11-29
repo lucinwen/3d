@@ -1,4 +1,4 @@
-# 课程教学归档索引（第 1–25 讲；第 23 讲归档待补）
+# 课程教学归档索引
 
 | 讲次 | 课程 | 主题 | 文件/状态 |
 |---|---|---|---|
@@ -25,9 +25,27 @@
 | 21 | 课程 3 | Data Versioning & Data Lineage | [lesson-21](lesson-21-data-versioning-and-lineage.md) · [工程实验](../examples/lesson21/README.md) |
 | 22 | 课程 3 | Training Dataset Construction | [lesson-22](lesson-22-training-dataset-construction.md) · [工程实验](../examples/lesson22/README.md) |
 | 23 | 课程 3 | Hard Sample Mining | 已在此前聊天授课；GitHub 教学归档待补 |
-| 24 | 课程 3 | Synthetic Data & Data Augmentation | [lesson-24](lesson-24-synthetic-data-and-augmentation.md) · [工程实验](../examples/lesson24/README.md) |\n| 25 | 课程 3 | 3D Data Pipeline & Automated QA | [lesson-25](lesson-25-3d-data-pipeline-automated-qa.md) · [工程实验](../examples/lesson25/README.md) |
+| 24 | 课程 3 | Synthetic Data & Data Augmentation | [lesson-24](lesson-24-synthetic-data-and-augmentation.md) · [工程实验](../examples/lesson24/README.md) |
+| 25 | 课程 3 | 3D Data Pipeline & Automated QA | [lesson-25](lesson-25-3d-data-pipeline-automated-qa.md) · [工程实验](../examples/lesson25/README.md) |
 
 每讲固定结构：概念 → 原理 → 数据结构 → 算法 → 工程实现 → 评价指标 → 实际案例 → 面试追问 → 小测。
+
+## 课程 4 · 模型评测与 Benchmark
+
+| 讲次 | 主题 | 讲义与实验 |
+| --- | --- | --- |
+| 26 | Benchmark 设计 | [讲义](lesson-26-benchmark-design.md) · [实验](../examples/lesson26/README.md) |
+| 27 | 几何指标 | [讲义](lesson-27-geometric-metrics.md) · [实验](../examples/lesson27/README.md) |
+| 28 | 视觉与语义指标 | [讲义](lesson-28-visual-semantic-metrics.md) · [实验](../examples/lesson28/README.md) |
+| 29 | 相机与重建指标 | [讲义](lesson-29-camera-reconstruction-metrics.md) · [实验](../examples/lesson29/README.md) |
+| 30 | 人工盲测 | [讲义](lesson-30-blinded-human-evaluation.md) · [实验](../examples/lesson30/README.md) |
+| 31 | 一致性统计 | [讲义](lesson-31-rater-agreement.md) · [实验](../examples/lesson31/README.md) |
+| 32 | 统计分析 | [讲义](lesson-32-statistical-analysis.md) · [实验](../examples/lesson32/README.md) |
+| 33 | 生产指标 | [讲义](lesson-33-production-metrics.md) · [实验](../examples/lesson33/README.md) |
+
+第 26–33 讲为新编完整教学源，按课序逐讲学习。每讲的来源与执行证据保存在对应的 [archive/lessons](../archive/lessons/) 目录，学习者小测和实践验收待提交。
+
+## 历史归档说明
 
 第 13、17 讲教学文件缺失；第 19、20 讲为新编完整教学源，不等于历史聊天恢复。历史原文与图片必须分别核验。所有讲次均需以学习者练习和测验决定是否 mastered。
 

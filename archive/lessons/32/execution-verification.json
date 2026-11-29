@@ -1,0 +1,26 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 32,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson32/statistics_lab.py --self-test",
+  "checks": [
+    "two repeated stdout values equal the retained JSON, normalizing Windows line endings",
+    "twelve unique pairs and both stratum effects asserted",
+    "sample mix and fixed-weight target means intentionally reverse sign",
+    "exact sign enumeration and two-term hand-check passed",
+    "known-sigma normal planning example yields 71 complete pairs",
+    "seeded bootstrap and report invariant to input order",
+    "duplicate families, illegal scores and missing stratum rejected",
+    "exact Markdown copy and inline-to-standalone Mermaid source verified"
+  ],
+  "report_sha256": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
+  "limitations": [
+    "synthetic fixture, no production metrics or learner assessment",
+    "approximate bootstrap coverage and a conditional sign-flip null"
+  ]
+}

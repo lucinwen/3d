@@ -18,7 +18,7 @@ Enable another AI agent to continue the academy using repository evidence, not a
 - Lesson 25 is a complete nine-section authored-current-turn teaching source with a small standard-library pipeline lab.
 - Learner state: taught, not individually assessed.
 - Lesson 23 Hard Sample Mining was delivered in chat but remains archive-pending on GitHub.
-- Next planned unit: Course 4, Lesson 26 — Benchmark Design.
+- Next teaching unit: Course 4, Lesson 26 — Benchmark Design. Its authored source and lab are available.
 - Format: Concept → Principle → Data Structures → Algorithms → Engineering → Metrics → Case Study → Interview Follow-ups → Quiz.
 
 ## Lesson 25 guardrails

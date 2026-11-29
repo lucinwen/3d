@@ -1,0 +1,52 @@
+{
+  "protocol": "eligible_admitted_cohort_v1",
+  "as_of_ms": 160,
+  "jobs": 6,
+  "delivered": 3,
+  "terminal_failed": 1,
+  "pending": 2,
+  "pending_before_deadline": 1,
+  "pending_past_deadline": 1,
+  "deadline_delivery": {
+    "numerator": 2,
+    "denominator": 5,
+    "value": 0.4
+  },
+  "eventual_delivery_so_far": {
+    "numerator": 3,
+    "denominator": 6,
+    "value": 0.5
+  },
+  "first_attempt_pass_observed": {
+    "numerator": 1,
+    "denominator": 6,
+    "value": 0.16666666666666666
+  },
+  "delivery_latency": {
+    "n": 3,
+    "p50_ms": 90,
+    "p95_ms": 155
+  },
+  "terminal_failure_latency": {
+    "n": 1,
+    "p50_ms": 30,
+    "p95_ms": 30
+  },
+  "rework_ms_all_observed_attempts": 55,
+  "observed_spend_cents": 670,
+  "terminal_spend_cents": 550,
+  "terminal_spend_per_delivered_cents": {
+    "numerator": 550,
+    "denominator": 3,
+    "value": 183.33333333333334
+  },
+  "attempt_failure_reasons": {
+    "input_contract": 1,
+    "qa_failed": 2,
+    "transient_tool": 2
+  },
+  "terminal_failure_reasons": {
+    "input_contract": 1
+  },
+  "limits": "Synthetic events and cost units only. No real telemetry, queue model or production SLO validation."
+}

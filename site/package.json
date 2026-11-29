@@ -1,0 +1,15 @@
+{
+  "name": "3d-ai-data-academy-reader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node verify.mjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "markdown-it": "15.0.3",
+    "mermaid": "12.4.0",
+    "playwright-core": "1.65.1"
+  }
+}

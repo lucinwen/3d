@@ -1,0 +1,40 @@
+{
+  "lesson": 27,
+  "date_asia_shanghai": "2026-11-29",
+  "status": "locally_verified_synthetic_fixture",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "commands": [
+    {
+      "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
+      "exit_code": 0,
+      "tests_passed": [
+        "test_absent_reference_and_empty_prediction_are_distinct",
+        "test_common_scaling_and_threshold_scaling",
+        "test_identical_and_flipped_normals",
+        "test_invalid_coordinates_normals_and_threshold",
+        "test_missing_tail_and_strict_threshold",
+        "test_outlier_can_disappear_from_robust_tail",
+        "test_repeating_samples_reweights_unchanged_support",
+        "test_shared_occupancy_grid"
+      ]
+    },
+    {
+      "command": "python -B examples/lesson27/geometry_metrics_lab.py",
+      "exit_code": 0,
+      "matches_checked_in_report_after_platform_newline_conversion": true
+    }
+  ],
+  "script_sha256": "666f2b5dc33fe05a044d80b9c017d7d686c59e89c769a36bf251234e82c8104c",
+  "report_sha256": "5d67a45a5ffbf9729bf6f990ca7deaea5040b5c0d17161688949f40f36f64836",
+  "scope": "Hand-built positions and normals, exhaustive point comparisons, same-grid occupancy only. No mesh parsing, alignment, voxelization or production validation was exercised.",
+  "presentation_checks": {
+    "required_sections_in_order": 9,
+    "resolved_in_lesson_relative_links": 4,
+    "embedded_mermaid_matches_source": true,
+    "katex_version": "0.19.1",
+    "latex_expressions_parsed": 64,
+    "display_expressions": 6,
+    "latex_parse_errors": 0
+  }
+}

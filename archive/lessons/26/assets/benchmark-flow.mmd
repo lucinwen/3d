@@ -1,0 +1,12 @@
+flowchart TD
+    request["任务和使用场景"] --> card["冻结任务卡、指标、基线和预算"]
+    data["数据发布、根源资产族与参考数据"] --> split["隔离样本族，冻结测试清单"]
+    card --> run["对每个系统执行同一计划"]
+    split --> run
+    run --> bundle["输出、状态、日志与精确版本"]
+    bundle --> gt{"几何真值与对齐是否适用"}
+    gt -->|适用| measured["记录有效测量、失败或未测"]
+    gt -->|不适用| proxy["报告观测一致性与生产可用性"]
+    measured --> summary["总体、切片、失败和限制"]
+    proxy --> summary
+    summary --> release["保留配对结果与版本化报告"]

@@ -1,0 +1,48 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 29,
+  "title": "Camera and Reconstruction Metrics",
+  "source_status": "authored-current-turn",
+  "source_scope": "Complete newly authored teaching source, including formulas, questions, answers, code links and Mermaid diagram.",
+  "original_conversation_reference": null,
+  "message_order": [
+    {
+      "position": 1,
+      "kind": "authored teaching source",
+      "path": "archive/lessons/29/transcript.md"
+    }
+  ],
+  "historical_chat_export_verified": false,
+  "local_source_copy_verified": true,
+  "learner_assessment": "not verified",
+  "files": [
+    "lessons/lesson-29-camera-reconstruction-metrics.md",
+    "examples/lesson29/reconstruction_metrics_lab.py",
+    "examples/lesson29/README.md",
+    "examples/lesson29/example-report.json",
+    "archive/lessons/29/transcript.md",
+    "archive/lessons/29/assets/reconstruction-eval-flow.mmd",
+    "archive/lessons/29/asset-manifest.csv",
+    "archive/lessons/29/citation-map.json",
+    "archive/lessons/29/execution-verification.json"
+  ],
+  "file_sha256": {
+    "lessons/lesson-29-camera-reconstruction-metrics.md": "c012c26b9a6f0d706abe408e30a925a136f4d62c7aa03f4eceadf006b6e3d6d4",
+    "examples/lesson29/reconstruction_metrics_lab.py": "7b51f5424bb90b54e8dacd02d426705d736a98156eb17685f21ad2956b8a15eb",
+    "examples/lesson29/README.md": "c61af166fb054476fd23ad4bbeb9640175c124843d1e0a353de918e5a13e818d",
+    "examples/lesson29/example-report.json": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
+    "archive/lessons/29/transcript.md": "c012c26b9a6f0d706abe408e30a925a136f4d62c7aa03f4eceadf006b6e3d6d4",
+    "archive/lessons/29/assets/reconstruction-eval-flow.mmd": "698fe0d5c342ff3085188e6ec594012e102e27518602967afa45f66c349c807b",
+    "archive/lessons/29/asset-manifest.csv": "0fc038b5cc63f15662a9974ca47835ad9354433f6b44d9e5e64809135537e62a",
+    "archive/lessons/29/citation-map.json": "5a588fc898716db8c61d73ecf75699cc484815e13064e338c05557095fccfaa0",
+    "archive/lessons/29/execution-verification.json": "bb24fc35031c982d97962b56ef6fbb1f680f1f62d073efac75f2d77bb759da41"
+  },
+  "assets": [
+    {
+      "kind": "Mermaid diagram",
+      "path": "archive/lessons/29/assets/reconstruction-eval-flow.mmd",
+      "external_binary": false
+    }
+  ],
+  "missing_items": []
+}

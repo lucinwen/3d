@@ -1,0 +1,32 @@
+[
+  {
+    "label": "NIST：Confidence Limits for the Mean",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "kind": "original research or institutional methodology"
+  },
+  {
+    "label": "NIST：Two-Sample t-Test for Equal Means",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm",
+    "kind": "original research or institutional methodology"
+  },
+  {
+    "label": "美国统计协会：统计显著性与 p 值声明",
+    "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+    "kind": "original research or institutional methodology"
+  },
+  {
+    "label": "Efron（1979）：Bootstrap Methods: Another Look at the Jackknife",
+    "url": "https://doi.org/10.1214/aos/1176344552",
+    "kind": "original research or institutional methodology"
+  },
+  {
+    "label": "NIST：Sample Sizes Required",
+    "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc222.htm",
+    "kind": "original research or institutional methodology"
+  },
+  {
+    "label": "Holm（1979）：A Simple Sequentially Rejective Multiple Test Procedure",
+    "url": "https://www.jstor.org/stable/4615733",
+    "kind": "original research or institutional methodology"
+  }
+]

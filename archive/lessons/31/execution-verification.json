@@ -1,0 +1,30 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 31,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "commands": [
+    "python examples/lesson31/agreement_lab.py --self-test",
+    "python examples/lesson31/agreement_lab.py --self-test --output examples/lesson31/example-report.json"
+  ],
+  "report_sha256": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
+  "checks": {
+    "cohen_confusion_and_prevalence_manual_examples": true,
+    "fleiss_fixed_votes_manual_example": true,
+    "systematic_shift_absolute_vs_consistency_and_mean_vs_single": true,
+    "invalid_inputs_and_degenerate_values_handled": true,
+    "negative_coefficient_retained": true,
+    "fixed_pair_bootstrap_resample_accounting": true,
+    "two_reruns_match_saved_utf8_lf_json": true,
+    "nine_sections_ten_objective_three_open": true,
+    "transcript_and_mermaid_matches": true
+  },
+  "limitations": [
+    "Synthetic fixture only. The six-family interval is an illustration, not a production confidence statement.",
+    "No real ratings, ICC interval or incomplete-model estimation was run."
+  ]
+}

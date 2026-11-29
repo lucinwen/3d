@@ -1,0 +1,41 @@
+{
+  "schema_version": "lesson-citation-map/1",
+  "lesson": 26,
+  "citations": [
+    {
+      "id": "MLCommons",
+      "url": "https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc",
+      "scope": "rules, scenarios, and reproducibility in MLPerf Inference"
+    },
+    {
+      "id": "TanksTemplesPaper",
+      "url": "https://storage.googleapis.com/t2-downloads/paper/tanks-and-temples.pdf",
+      "scope": "alignment, region selection, reference data, reconstruction benchmark"
+    },
+    {
+      "id": "TanksTemplesTutorial",
+      "url": "https://www.tanksandtemples.org/tutorial/",
+      "scope": "official alignment and evaluation procedure"
+    },
+    {
+      "id": "DTUData",
+      "url": "https://roboimagedata.compute.dtu.dk/?page_id=36",
+      "scope": "official dataset and evaluation code"
+    },
+    {
+      "id": "DTUPaperRecord",
+      "url": "https://orbit.dtu.dk/en/publications/large-scale-multi-view-stereopsis-evaluation/",
+      "scope": "original conference publication record"
+    },
+    {
+      "id": "Pix3DPaper",
+      "url": "https://arxiv.org/abs/1804.04610",
+      "scope": "authors' single-image, pixel-aligned image-shape benchmark"
+    },
+    {
+      "id": "Pix3DProject",
+      "url": "https://pix3d.csail.mit.edu/",
+      "scope": "author project page, task and paired data description"
+    }
+  ]
+}

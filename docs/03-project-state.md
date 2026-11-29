@@ -36,7 +36,7 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 ## Next actions
 
 1. If the learner submits Lesson 20–25 answers or code, assess the exact submission and update learner state only from evidence.
-2. Continue with Course 4, Lesson 26 — Benchmark Design, when requested.
+2. Continue with the prepared Course 4, Lesson 26 — Benchmark Design, when requested.
 3. Backfill Lesson 23 archive from the original chat response.
 4. Recover missing Lesson 13 and Lesson 17 sources and original images/transcripts for Lessons 1–18.
 5. Keep each new lesson's complete authored source, code, report, diagram, source manifest, execution evidence and remote readback record together.
@@ -47,3 +47,9 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 - Content commit: 32ede3f576990ce9c05239ba7b6d04f0fd677b34.
 - Fifteen lesson, experiment, archive, index and handoff files were read back from that commit; exact path/blob SHA/character counts are recorded in archive/lessons/25/delivery-verification.json.
 - The synthetic standard-library lab was run locally with Python 3.13.5; nine assertions passed. It is not a production parser or model benchmark.
+
+## Prepared continuation
+
+- Course 4, Lessons 26–33 have authored teaching sources, engineering labs and source/execution records. Consult the [lesson index](../lessons/README.md).
+- Each continuation is a separate knowledge unit. The repository includes these materials for future sequential study. Individual coursework remains unassessed.
+- Review experiment scope per lesson. The labs use synthetic fixtures to demonstrate engineering and evaluation protocols.

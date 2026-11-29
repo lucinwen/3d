@@ -1,0 +1,10 @@
+flowchart LR
+    Input["共享坐标与有效区域"] --> Samples["预测 P 与参考 G"]
+    Samples --> Pred["P → G：找多余与漂移"]
+    Samples --> Ref["G → P：找缺失"]
+    Pred --> Surface["CD、P/R/F、HD、法线"]
+    Ref --> Surface
+    Input --> Volume["共享占据网格"]
+    Volume --> IoU["IoU"]
+    Surface --> Report["每资产结果、有效数与故障点"]
+    IoU --> Report

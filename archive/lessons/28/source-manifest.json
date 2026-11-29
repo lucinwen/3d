@@ -1,0 +1,54 @@
+{
+  "schema_version": "current-lesson-source-manifest/1",
+  "lesson": 28,
+  "topic": "Visual and semantic metrics",
+  "authored_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "source_status": "authored-current-turn",
+  "conversation_reference": "The current Codex course authoring task, no separate original webpage transcript",
+  "exactness_scope": "Full authored teaching source and local archive copy are byte-identical. This does not verify an independent chat export.",
+  "independent_chat_ui_export_verified": false,
+  "coverage": {
+    "teaching_sections": 9,
+    "interview_questions_with_answers": 7,
+    "objective_quiz_questions_with_answers": 10,
+    "open_questions_with_answers_and_scoring": 3,
+    "practice_tasks": 2,
+    "mermaid_diagrams": 1,
+    "runnable_lab_scripts": 1,
+    "execution_reports": 1,
+    "external_image_binaries": 0,
+    "primary_references": 7
+  },
+  "verification": {
+    "execution_evidence": "archive/lessons/28/execution-verification.json",
+    "publication_evidence": null,
+    "learner_assessment": "not verified"
+  },
+  "files": [
+    "lessons/lesson-28-visual-semantic-metrics.md",
+    "archive/lessons/28/transcript.md",
+    "archive/lessons/28/assets/visual-evaluation-flow.mmd",
+    "examples/lesson28/visual_semantic_metrics_lab.py",
+    "examples/lesson28/README.md",
+    "examples/lesson28/test_visual_semantic_metrics_lab.py",
+    "examples/lesson28/example-report.json",
+    "archive/lessons/28/README.md",
+    "archive/lessons/28/asset-manifest.csv",
+    "archive/lessons/28/citation-map.json",
+    "archive/lessons/28/execution-verification.json"
+  ],
+  "sha256": {
+    "lessons/lesson-28-visual-semantic-metrics.md": "e561db28315229d3c005cc22a81154f689897adc3dab5ae5286c510299042bd8",
+    "archive/lessons/28/transcript.md": "e561db28315229d3c005cc22a81154f689897adc3dab5ae5286c510299042bd8",
+    "archive/lessons/28/assets/visual-evaluation-flow.mmd": "979528cf38cca40f9d05028509127fbb52c2549ce23b2ab41de2a4182c49671f",
+    "examples/lesson28/visual_semantic_metrics_lab.py": "1a987804cd7ecc0b1bd058064bc278e73bdadc51040bc0d30cf451708a001326",
+    "examples/lesson28/README.md": "9ce84f9225055944739ff2069366445be1080cddc7d41ce7429004273b1c12e2",
+    "examples/lesson28/test_visual_semantic_metrics_lab.py": "f98fbfc20899c4ecbd8421a99e7b637cae2d3db94049743e6f056fdaccf6afc8",
+    "examples/lesson28/example-report.json": "253560162f5d46a5741d2a6a5b218f4e40bf015573dc388a80d6d31ea15c4351",
+    "archive/lessons/28/README.md": "ef3b8c571a1ec2b8940da82f35ac6c1c89c3490773d9e260f0f393b10a1bba53",
+    "archive/lessons/28/asset-manifest.csv": "7c3439d5f9bc6f540da51b61abcc43ad25b6bb3928090ba3687d8d1d85f40118",
+    "archive/lessons/28/citation-map.json": "946f0bd957a0cce9a1b0fa136a11bffdbc7f910eed672828946c0c51d6426ad6",
+    "archive/lessons/28/execution-verification.json": "08b35153375c802c7203f36f2112b1274606ff2dfc6bee6f855c9193671574f9"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 31,
+  "title": "Inter-Rater Agreement",
+  "source_status": "authored-current-turn",
+  "source_reference": "Complete newly authored in-repository lesson source, not a historical chat message.",
+  "source_scope": "Exact byte-identical lesson and archive transcript.",
+  "authored_date": "2026-11-29 (Asia/Shanghai)",
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "message_order": [
+    "complete lesson source"
+  ],
+  "files": [
+    "lessons/lesson-31-rater-agreement.md",
+    "examples/lesson31/agreement_lab.py",
+    "examples/lesson31/example-report.json",
+    "examples/lesson31/README.md",
+    "archive/lessons/31/transcript.md",
+    "archive/lessons/31/assets/agreement-decision.mmd",
+    "archive/lessons/31/asset-manifest.csv",
+    "archive/lessons/31/execution-verification.json"
+  ],
+  "file_sha256": {
+    "lessons/lesson-31-rater-agreement.md": "03cdd8952d05363d7e0cd6468338a0777c14218b0352fd4c920ddbf0a812313f",
+    "examples/lesson31/agreement_lab.py": "49fd73ad7b2fa2f070fcabcd33d8cdbd4d4b26d70193f7c1a25c82495e28207a",
+    "examples/lesson31/example-report.json": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
+    "examples/lesson31/README.md": "e3bea9323e3e27c39017994389300469064cb301c7b5de4e75a111a3027a625b",
+    "archive/lessons/31/transcript.md": "03cdd8952d05363d7e0cd6468338a0777c14218b0352fd4c920ddbf0a812313f",
+    "archive/lessons/31/assets/agreement-decision.mmd": "b9e9f10bb3228c8de840374c9b11f668a0551bfade36abc60970bdef2e97feee",
+    "archive/lessons/31/asset-manifest.csv": "fbffd663904e365443db656efcf5aa580b7a2e1f155add3a71d5053b32ea3a14",
+    "archive/lessons/31/execution-verification.json": "0b2f05c39af41fdebb558b5f977c26a25b20573a6103a1cf39a094fb9e7015de"
+  },
+  "assets": [
+    {
+      "kind": "author-generated Mermaid flowchart",
+      "path": "archive/lessons/31/assets/agreement-decision.mmd",
+      "external_binary": false
+    }
+  ],
+  "missing_items": []
+}

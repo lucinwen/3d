@@ -1,0 +1,2 @@
+asset_id,kind,artifact_path,source_status,sha256,external_binary
+lesson-30-diagram-01,mermaid,archive/lessons/30/assets/blind-review-protocol.mmd,authored-current-turn,b2e713a989cab5e34f0c9ba4ad4bf3c67f21b059a6c69c12ed6cb17ba82912ef,false

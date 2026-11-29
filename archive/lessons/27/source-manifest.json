@@ -1,0 +1,61 @@
+{
+  "lesson": 27,
+  "status": "authored-current-turn",
+  "date_asia_shanghai": "2026-11-29",
+  "source": "lessons/lesson-27-geometric-metrics.md",
+  "retained_source": "archive/lessons/27/transcript.md",
+  "retained_source_exactness": "byte-identical copy of the complete newly authored Markdown; relative links resolve from the lesson directory",
+  "original_chat_message": null,
+  "source_message_order": [],
+  "history_export_status": "not applicable to newly authored teaching source",
+  "learner_assessment": "not assessed",
+  "diagram_and_assets": "one authored Mermaid source; no external image binaries used",
+  "remote_publication_status": "pending integration and remote readback",
+  "files": [
+    {
+      "path": "lessons/lesson-27-geometric-metrics.md",
+      "bytes": 22689,
+      "sha256": "91c95a9fd2046087a90a2f2cc8c3b3e6f25a8f1ed1cf4d75bd1dcc9bd08cb5db"
+    },
+    {
+      "path": "archive/lessons/27/transcript.md",
+      "bytes": 22689,
+      "sha256": "91c95a9fd2046087a90a2f2cc8c3b3e6f25a8f1ed1cf4d75bd1dcc9bd08cb5db"
+    },
+    {
+      "path": "archive/lessons/27/matching-workflow.mmd",
+      "bytes": 409,
+      "sha256": "f55d229d53fddae1e0d5c3273bba5370318a4fede54795ea738166897f5514db"
+    },
+    {
+      "path": "archive/lessons/27/asset-manifest.csv",
+      "bytes": 215,
+      "sha256": "b12954e92025d8db56c32e19c02b001fe30ed5ee5a91d94e158ebbe53b32e8c9"
+    },
+    {
+      "path": "examples/lesson27/README.md",
+      "bytes": 1940,
+      "sha256": "bf5d0d77d99914f3e148d6cf413dd62ba102cf44c5f3fe1c0ade73363fa9edbc"
+    },
+    {
+      "path": "examples/lesson27/geometry_metrics_lab.py",
+      "bytes": 8156,
+      "sha256": "666f2b5dc33fe05a044d80b9c017d7d686c59e89c769a36bf251234e82c8104c"
+    },
+    {
+      "path": "examples/lesson27/test_geometry_metrics_lab.py",
+      "bytes": 4273,
+      "sha256": "69cef607d9b6d8d1062da1cc78578bdde7e9cd9edf0cffeee2b72b05cf4e9d80"
+    },
+    {
+      "path": "examples/lesson27/example-report.json",
+      "bytes": 4523,
+      "sha256": "5d67a45a5ffbf9729bf6f990ca7deaea5040b5c0d17161688949f40f36f64836"
+    },
+    {
+      "path": "archive/lessons/27/execution-verification.json",
+      "bytes": 1581,
+      "sha256": "da72b580353d44becddc0bc7ab0d2f8e24ea38074c785dce65521dd85a0a5937"
+    }
+  ]
+}

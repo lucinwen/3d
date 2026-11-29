@@ -1,0 +1,33 @@
+{
+  "lesson": 28,
+  "primary_sources": {
+    "R1": {
+      "url": "https://proceedings.mlr.press/v139/radford21a.html",
+      "claim_scope": "image-text contrastive learning and embeddings"
+    },
+    "R2": {
+      "url": "https://arxiv.org/abs/1801.03924",
+      "claim_scope": "learned perceptual feature distance"
+    },
+    "R2a": {
+      "url": "https://github.com/richzhang/PerceptualSimilarity",
+      "claim_scope": "author code and RGB input range"
+    },
+    "R3": {
+      "url": "https://ece.uwaterloo.ca/~z70wang/publications/ssim.pdf",
+      "claim_scope": "local structural similarity definition"
+    },
+    "R4": {
+      "url": "https://arxiv.org/abs/2404.01291",
+      "claim_scope": "VQAScore and compositional prompt evaluation"
+    },
+    "R5": {
+      "url": "https://scikit-image.org/docs/stable/api/skimage.metrics.html",
+      "claim_scope": "PSNR and SSIM implementation parameters"
+    },
+    "R6": {
+      "url": "https://aclanthology.org/2023.emnlp-main.20/",
+      "claim_scope": "object hallucination and polling-based probes"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+order,asset_id,path,status,sha256,note
+1,matching-workflow,matching-workflow.mmd,authored-diagram-source,f55d229d53fddae1e0d5c3273bba5370318a4fede54795ea738166897f5514db,Exact source of the embedded Mermaid diagram

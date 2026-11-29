@@ -1,0 +1,36 @@
+{
+  "schema_version": "lesson-citation-map/1",
+  "lesson": 29,
+  "citations": [
+    {
+      "id": "opencv",
+      "url": "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html",
+      "scope": "pinhole projection, intrinsics and distortion"
+    },
+    {
+      "id": "camera",
+      "url": "https://colmap.github.io/cameras.html",
+      "scope": "COLMAP camera models and pixel centers"
+    },
+    {
+      "id": "colmap",
+      "url": "https://colmap.github.io/format.html",
+      "scope": "COLMAP pose frames and track records"
+    },
+    {
+      "id": "umeyama",
+      "url": "https://graphics.stanford.edu/courses/cs164-09-spring/Handouts/paper_Umeyama.pdf",
+      "scope": "least-squares similarity alignment and proper rotation"
+    },
+    {
+      "id": "tum",
+      "url": "https://cvai.cit.tum.de/_media/spezial/bib/sturm12iros.pdf",
+      "scope": "reference trajectory ATE and RPE definitions"
+    },
+    {
+      "id": "mvs",
+      "url": "https://demuc.de/papers/schoenberger2016mvs.pdf",
+      "scope": "MVS forward-backward geometric consistency"
+    }
+  ]
+}
