@@ -40,3 +40,10 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 3. Backfill Lesson 23 archive from the original chat response.
 4. Recover missing Lesson 13 and Lesson 17 sources and original images/transcripts for Lessons 1–18.
 5. Keep each new lesson's complete authored source, code, report, diagram, source manifest, execution evidence and remote readback record together.
+
+
+## Lesson 25 publication evidence
+
+- Content commit: 32ede3f576990ce9c05239ba7b6d04f0fd677b34.
+- Fifteen lesson, experiment, archive, index and handoff files were read back from that commit; exact path/blob SHA/character counts are recorded in archive/lessons/25/delivery-verification.json.
+- The synthetic standard-library lab was run locally with Python 3.13.5; nine assertions passed. It is not a production parser or model benchmark.

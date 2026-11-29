@@ -47,3 +47,10 @@ Lesson 13 and Lesson 17 teaching files remain missing. Lessons 1–18 original t
 ## Continue
 
 Teach exactly one requested unit. For Course 4, next is Lesson 26 — Benchmark Design. Read the roadmap and relevant source before proceeding. Mark taught after delivery; mark practiced/assessed/mastered only when learner evidence supports it. Read committed files back from GitHub before claiming publication success.
+
+
+## Lesson 25 publication evidence
+
+- Lesson content and supporting files were committed at 32ede3f576990ce9c05239ba7b6d04f0fd677b34.
+- Readback evidence: archive/lessons/25/delivery-verification.json. Inspect the exact paths and blob SHAs there.
+- Lab scope: synthetic toy records only; no production 3D parsing, full geometry QA, distributed orchestration or model training.

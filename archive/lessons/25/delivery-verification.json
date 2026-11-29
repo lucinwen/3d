@@ -1,0 +1,98 @@
+{
+  "schema_version": "lesson-delivery-verification/1",
+  "lesson": 25,
+  "commit": "32ede3f576990ce9c05239ba7b6d04f0fd677b34",
+  "branch": "main",
+  "readback_ref": "32ede3f576990ce9c05239ba7b6d04f0fd677b34",
+  "remote_head_matches_commit": true,
+  "files_read_back": 15,
+  "files": [
+    {
+      "path": "lessons/lesson-25-3d-data-pipeline-automated-qa.md",
+      "blob_sha": "89108fbfc1ddb18ee5603e0d23a2093681005d1f",
+      "chars": 16718
+    },
+    {
+      "path": "examples/lesson25/pipeline_lab.py",
+      "blob_sha": "9afd4885f65b038e9341b827edf53651edafac78",
+      "chars": 8811
+    },
+    {
+      "path": "examples/lesson25/README.md",
+      "blob_sha": "43e5d85f14f4072f0aeb5c2966e38ddc9a4dd69e",
+      "chars": 1435
+    },
+    {
+      "path": "examples/lesson25/example-report.json",
+      "blob_sha": "09c6ace9147ecc1354f35c2556394027f1e09a2d",
+      "chars": 2372
+    },
+    {
+      "path": "archive/lessons/25/transcript.md",
+      "blob_sha": "89108fbfc1ddb18ee5603e0d23a2093681005d1f",
+      "chars": 16718
+    },
+    {
+      "path": "archive/lessons/25/source-manifest.json",
+      "blob_sha": "cffd53895d6c25bfc67cf5a307b2d2e4010872b6",
+      "chars": 967
+    },
+    {
+      "path": "archive/lessons/25/execution-verification.json",
+      "blob_sha": "b38179f2c30d8a1c10a6b11b2047261e42172d9e",
+      "chars": 1403
+    },
+    {
+      "path": "archive/lessons/25/assets/pipeline.mmd",
+      "blob_sha": "1a6d262b2e98edf5e4455c95220028dcbb6259d2",
+      "chars": 628
+    },
+    {
+      "path": "archive/lessons/25/progress-messages.md",
+      "blob_sha": "b56f39d074053457fb849fba182dd2f79e091e9f",
+      "chars": 558
+    },
+    {
+      "path": "docs/03-project-state.md",
+      "blob_sha": "c0c243ed3d24892b67627539ca6cd7f75ffbf00f",
+      "chars": 3550
+    },
+    {
+      "path": "docs/04-agent-handoff.md",
+      "blob_sha": "7de0d9c82d1533d02ac67e215f38197af0d7431f",
+      "chars": 3386
+    },
+    {
+      "path": "docs/00-curriculum-roadmap.md",
+      "blob_sha": "848fec2404a8e5fd5ac3ef442a2af912e812019d",
+      "chars": 5575
+    },
+    {
+      "path": "lessons/README.md",
+      "blob_sha": "c66ddae5afa6da74a1437ee1cc3f27decd6a47b3",
+      "chars": 2982
+    },
+    {
+      "path": "README.md",
+      "blob_sha": "1eb1a04c459f5bc40d46742b62aa0a9ece2e8563",
+      "chars": 2033
+    },
+    {
+      "path": "archive/README.md",
+      "blob_sha": "1bae6fd55fbc33b5314a6b40c4b5bd7a2efc4cc2",
+      "chars": 6428
+    }
+  ],
+  "execution": {
+    "runtime": "Python 3.13.5",
+    "exit_code": 0,
+    "assertions_passed": 9,
+    "input_assets": 3,
+    "accepted_assets": 1,
+    "quarantined_or_rejected": 2,
+    "release_sha256": "a002ac5684a4a206ef89f0c907da5b10760421735311ef6440894e1732faa4d1",
+    "scope": "Local execution of the same authored lab logic; does not establish real 3D parser or production QA capability."
+  },
+  "provenance": "authored-current-turn; not an independently exported chat UI transcript",
+  "learner_assessment": "not verified"
+}
