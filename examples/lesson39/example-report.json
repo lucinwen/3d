@@ -1,0 +1,260 @@
+{
+  "schema_version": "lesson39-import-report/1",
+  "input_kind": "synthetic_metadata",
+  "input_sha256": "e4ba3f06035925c67ea845eeb16f7dd0594e9257c3e38d6aaf2863dba4b54bd0",
+  "ue_documentation": "5.8",
+  "import_recipe": {
+    "importer": "legacy_fbx",
+    "revision": "teaching-fbx-01"
+  },
+  "tolerances": {
+    "dimension_absolute_cm": 0.5,
+    "dimension_relative": 0.01
+  },
+  "asset_count": 5,
+  "import_contract_counts": {
+    "pass": 2,
+    "blocked": 3
+  },
+  "findings_by_rule": {
+    "AXIS_FRAME": 1,
+    "CLASSIC_LOD_CHAIN": 2,
+    "DIMENSIONS_CM": 1,
+    "LUMEN_PROFILE": 1,
+    "MATERIAL_SLOT": 2,
+    "MORPH_TARGET_NAMES": 1,
+    "NANITE_BLEND": 1,
+    "NANITE_FALLBACK_REF": 1,
+    "NANITE_MORPH": 1,
+    "PHYSICS_ASSET_REF": 1,
+    "SIMPLE_SHAPE_COUNT": 1,
+    "SIMULATED_COLLISION_MODE": 1,
+    "SKELETON_REF": 1,
+    "TEXTURE_SPACE": 1,
+    "UCX_NAMES": 1
+  },
+  "real_ue_runs": 0,
+  "assets": [
+    {
+      "asset_id": "P01",
+      "kind": "static",
+      "targets": [
+        "android_mobile_renderer",
+        "win_desktop_deferred_sm6"
+      ],
+      "import_contract": "pass",
+      "findings": [],
+      "runtime_validation": "not_run"
+    },
+    {
+      "asset_id": "P04",
+      "kind": "static",
+      "targets": [
+        "win_desktop_deferred_sm6"
+      ],
+      "import_contract": "blocked",
+      "findings": [
+        {
+          "rule": "AXIS_FRAME",
+          "field": "imported_axes",
+          "status": "mismatch",
+          "expected": [
+            "left",
+            "+X",
+            "+Z"
+          ],
+          "observed": [
+            "right",
+            "-Y",
+            "+Z"
+          ]
+        },
+        {
+          "rule": "DIMENSIONS_CM",
+          "field": "imported_dimensions_cm",
+          "status": "mismatch",
+          "expected": {
+            "dimensions_cm": [
+              60,
+              40,
+              40
+            ],
+            "allowed_delta_cm": [
+              0.6,
+              0.5,
+              0.5
+            ]
+          },
+          "observed": [
+            0.6,
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "rule": "MATERIAL_SLOT",
+          "field": "imported_materials.Metal",
+          "status": "mismatch",
+          "expected": "MI_Metal",
+          "observed": "MI_Wood"
+        },
+        {
+          "rule": "MATERIAL_SLOT",
+          "field": "imported_materials.Wood",
+          "status": "mismatch",
+          "expected": "MI_Wood",
+          "observed": "MI_Metal"
+        },
+        {
+          "rule": "TEXTURE_SPACE",
+          "field": "imported_texture_spaces.orm",
+          "status": "mismatch",
+          "expected": "linear",
+          "observed": "sRGB"
+        },
+        {
+          "rule": "CLASSIC_LOD_CHAIN",
+          "field": "classic_lod_triangles",
+          "status": "mismatch",
+          "expected": "at least two strictly decreasing positive counts",
+          "observed": [
+            18000,
+            21000
+          ]
+        },
+        {
+          "rule": "SIMULATED_COLLISION_MODE",
+          "field": "collision_mode",
+          "status": "mismatch",
+          "expected": "a mode supporting simple simulation shapes",
+          "observed": "complex_as_simple"
+        },
+        {
+          "rule": "UCX_NAMES",
+          "field": "source_convex_names",
+          "status": "mismatch",
+          "expected": "UCX_SM_Box(?:_[0-9]{2})?",
+          "observed": [
+            "UCX_SM_Other_00"
+          ]
+        },
+        {
+          "rule": "SIMPLE_SHAPE_COUNT",
+          "field": "imported_simple_shape_count",
+          "status": "mismatch",
+          "expected": 1,
+          "observed": 0
+        }
+      ],
+      "runtime_validation": "not_run"
+    },
+    {
+      "asset_id": "R03",
+      "kind": "skeletal",
+      "targets": [
+        "win_desktop_deferred_sm6"
+      ],
+      "import_contract": "pass",
+      "findings": [],
+      "runtime_validation": "not_run"
+    },
+    {
+      "asset_id": "R06",
+      "kind": "skeletal",
+      "targets": [
+        "android_mobile_renderer",
+        "win_desktop_deferred_sm6"
+      ],
+      "import_contract": "blocked",
+      "findings": [
+        {
+          "rule": "NANITE_BLEND",
+          "field": "blend_modes",
+          "status": "mismatch",
+          "expected": [
+            "masked",
+            "opaque"
+          ],
+          "observed": [
+            "opaque",
+            "translucent"
+          ]
+        },
+        {
+          "rule": "NANITE_MORPH",
+          "field": "required_morph_targets",
+          "status": "mismatch",
+          "expected": [],
+          "observed": [
+            "jaw_open"
+          ]
+        },
+        {
+          "rule": "CLASSIC_LOD_CHAIN",
+          "field": "classic_lod_triangles",
+          "status": "missing",
+          "expected": "at least two strictly decreasing positive counts",
+          "observed": null
+        },
+        {
+          "rule": "NANITE_FALLBACK_REF",
+          "field": "targets.android_mobile_renderer.approved_fallback_ref",
+          "status": "missing",
+          "expected": "nonempty project asset reference",
+          "observed": null
+        },
+        {
+          "rule": "LUMEN_PROFILE",
+          "field": "targets.android_mobile_renderer.lumen_requested",
+          "status": "mismatch",
+          "expected": false,
+          "observed": true
+        }
+      ],
+      "runtime_validation": "not_run"
+    },
+    {
+      "asset_id": "R08",
+      "kind": "skeletal",
+      "targets": [
+        "win_desktop_deferred_sm6"
+      ],
+      "import_contract": "blocked",
+      "findings": [
+        {
+          "rule": "SKELETON_REF",
+          "field": "imported_skeleton",
+          "status": "missing",
+          "expected": "/Game/Rig/SKEL_Scout",
+          "observed": null
+        },
+        {
+          "rule": "MORPH_TARGET_NAMES",
+          "field": "imported_morph_targets",
+          "status": "missing",
+          "expected": [
+            "blink_l"
+          ],
+          "observed": null
+        },
+        {
+          "rule": "PHYSICS_ASSET_REF",
+          "field": "physics_asset_ref",
+          "status": "missing",
+          "expected": "nonempty project asset reference",
+          "observed": null
+        }
+      ],
+      "runtime_validation": "not_run"
+    }
+  ],
+  "self_tests": [
+    "expected_pass_and_blocked_counts",
+    "scale_slots_texture_lod_and_collision_findings",
+    "nanite_material_morph_fallback_and_lumen_findings",
+    "missing_skeletal_evidence_is_explicit",
+    "runtime_not_run_even_for_contract_pass",
+    "result_order_independent_for_fixed_digest",
+    "duplicate_asset_id_rejected"
+  ]
+}

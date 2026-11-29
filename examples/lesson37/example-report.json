@@ -1,0 +1,119 @@
+{
+  "status": "pass",
+  "asset_id": "synthetic-face-37",
+  "lod": "LOD0",
+  "source_neutral_sha256": "99c0ee94b289fd3414b4d9a47a0b4362b51d81896f74256c3a158cbb4b279695",
+  "source_index_sha256": "6c58fbfcfcddc2f131b94b34f65aed14bf42ad6b5406090f461ea7f07ec3ca0b",
+  "receiver_profile_version": "mock-receiver/1",
+  "map_version": "face-map/1",
+  "vertex_count": 6,
+  "tolerance_cm": 1e-09,
+  "receiver_slot_for_semantic_id": {
+    "face.eye.blink.l": 2,
+    "face.eye.blink.r": 1,
+    "face.jaw.open": 0
+  },
+  "poses": [
+    {
+      "id": "neutral",
+      "receiver_commands": {},
+      "max_replay_error_cm": 0.0,
+      "max_golden_error_cm": 0.0,
+      "checked_golden_vertices": {
+        "2": [
+          2.0,
+          1.5,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "blink-left",
+      "receiver_commands": {
+        "blink_L": 100
+      },
+      "max_replay_error_cm": 0.0,
+      "max_golden_error_cm": 0.0,
+      "checked_golden_vertices": {
+        "0": [
+          5.0,
+          1.1,
+          7.2
+        ],
+        "1": [
+          -1.0,
+          1.0,
+          8.0
+        ]
+      }
+    },
+    {
+      "id": "blink-right",
+      "receiver_commands": {
+        "blink_R": 100
+      },
+      "max_replay_error_cm": 8.881784197001252e-16,
+      "max_golden_error_cm": 0.0,
+      "checked_golden_vertices": {
+        "0": [
+          5.0,
+          1.0,
+          8.0
+        ],
+        "1": [
+          -1.0,
+          1.1,
+          7.3
+        ]
+      }
+    },
+    {
+      "id": "jaw-open",
+      "receiver_commands": {
+        "jaw_open": 100
+      },
+      "max_replay_error_cm": 3.1401849173675503e-16,
+      "max_golden_error_cm": 0.0,
+      "checked_golden_vertices": {
+        "2": [
+          2.0,
+          1.3,
+          -1.2
+        ],
+        "4": [
+          4.0,
+          1.4,
+          1.2
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "receiver_commands": {
+        "blink_L": 50.0,
+        "blink_R": 100,
+        "jaw_open": 75.0
+      },
+      "max_replay_error_cm": 8.881784197001252e-16,
+      "max_golden_error_cm": 1.1102230246251565e-16,
+      "checked_golden_vertices": {
+        "0": [
+          5.0,
+          1.05,
+          7.6
+        ],
+        "1": [
+          -1.0,
+          1.1,
+          7.3
+        ],
+        "2": [
+          2.0,
+          1.35,
+          -0.9
+        ]
+      }
+    }
+  ],
+  "scope": "synthetic position-only fixture, no production format or engine"
+}

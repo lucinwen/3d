@@ -1,0 +1,53 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 37,
+  "title": "BlendShape",
+  "source_status": "authored-current-turn",
+  "source_date_local": "2026-11-29",
+  "source_scope": "Complete newly authored teaching source and byte-identical archival copy",
+  "source_message_order": [
+    {
+      "order": 1,
+      "path": "archive/lessons/37/transcript.md",
+      "kind": "prepared lesson source"
+    }
+  ],
+  "historical_chat_export_verified": false,
+  "local_source_copy_verified": true,
+  "learner_assessment": "not verified",
+  "files": [
+    "archive/lessons/37/README.md",
+    "archive/lessons/37/asset-manifest.csv",
+    "archive/lessons/37/assets/blendshape-workflow.mmd",
+    "archive/lessons/37/citation-map.json",
+    "archive/lessons/37/execution-verification.json",
+    "archive/lessons/37/transcript.md",
+    "examples/lesson37/README.md",
+    "examples/lesson37/blendshape-fixture.json",
+    "examples/lesson37/blendshape_lab.py",
+    "examples/lesson37/example-report.json",
+    "lessons/lesson-37-blendshape.md"
+  ],
+  "file_sha256": {
+    "archive/lessons/37/README.md": "dd5b899b4b18134fa440efe51da55a0caccd8e4649e2198956ccdac429e0d0c8",
+    "archive/lessons/37/asset-manifest.csv": "cc68f953d4e13ed4df4e28edb89d0cc7b7c45b8cbe2fd6eec8304623d1b030ee",
+    "archive/lessons/37/assets/blendshape-workflow.mmd": "dea3da111e9c342e06d279a39810bbcbb2cfcd7fc718c60ad270fe07a779ea3a",
+    "archive/lessons/37/citation-map.json": "679db25684c8680c49b8836d1faed71b0542b14d1627a9f40b95b24daae1a0ad",
+    "archive/lessons/37/execution-verification.json": "759f72f73e610dd8ec7fa343e3342688472b0bd3f256d400f5c32dde7568f281",
+    "archive/lessons/37/transcript.md": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386",
+    "examples/lesson37/README.md": "ec600d77762050a274b30513f9c4bdf189fa1aceeac6a32db2be65f1b11b792c",
+    "examples/lesson37/blendshape-fixture.json": "c93dd78ebd18536d41f00dd74c2759c8f951827b867b42ff92567a1442bef9d4",
+    "examples/lesson37/blendshape_lab.py": "0db1b037891f7ca0448889b1070272a1d22b689ee00d312f065770aa0c35e638",
+    "examples/lesson37/example-report.json": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
+    "lessons/lesson-37-blendshape.md": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386"
+  },
+  "assets": [
+    {
+      "kind": "Mermaid diagram",
+      "path": "archive/lessons/37/assets/blendshape-workflow.mmd",
+      "external_binary": false,
+      "provenance": "authored for section 4"
+    }
+  ],
+  "missing_items": []
+}

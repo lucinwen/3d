@@ -1,0 +1,103 @@
+{
+  "asset_id": "synthetic-arm-34",
+  "bind_identity_max_basis_component_error": 4.440892098500626e-16,
+  "bind_identity_max_position_error_m": 9.930136612989092e-16,
+  "input_sha256": "a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb",
+  "joint_count": 5,
+  "joint_order": [
+    "j-root",
+    "j-upper",
+    "j-forearm",
+    "j-hand",
+    "j-socket"
+  ],
+  "joint_origins_m": {
+    "j-forearm": {
+      "bind": [
+        1.0,
+        1.5,
+        0.0
+      ],
+      "pose": [
+        1.5,
+        1.0,
+        0.0
+      ],
+      "rest": [
+        1.5,
+        1.0,
+        0.0
+      ]
+    },
+    "j-hand": {
+      "bind": [
+        1.0,
+        1.9,
+        0.0
+      ],
+      "pose": [
+        1.5,
+        1.4,
+        0.0
+      ],
+      "rest": [
+        1.9,
+        1.0,
+        0.0
+      ]
+    },
+    "j-root": {
+      "bind": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "pose": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rest": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "j-socket": {
+      "bind": [
+        1.0,
+        1.9,
+        0.0
+      ],
+      "pose": [
+        1.5,
+        1.4,
+        0.0
+      ],
+      "rest": [
+        1.9,
+        1.0,
+        0.0
+      ]
+    },
+    "j-upper": {
+      "bind": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "pose": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "rest": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "profile": "left-arm-rigid/1",
+  "schema_version": "academy-rig-report/1"
+}

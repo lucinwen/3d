@@ -52,7 +52,10 @@ def command_candidates(verification, example_root):
 def run_replay(verification, example_root, directory):
     seen = set()
     runs = []
+    retained = load_json(example_root / "example-report.json")
     for candidate in command_candidates(verification, example_root):
+        if "<" in candidate or ">" in candidate:
+            continue
         try:
             args = shlex.split(candidate.replace("\\", "/"))
         except ValueError:
@@ -72,12 +75,17 @@ def run_replay(verification, example_root, directory):
             entry = (ROOT / args[0]).resolve()
             if not entry.is_relative_to(example_root) or entry.suffix != ".py" or not entry.is_file():
                 continue
+        outputs = []
         for index, token in enumerate(args):
             if token in ("--output", "--report", "--out") and index + 1 < len(args):
-                args[index + 1] = str(directory / Path(args[index + 1]).name)
+                file = directory / Path(args[index + 1]).name
+                args[index + 1] = str(file)
+                outputs.append(file)
             elif token.startswith(("--output=", "--report=", "--out=")):
                 flag, name = token.split("=", 1)
-                args[index] = flag + "=" + str(directory / Path(name).name)
+                file = directory / Path(name).name
+                args[index] = flag + "=" + str(file)
+                outputs.append(file)
         key = tuple(args)
         if key in seen:
             continue
@@ -92,6 +100,17 @@ def run_replay(verification, example_root, directory):
             "stdout_sha256": hashlib.sha256(result.stdout.encode("utf-8")).hexdigest(),
             "stdout_excerpt": result.stdout[:300],
         })
+        if result.returncode == 0:
+            contents = [file.read_text(encoding="utf-8-sig") for file in outputs if file.is_file()]
+            contents.append(result.stdout)
+            for text in contents:
+                try:
+                    observed = json.loads(text)
+                except json.JSONDecodeError:
+                    continue
+                if observed == retained:
+                    runs[-1]["matches_retained_json"] = True
+                    break
     return runs
 
 
@@ -141,6 +160,8 @@ def audit_lesson(number, rerun, temp_root):
             fail("No independently replayable lesson command")
         elif any(run["exit_code"] for run in runs):
             fail("At least one replay command failed")
+        elif not any(run.get("matches_retained_json") for run in runs):
+            fail("No replay reproduced the retained JSON report")
     return result
 
 
@@ -160,7 +181,7 @@ def main():
               "lessons": rows, "failed": [row["lesson"] for row in failures]}
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"checked": len(rows), "failed": failures}))
     return bool(failures)
 

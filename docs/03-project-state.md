@@ -51,5 +51,6 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 ## Prepared continuation
 
 - Course 4, Lessons 26–33 have authored teaching sources, engineering labs and source/execution records. Consult the [lesson index](../lessons/README.md).
+- Course 5, Lessons 34–42 cover character rigging, downstream asset processing, procedural scenes and TA acceptance.
 - Each continuation is a separate knowledge unit. The repository includes these materials for future sequential study. Individual coursework remains unassessed.
 - Review experiment scope per lesson. The labs use synthetic fixtures to demonstrate engineering and evaluation protocols.

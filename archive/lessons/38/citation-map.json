@@ -1,0 +1,66 @@
+{
+  "schema_version": "lesson-citation-map/1",
+  "lesson": 38,
+  "verification": "Primary content opened or retrieved during authoring",
+  "sources": [
+    {
+      "id": "vrm-spring-bone",
+      "publisher": "VRM Consortium",
+      "title": "VRMC_springBone 1.0 specification",
+      "url": "https://github.com/vrm-c/vrm-specification/blob/94e82dd346fa6cf0337c4421728640e5252dd38e/specification/VRMC_springBone-1.0/README.md",
+      "verified_raw": "https://raw.githubusercontent.com/vrm-c/vrm-specification/94e82dd346fa6cf0337c4421728640e5252dd38e/specification/VRMC_springBone-1.0/README.md",
+      "supports": "拓扑和碰撞字段、中心空间、Verlet 风格资料性算法与旋转回写"
+    },
+    {
+      "id": "vrm-joint-schema",
+      "publisher": "VRM Consortium",
+      "title": "VRMC_springBone joint schema",
+      "url": "https://github.com/vrm-c/vrm-specification/blob/94e82dd346fa6cf0337c4421728640e5252dd38e/specification/VRMC_springBone-1.0/schema/VRMC_springBone.joint.schema.json",
+      "verified_raw": "https://raw.githubusercontent.com/vrm-c/vrm-specification/94e82dd346fa6cf0337c4421728640e5252dd38e/specification/VRMC_springBone-1.0/schema/VRMC_springBone.joint.schema.json",
+      "supports": "关节字段、默认值和取值限制"
+    },
+    {
+      "id": "gltf",
+      "publisher": "Khronos Group",
+      "title": "glTF 2.0 Specification",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units",
+      "supports": "坐标手性、轴向和单位"
+    },
+    {
+      "id": "unreal-physics-settings",
+      "publisher": "Epic Games",
+      "title": "Physics Settings in the Unreal Engine Project Settings",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/physics-settings-in-the-unreal-engine-project-settings?lang=en-US",
+      "supports": "项目物理最大步长和子步参数"
+    },
+    {
+      "id": "unreal-animdynamics",
+      "publisher": "Epic Games",
+      "title": "AnimDynamics (UE 4.27 documentation)",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/animdynamics?application_version=4.27",
+      "supports": "绳链与挂件的轻量运动、箱体惯性和约束边界"
+    },
+    {
+      "id": "unreal-chaos-cloth",
+      "publisher": "Epic Games",
+      "title": "Panel Cloth Editor Overview (UE 5.7 documentation)",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/panel-cloth-editor-overview?application_version=5.7",
+      "supports": "Chaos Cloth 工作流、独立模拟/渲染网格、XPBD 和 LSV 选项"
+    },
+    {
+      "id": "unreal-timing-insights",
+      "publisher": "Epic Games",
+      "title": "Timing Insights",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/timing-insights-in-unreal-engine",
+      "supports": "帧时间、线程分轨、计数器和任务执行分析"
+    },
+    {
+      "id": "small-steps",
+      "publisher": "Macklin et al., SCA 2019",
+      "title": "Small Steps in Physics Simulation",
+      "url": "https://mmacklin.com/smallsteps.pdf",
+      "doi": "10.1145/3309486.3340247",
+      "supports": "XPBD 小子步 versus 多轮迭代在论文条件下的对照与碰撞频率"
+    }
+  ]
+}

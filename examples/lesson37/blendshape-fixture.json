@@ -1,0 +1,44 @@
+{
+  "schema_version": "lesson37.blendshape/1",
+  "asset_id": "synthetic-face-37",
+  "lod": "LOD0",
+  "source": {
+    "base_revision": "neutral-v1",
+    "coordinate_profile": "face-local-rh-m",
+    "positions": [[0.03, 0.04, 0.02], [-0.03, 0.04, 0.02], [0, -0.04, 0.015], [0, 0.06, 0.025], [0.02, -0.025, 0.015], [-0.02, -0.025, 0.015]],
+    "triangles": [[0, 3, 1], [2, 4, 5]],
+    "targets": [
+      {"id": "face.eye.blink.l", "base_revision": "neutral-v1", "position_deltas": [[0, [0, -0.008, -0.001]]]},
+      {"id": "face.eye.blink.r", "base_revision": "neutral-v1", "position_deltas": [[1, [0, -0.007, -0.001]]]},
+      {"id": "face.jaw.open", "base_revision": "neutral-v1", "position_deltas": [[2, [0, -0.012, 0.002]], [4, [0, -0.003, 0.001]], [5, [0, -0.003, 0.001]]]}
+    ]
+  },
+  "receiver": {
+    "base_revision": "neutral-v1",
+    "coordinate_profile": "receiver-local-rh-cm",
+    "profile_version": "mock-receiver/1",
+    "full_weight": 100,
+    "positions": [[5, 1, 8], [-1, 1, 8], [2, 1.5, 0], [2, 0.5, 10], [4, 1.5, 1.5], [0, 1.5, 1.5]],
+    "triangles": [[0, 3, 1], [2, 4, 5]],
+    "targets": [
+      {"name": "jaw_open", "base_revision": "neutral-v1", "position_deltas": [[2, [0, -0.2, -1.2]], [4, [0, -0.1, -0.3]], [5, [0, -0.1, -0.3]]]},
+      {"name": "blink_R", "base_revision": "neutral-v1", "position_deltas": [[1, [0, 0.1, -0.7]]]},
+      {"name": "blink_L", "base_revision": "neutral-v1", "position_deltas": [[0, [0, 0.1, -0.8]]]}
+    ]
+  },
+  "binding": {
+    "map_version": "face-map/1",
+    "receiver_profile_version": "mock-receiver/1",
+    "receiver_full_weight": 100,
+    "source_neutral_sha256": "99c0ee94b289fd3414b4d9a47a0b4362b51d81896f74256c3a158cbb4b279695",
+    "source_index_sha256": "6c58fbfcfcddc2f131b94b34f65aed14bf42ad6b5406090f461ea7f07ec3ca0b",
+    "target_names": {"face.eye.blink.l": "blink_L", "face.eye.blink.r": "blink_R", "face.jaw.open": "jaw_open"}
+  },
+  "probes": [
+    {"id": "neutral", "weights": {}, "expected_cm": [[2, [2, 1.5, 0]]]},
+    {"id": "blink-left", "weights": {"face.eye.blink.l": 1}, "expected_cm": [[0, [5, 1.1, 7.2]], [1, [-1, 1, 8]]]},
+    {"id": "blink-right", "weights": {"face.eye.blink.r": 1}, "expected_cm": [[0, [5, 1, 8]], [1, [-1, 1.1, 7.3]]]},
+    {"id": "jaw-open", "weights": {"face.jaw.open": 1}, "expected_cm": [[2, [2, 1.3, -1.2]], [4, [4, 1.4, 1.2]]]},
+    {"id": "mixed", "weights": {"face.eye.blink.l": 0.5, "face.eye.blink.r": 1, "face.jaw.open": 0.75}, "expected_cm": [[0, [5, 1.05, 7.6]], [1, [-1, 1.1, 7.3]], [2, [2, 1.35, -0.9]]]}
+  ]
+}

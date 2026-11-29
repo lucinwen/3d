@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launchBrowser, localServer } from './browser.mjs';
@@ -10,7 +10,17 @@ const report = JSON.parse(await readFile(path.join(build, 'build-report.json'), 
 assert.equal(report.curriculum, 51);
 assert.deepEqual(report.diagramErrors, []);
 assert.equal(report.mathErrors, 0);
-assert.equal((await readdir(build)).filter((file) => /^lesson-\d{2}\.html$/.test(file)).length, report.rendered);
+const pages = (await readdir(build)).filter((file) => file.endsWith('.html'));
+assert.equal(pages.filter((file) => /^lesson-\d{2}\.html$/.test(file)).length, report.rendered);
+const targets = new Set();
+for (const file of pages) {
+  const html = await readFile(path.join(build, file), 'utf8');
+  for (const [, encoded] of html.matchAll(/\b(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(encoded)) continue;
+    targets.add(path.resolve(build, decodeURIComponent(encoded.replaceAll('&amp;', '&'))));
+  }
+}
+await Promise.all([...targets].map((target) => access(target)));
 const server = await localServer(build);
 let browser;
 try {
@@ -81,7 +91,8 @@ try {
   assert.match(await page.locator('#resume').textContent(), /继续阅读第/);
   assert.deepEqual(blocked, []);
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ browser: version, catalog: 51, rendered: report.rendered, samples, blocked, errors }, null, 2));
+  console.log(JSON.stringify({ browser: version, catalog: 51, rendered: report.rendered,
+    localTargets: targets.size, samples, blocked, errors }, null, 2));
 } finally {
   await browser?.close();
   await server.close();

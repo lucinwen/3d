@@ -1,0 +1,24 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 41,
+  "title": "Spatial Scene Understanding",
+  "source_status": "authored-current-turn",
+  "source_scope": "complete new lesson and exact local archive copy",
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "assets": [
+    {
+      "kind": "Mermaid diagram",
+      "path": "archive/lessons/41/assets/spatial-validation.mmd"
+    }
+  ],
+  "file_sha256": {
+    "lessons/lesson-41-spatial-scene-understanding.md": "35e4a06ec7ed14af81ebae16d9ed706c364e70f8fde4250f79f57245bcdb4e2f",
+    "examples/lesson41/spatial_layout_lab.py": "25c5a282f48ea9553272b35851277ce380da112f7b1d26e71990c6906e27fac4",
+    "examples/lesson41/README.md": "24f65e12ac3e21b4c93df25847953ff3c452c916be7a9e01ddfd354092406d58",
+    "examples/lesson41/example-report.json": "bc8cba57d3cc738ed61368a53a776af6bc766f3352c4ca9be55e2c2a803c7311",
+    "archive/lessons/41/transcript.md": "35e4a06ec7ed14af81ebae16d9ed706c364e70f8fde4250f79f57245bcdb4e2f",
+    "archive/lessons/41/assets/spatial-validation.mmd": "95691605aface4451b195348b13d84bddae17851877ead92019d3a337ea33dee",
+    "archive/lessons/41/execution-verification.json": "e3c4fe099f70e626c5777a51dbd859d3a354ff7d103ef7adcda04aca5a89ebe4"
+  }
+}

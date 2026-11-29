@@ -1,0 +1,60 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 36,
+  "title": "Animation",
+  "source_status": "authored-current-turn",
+  "source_scope": "complete authored teaching source and byte-identical local archive copy",
+  "source_date": "2026-11-29",
+  "source_timezone": "Asia/Shanghai",
+  "source_conversation_reference": null,
+  "message_order": [
+    "archive/lessons/36/transcript.md"
+  ],
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "assets": [
+    {
+      "kind": "Mermaid diagram",
+      "status": "asset-original",
+      "path": "archive/lessons/36/assets/animation-validation-flow.mmd",
+      "origin": "authored for lesson, identical to the inline diagram in section four"
+    }
+  ],
+  "missing_items": [],
+  "references": [
+    {
+      "source": "Khronos glTF 2.0 Specification",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "supports": "coordinates, units, animation channels, samplers, and Appendix C interpolation"
+    },
+    {
+      "source": "Ken Shoemake, Animating Rotation with Quaternion Curves (1985)",
+      "url": "https://doi.org/10.1145/325334.325242",
+      "supports": "original work on quaternion rotation interpolation"
+    },
+    {
+      "source": "Michael Gleicher, Retargetting Motion to New Characters (1998), author preprint",
+      "url": "https://research.cs.wisc.edu/graphics/Papers/Gleicher/California/retarget-preprint.pdf",
+      "supports": "original constraint-based formulation for motion retargeting"
+    },
+    {
+      "source": "Epic Games, Root Motion in Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/root-motion-in-unreal-engine",
+      "supports": "root motion extraction settings and movement mode behavior"
+    },
+    {
+      "source": "Epic Games, IK Rig Animation Retargeting in Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine",
+      "supports": "source/target retarget chains and retarget pose matching"
+    }
+  ],
+  "file_sha256": {
+    "lessons/lesson-36-animation.md": "2012810a9807754c92b579e323ab70be4a6d9c0497b21b6b2287dbaba89f8dc9",
+    "examples/lesson36/animation_lab.py": "66d6c66434c1dd6015b4d643970349f006a6102cf0b2efd4e01b0bc75ffe3c7a",
+    "examples/lesson36/README.md": "892f0ffd4369978917d24f3c44d58e177448a15c04a2872b18806c94b518c284",
+    "examples/lesson36/example-report.json": "59d6af18a8b31df82cf449a20c3c07903507d8525af0b1924204242c818ef089",
+    "archive/lessons/36/transcript.md": "2012810a9807754c92b579e323ab70be4a6d9c0497b21b6b2287dbaba89f8dc9",
+    "archive/lessons/36/assets/animation-validation-flow.mmd": "db04bae176fce45e4098c291e4818d3338fd06b0195243523338ab2ee0fd9495",
+    "archive/lessons/36/execution-verification.json": "f0d0a9e6d472880e18c0f98ccc10cb34f826861f5aab1188255e6cc93bb52439"
+  }
+}

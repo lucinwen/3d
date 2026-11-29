@@ -45,6 +45,22 @@
 
 第 26–33 讲为新编完整教学源，按课序逐讲学习。每讲的来源与执行证据保存在对应的 [archive/lessons](../archive/lessons/) 目录，学习者小测和实践验收待提交。
 
+## 课程 5 · 游戏生产与技术美术
+
+| 讲次 | 主题 | 讲义与实验 |
+| --- | --- | --- |
+| 34 | Rigging | [讲义](lesson-34-rigging.md) · [实验](../examples/lesson34/README.md) |
+| 35 | Skinning | [讲义](lesson-35-skinning.md) · [实验](../examples/lesson35/README.md) |
+| 36 | Animation | [讲义](lesson-36-animation.md) · [实验](../examples/lesson36/README.md) |
+| 37 | BlendShape | [讲义](lesson-37-blendshape.md) · [实验](../examples/lesson37/README.md) |
+| 38 | Spring Bone 与物理 | [讲义](lesson-38-spring-bone-physics.md) · [实验](../examples/lesson38/README.md) |
+| 39 | Unreal Engine 资产管线 | [讲义](lesson-39-unreal-engine-asset-pipeline.md) · [实验](../examples/lesson39/README.md) |
+| 40 | PCG 程序化内容生成 | [讲义](lesson-40-procedural-content-generation.md) · [实验](../examples/lesson40/README.md) |
+| 41 | 场景空间理解 | [讲义](lesson-41-spatial-scene-understanding.md) · [实验](../examples/lesson41/README.md) |
+| 42 | 技术美术质量与生产验收 | [讲义](lesson-42-ta-acceptance.md) · [实验](../examples/lesson42/README.md) |
+
+这些实验验证合成夹具、数学约定和验收规则。真实引擎与目标设备的结果需要在对应环境中采集。
+
 ## 历史归档说明
 
 第 13、17 讲教学文件缺失；第 19、20 讲为新编完整教学源，不等于历史聊天恢复。历史原文与图片必须分别核验。所有讲次均需以学习者练习和测验决定是否 mastered。

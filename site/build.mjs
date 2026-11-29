@@ -65,8 +65,9 @@ function indexPage() {
 }
 
 function registerDiagram(source) {
-  const id = 'diagram-' + createHash('sha256').update(source).digest('hex').slice(0, 16);
-  diagrams.set(id, source);
+  const drawing = source.replaceAll('\r\n', '\n').replace(/(?:\\n)+[ \t\n]*$/, '\n').trimEnd();
+  const id = 'diagram-' + createHash('sha256').update(drawing).digest('hex').slice(0, 16);
+  if (!diagrams.has(id)) diagrams.set(id, { source, drawing });
   return id;
 }
 
@@ -157,11 +158,10 @@ async function buildDiagrams() {
       mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral', htmlLabels: false });
       window.courseMermaid = mermaid;
     });
-    for (const [id, text] of diagrams) {
-      await writeFile(path.join(assets, id + '.mmd'), text);
+    for (const [id, { source, drawing }] of diagrams) {
+      await writeFile(path.join(assets, id + '.mmd'), source);
       let svg;
       try {
-        const drawing = text.replace(/(?:\\n)+[ \t\r\n]*$/, '\n');
         const rendered = await page.evaluate(async ([id, text]) => window.courseMermaid.render(id, text), [id, drawing]);
         svg = rendered.svg;
       } catch (error) {

@@ -1,0 +1,54 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 34,
+  "title": "Rigging",
+  "source_status": "authored-current-turn",
+  "source_scope": "Complete newly authored teaching source and byte-identical archival copy",
+  "source_message_order": [
+    {
+      "order": 1,
+      "path": "archive/lessons/34/transcript.md",
+      "kind": "prepared lesson source"
+    }
+  ],
+  "historical_chat_export_verified": false,
+  "local_source_copy_verified": true,
+  "learner_assessment": "not verified",
+  "files": [
+    "lessons/lesson-34-rigging.md",
+    "examples/lesson34/example-report.json",
+    "examples/lesson34/README.md",
+    "examples/lesson34/rig-fixture.json",
+    "examples/lesson34/rigging_lab.py",
+    "examples/lesson34/test_rigging_lab.py",
+    "archive/lessons/34/asset-manifest.csv",
+    "archive/lessons/34/citation-map.json",
+    "archive/lessons/34/execution-verification.json",
+    "archive/lessons/34/README.md",
+    "archive/lessons/34/transcript.md",
+    "archive/lessons/34/assets/rigging-workflow.mmd"
+  ],
+  "file_sha256": {
+    "lessons/lesson-34-rigging.md": "ae53d58885e587ddaabde35d3867d4d300c15bbc968d6bc2be2150e28ed5f8bc",
+    "examples/lesson34/example-report.json": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
+    "examples/lesson34/README.md": "dc1faf78667321ca488a714561c6c2d142da9dc19e0b5d2ee8f243c8081e9c37",
+    "examples/lesson34/rig-fixture.json": "a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb",
+    "examples/lesson34/rigging_lab.py": "05bd3b64341df7edd6b9beb69e88833a028c93a713865e5f03f484ec74f2b95b",
+    "examples/lesson34/test_rigging_lab.py": "80a8eaaaab009d08ce6fcad7b39c3ec9f547fe918eb67e5a1aaf90a54abfd6c1",
+    "archive/lessons/34/asset-manifest.csv": "e6ddeb3829ba57e437b4993ae8df42f7c0f689830f4978825ae26ff2590ecc4e",
+    "archive/lessons/34/citation-map.json": "a1545ddcd15f52d29ffe8cf20d30f400f465c826c1ccfd4e8b3f4d69c0445bcd",
+    "archive/lessons/34/execution-verification.json": "697bee19d1f20aeabad52fc3fbb7c1193fb545f24ec3c9cf795b2f7d0ccec474",
+    "archive/lessons/34/README.md": "1d8e48ca5d44f602d7b34361d9a7b84720f2a5cb522eb17e4068ce150836b652",
+    "archive/lessons/34/transcript.md": "ae53d58885e587ddaabde35d3867d4d300c15bbc968d6bc2be2150e28ed5f8bc",
+    "archive/lessons/34/assets/rigging-workflow.mmd": "7aa3ef0aa1098e50f9b83e3d01f9c53fda4b0efb685885411ddedb1cfaa1caa0"
+  },
+  "assets": [
+    {
+      "kind": "Mermaid diagram",
+      "path": "archive/lessons/34/assets/rigging-workflow.mmd",
+      "external_binary": false,
+      "provenance": "authored for section 4"
+    }
+  ],
+  "missing_items": []
+}

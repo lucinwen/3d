@@ -1,0 +1,78 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 37,
+  "status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "dependencies": "Python standard library only"
+  },
+  "commands": [
+    {
+      "command": "python -B examples/lesson37/blendshape_lab.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B examples/lesson37/blendshape_lab.py --input examples/lesson37/blendshape-fixture.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B examples/lesson37/blendshape_lab.py --self-test",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B examples/lesson37/blendshape_lab.py --input <temporary swapped-eye-names.json>",
+      "exit_code": 2
+    }
+  ],
+  "checks": {
+    "default_and_explicit_stdout_byte_identical": true,
+    "complete_source_copy_byte_identical": true,
+    "mermaid_source_identical": true,
+    "ordered_teaching_sections": 9,
+    "objective_questions": 10,
+    "open_questions": 3,
+    "self_test": {
+      "status": "pass",
+      "checks_passed": 13,
+      "checks": [
+        "five reference poses",
+        "receiver slot lookup",
+        "mixed weight calibration",
+        "empty single-channel probe rejected",
+        "same-count vertex reorder rejected",
+        "receiver index-buffer change rejected",
+        "stale target base rejected",
+        "stale receiver profile rejected",
+        "duplicate alias rejected",
+        "missing alias rejected",
+        "left-right name swap exposed",
+        "incorrect weight scale exposed",
+        "translation on delta exposed"
+      ]
+    },
+    "negative_cli": {
+      "stdout_empty": true,
+      "stderr": "blendshape validation failed: pose mismatch: blink-left (replay=0.806226 cm, golden=0.806226 cm)"
+    }
+  },
+  "report_path": "examples/lesson37/example-report.json",
+  "report_sha256": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
+  "report_summary": {
+    "vertex_count": 6,
+    "receiver_slot_for_semantic_id": {
+      "face.eye.blink.l": 2,
+      "face.eye.blink.r": 1,
+      "face.jaw.open": 0
+    },
+    "pose_count": 5,
+    "tolerance_cm": 1e-09,
+    "maximum_replay_error_cm": 8.881784197001252e-16,
+    "maximum_golden_error_cm": 1.1102230246251565e-16
+  },
+  "limitations": [
+    "Single synthetic LOD and position-only custom JSON. No DCC, engine, or production file round-trip.",
+    "No rendering, skinning, normal/tangent deformation, LOD transfer, or performance measured.",
+    "No learner assessment or historical chat transcript verification."
+  ]
+}

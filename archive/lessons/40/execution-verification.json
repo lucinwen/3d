@@ -1,0 +1,24 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 40,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson40/pcg_lab.py --self-test --output examples/lesson40/example-report.json",
+  "checks": [
+    "two JSON reports are byte-identical",
+    "candidate permutation and duplicate input do not change output",
+    "changing seed changes fixture selection",
+    "overconstrained fixture reports shortfall explicitly",
+    "reserved corridor and minimum center clearance hold"
+  ],
+  "report_sha256": "a54608463bb65bc5b971d2ef973e1cd26201c5f9fc6f26d449edb59300ad3c8f",
+  "limitations": [
+    "synthetic integer XY centimetre point grid",
+    "center distance is not real mesh collision",
+    "no engine, Navigation Mesh, parallel runtime, streamer or learner result"
+  ]
+}

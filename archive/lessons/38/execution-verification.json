@@ -1,0 +1,52 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 38,
+  "status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "dependencies": "Python standard library only"
+  },
+  "commands": [
+    {
+      "command": "python -B examples/lesson38/spring_bone_lab.py --self-test",
+      "exit_code": 0,
+      "stdout": "PASS: 9 assertions"
+    },
+    {
+      "command": "python -B examples/lesson38/spring_bone_lab.py --output examples/lesson38/example-report.json",
+      "exit_code": 0,
+      "evidence": "Independent replay wrote to E:/Codex/academy-temp/lesson38-report-replay.json and SHA-256 matched retained report"
+    },
+    {
+      "command": "python -B examples/lesson38/spring_bone_lab.py --self-test --output examples/lesson38/example-report.json",
+      "exit_code": 0,
+      "stdout": "PASS: 9 assertions",
+      "evidence": "This run wrote the retained sample report"
+    }
+  ],
+  "report": {
+    "path": "examples/lesson38/example-report.json",
+    "sha256": "c7630a7f54a480d71e62147fd33c3022c1ac379d24779ed5d0ed0b37918131b1",
+    "input_s": 4,
+    "matching_fixed_step_samples": 480,
+    "max_fixed_step_tip_difference_m": 0,
+    "max_uncapped_hitch_steps": 16,
+    "max_capped_hitch_steps": 4,
+    "dropped_capped_hitch_steps": 12,
+    "max_post_solve_penetration_4_passes_m": 0.000911487997
+  },
+  "checks": {
+    "self_test_assertions": 9,
+    "report_replayed_exactly": true,
+    "ordered_teaching_sections": 9,
+    "objective_questions": 10,
+    "open_questions": 3,
+    "complete_source_copy_exact": true
+  },
+  "limitations": [
+    "Synthetic 2D tip centers and circle, plus independent scalar spring.",
+    "Discrete endpoint collision, no VRM import, engine execution, cloth solve, or wall-clock performance evidence.",
+    "No learner-submitted assessment or lab evidence."
+  ]
+}

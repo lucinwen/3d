@@ -1,0 +1,298 @@
+{
+  "scope": [
+    34,
+    42
+  ],
+  "replayed": true,
+  "lessons": [
+    {
+      "lesson": 34,
+      "findings": [],
+      "source": "lessons/lesson-34-rigging.md",
+      "source_sha256": "ae53d58885e587ddaabde35d3867d4d300c15bbc968d6bc2be2150e28ed5f8bc",
+      "sections": [
+        "一、概念",
+        "二、原理",
+        "三、数据结构",
+        "四、算法",
+        "五、工程实现",
+        "六、评价指标",
+        "七、实际案例",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson34/rigging_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
+          "stdout_excerpt": "{\n  \"asset_id\": \"synthetic-arm-34\",\n  \"bind_identity_max_basis_component_error\": 4.440892098500626e-16,\n  \"bind_identity_max_position_error_m\": 9.930136612989092e-16,\n  \"input_sha256\": \"a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb\",\n  \"joint_count\": 5,\n  \"joint_order\": [\n    \"j-r",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson34/rigging_lab.py --input examples/lesson34/rig-fixture.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
+          "stdout_excerpt": "{\n  \"asset_id\": \"synthetic-arm-34\",\n  \"bind_identity_max_basis_component_error\": 4.440892098500626e-16,\n  \"bind_identity_max_position_error_m\": 9.930136612989092e-16,\n  \"input_sha256\": \"a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb\",\n  \"joint_count\": 5,\n  \"joint_order\": [\n    \"j-r",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B -m unittest examples/lesson34/test_rigging_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.025s\n\nOK\n",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": ""
+        }
+      ]
+    },
+    {
+      "lesson": 35,
+      "findings": [],
+      "source": "lessons/lesson-35-skinning.md",
+      "source_sha256": "785a387df5aaa96e478f1b508db96a45b1c31bac96e19f3ba906582713155cad",
+      "sections": [
+        "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
+        "二、原理 · 把每个候选位置算到同一空间",
+        "三、数据结构 · 稀疏权重行、关节表和绑定映射",
+        "四、算法 · 初始化、清理和姿势回归",
+        "五、工程实现 · 在固定姿势下复现并修复",
+        "六、评价指标 · 数据门禁和姿势证据",
+        "七、实际案例 · 自动绑定的角色进入游戏验收",
+        "八、面试追问 · 用一项实验对应一类假设",
+        "九、小测 · 先定位假设，再解释现象"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson35/skinning_lab.py --self-test --output examples/lesson35/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 36,
+      "findings": [],
+      "source": "lessons/lesson-36-animation.md",
+      "source_sha256": "2012810a9807754c92b579e323ab70be4a6d9c0497b21b6b2287dbaba89f8dc9",
+      "sections": [
+        "一、概念 · 动画数据给出什么？",
+        "二、原理 · 时间、变换与接缝",
+        "三、数据结构 · 让轨迹和身份都可回读",
+        "四、算法 · 从采样到重定向",
+        "五、工程实现 · 可运行的动作回归实验",
+        "六、评价指标 · 判断错误发生在哪一层",
+        "七、实际案例 · 两个身材的角色同时走、转身、踩台阶",
+        "八、面试追问 · 用数据区分姿态、轨迹和显示",
+        "九、小测 · 先验收坐标、时间和相位"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson36/animation_lab.py --self-test --output examples/lesson36/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 37,
+      "findings": [],
+      "source": "lessons/lesson-37-blendshape.md",
+      "source_sha256": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386",
+      "sections": [
+        "一、概念 · 左眼闭合是一项几何目标，也是一项控制语义",
+        "二、原理 · 在同一顶点、同一局部空间叠加增量",
+        "三、数据结构 · 语义 ID、原始名称与运行槽位分别保存",
+        "四、算法 · 先证明能绑定，再证明动作正确",
+        "五、工程实现 · 用一份双端夹具检查映射和位置",
+        "六、评价指标 · 绑定错误直接拒收，局部表现保留证据",
+        "七、实际案例 · 生成头模需要接入已有的表情控制",
+        "八、面试追问 · 用可复现的姿势解释问题",
+        "九、小测 · 以索引证据和目标端回放作答"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson37/blendshape_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
+          "stdout_excerpt": "{\n  \"status\": \"pass\",\n  \"asset_id\": \"synthetic-face-37\",\n  \"lod\": \"LOD0\",\n  \"source_neutral_sha256\": \"99c0ee94b289fd3414b4d9a47a0b4362b51d81896f74256c3a158cbb4b279695\",\n  \"source_index_sha256\": \"6c58fbfcfcddc2f131b94b34f65aed14bf42ad6b5406090f461ea7f07ec3ca0b\",\n  \"receiver_profile_version\": \"mock-re",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson37/blendshape_lab.py --input examples/lesson37/blendshape-fixture.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
+          "stdout_excerpt": "{\n  \"status\": \"pass\",\n  \"asset_id\": \"synthetic-face-37\",\n  \"lod\": \"LOD0\",\n  \"source_neutral_sha256\": \"99c0ee94b289fd3414b4d9a47a0b4362b51d81896f74256c3a158cbb4b279695\",\n  \"source_index_sha256\": \"6c58fbfcfcddc2f131b94b34f65aed14bf42ad6b5406090f461ea7f07ec3ca0b\",\n  \"receiver_profile_version\": \"mock-re",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson37/blendshape_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "4307df9c73f0e00ab0f9d4c135f6d48c97d2ac7e0cdbe4d8b63c89343f09d6b0",
+          "stdout_excerpt": "{\n  \"status\": \"pass\",\n  \"checks_passed\": 13,\n  \"checks\": [\n    \"five reference poses\",\n    \"receiver slot lookup\",\n    \"mixed weight calibration\",\n    \"empty single-channel probe rejected\",\n    \"same-count vertex reorder rejected\",\n    \"receiver index-buffer change rejected\",\n    \"stale target base "
+        }
+      ]
+    },
+    {
+      "lesson": 38,
+      "findings": [],
+      "source": "lessons/lesson-38-spring-bone-physics.md",
+      "source_sha256": "3380594069c6209cbaa788bb09c53f3ef76270b7e783981a9af16d0e941ae8b3",
+      "sections": [
+        "1. 概念",
+        "2. 原理",
+        "3. 数据结构",
+        "4. 算法",
+        "5. 工程实现",
+        "6. 评价指标",
+        "7. 实际案例",
+        "8. 面试追问",
+        "9. 小测"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson38/spring_bone_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e71ddd76658a82be68b18d7c865439faed08ad3656d1a6d851ccc5e0334a926a",
+          "stdout_excerpt": "PASS: 9 assertions\n"
+        },
+        {
+          "command": "python -B examples/lesson38/spring_bone_lab.py --output examples/lesson38/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson38/spring_bone_lab.py --self-test --output examples/lesson38/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e71ddd76658a82be68b18d7c865439faed08ad3656d1a6d851ccc5e0334a926a",
+          "stdout_excerpt": "PASS: 9 assertions\n",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 39,
+      "findings": [],
+      "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
+      "source_sha256": "287d00f52eef35e3b63834d0cf345c3fdbbb48e7b538b8ef5d3cb5ce673e610a",
+      "sections": [
+        "1. 概念",
+        "2. 原理",
+        "3. 数据结构",
+        "4. 算法",
+        "5. 工程实现",
+        "6. 评价指标",
+        "7. 实际案例",
+        "8. 面试追问",
+        "9. 小测"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson39/import_contract_lab.py --self-test --output examples/lesson39/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 40,
+      "findings": [],
+      "source": "lessons/lesson-40-procedural-content-generation.md",
+      "source_sha256": "5f33f2569233ff3685f1895e8d9b5aeb7f43fb95de633e8b546428a38ff80f72",
+      "sections": [
+        "一、概念 · 先定义控制空间",
+        "二、原理 · 接受谓词和稳定随机",
+        "三、数据结构 · 不让点和输入漂移",
+        "四、算法 · 从候选到受约束布局",
+        "五、工程实现 · 冻结一座合成庭院",
+        "六、评价指标 · 控制和重放的证据",
+        "七、实际案例 · 道具散布和可玩的走廊",
+        "八、面试追问 · 怎样说清可控与可复现？",
+        "九、小测 · 约束与重放"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson40/pcg_lab.py --self-test --output examples/lesson40/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "a54608463bb65bc5b971d2ef973e1cd26201c5f9fc6f26d449edb59300ad3c8f",
+          "stdout_excerpt": "{\n  \"fixture\": \"grid-defined courtyard; synthetic, no game engine\",\n  \"default\": {\n    \"status\": \"complete\",\n    \"profile\": \"courtyard-v1\",\n    \"seed\": 2026,\n    \"requested\": 8,\n    \"candidate_count\": 132,\n    \"placed\": 8,\n    \"placements\": [\n      {\n        \"id\": \"ebe2a96e228e8e45\",\n        \"xy_cm\"",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 41,
+      "findings": [],
+      "source": "lessons/lesson-41-spatial-scene-understanding.md",
+      "source_sha256": "35e4a06ec7ed14af81ebae16d9ed706c364e70f8fde4250f79f57245bcdb4e2f",
+      "sections": [
+        "一、概念 · 同一场景的四种约束",
+        "二、原理 · 拓扑、状态与尺度",
+        "三、数据结构 · 可复查的空间记录",
+        "四、算法 · 从生成关卡到验收查询",
+        "五、工程实现 · 复现可达与遮挡反例",
+        "六、评价指标 · 测量口径",
+        "七、实际案例 · 生成一座带动线的遗迹",
+        "八、面试追问 · 怎样证明路线能玩？",
+        "九、小测 · 指定空间证据"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson41/spatial_layout_lab.py --self-test --output examples/lesson41/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "bc8cba57d3cc738ed61368a53a776af6bc766f3352c4ca9be55e2c2a803c7311",
+          "stdout_excerpt": "{\n  \"fixture\": \"synthetic directed region graph and planar occluder\",\n  \"coordinate_units\": \"metres; XY floor plane; no Z physics\",\n  \"standard_complete_route\": {\n    \"distance_m\": 22.0,\n    \"route\": [\n      \"Entry\",\n      \"Hub\",\n      \"Cache\",\n      \"Hub\",\n      \"Bridge\",\n      \"Arena\",\n      \"Exit",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 42,
+      "findings": [],
+      "source": "lessons/lesson-42-ta-acceptance.md",
+      "source_sha256": "b9f26cdeba35560083a656d16620362fd6a5534e6f715998107945f419090820",
+      "sections": [
+        "一、概念 · 给验收决定找出可复核依据",
+        "二、原理 · 分层门禁与目标环境",
+        "三、数据结构 · 用身份绑定规则和测量",
+        "四、算法 · 静态、导入、实测与回归",
+        "五、工程实现 · 重跑一套目标合同",
+        "六、评价指标 · 拆开质量、覆盖与成本",
+        "七、实际案例 · 主角人物进战斗关卡",
+        "八、面试追问 · 说清谁能凭什么放行",
+        "九、小测 · 判定测量能支撑什么"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson42/acceptance_lab.py --self-test --output examples/lesson42/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "bd25def8993490cd8929a0b4c732d54ef22eae5c07aa663db231aad7fc2df104",
+          "stdout_excerpt": "{\n  \"fixture\": \"invented QA evidence only\",\n  \"scenarios\": {\n    \"normal\": {\n      \"asset_sha256\": \"3b066804f6d1d077173cfe4d06002e6a61e6f21c2b2e648417962115f1afcd8e\",\n      \"profile\": \"teaching-target/arena/v4/locked-resolution\",\n      \"disposition\": \"PASS\",\n      \"hard_rules_verified\": 4,\n      \"ha",
+          "matches_retained_json": true
+        }
+      ]
+    }
+  ],
+  "failed": []
+}

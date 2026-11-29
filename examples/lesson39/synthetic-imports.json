@@ -1,0 +1,85 @@
+{
+  "schema_version": "lesson39-import-contract/1",
+  "ue_documentation": "5.8",
+  "import_recipe": {"importer": "legacy_fbx", "revision": "teaching-fbx-01"},
+  "tolerances": {"dimension_absolute_cm": 0.5, "dimension_relative": 0.01},
+  "profiles": {
+    "win_desktop_deferred_sm6": {"allow_nanite": true, "allow_lumen": true},
+    "android_mobile_renderer": {"allow_nanite": false, "allow_lumen": false}
+  },
+  "assets": [
+    {
+      "asset_id": "P01", "kind": "static", "render_name": "SM_Arch",
+      "expected_dimensions_cm": [240, 65, 320], "imported_dimensions_cm": [239.8, 65.1, 320],
+      "imported_axes": ["left", "+X", "+Z"],
+      "expected_materials": {"Stone": "MI_ArchStone", "Trim": "MI_ArchTrim"},
+      "imported_materials": {"Stone": "MI_ArchStone", "Trim": "MI_ArchTrim"},
+      "expected_texture_spaces": {"base_color": "sRGB", "normal": "linear", "orm": "linear"},
+      "imported_texture_spaces": {"base_color": "sRGB", "normal": "linear", "orm": "linear"},
+      "nanite_requested": true, "blend_modes": ["opaque"], "classic_lod_triangles": [14000, 6200, 2200],
+      "requires_simulation": false, "requires_custom_collision": true,
+      "collision_mode": "simple_and_complex", "source_convex_names": ["UCX_SM_Arch_00", "UCX_SM_Arch_01"],
+      "imported_simple_shape_count": 2,
+      "targets": {
+        "win_desktop_deferred_sm6": {"lumen_requested": true},
+        "android_mobile_renderer": {"lumen_requested": false, "approved_fallback_ref": "/Game/Props/SM_Arch_Mobile"}
+      }
+    },
+    {
+      "asset_id": "R03", "kind": "skeletal", "render_name": "SK_Guide",
+      "expected_dimensions_cm": [72, 45, 176], "imported_dimensions_cm": [72, 44.8, 176.2],
+      "imported_axes": ["left", "+X", "+Z"],
+      "expected_materials": {"Face": "MI_GuideFace", "Body": "MI_GuideBody"},
+      "imported_materials": {"Body": "MI_GuideBody", "Face": "MI_GuideFace"},
+      "expected_texture_spaces": {"base_color": "sRGB", "normal": "linear"},
+      "imported_texture_spaces": {"base_color": "sRGB", "normal": "linear"},
+      "nanite_requested": false, "blend_modes": ["opaque"], "classic_lod_triangles": [52000, 26000, 10000],
+      "expected_skeleton": "/Game/Rig/SKEL_Guide", "imported_skeleton": "/Game/Rig/SKEL_Guide",
+      "required_morph_targets": ["blink_l", "jaw_open"], "imported_morph_targets": ["jaw_open", "blink_l"],
+      "requires_body_collision": true, "physics_asset_ref": "/Game/Rig/PHYS_Guide",
+      "targets": {"win_desktop_deferred_sm6": {"lumen_requested": true}}
+    },
+    {
+      "asset_id": "P04", "kind": "static", "render_name": "SM_Box",
+      "expected_dimensions_cm": [60, 40, 40], "imported_dimensions_cm": [0.6, 0.4, 0.4],
+      "imported_axes": ["right", "-Y", "+Z"],
+      "expected_materials": {"Metal": "MI_Metal", "Wood": "MI_Wood"},
+      "imported_materials": {"Metal": "MI_Wood", "Wood": "MI_Metal"},
+      "expected_texture_spaces": {"base_color": "sRGB", "orm": "linear"},
+      "imported_texture_spaces": {"base_color": "sRGB", "orm": "sRGB"},
+      "nanite_requested": false, "blend_modes": ["opaque"], "classic_lod_triangles": [18000, 21000],
+      "requires_simulation": true, "requires_custom_collision": true,
+      "collision_mode": "complex_as_simple", "source_convex_names": ["UCX_SM_Other_00"],
+      "imported_simple_shape_count": 0,
+      "targets": {"win_desktop_deferred_sm6": {"lumen_requested": false}}
+    },
+    {
+      "asset_id": "R06", "kind": "skeletal", "render_name": "SK_Performer",
+      "expected_dimensions_cm": [76, 48, 168], "imported_dimensions_cm": [76, 48, 168],
+      "imported_axes": ["left", "+X", "+Z"],
+      "expected_materials": {"Face": "MI_Face", "Visor": "MI_Glass"},
+      "imported_materials": {"Face": "MI_Face", "Visor": "MI_Glass"},
+      "expected_texture_spaces": {"base_color": "sRGB"},
+      "imported_texture_spaces": {"base_color": "sRGB"},
+      "nanite_requested": true, "blend_modes": ["opaque", "translucent"],
+      "expected_skeleton": "/Game/Rig/SKEL_Performer", "imported_skeleton": "/Game/Rig/SKEL_Performer",
+      "required_morph_targets": ["jaw_open"], "imported_morph_targets": ["jaw_open"],
+      "requires_body_collision": false,
+      "targets": {
+        "win_desktop_deferred_sm6": {"lumen_requested": true},
+        "android_mobile_renderer": {"lumen_requested": true}
+      }
+    },
+    {
+      "asset_id": "R08", "kind": "skeletal", "render_name": "SK_Scout",
+      "expected_dimensions_cm": [63, 40, 171], "imported_dimensions_cm": [63, 40, 171],
+      "imported_axes": ["left", "+X", "+Z"],
+      "expected_materials": {"Body": "MI_ScoutBody"}, "imported_materials": {"Body": "MI_ScoutBody"},
+      "expected_texture_spaces": {"base_color": "sRGB"}, "imported_texture_spaces": {"base_color": "sRGB"},
+      "nanite_requested": false, "blend_modes": ["opaque"], "classic_lod_triangles": [12000, 6000],
+      "expected_skeleton": "/Game/Rig/SKEL_Scout", "required_morph_targets": ["blink_l"],
+      "requires_body_collision": true,
+      "targets": {"win_desktop_deferred_sm6": {"lumen_requested": false}}
+    }
+  ]
+}

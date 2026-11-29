@@ -1,0 +1,188 @@
+{
+  "schema_version": "academy-rig/1",
+  "asset_id": "synthetic-arm-34",
+  "profile": "left-arm-rigid/1",
+  "coordinates": {
+    "handedness": "right",
+    "up": "+Y",
+    "forward": "+Z",
+    "length_unit": "m"
+  },
+  "joints": [
+    {
+      "joint_id": "j-hand",
+      "name": "hand_l",
+      "parent_id": "j-forearm",
+      "role": "deform",
+      "rest_local": {
+        "translation_m": [
+          0.4,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "bind_local": {
+        "translation_m": [
+          0.4,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "joint_id": "j-socket",
+      "name": "weapon_socket_l",
+      "parent_id": "j-hand",
+      "role": "helper",
+      "rest_local": {
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "bind_local": {
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "joint_id": "j-upper",
+      "name": "upper_arm_l",
+      "parent_id": "j-root",
+      "role": "deform",
+      "rest_local": {
+        "translation_m": [
+          0,
+          1,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "bind_local": {
+        "translation_m": [
+          0,
+          1,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      }
+    },
+    {
+      "joint_id": "j-forearm",
+      "name": "forearm_l",
+      "parent_id": "j-upper",
+      "role": "deform",
+      "rest_local": {
+        "translation_m": [
+          0.5,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "bind_local": {
+        "translation_m": [
+          0.5,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "joint_id": "j-root",
+      "name": "root",
+      "parent_id": null,
+      "role": "helper",
+      "rest_local": {
+        "translation_m": [
+          1,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "bind_local": {
+        "translation_m": [
+          1,
+          0,
+          0
+        ],
+        "rotation_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "pose_local_overrides": {
+    "j-forearm": {
+      "translation_m": [
+        0.5,
+        0,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0.7071067811865476,
+        0.7071067811865476
+      ]
+    }
+  }
+}

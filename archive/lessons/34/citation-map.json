@@ -1,0 +1,47 @@
+{
+  "schema_version": "lesson-citation-map/1",
+  "lesson": 34,
+  "verification": "Primary sources opened or retrieved with their relevant text during authoring",
+  "sources": [
+    {
+      "id": "gltf-spec",
+      "site": "Khronos Group",
+      "title": "glTF 2.0 Specification 2.0.1",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "sections": [
+        "3.5.2 Nodes and Hierarchy",
+        "3.5.3 Transformations",
+        "3.7.3 Skins"
+      ],
+      "supports": "节点树、TRS 顺序、关节索引与逆绑定矩阵、共同根与 skinned mesh 节点变换规则"
+    },
+    {
+      "id": "ue-skeletons",
+      "site": "Epic Games",
+      "title": "Skeletons in Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletons-in-unreal-engine",
+      "supports": "关节层级、辅助骨/插槽、骨架共享与兼容"
+    },
+    {
+      "id": "ue-coordinates",
+      "site": "Epic Games",
+      "title": "Coordinate System and Spaces",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinate-system-and-spaces-in-unreal-engine",
+      "supports": "UE 编辑器的轴向、手性及空间"
+    },
+    {
+      "id": "ue-units",
+      "site": "Epic Games",
+      "title": "Units of Measurement",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/units-of-measurement-in-unreal-engine",
+      "supports": "UE 默认长度单位为厘米"
+    },
+    {
+      "id": "ue-full-body-ik",
+      "site": "Epic Games",
+      "title": "Control Rig Full-Body IK",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-full-body-ik-in-unreal-engine",
+      "supports": "UE Control Rig 提供全身 IK 与可调关节参数"
+    }
+  ]
+}

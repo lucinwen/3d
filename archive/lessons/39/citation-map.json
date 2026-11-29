@@ -1,0 +1,163 @@
+{
+  "schema_version": "lesson-citation-map/1",
+  "lesson": 39,
+  "verified_on": "2026-11-29",
+  "version_basis": "UE 5.8 official documentation, UE 5.8 release announcement, and UE 5.9 Preview 2 announcement",
+  "verification": "Primary sources opened or inspected during authoring",
+  "sources": [
+    {
+      "id": "epic-01",
+      "publisher": "Epic Games",
+      "title": "UE 5.8 发布",
+      "url": "https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available",
+      "supports": "UE 5.8 正式发布与 Lumen Lite 的设备范围"
+    },
+    {
+      "id": "epic-02",
+      "publisher": "Epic Games",
+      "title": "UE 5.9 Preview 2",
+      "url": "https://forums.unrealengine.com/t/preview-2-unreal-engine-5-9-preview/2852840",
+      "supports": "UE 5.9 Preview 的公开渠道"
+    },
+    {
+      "id": "epic-03",
+      "publisher": "Epic Games",
+      "title": "Skeletons",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8",
+      "supports": "骨架资产、骨骼层级、动画关联与共享"
+    },
+    {
+      "id": "epic-04",
+      "publisher": "Epic Games",
+      "title": "Physics Asset Editor",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8",
+      "supports": "骨骼网格的刚体、碰撞与约束"
+    },
+    {
+      "id": "epic-05",
+      "publisher": "Epic Games",
+      "title": "Packaging",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.8",
+      "supports": "Cook、打包、目标设备部署及运行"
+    },
+    {
+      "id": "epic-06",
+      "publisher": "Epic Games",
+      "title": "Coordinate System and Spaces",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/coordinate-system-and-spaces-in-unreal-engine?application_version=5.8",
+      "supports": "UE 坐标系手性、轴向与空间"
+    },
+    {
+      "id": "epic-07",
+      "publisher": "Epic Games",
+      "title": "Units of Measurement",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/units-of-measurement-in-unreal-engine?application_version=5.8",
+      "supports": "默认长度单位为厘米"
+    },
+    {
+      "id": "epic-08",
+      "publisher": "Epic Games",
+      "title": "FBX Import Options",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8",
+      "supports": "轴、单位、缩放、LOD、材质和骨骼导入选项"
+    },
+    {
+      "id": "epic-09",
+      "publisher": "Epic Games",
+      "title": "FBX Material Pipeline",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/fbx-material-pipeline-in-unreal-engine?application_version=5.8",
+      "supports": "基础材质和贴图、槽名与重导"
+    },
+    {
+      "id": "epic-10",
+      "publisher": "Epic Games",
+      "title": "Texture Asset Editor",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8",
+      "supports": "纹理颜色编码、sRGB 与压缩选项"
+    },
+    {
+      "id": "epic-11",
+      "publisher": "Epic Games",
+      "title": "Physically Based Materials",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8",
+      "supports": "PBR 主要材质输入"
+    },
+    {
+      "id": "epic-12",
+      "publisher": "Epic Games",
+      "title": "FBX Skeletal Mesh Pipeline",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8",
+      "supports": "FBX 2020.2、骨骼网格、动画、Morph 和 LOD"
+    },
+    {
+      "id": "epic-13",
+      "publisher": "Epic Games",
+      "title": "Skeletal Mesh Reduction",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.8",
+      "supports": "简化、骨骼影响数与 Morph 重映射"
+    },
+    {
+      "id": "epic-14",
+      "publisher": "Epic Games",
+      "title": "Simple versus Complex Collision",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8",
+      "supports": "简单与复杂碰撞及模拟限制"
+    },
+    {
+      "id": "epic-15",
+      "publisher": "Epic Games",
+      "title": "FBX Static Mesh Pipeline",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?application_version=5.8",
+      "supports": "FBX 2020.2、UCX 命名、多网格限制和静态 LOD"
+    },
+    {
+      "id": "epic-16",
+      "publisher": "Epic Games",
+      "title": "Nanite Overview",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.8",
+      "supports": "5.8 Nanite 簇、平台、混合模式、Morph 与回退光追"
+    },
+    {
+      "id": "epic-17",
+      "publisher": "Epic Games",
+      "title": "Working with Nanite Content",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8",
+      "supports": "静态、骨骼和高过绘制资产的 Nanite 工作流"
+    },
+    {
+      "id": "epic-18",
+      "publisher": "Epic Games",
+      "title": "Hardware Specifications",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8",
+      "supports": "Windows DirectX 12、SM6、Nanite 与硬件光追要求"
+    },
+    {
+      "id": "epic-19",
+      "publisher": "Epic Games",
+      "title": "Lumen Technical Details",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8",
+      "supports": "5.8 Lumen 追踪、Surface Cache、距离场与平台"
+    },
+    {
+      "id": "epic-20",
+      "publisher": "Epic Games",
+      "title": "Lumen Performance Guide",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.8",
+      "supports": "Lumen Lite、Medium GI、SSR 与目标配置"
+    },
+    {
+      "id": "epic-21",
+      "publisher": "Epic Games",
+      "title": "Interchange Import Reference",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine?application_version=5.8",
+      "supports": "导入路径与格式和 Pipeline Stack 的关系"
+    },
+    {
+      "id": "epic-22",
+      "publisher": "Epic Games",
+      "title": "Unreal Insights",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8",
+      "supports": "性能追踪、线程与 GPU 证据"
+    }
+  ]
+}

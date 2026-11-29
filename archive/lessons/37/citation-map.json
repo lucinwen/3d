@@ -1,0 +1,39 @@
+{
+  "schema_version": "lesson-citation-map/1",
+  "lesson": 37,
+  "verification": "Primary source text opened and checked during authoring",
+  "sources": [
+    {
+      "id": "khronos-gltf-morph",
+      "site": "Khronos Group",
+      "title": "glTF 2.0 Specification 2.0.1",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#morph-targets",
+      "sections": ["3.7.2.2 Morph Targets"],
+      "supports": "Attribute deltas, counts, target ordering, mesh/node weights, application prior to mesh transformations, targetNames convention and morphed-attribute support guidance"
+    },
+    {
+      "id": "openusd-usdskel-blend-shape",
+      "site": "OpenUSD",
+      "title": "UsdSkel Schemas In-Depth",
+      "url": "https://openusd.org/release/api/_usd_skel__schemas.html",
+      "sections": ["Blend Shape Schema", "Blend Shape: In-betweens", "Binding Blend Shapes"],
+      "supports": "Point offsets and sparse pointIndices, deformation order, in-betweens, mesh blendShape token and target mapping"
+    },
+    {
+      "id": "apple-arkit-face",
+      "site": "Apple Developer",
+      "title": "ARFaceAnchor.BlendShapeLocation",
+      "url": "https://developer.apple.com/tutorials/data/documentation/arkit/arfaceanchor/blendshapelocation.md",
+      "sections": ["Overview", "Left Eye", "Right Eye", "Mouth and Jaw"],
+      "supports": "Detected coefficients relative to neutral, 0–1 range and face-relative side convention"
+    },
+    {
+      "id": "epic-fbx-morph",
+      "site": "Epic Games",
+      "title": "FBX Morph Target Pipeline",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine",
+      "sections": ["Naming", "Importing Morphs"],
+      "supports": "FBX 2020.2 import pipeline, Maya and 3ds Max naming approaches, Import Morph Targets setting"
+    }
+  ]
+}

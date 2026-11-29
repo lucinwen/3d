@@ -1,0 +1,48 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 39,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson39/import_contract_lab.py --self-test --output examples/lesson39/example-report.json",
+  "checks": [
+    "expected_pass_and_blocked_counts",
+    "scale_slots_texture_lod_and_collision_findings",
+    "nanite_material_morph_fallback_and_lumen_findings",
+    "missing_skeletal_evidence_is_explicit",
+    "runtime_not_run_even_for_contract_pass",
+    "result_order_independent_for_fixed_digest",
+    "duplicate_asset_id_rejected",
+    "independent JSON report invocations are byte-identical",
+    "source passes built-in Python compilation",
+    "invalid schema exits 2 with an error and no report"
+  ],
+  "observations": {
+    "asset_count": 5,
+    "import_contract_counts": {
+      "pass": 2,
+      "blocked": 3
+    },
+    "finding_count": 17,
+    "runtime_validation": {
+      "not_run": 5
+    },
+    "real_ue_runs": 0
+  },
+  "report_path": "examples/lesson39/example-report.json",
+  "report_sha256": "b27a2e9b93d12d489672f7ceb536839852dead4ee4910f2352dc0c01737da013",
+  "input_sha256": "e4ba3f06035925c67ea845eeb16f7dd0594e9257c3e38d6aaf2863dba4b54bd0",
+  "limitations": [
+    "Five synthetic metadata snapshots, no imported FBX files or Unreal project",
+    "No measured material, geometry, collision, animation, packaging, device performance, or user mastery"
+  ],
+  "diagram_render_check": {
+    "renderer": "repository Mermaid 12.4.0 in a local Playwright Chromium session",
+    "status": "passed",
+    "svg_node_count": 11,
+    "svg_character_count": 33290
+  }
+}
