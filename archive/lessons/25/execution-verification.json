@@ -1,0 +1,38 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 25,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.13.5",
+    "dependencies": "Python standard library only",
+    "exit_code": 0
+  },
+  "fixture": {
+    "input_assets": 3,
+    "accepted_assets": 1,
+    "quarantined_or_rejected": 2,
+    "canonical_convention": "right-handed Z-up, metres"
+  },
+  "checks": {
+    "schema_validation_runs": true,
+    "unit_and_axis_canonicalization_runs": true,
+    "geometry_indices_checked": true,
+    "unknown_license_quarantined": true,
+    "invalid_geometry_rejected": true,
+    "missing_dependency_fault_quarantined": true,
+    "malformed_face_index_fault_rejected": true,
+    "release_contains_only_accepted_members": true,
+    "release_pointer_written_after_validation": true
+  },
+  "release_sha256": "a002ac5684a4a206ef89f0c907da5b10760421735311ef6440894e1732faa4d1",
+  "release_member_count": 1,
+  "stdout_matches_saved_json": true,
+  "limitations": [
+    "toy mesh records only; no OBJ/FBX/GLB/USD parser",
+    "no real mesh topology, normals, UV, material or texture validation",
+    "no real annotation model or human review",
+    "no distributed scheduler, concurrent writer or durable object store",
+    "split assignment is illustrative, not statistically meaningful with this tiny fixture",
+    "no model training or downstream generalization evidence"
+  ]
+}\n

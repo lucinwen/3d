@@ -1,0 +1,16 @@
+flowchart TD
+ A["Ingestion: source, license, hash"] --> B["Parsing: format and dependencies"]
+ B --> C["Canonicalization: units, axes, schema"]
+ C --> D["Geometry / Material / Dependency QA"]
+ D --> E["Annotation and enrichment"]
+ E --> F["Quality scoring and routing"]
+ F --> G{"Decision"}
+ G -->|Accept| H["Dataset assembly and split"]
+ G -->|Review| I["Human review / repair"]
+ G -->|Quarantine| J["Quarantine store"]
+ I --> H
+ H --> K["Versioned release candidate"]
+ K --> L{"Release assertions"}
+ L -->|Pass| M["Atomic publish pointer"]
+ L -->|Fail| N["Keep previous release"]
+ M --> O["Training consumer and monitoring"]\n

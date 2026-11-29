@@ -1,4 +1,4 @@
-# 课程教学归档索引（第 1–24 讲；第 23 讲归档待补）
+# 课程教学归档索引（第 1–25 讲；第 23 讲归档待补）
 
 | 讲次 | 课程 | 主题 | 文件/状态 |
 |---|---|---|---|
@@ -25,7 +25,7 @@
 | 21 | 课程 3 | Data Versioning & Data Lineage | [lesson-21](lesson-21-data-versioning-and-lineage.md) · [工程实验](../examples/lesson21/README.md) |
 | 22 | 课程 3 | Training Dataset Construction | [lesson-22](lesson-22-training-dataset-construction.md) · [工程实验](../examples/lesson22/README.md) |
 | 23 | 课程 3 | Hard Sample Mining | 已在此前聊天授课；GitHub 教学归档待补 |
-| 24 | 课程 3 | Synthetic Data & Data Augmentation | [lesson-24](lesson-24-synthetic-data-and-augmentation.md) · [工程实验](../examples/lesson24/README.md) |
+| 24 | 课程 3 | Synthetic Data & Data Augmentation | [lesson-24](lesson-24-synthetic-data-and-augmentation.md) · [工程实验](../examples/lesson24/README.md) |\n| 25 | 课程 3 | 3D Data Pipeline & Automated QA | [lesson-25](lesson-25-3d-data-pipeline-automated-qa.md) · [工程实验](../examples/lesson25/README.md) |
 
 每讲固定结构：概念 → 原理 → 数据结构 → 算法 → 工程实现 → 评价指标 → 实际案例 → 面试追问 → 小测。
 
@@ -35,4 +35,4 @@
 
 第 22 讲保留九段教学链、面试问答、小测题目/答案及评分、图示源码和合成数据划分实验。来源与精确性以[第 22 讲来源清单](../archive/lessons/22/source-manifest.json)为准；执行及发布证据分别见对应 execution-verification.json 与[远程回读记录](../archive/lessons/22/delivery-verification.json)。固定划分与检查通过不能替代真实泛化评测。
 
-第 23 讲已在此前聊天授课，但当前 main 分支尚无其课程文件；需从原聊天补齐归档。第 24 讲教学源和工程实验已保存。当前单元为第 24 讲，下一讲为第 25 讲 3D Data Pipeline & Automated QA。未提交的测验保持待验收。
+第 23 讲已在此前聊天授课，但当前 main 分支尚无其课程文件；需从原聊天补齐归档。第 24 讲教学源和工程实验已保存。当前单元为第 25 讲，下一讲为课程 4 第 26 讲 Benchmark Design。未提交的测验保持待验收。

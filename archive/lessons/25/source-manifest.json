@@ -1,0 +1,23 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 25,
+  "title": "3D Data Pipeline & Automated QA",
+  "source_status": "authored-current-turn",
+  "source_scope": "Complete newly authored teaching source prepared in this turn; not an independently exported historical chat UI transcript.",
+  "historical_chat_export_verified": false,
+  "user_request": "第二十五讲——3D Data Pipeline & Automated QA",
+  "files": [
+    "lessons/lesson-25-3d-data-pipeline-automated-qa.md",
+    "examples/lesson25/pipeline_lab.py",
+    "examples/lesson25/README.md",
+    "examples/lesson25/example-report.json",
+    "archive/lessons/25/transcript.md",
+    "archive/lessons/25/assets/pipeline.mmd"
+  ],
+  "execution": "archive/lessons/25/execution-verification.json",
+  "learner_assessment": "not verified",
+  "notes": [
+    "The code lab uses synthetic toy mesh metadata and does not parse real 3D formats.",
+    "No external image binaries are part of the authored source."
+  ]
+}\n

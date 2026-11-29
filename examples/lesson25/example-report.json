@@ -1,0 +1,84 @@
+{
+  "experiment": "synthetic metadata/geometry contract lab; not a production 3D parser or model benchmark",
+  "python_version": "3.13.5",
+  "input_assets": 3,
+  "accepted_assets": 1,
+  "quarantined_or_rejected": 2,
+  "failed_parse_or_geometry": [
+    {
+      "asset_id": "chair-003",
+      "reason": "invalid_vertex_coordinate"
+    }
+  ],
+  "records": [
+    {
+      "asset_id": "chair-001",
+      "decision": "accept",
+      "split": "train",
+      "hard_gates": {
+        "license_approved": true,
+        "geometry_valid": true,
+        "dependencies_present": true
+      }
+    },
+    {
+      "asset_id": "chair-002",
+      "decision": "quarantine",
+      "split": null,
+      "hard_gates": {
+        "license_approved": false,
+        "geometry_valid": true,
+        "dependencies_present": true
+      }
+    }
+  ],
+  "stage_events": [
+    {
+      "asset_id": "chair-001",
+      "stages": [
+        "ingest_schema:pass",
+        "canonicalization:pass",
+        "geometry_qa:pass",
+        "routing:accept"
+      ]
+    },
+    {
+      "asset_id": "chair-002",
+      "stages": [
+        "ingest_schema:pass",
+        "canonicalization:pass",
+        "geometry_qa:pass",
+        "routing:quarantine"
+      ]
+    },
+    {
+      "asset_id": "chair-003",
+      "stages": [
+        "ingest_schema:pass",
+        "canonicalization:pass",
+        "failed:invalid_vertex_coordinate"
+      ]
+    }
+  ],
+  "release_sha256": "a002ac5684a4a206ef89f0c907da5b10760421735311ef6440894e1732faa4d1",
+  "release_member_count": 1,
+  "checks": {
+    "schema_validation_runs": true,
+    "unit_and_axis_canonicalization_runs": true,
+    "geometry_indices_checked": true,
+    "unknown_license_quarantined": true,
+    "invalid_geometry_rejected": true,
+    "missing_dependency_fault_quarantined": true,
+    "malformed_face_index_fault_rejected": true,
+    "release_contains_only_accepted_members": true,
+    "release_pointer_written_after_validation": true
+  },
+  "limitations": [
+    "toy mesh records only; no OBJ/FBX/GLB/USD parser",
+    "no real mesh topology, normals, UV, material or texture validation",
+    "no real annotation model or human review",
+    "no distributed scheduler, concurrent writer or durable object store",
+    "split assignment is illustrative, not statistically meaningful with this tiny fixture",
+    "no model training or downstream generalization evidence"
+  ]
+}\n

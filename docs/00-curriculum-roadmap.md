@@ -51,7 +51,7 @@
 | 22 | Training Dataset Construction | 目标任务与分布、训练/验证/测试角色、分组和分层划分、时间/域外评估、训练集内拟合与增强、分布审计和泄漏防范 | 当前讲次；本次授课，学习者验收待完成 |
 | 23 | Hard Sample Mining | 失败聚类、长尾、边界样本、主动学习和反馈闭环 | 已在此前聊天授课；GitHub 教学归档待补 |
 | 24 | Synthetic Data & Data Augmentation | 合成数据、几何/外观增强、标签同步、分布差异和效果验证 | 已授课；学习者验收待完成 |
-| 25 | 3D Data Pipeline & Automated QA | 接入、解析、标准化、检测、标注、版本、发布和自动验收的集成 | planned |
+| 25 | 3D Data Pipeline & Automated QA | 接入、解析、规范化、检测、标注、评分、编排、版本、发布、监控与恢复 | 已授课；学习者验收待完成 |
 
 #### 原版第 17–25 讲与当前覆盖对照
 

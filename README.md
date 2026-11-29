@@ -4,7 +4,7 @@
 
 本仓库包含六门课程、51 个知识单元的总规划，统一教学规范，逐讲教学文档、工程练习与面试验收，以及供其他 AI 协作者接续维护的项目状态和交接记录。
 
-当前单元为 **课程 3 · 第二十四讲：Synthetic Data & Data Augmentation**。第二十三讲已在此前聊天中授课，但本仓库尚缺对应课程文件，归档待补；第二十四讲已保存教学源与工程实验。教学文档的存在不代表学习者已掌握；测验和实践尚未验收。
+当前单元为 **课程 3 · 第二十五讲：3D Data Pipeline & Automated QA**。第二十三讲已在此前聊天中授课，但本仓库尚缺对应课程文件，归档待补；第二十四、二十五讲已保存教学源与工程实验。教学文档的存在不代表学习者已掌握；测验和实践尚未验收。
 
 ## 导航
 
@@ -18,7 +18,7 @@
 - [第二十一讲工程实验](examples/lesson21/README.md)
 - [第二十二讲：训练数据集构建](lessons/lesson-22-training-dataset-construction.md)
 - [第二十二讲工程实验](examples/lesson22/README.md)
-- [第二十四讲：合成数据与数据增强](lessons/lesson-24-synthetic-data-and-augmentation.md)
+- [第二十四讲：合成数据与数据增强](lessons/lesson-24-synthetic-data-and-augmentation.md)\n- [第二十五讲：3D Data Pipeline & Automated QA](lessons/lesson-25-3d-data-pipeline-automated-qa.md)\n- [第二十五讲工程实验](examples/lesson25/README.md)
 - [第二十四讲工程实验](examples/lesson24/README.md)
 - [项目状态](docs/03-project-state.md)
 - [Agent 交接协议](docs/04-agent-handoff.md)
