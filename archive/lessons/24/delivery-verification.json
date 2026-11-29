@@ -1,0 +1,52 @@
+{
+  "schema_version": "lesson-publication-verification/1",
+  "lesson": 24,
+  "repository": "https://github.com/lucinwen/3d",
+  "branch": "main",
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "content_commit": "6ee3e8113d25e7f4b8d4e29fc8a4be8b40f2cdde",
+  "content_commit_url": "https://github.com/lucinwen/3d/commit/6ee3e8113d25e7f4b8d4e29fc8a4be8b40f2cdde",
+  "remote_readback_status": "verified",
+  "verified_files": [
+    "lessons/lesson-24-synthetic-data-and-augmentation.md",
+    "examples/lesson24/synthetic_data_augmentation_lab.py",
+    "examples/lesson24/README.md",
+    "examples/lesson24/example-report.json",
+    "archive/lessons/24/transcript.md",
+    "archive/lessons/24/source-manifest.json",
+    "archive/lessons/24/execution-verification.json",
+    "archive/lessons/24/citation-map.json",
+    "archive/lessons/24/asset-manifest.csv",
+    "archive/lessons/24/assets/augmentation-pipeline.mmd",
+    "archive/lessons/24/progress-messages.md",
+    "archive/lessons/24/README.md",
+    "archive/lessons/23/README.md",
+    "README.md",
+    "docs/00-curriculum-roadmap.md",
+    "docs/03-project-state.md",
+    "docs/04-agent-handoff.md",
+    "lessons/README.md",
+    "archive/README.md"
+  ],
+  "checks": {
+    "lesson_and_archive_transcript_same_blob": true,
+    "lesson_and_archive_transcript_character_count": 18844,
+    "remote_json_report_parses": true,
+    "all_seven_experiment_assertions_true": true,
+    "lab_code_remote_readback_verified": true,
+    "roadmap_state_handoff_and_indexes_remote_readback_verified": true
+  },
+  "execution_scope": {
+    "runtime": "Python 3.13.5 local execution",
+    "dependencies": "standard library only",
+    "result": "seven synthetic geometry/label invariant checks passed; stdout matched saved JSON",
+    "limits": "tiny synthetic fixture; no real mesh parser, rendering, neural training, sim-to-real evaluation or production benchmark"
+  },
+  "provenance": {
+    "lesson_source": "authored-current-turn",
+    "independent_chat_ui_export_verified": false,
+    "images": "no external/generated image binaries used",
+    "lesson23": "prior chat delivered; no matching lesson file existed on main during this update; archive pending"
+  }
+}
