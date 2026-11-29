@@ -7,6 +7,7 @@ import { zipSync } from 'fflate';
 import { readCurriculum } from './curriculum.mjs';
 import { diagramFigure, escape, makeRenderer } from './markdown.mjs';
 import { launchBrowser, localServer } from './browser.mjs';
+import { visualLabs } from './visual-labs.mjs';
 import { originalRecord, readWebArchive } from './web-archive.mjs';
 
 const home = await realpath(path.dirname(fileURLToPath(import.meta.url)));
@@ -14,7 +15,7 @@ const root = path.dirname(home);
 const out = path.join(home, 'dist');
 const assets = path.join(out, 'assets');
 const stateLabel = {
-  original: '网页原回复', partial: '网页原回复 · 缺前段', unverified: '网页原文待取得',
+  original: '网页原回复', partial: '网页原回复 + 补写', unverified: '网页原文待取得',
   ready: '续写讲义', planned: '规划中', missing: '网页原文待取得'
 };
 const webArchive = await readWebArchive(process.env.ACADEMY_WEB_ARCHIVE_DIR, process.env.ACADEMY_PREVIOUS_ARCHIVE_DIR);
@@ -27,6 +28,15 @@ for (const lesson of ordered) {
 }
 const collectedFiles = new Map();
 const diagrams = new Map();
+const prefix24 = path.join(root, 'lessons', 'supplement-24-reconstructed-opening.md');
+const visuals = [
+  [138, 2903, 'character-three-quarter', '角色的前三分之四视角', '中性 A 姿势的原创三维角色，从斜前方展示头肩体积、躯干与手脚轮廓。'],
+  [223, 2253, 'cottage-environment', '风格化游戏场景', '用木构小屋和地台示范可读轮廓，以及屋顶、墙面和环境模块的材质分区。'],
+  [236, 6001, 'silhouette-visual-hull', '轮廓体交叠示意', '多个视角的轮廓向三维空间反投影，结合相交约束得到体积近似。此为概念示意。'],
+  [1288, 12106, 'quality-dashboard', '资产质量看板示意', '指标卡、质量维度、趋势和待复核队列同屏呈现。版式用于讨论，看板数据为示意。']
+];
+const mapLabels = ['图形学与资产', '生成与重建', '数据生产与 QA', '模型评测', '游戏技术美术', 'Agent 工程'];
+const mapIdeas = ['几何、拓扑、UV、材质', '多视图、隐式场、3DGS', '采集、标注、血缘、合成', '基准、指标、人评、统计', '骨骼、蒙皮、动画、引擎', '工具、状态、验收、恢复'];
 const render = makeRenderer();
 
 function page(title, main, pageClass) {
@@ -41,10 +51,10 @@ function page(title, main, pageClass) {
     '<script src="assets/reader.js" defer></script></head>' +
     '<body class="' + pageClass + '"><a class="skip" href="#main">跳到主要内容</a>' +
     '<header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a>' +
-    '<nav aria-label="页眉"><a href="index.html#catalog">课程目录</a>' +
+    '<nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="visual-labs.html">交互图解</a>' +
     '<a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header>' +
     main + '<footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer>' +
-    (webArchive ? '<dialog id="original-image-viewer" aria-label="查看网页原图"><button type="button">关闭</button><img alt=""></dialog>' : '') +
+    (webArchive ? '<dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog>' : '') +
     '</body></html>\n';
 }
 
@@ -56,11 +66,21 @@ function available(lesson) {
   return Boolean(lesson?.original || lesson?.file);
 }
 
+function courseMap() {
+  return '<section class="course-map" id="course-map" aria-labelledby="map-heading"><div class="section-header"><h2 id="map-heading">课程地图</h2>' +
+    '<a href="visual-labs.html">打开交互图解</a></div><ol>' + lessons.map((course, index) => {
+      const items = course.lessons;
+      const range = items[0].number + '–' + items.at(-1).number;
+      return '<li class="map-course" data-course="' + course.number + '"><a href="#course-' + course.number +
+        '"><span class="map-range"><b>0' + course.number + '</b>第 ' + range + ' 讲</span><strong>' +
+        mapLabels[index] + '</strong><span>' + mapIdeas[index] + '</span></a></li>';
+    }).join('') + '</ol></section>';
+}
+
 function indexPage() {
-  const readable = ordered.filter(available).length;
   const next = ordered.find((lesson) => lesson.state === 'ready') ?? ordered.findLast((lesson) => lesson.file);
   const groups = lessons.map((course) => '<section class="course" id="course-' + course.number + '">' +
-    '<header><span>课程 ' + course.number + '</span><h2>' + escape(course.title) + '</h2><p>' +
+    '<header><span>课程 0' + course.number + '</span><h2>' + escape(course.title) + '</h2><p>' +
     escape(course.purpose) + '</p></header><ol>' + course.lessons.map((lesson) => {
       const number = String(lesson.number).padStart(2, '0');
       const content = '<span class="lesson-number">' + number + '</span><span class="lesson-name"><strong>' +
@@ -70,23 +90,21 @@ function indexPage() {
       return '<li class="lesson-row">' + row + '</li>';
     }).join('') + '</ol></section>').join('');
   return page('3D AI Data Academy · 课程目录', '<main id="main"><section class="intro"><div>' +
-    '<p>三维数据、模型评测与技术美术</p><h1>3D AI Data<br>系统课程</h1>' +
-    '<p class="intro-description">从三维资产与生成模型到可复现的评测、生产验收和 Agent 工程。</p>' +
+    '<p class="intro-kicker">51 讲系统课程</p><h1>3D AI Data<span>从资产到工程</span></h1>' +
+    '<p class="intro-description">用三维资产、数据与评测案例，串起建模、技术美术到 Agent 工程的完整路径。</p>' +
     '<div class="intro-actions"><a class="button primary" id="resume" href="' + next.route + '">阅读第 ' +
-    next.number + ' 讲</a><a class="button secondary" href="#catalog">浏览课程</a></div></div>' +
-    '<dl class="intro-stats"><div><dt>课程</dt><dd>6</dd></div><div><dt>知识单元</dt><dd>51</dd></div>' +
-    '<div><dt>可阅读讲次</dt><dd>' + readable + '</dd></div></dl></section>' +
+    next.number + ' 讲</a><a class="button secondary" href="#course-map">浏览课程地图</a></div></div>' +
+    '<div class="intro-art"><img src="assets/visual/course-hero.webp" alt="" width="1500" height="1000" fetchpriority="high"></div></section>' +
+    courseMap() +
     '<div id="catalog" class="catalog"><div class="catalog-toolbar"><h2>课程目录</h2>' +
     '<label class="search">搜索讲次与主题<input type="search" id="lesson-search" placeholder="如：Chamfer、Rigging、第 26 讲"></label></div>' +
     (webArchive ? '<p class="web-coverage">' + (webArchive.completeThrough === 25 ?
-      '第 1–25 讲按 ChatGPT 原回复收录。分享快照里的第 24 讲从 2.9 节开始，前段缺失。' :
+      '第 1–25 讲收录可取得的 ChatGPT 原回复，并附第 24 讲补写前段与四幅补绘。' :
       '第 1–23 讲来自已核验的 ChatGPT 分享快照。第 24、25 讲网页原文待取得。') +
       '第 26–51 讲是后续编写的课程。</p>' +
       '<div class="archive-links"><a href="web-context.html">课程前置回复及补充</a><a href="web-archive-report.json">网页原文核验</a></div>' :
       '<p class="web-coverage">本构建未导入网页原回复。第 1–25 讲中的现有文件为仓库留存讲义。</p>') +
     '<p id="search-feedback" class="search-feedback" role="status" hidden></p>' +
-    '<nav class="course-jumps" aria-label="跳到课程">' + lessons.map((course) =>
-      '<a href="#course-' + course.number + '">' + escape(course.title) + '</a>').join('') + '</nav>' +
     groups + '</div></main>', 'index-page');
 }
 
@@ -175,6 +193,10 @@ async function lessonPage(lesson) {
 }
 
 function coursePage(lesson, sourceTitle, outline, links, content) {
+  const picker = '<label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option>' +
+    lessons.map((course) => '<optgroup label="' + escape(course.title) + '">' + course.lessons.map((item) =>
+      '<option value="' + item.route + '"' + (item.number === lesson.number ? ' selected' : '') +
+      (available(item) ? '' : ' disabled') + '>' + escape(lessonName(item)) + '</option>').join('') + '</optgroup>').join('') + '</select></label>';
   const toc = '<nav aria-label="本讲目录"><ol>' + outline.filter((item) => [1, 2, 3].includes(item.level)).map((item) =>
     '<li class="depth-' + item.level + '"><a href="#' + escape(item.id) + '">' + escape(item.label) + '</a></li>').join('') + '</ol></nav>';
   const previous = ordered.find((item) => item.number === lesson.number - 1);
@@ -187,11 +209,12 @@ function coursePage(lesson, sourceTitle, outline, links, content) {
 
   return page(sourceTitle + ' · 3D AI Data Academy',
     '<main id="main" data-lesson="' + lesson.number + '" data-lesson-title="' + escape(lesson.title) + '">' +
-    '<header class="lesson-hero"><nav aria-label="所在位置"><a href="index.html#catalog">课程目录</a>' +
-    '<span>/</span><a href="index.html#course-' + lesson.course + '">课程 ' + lesson.course + '</a></nav>' +
+    '<header class="lesson-hero" data-course="' + lesson.course + '"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a>' +
+    '<span aria-hidden="true">/</span><a href="index.html#course-' + lesson.course + '">' + mapLabels[lesson.course - 1] + '</a></nav>' + picker + '</div>' +
+    '<p class="lesson-position">第 ' + lesson.number + ' 讲 <span aria-hidden="true">/</span> 51</p>' +
     '<h1>' + escape(sourceTitle) + '</h1><p>' + escape(lesson.coverage) + '</p>' +
     '<div class="lesson-tools"><span class="state state-' + lesson.state + '">' + stateLabel[lesson.state] + '</span>' +
-    links + '</div></header>' +
+    links + ([33, 35].includes(lesson.number) ? '<a href="visual-labs.html#lab-' + lesson.number + '">交互图解</a>' : '') + '</div></header>' +
     '<div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2>' + toc + '</aside>' +
     '<div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary>' + toc + '</details>' +
     content +
@@ -199,9 +222,28 @@ function coursePage(lesson, sourceTitle, outline, links, content) {
     '</nav></div></div></main>', 'lesson-page');
 }
 
+function findReplacement(record) {
+  const item = visuals.find(([order]) => order === record.sourceOrder);
+  if (!item) return null;
+  const [, offset, filename, title, description] = item;
+  const source = record.images.find(({ id, localPath }) => !localPath && id.endsWith(':image-unresolved:' + offset + ':1'));
+  return source ? { id: source.id, path: 'assets/visual/' + filename + '.webp', title, description } : null;
+}
+
+function fallbackFigures(record) {
+  const replacement = findReplacement(record);
+  if (!replacement) return '';
+  const { id, path: image, title, description } = replacement;
+    return '<figure class="visual-fallback" data-resource-ref="' + escape(id) + '">' +
+    '<a href="' + image + '" data-lightbox><img src="' + image + '" alt="' + escape(description) +
+    '" width="1402" height="1122" loading="lazy" decoding="async"></a>' +
+    '<figcaption><strong>补绘 · ' + escape(title) + '</strong><span>' + escape(description) + '</span></figcaption></figure>';
+}
+
 async function originalPage(lesson) {
   const { primary, progress, missingBeginning } = lesson.original;
-  const title = primary.outline.find(({ level }) => level === 1)?.label ?? lessonName(lesson);
+  const title = missingBeginning ? '合成数据与数据增强' :
+    primary.outline.find(({ level }) => level === 1)?.label ?? lessonName(lesson);
   const origin = path.join(root, 'lessons', lesson.file ?? 'README.md');
   let supplemental = '';
   if (missingBeginning && lesson.file) {
@@ -216,13 +258,24 @@ async function originalPage(lesson) {
     supplemental + await labLinks(lesson.number, origin);
   const related = progress.length ? '<details class="web-progress"><summary>同讲网页进度消息（' + progress.length + ' 条）</summary>' +
     progress.map(({ fragment }) => fragment).join('') + '</details>' : '';
-  const note = missingBeginning ?
-    '<p class="source-notice">分享快照中能取得的原回复从 2.9 节开始，开头缺失。下方按来源原样收录。</p>' : '';
-  const body = note + '<div class="lesson-body web-original">' + related + primary.fragment + '</div>';
-  await writeFile(path.join(out, lesson.route), coursePage(lesson, title, primary.outline, links, body));
+  const env = { diagram: registerDiagram, mathErrors: [], formulaCount: 0, resolveLink: (href) => resolveLink(href, prefix24) };
+  let opening = '';
+  let openingOutline = [];
+  if (missingBeginning) {
+    const source = await readFile(prefix24, 'utf8');
+    const prefix = render(source, env);
+    const download = resolveLink('supplement-24-reconstructed-opening.md', prefix24);
+    openingOutline = prefix.outline;
+    opening = '<section id="lesson24-supplement" class="lesson-body lesson-supplement">' +
+      '<div class="supplement-notice"><b>补写讲义 · 1 至 2.8 节</b><a href="' + escape(download) + '" download>下载补写稿</a></div>' +
+      prefix.html + '</section><p class="original-resumes">网页原回复 · 从 2.9 节接续</p>';
+  }
+  const body = opening + '<div class="lesson-body web-original">' + related + primary.fragment + fallbackFigures(primary) + '</div>';
+  await writeFile(path.join(out, lesson.route), coursePage(lesson, title, [...openingOutline, ...primary.outline], links, body));
   return {
-    lesson: lesson.number, headings: primary.headings, formulas: primary.formulas,
-    mathErrors: [], auxiliaryDiagrams: 0, original: { ...originalRecord(primary), missingBeginning }
+    lesson: lesson.number, headings: primary.headings + openingOutline.length, formulas: primary.formulas + env.formulaCount,
+    mathErrors: env.mathErrors, auxiliaryDiagrams: 0, original: { ...originalRecord(primary), missingBeginning },
+    ...(missingBeginning ? { authoredOpening: { headings: openingOutline.length, formulas: env.formulaCount } } : {})
   };
 }
 
@@ -232,7 +285,7 @@ async function writeOriginalSources() {
   const contextBody = '<main id="main" class="web-context"><div class="lesson-content">' +
     '<header class="lesson-hero"><h1>课程前置回复及补充</h1><p>这里按网页顺序保留正式课程重排前的教学与答疑，以及第 10 讲后的仓库资料说明。</p>' +
     '<div class="lesson-tools"><a href="' + escape(webArchive.shareUrl) + '" rel="noreferrer">打开完整分享快照</a></div></header>' +
-    '<div class="lesson-body web-original">' + webArchive.context.map(({ fragment }) => fragment).join('') + '</div></div></main>';
+    '<div class="lesson-body web-original">' + webArchive.context.map((record) => record.fragment + fallbackFigures(record)).join('') + '</div></div></main>';
   await writeFile(path.join(out, 'web-context.html'), page('课程前置回复及补充', contextBody, 'lesson-page'));
   const { bytes: previousBytes, ...previous } = webArchive.previous ?? {};
   const evidence = {
@@ -241,6 +294,12 @@ async function writeOriginalSources() {
       lesson, reply: originalRecord(primary), progress: progress.map(originalRecord), missingBeginning
     })),
     additionalReplies: webArchive.context.map(originalRecord),
+    teachingSupplements: {
+      opening: webArchive.lessons.get(24)?.missingBeginning ? 'downloads/lessons/supplement-24-reconstructed-opening.md' : null,
+      images: [...webArchive.lessons.values()].map(({ primary }) => primary).concat(webArchive.context)
+        .map(findReplacement).filter(Boolean).map(({ id: resourceId, title, path }) =>
+          ({ resourceId, title, path, basis: 'generated teaching illustration' }))
+    },
     ...(previousBytes ? { previous } : {}),
     unavailable: webArchive.completeThrough === 25 ?
       [{ lesson: 24, reason: 'visible-merged-reply-and-first-source-fragment-both-start-at-2.9' }] :
@@ -301,6 +360,7 @@ await cp(path.join(katex, 'dist', 'katex.min.css'), path.join(assets, 'katex', '
 await cp(path.join(katex, 'dist', 'fonts'), path.join(assets, 'katex', 'fonts'), { recursive: true });
 if (existsSync(path.join(katex, 'LICENSE'))) await cp(path.join(katex, 'LICENSE'), path.join(assets, 'katex', 'LICENSE'));
 await writeFile(path.join(out, 'index.html'), indexPage());
+await writeFile(path.join(out, 'visual-labs.html'), page('交互图解 · 3D AI Data Academy', visualLabs(), 'visual-page'));
 await writeFile(path.join(out, 'README.md'), '# 3D AI Data 课程阅读版\n\n解压整个目录后，用浏览器打开 `index.html`。正文、公式、已取得的图片和实验文件可离线查看。外部引用链接需要联网。\n\n' +
   (webArchive ? '网页原文的覆盖范围、缺失与校验值见 `web-archive-report.json`。第 26–51 讲为续写讲义。\n' : '此构建包含仓库讲义。\n') +
   '课程构建结果见 `build-report.json`。\n');

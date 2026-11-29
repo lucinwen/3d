@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { access, readFile, readdir } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 import { launchBrowser, localServer } from './browser.mjs';
+import { courseRanges } from './curriculum.mjs';
 
 const site = path.dirname(fileURLToPath(import.meta.url));
 const build = path.join(site, 'dist');
@@ -16,6 +17,8 @@ assert.equal(report.mathErrors, 0);
 const pages = (await readdir(build)).filter((file) => file.endsWith('.html'));
 assert.equal(pages.filter((file) => /^lesson-\d{2}\.html$/.test(file)).length, report.rendered);
 const targets = new Set();
+const screenshotDir = process.env.ACADEMY_QA_SCREENSHOTS;
+if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
 for (const file of pages) {
   const html = await readFile(path.join(build, file), 'utf8');
   for (const [, encoded] of html.matchAll(/\b(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
@@ -41,16 +44,19 @@ if (report.originalLessons) {
       assert.equal(digest(raw), reply.sha256, file + ': original text');
       assert.equal(digest(fragments.get(reply.index)), reply.htmlSha256, file + ': original rendered structure');
     }
-    if (entry.missingBeginning) assert.match(html, /2\.9 节开始，开头缺失/);
+    if (entry.missingBeginning) assert.match(html, /id="lesson24-supplement"/);
   }
   if (originals.previous) {
     const bytes = await readFile(path.join(build, originals.previous.path));
     assert.equal(digest(bytes), originals.previous.sha256);
   }
   const context = await readFile(path.join(build, 'web-context.html'), 'utf8');
+  const fragments = new Map([...context.matchAll(/<article id="reply-(\d+)"[^>]*>[\s\S]*?<\/div><\/article>\n/g)]
+    .map((match) => [Number(match[1]), match[0]]));
+  assert.deepEqual([...fragments.keys()], originals.additionalReplies.map(({ index }) => index));
   for (const reply of originals.additionalReplies) {
     assert.equal(digest(await readFile(path.join(build, reply.path))), reply.sha256);
-    assert.ok(context.includes('data-source-sha256="' + reply.sha256 + '"'));
+    assert.equal(digest(fragments.get(reply.index)), reply.htmlSha256, 'context: original rendered structure');
   }
 }
 const server = await localServer(build);
@@ -67,6 +73,9 @@ try {
   });
   const page = await context.newPage();
   const errors = [];
+  const screenshot = (name, locator) => screenshotDir && (locator ?? page).screenshot({
+    path: path.join(screenshotDir, name + '.png'), animations: 'disabled'
+  });
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => { if (response.status() >= 400) errors.push(response.url() + ' HTTP ' + response.status()); });
   await page.goto(server.url);
@@ -76,6 +85,130 @@ try {
   assert.equal(await page.locator('.lesson-row:not([hidden])').count(), 1);
   await page.locator('#lesson-search').clear();
   assert.equal(await page.locator('.lesson-row:not([hidden])').count(), 51);
+
+  const mapCards = page.locator('.course-map .map-course');
+  assert.equal(await mapCards.count(), courseRanges.length);
+  const mapRanges = [];
+  for (const [index, [first, last]] of courseRanges.entries()) {
+    const course = index + 1;
+    const target = '#course-' + course;
+    const card = mapCards.nth(index);
+    assert.equal(await card.getAttribute('data-course'), String(course));
+    const link = page.locator('.course-map a[href="' + target + '"]');
+    assert.equal(await link.count(), 1);
+    assert.ok(await link.isVisible());
+    const lessonNumbers = await page.locator(target + ' .lesson-number').allTextContents();
+    assert.deepEqual(lessonNumbers.map(Number), Array.from({ length: last - first + 1 }, (_, offset) => first + offset));
+    mapRanges.push([first, last]);
+  }
+  await screenshot('01-course-map-desktop');
+  const fourthCourse = page.locator('.course-map a[href="#course-4"]');
+  await fourthCourse.focus();
+  assert.ok(await fourthCourse.evaluate((link) => link.matches(':focus-visible') &&
+    getComputedStyle(link).outlineStyle !== 'none'), 'course link needs visible keyboard focus');
+  await page.keyboard.press('Enter');
+  await page.waitForURL(server.url + '/#course-4');
+  assert.ok(await page.locator('#course-4').evaluate((section) => {
+    const { top, bottom } = section.getBoundingClientRect();
+    return top < innerHeight && bottom > 0;
+  }));
+  await page.setViewportSize({ width: 390, height: 830 });
+  await page.goto(server.url);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  await screenshot('02-course-map-mobile', page.locator('.course-map'));
+  await page.setViewportSize({ width: 320, height: 720 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  await page.setViewportSize({ width: 1370, height: 900 });
+
+  await page.goto(server.url + '/lesson-26.html');
+  const navigator = page.locator('.lesson-navigator').getByRole('combobox', { name: '跳转到讲次' });
+  assert.ok(await navigator.isVisible());
+  const routes = await navigator.locator('option').evaluateAll((options) => options.map((option) => option.value));
+  assert.equal(routes.length, report.curriculum + 1);
+  const enabledRoutes = await navigator.locator('option:not([disabled])').evaluateAll((options) =>
+    options.map((option) => option.value).filter((value) => /^lesson-\d{2}\.html$/.test(value)));
+  assert.deepEqual(enabledRoutes.toSorted(), pages.filter((file) => /^lesson-\d{2}\.html$/.test(file)).toSorted());
+  await Promise.all([page.waitForURL('**/lesson-51.html'), navigator.selectOption('lesson-51.html')]);
+  assert.equal(await page.locator('main[data-lesson]').getAttribute('data-lesson'), '51');
+  await screenshot('03-lesson-navigator-desktop');
+
+  await page.goto(server.url);
+  await page.locator('.course-map a[href="visual-labs.html"]').click();
+  await page.waitForURL('**/visual-labs.html');
+  const angle = page.locator('#bend-angle');
+  const mix = page.locator('#standard-mix');
+  assert.match(await angle.getAttribute('type'), /^range$/);
+  assert.equal(await page.locator('#angle-value').textContent(), '90°');
+  assert.equal(await page.locator('#lbs-width').textContent(), '0.354 m');
+  const plot = page.locator('.skinning-plot canvas');
+  const before = await plot.evaluate((canvas) => canvas.toDataURL());
+  await angle.focus();
+  await page.keyboard.press('End');
+  assert.equal(await angle.inputValue(), '150');
+  assert.equal(await page.locator('#lbs-width').textContent(), '0.129 m');
+  assert.notEqual(await plot.evaluate((canvas) => canvas.toDataURL()), before);
+  assert.equal(await page.locator('#metric-base-result').textContent(), '75.0%');
+  assert.equal(await page.locator('#metric-new-result').textContent(), '70.8%');
+  await mix.fill('80');
+  assert.equal(await page.locator('#metric-base-result').textContent(), '85.0%');
+  assert.equal(await page.locator('#metric-new-result').textContent(), '88.3%');
+  assert.match(await page.locator('#metric-explanation').textContent(), /新版高 3\.3/);
+  await screenshot('07-visual-labs-desktop');
+  await page.setViewportSize({ width: 390, height: 830 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  await screenshot('08-lab-skinning-mobile', page.locator('#lab-35'));
+  await screenshot('09-lab-metrics-mobile', page.locator('#lab-33'));
+  await page.setViewportSize({ width: 1370, height: 900 });
+
+  const supplement = { present: false, replacements: [] };
+  if (originals) {
+    const lesson24 = originals.originalLessons.find(({ lesson }) => lesson === 24);
+    if (lesson24?.missingBeginning) {
+      await page.goto(server.url + '/lesson-24.html');
+      const opening = page.locator('#lesson24-supplement');
+      assert.equal(await opening.count(), 1);
+      const notice = page.locator('.supplement-notice').first();
+      assert.match(await notice.innerText(), /补写|重写|重构/);
+      const position = await opening.evaluate((section, id) => {
+        const original = document.querySelector('[data-message-id="' + id + '"]');
+        return original && !original.contains(section) && !section.contains(original) &&
+          Boolean(section.compareDocumentPosition(original) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }, lesson24.reply.id);
+      assert.ok(position, 'authored opening must precede the unchanged source reply');
+      assert.ok(await opening.locator('h2, h3').count() >= 8, 'lesson 24 opening is incomplete');
+      supplement.present = true;
+      if (screenshotDir) await opening.scrollIntoViewIfNeeded();
+      await screenshot('04-lesson-24-supplement');
+    }
+    for (const route of ['lesson-08.html', 'lesson-09.html', 'lesson-20.html', 'web-context.html']) {
+      await page.goto(server.url + '/' + route);
+      const figure = page.locator('.visual-fallback');
+      assert.equal(await figure.count(), 1, route + ': expected one authored visual replacement');
+      assert.equal(await figure.locator('a').count(), 1);
+      await figure.evaluate((item) => {
+        const marker = item.closest('.image-unavailable') ??
+          (item.previousElementSibling?.matches('.image-unavailable') ? item.previousElementSibling : null);
+        if (!item.dataset.resourceRef || marker?.dataset.resourceId !== item.dataset.resourceRef) {
+          throw new Error('The authored figure is not beside its original resource marker');
+        }
+      });
+      const photo = figure.locator('img');
+      assert.equal(await photo.getAttribute('loading'), 'lazy');
+      assert.match(await figure.locator('figcaption').innerText(), /重绘|补绘|替代|新绘|示意/);
+      assert.ok((await photo.getAttribute('alt'))?.trim());
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate(async (image) => { image.loading = 'eager'; await image.decode(); });
+      assert.ok(await photo.evaluate((image) => image.naturalWidth > 0 && image.naturalHeight > 0));
+      supplement.replacements.push(route);
+      if (route === 'lesson-09.html') {
+        await screenshot('05-replacement-figure', figure);
+        await page.setViewportSize({ width: 390, height: 830 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+        await screenshot('06-replacement-figure-mobile', figure);
+        await page.setViewportSize({ width: 1370, height: 900 });
+      }
+    }
+  }
 
   let originalVisual;
   if (originals) {
@@ -206,7 +339,9 @@ try {
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: version, catalog: 51, rendered: report.rendered,
     localTargets: targets.size, originalLessonsChecked: report.originalLessons, originalVisual,
-    continuationPagesChecked: newer.length, samples, blocked, errors }, null, 2));
+    continuationPagesChecked: newer.length, navigation: { mapRanges, navigatorOptions: routes.length },
+    interactiveLabs: { bendDegrees: 150, lbsWidthMeters: .129, standardsPercent: 80, oldRate: 85, newRate: 88.3 },
+    supplement, samples, blocked, errors }, null, 2));
 } finally {
   await browser?.close();
   await server.close();

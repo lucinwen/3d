@@ -23,8 +23,14 @@ try {
   page.on('requestfailed', (request) => failed.push(request.url()));
   page.on('pageerror', (error) => errors.push(error.message));
   const start = pathToFileURL(path.join(root, 'index.html')).href;
+  await page.goto(start);
+  assert.equal(await page.locator('.course-map .map-course').count(), 6);
+  const fourthCourse = page.locator('.course-map a[href="#course-4"]');
+  await fourthCourse.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL(start + '#course-4');
   const samples = [];
-  for (const lesson of [12, 24, 25, 26, 51]) {
+  for (const lesson of [8, 9, 12, 20, 24, 25, 26, 51]) {
     await page.goto(start);
     const destination = 'lesson-' + String(lesson).padStart(2, '0') + '.html';
     await page.locator('a[href="' + destination + '"]').first().click();
@@ -43,17 +49,49 @@ try {
         return items.filter((item) => item.naturalWidth > 0 && item.naturalHeight > 0).length;
       });
       assert.equal(images, original.reply.imageFiles);
-      if (lesson === 24) assert.match(await page.locator('main').innerText(), /2\.9 节开始，开头缺失/);
+      if (lesson === 24 && original.missingBeginning) {
+        assert.match(await page.locator('.supplement-notice').first().innerText(), /补写|重写|重构/);
+      }
     } else {
       assert.equal(await page.locator('[data-message-id]').count(), 0);
       assert.ok(await page.locator('a[href$=".zip"]').count());
     }
-    samples.push({ lesson, math, images });
+    const replacement = page.locator('.visual-fallback img');
+    if ([8, 9, 20].includes(lesson)) {
+      assert.equal(await replacement.count(), 1);
+      await replacement.evaluate(async (image) => { image.loading = 'eager'; await image.decode(); });
+      assert.ok(await replacement.evaluate((image) => image.naturalWidth > 0));
+      assert.match(await page.locator('.visual-fallback figcaption').innerText(), /重绘|补绘|替代|新绘|示意/);
+      const anchored = await replacement.evaluate((image) => {
+        const { dataset, previousElementSibling } = image.closest('.visual-fallback');
+        const marker = image.closest('.image-unavailable') ??
+          (previousElementSibling?.matches('.image-unavailable') ? previousElementSibling : null);
+        return Boolean(dataset.resourceRef && marker?.dataset.resourceId === dataset.resourceRef);
+      });
+      assert.ok(anchored, 'offline figure did not return to the original placeholder');
+    }
+    samples.push({ lesson, math, images, replacements: await replacement.count() });
   }
+  await page.goto(new URL('lesson-26.html', start).href);
+  const navigator = page.locator('.lesson-navigator').getByRole('combobox', { name: '跳转到讲次' });
+  await Promise.all([page.waitForURL('**/lesson-51.html'), navigator.selectOption('lesson-51.html')]);
+  assert.equal(await page.locator('main[data-lesson]').getAttribute('data-lesson'), '51');
+  await page.goto(new URL('web-context.html', start).href);
+  const contextReplacement = page.locator('.visual-fallback img');
+  assert.equal(await contextReplacement.count(), 1);
+  await contextReplacement.evaluate(async (image) => { image.loading = 'eager'; await image.decode(); });
+  assert.ok(await contextReplacement.evaluate((image) => image.naturalWidth > 0));
+  await page.goto(new URL('visual-labs.html', start).href);
+  await page.locator('#bend-angle').fill('150');
+  assert.equal(await page.locator('#lbs-width').textContent(), '0.129 m');
+  const mix = page.locator('#standard-mix');
+  await mix.fill('80');
+  assert.equal(await page.locator('#metric-base-result').textContent(), '85.0%');
+  assert.equal(await page.locator('#metric-new-result').textContent(), '88.3%');
   assert.deepEqual(requests, []);
   assert.deepEqual(failed, []);
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ browser: browser.version(), offline: true, protocol: 'file:', lessonPages: 51, samples, requests, failed, errors }, null, 2));
+  console.log(JSON.stringify({ browser: browser.version(), offline: true, protocol: 'file:', lessonPages: 51, samples, contextReplacement: true, interactiveLabs: 2, requests, failed, errors }, null, 2));
 } finally {
   await browser.close();
 }
