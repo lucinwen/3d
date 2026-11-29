@@ -1,0 +1,9 @@
+lessons/lesson-2[6-9]-*.md text eol=lf
+lessons/lesson-[3-5][0-9]-*.md text eol=lf
+examples/lesson2[6-9]/** text eol=lf
+examples/lesson[3-5][0-9]/** text eol=lf
+archive/lessons/2[6-9]/** text eol=lf
+archive/lessons/[3-5][0-9]/** text eol=lf
+archive/verification/*.json text eol=lf
+scripts/*.py text eol=lf
+site/** text eol=lf
