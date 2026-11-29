@@ -8,13 +8,13 @@
     "originalLessons": 25,
     "originalSourceMathFallbacks": 0,
     "mathErrors": 0,
-    "formulas": 3916
+    "formulas": 3959
   },
   "browser": {
     "browser": "158.0.8127.88",
     "catalog": 51,
     "rendered": 51,
-    "localTargets": 1310,
+    "localTargets": 1313,
     "originalLessonsChecked": 25,
     "originalVisual": {
       "lesson": 12,
@@ -60,7 +60,7 @@
       },
       {
         "lesson": 51,
-        "math": 13,
+        "math": 16,
         "images": 0
       }
     ],
@@ -77,7 +77,12 @@
   "continuation": {
     "firstLesson": 26,
     "lastLesson": 51,
-    "labRuns": 43,
-    "embeddedExamples": 33
+    "labRuns": 45,
+    "embeddedExamples": 33,
+    "nativeFixtureChecks": {
+      "29": "COLMAP text reprojection from extracted lab",
+      "35": "Blender 4.4.3 reopen and measured pose from extracted lab",
+      "51": "exact recovered receipt from extracted OBJ/bound contract lab"
+    }
   }
 }

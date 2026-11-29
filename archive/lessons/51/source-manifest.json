@@ -10,15 +10,23 @@
     {
       "kind": "Mermaid diagram",
       "path": "archive/lessons/51/assets/3d-harness-flow.mmd"
+    },
+    {
+      "kind": "authored OBJ fixture",
+      "path": "examples/lesson51/bow-offset.obj"
     }
   ],
   "file_sha256": {
-    "lessons/lesson-51-end-to-end-3d-agent-harness.md": "84c02d4538d72a7b2ae662bfcada23887529ef989ab5fd86892da7a524930cb8",
+    "lessons/lesson-51-end-to-end-3d-agent-harness.md": "5797526cd0b0e96c34ccdf4ee901a59cfd6789d3b6d752b698323ed79842cacc",
     "examples/lesson51/workbench_lab.py": "3afd1ab8b055e9a98cf3be7f0f896b6301dfb480ba9a2cf506e2e1641a3f3947",
-    "examples/lesson51/README.md": "fdfbd17f1399305b8ac924fb723369b92edbf8045f662b2176f0dd0572808cca",
+    "examples/lesson51/README.md": "e88e502815f5ade1cdef57e9b0b712b12ca99a2ee115259794222b0ac77a7311",
     "examples/lesson51/example-report.json": "de18f51783cd5eccae64712c23153f49b392dde82a35cf2b38a3e049fba56775",
-    "archive/lessons/51/transcript.md": "84c02d4538d72a7b2ae662bfcada23887529ef989ab5fd86892da7a524930cb8",
+    "archive/lessons/51/transcript.md": "5797526cd0b0e96c34ccdf4ee901a59cfd6789d3b6d752b698323ed79842cacc",
     "archive/lessons/51/assets/3d-harness-flow.mmd": "faa9142e05d91e2185a0254ba553d2da0533816fa1e0b104e5c522e3c196c155",
-    "archive/lessons/51/execution-verification.json": "6124aa02bf9de84649d0f796408d6c370159d5d7c15e13d1699192981c3cff48"
+    "archive/lessons/51/execution-verification.json": "719f9fe513f6ac48537bf6b27993ac5950f8b0c52d06e6c25771437057d115ec",
+    "examples/lesson51/capstone-contract.json": "ec7d209b982d55d56fc19ea672c717673a9cfbefe47613be96e778c2e7ceee7b",
+    "examples/lesson51/capstone-report.json": "264bcec03355347a304c4d67c2deee815f39aea20b6c9d7bc1752aaba5eafc5f",
+    "examples/lesson51/durable_bow_lab.py": "a3d6c984b2ddbb2c55e3bf3f4a88f5adff6e109f29cb5c1f9e09c1fdc217e7ed",
+    "examples/lesson51/bow-offset.obj": "4d84f7502c7f7e701d02c272d093964fbe067137ced4a2d67d51e31085955989"
   }
 }

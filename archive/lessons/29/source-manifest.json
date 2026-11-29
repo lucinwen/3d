@@ -24,18 +24,26 @@
     "archive/lessons/29/assets/reconstruction-eval-flow.mmd",
     "archive/lessons/29/asset-manifest.csv",
     "archive/lessons/29/citation-map.json",
-    "archive/lessons/29/execution-verification.json"
+    "archive/lessons/29/execution-verification.json",
+    "examples/lesson29/cameras.txt",
+    "examples/lesson29/images.txt",
+    "examples/lesson29/points3D.txt",
+    "examples/lesson29/colmap_text_exercise.py"
   ],
   "file_sha256": {
-    "lessons/lesson-29-camera-reconstruction-metrics.md": "65eca54f4737cec22446b6e2e66bdb06c1bee0606859d50bb844e68bf4b1d7da",
+    "lessons/lesson-29-camera-reconstruction-metrics.md": "2762ac726a9f3e3ae9bef83877141d810c5c2fd6179eb567564da07ab1e52fd1",
     "examples/lesson29/reconstruction_metrics_lab.py": "7b51f5424bb90b54e8dacd02d426705d736a98156eb17685f21ad2956b8a15eb",
-    "examples/lesson29/README.md": "c61af166fb054476fd23ad4bbeb9640175c124843d1e0a353de918e5a13e818d",
+    "examples/lesson29/README.md": "dab1082462a19d6e30efa2a621473d59e992987e924d50c84e988733f898ef77",
     "examples/lesson29/example-report.json": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
-    "archive/lessons/29/transcript.md": "65eca54f4737cec22446b6e2e66bdb06c1bee0606859d50bb844e68bf4b1d7da",
+    "archive/lessons/29/transcript.md": "2762ac726a9f3e3ae9bef83877141d810c5c2fd6179eb567564da07ab1e52fd1",
     "archive/lessons/29/assets/reconstruction-eval-flow.mmd": "698fe0d5c342ff3085188e6ec594012e102e27518602967afa45f66c349c807b",
     "archive/lessons/29/asset-manifest.csv": "0fc038b5cc63f15662a9974ca47835ad9354433f6b44d9e5e64809135537e62a",
     "archive/lessons/29/citation-map.json": "5a588fc898716db8c61d73ecf75699cc484815e13064e338c05557095fccfaa0",
-    "archive/lessons/29/execution-verification.json": "bb24fc35031c982d97962b56ef6fbb1f680f1f62d073efac75f2d77bb759da41"
+    "archive/lessons/29/execution-verification.json": "8178f27873fdfc8ff77dbb2ed8c9926b06871df0c383e322b31b2cb49e844f40",
+    "examples/lesson29/cameras.txt": "4af6ed908c7cc56d19d8fe50d60d2220982ba7ec69c65b9861706f70ad7ba115",
+    "examples/lesson29/images.txt": "1c63f42031e7474dc8fbb7d5a3a7baf6ec525b00d8aae50feedffd0fdd5a29e5",
+    "examples/lesson29/points3D.txt": "8b5fa7c2a0eb1db29a7762ab859e95aaa858bdf7307a28a8f9258521fea4cff2",
+    "examples/lesson29/colmap_text_exercise.py": "633a1a7d7c69e92f5874ac8dea1505261d2019769651b530fe2846e07499989f"
   },
   "assets": [
     {

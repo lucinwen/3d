@@ -24,5 +24,15 @@
     "fixed, synthetic three-joint and five-point fixture",
     "analytical checks exercise LBS positions and known semantic masks",
     "no mesh-file parsing, DQS evaluation, collision, animation runtime or learner assessment"
-  ]
+  ],
+  "native_blender": {
+    "runtime": "Blender 4.4.3 (802179c51ccc)",
+    "file": "examples/lesson35/elbow-skinning.blend",
+    "report": "examples/lesson35/blender-elbow-report.json",
+    "checks": [
+      "0, 90, 150 degree frames",
+      "analytic point and LBS width",
+      "Preserve Volume and hard split controls"
+    ]
+  }
 }

@@ -121,7 +121,7 @@ try {
     assert.equal(await download.getAttribute('download'), '');
     const sourceDir = path.join(site, '..', relativeDir);
     const files = (await readdir(sourceDir, { withFileTypes: true }))
-      .filter((entry) => entry.isFile() && (entry.name === 'README.md' || /\.(?:py|json)$/.test(entry.name)))
+      .filter((entry) => entry.isFile() && (entry.name === 'README.md' || /\.(?:py|json|obj|txt|blend)$/.test(entry.name)))
       .map((entry) => entry.name).sort();
     assert.ok(files.includes('README.md') && files.some((file) => file.endsWith('_lab.py')), 'incomplete lab in ' + folder);
     const contents = unzipSync(await readFile(path.join(build, archive)));

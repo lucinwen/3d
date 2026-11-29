@@ -15,7 +15,8 @@
     "alignment estimates scale from 3 centers and measures a disjoint center",
     "rotation, missing depth, projection validity and degenerate alignment have assertions",
     "a biased target depth increases relative depth and round-trip pixel errors",
-    "nine ordered sections, ten objective answers, three open rubrics, local links and exact diagram match"
+    "nine ordered sections, ten objective answers, three open rubrics, local links and exact diagram match",
+    "native COLMAP PINHOLE text fixture reprojects 4 associated observations at zero RMS; replacing camera center with TCW produces a 139.754 px RMS diagnosis"
   ],
   "fixture": {
     "gauge_observations": 12,
@@ -27,5 +28,31 @@
   "limitations": [
     "Synthetic pinhole fixture with shared calibration and matched axes, no external datasets.",
     "Does not estimate full Sim(3), evaluate a real trajectory, or infer visibility from images."
-  ]
+  ],
+  "commands": [
+    "python examples/lesson29/colmap_text_exercise.py --self-test"
+  ],
+  "colmap_native_text": {
+    "fixture": "synthetic 2-view PINHOLE sparse text with known meter scale, a 90-degree roll, and nonconsecutive IDs",
+    "deterministic_runs": 2,
+    "report": {
+      "center_by_image_in_m": {
+        "8": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "27": [
+          0.5,
+          0.0,
+          0.0
+        ]
+      },
+      "linked_observations": 4,
+      "unlinked_keypoints": 1,
+      "reprojection_rmse_px": 0.0,
+      "translation_as_center_rmse_px": 139.754248594
+    },
+    "stdout_sha256": "5d20c06c5787673f602bc672bfb0a08799f3496f80d381e61cabd36c9d69b1fd"
+  }
 }

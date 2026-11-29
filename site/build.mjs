@@ -122,7 +122,7 @@ async function labLinks(lessonNumber, origin) {
   if (lessonNumber < 26) return guideLink;
 
   const entries = (await readdir(directory, { withFileTypes: true }))
-    .filter((entry) => entry.isFile() && (entry.name === 'README.md' || /\.(?:py|json)$/.test(entry.name)))
+    .filter((entry) => entry.isFile() && (entry.name === 'README.md' || /\.(?:py|json|obj|txt|blend)$/.test(entry.name)))
     .map((entry) => entry.name)
     .sort();
   const files = await Promise.all(entries.map(async (name) => {

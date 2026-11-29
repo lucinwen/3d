@@ -41,7 +41,7 @@
         {
           "command": "python -B -m unittest examples/lesson34/test_rigging_lab.py",
           "exit_code": 0,
-          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n",
+          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.004s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -51,7 +51,7 @@
       "lesson": 35,
       "findings": [],
       "source": "lessons/lesson-35-skinning.md",
-      "source_sha256": "a5737651cc742e1215db70491fd3c36209f2908c1826e53cc0a2395c7c67d7cf",
+      "source_sha256": "3f292f88b7b3da7164de9bb6be569b0b548055835ee521419f1e1fe94f931a5e",
       "sections": [
         "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
         "二、原理 · 把每个候选位置算到同一空间",
