@@ -10,7 +10,7 @@
     "foundationLessons": 51,
     "handbookFormulas": 34,
     "mathErrors": 0,
-    "formulas": 4648
+    "formulas": 4699
   },
   "browser": {
     "browser": "158.0.8127.88",
@@ -26,6 +26,34 @@
       "sourceBytes": 71470
     },
     "continuationPagesChecked": 26,
+    "guidedChecks": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
     "navigation": {
       "mapRanges": [
         [
@@ -131,7 +159,7 @@
       },
       {
         "lesson": 51,
-        "math": 19,
+        "math": 21,
         "images": 0,
         "replacements": 0
       }
@@ -167,5 +195,14 @@
     "historicalManuscriptsModified": 0,
     "continuationOldLinesPreservedInOrder": 26,
     "scope": "Structured authoring and technical QA; student comprehension has not been empirically measured"
+  },
+  "guidedTeaching": {
+    "lessons": 26,
+    "firstWorkedCaseBeforeDisplayDerivation": true,
+    "initiallyClosedCaseAnswers": 26,
+    "preexistingDisplayedAndInlineTexOccurrencesPreserved": 2286,
+    "preexistingCodeAndDiagramFencesPreserved": 106,
+    "teachingChaptersPreserved": 26,
+    "scope": "Structural, computational, and browser QA; learner comprehension not measured"
   }
 }

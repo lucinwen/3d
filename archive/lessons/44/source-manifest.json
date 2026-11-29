@@ -48,8 +48,8 @@
     "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
   ],
   "file_sha256": {
-    "lessons/lesson-44-mcp.md": "ae5d609221b741438de26896f7fd365ecb4080c1cbf80fde6d09dcdf7aced5fa",
-    "archive/lessons/44/transcript.md": "ae5d609221b741438de26896f7fd365ecb4080c1cbf80fde6d09dcdf7aced5fa",
+    "lessons/lesson-44-mcp.md": "3014374cf091049dcb7d892023e0875ea746d12b89190be502fef3b1d9b94408",
+    "archive/lessons/44/transcript.md": "3014374cf091049dcb7d892023e0875ea746d12b89190be502fef3b1d9b94408",
     "examples/lesson44/mcp_lab.py": "4a7012f038cdbd151216d569958fdf68bc1f604cc9853d94ea9c416cd66eced5",
     "examples/lesson44/README.md": "ce83a1cf70f7012c8cf61c92d74381e56c20afe3163cdfcb6d7eb4002495e13d",
     "examples/lesson44/example-report.json": "f3aab07d7a0c6b1bb71abd9d67637abe6f39d382a88561b995dfa2c901051ae4",

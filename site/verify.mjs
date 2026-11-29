@@ -265,12 +265,34 @@ try {
   }
 
   const newer = report.lessons.filter((record) => record.lesson >= 26);
+  const guidedChecks = [];
   for (const lesson of newer) {
     const route = '/lesson-' + String(lesson.lesson).padStart(2, '0') + '.html';
     await page.goto(server.url + route);
     assert.equal(await page.locator('main').getAttribute('data-lesson'), String(lesson.lesson));
     assert.ok(await page.locator('article h2').count() >= 9, 'missing teaching sections in ' + route);
     assert.equal(await page.locator('article .katex').count(), lesson.formulas, 'formula count in ' + route);
+    const trial = await page.locator('#foundation-example').evaluate((example) => {
+      const before = [];
+      const after = [];
+      for (let node = example.previousElementSibling; node; node = node.previousElementSibling) before.push(node);
+      for (let node = example.nextElementSibling; node && node.tagName !== 'H2'; node = node.nextElementSibling) after.push(node);
+      const reveal = after.find((node) => node.matches('details') && node.querySelector('summary'));
+      if (!reveal) return null;
+      reveal.dataset.guidedCheck = 'verified';
+      return { closed: !reveal.open, precededByFormula: before.some((node) => node.matches('.math-scroll')), hasAnswer: [...reveal.children].some((child) => child.tagName !== 'SUMMARY' && child.textContent.trim()) };
+    });
+    assert.ok(trial?.closed && trial.hasAnswer, 'case needs an initially closed answer in ' + route);
+    assert.ok(!trial.precededByFormula, 'worked case should precede formal display derivation in ' + route);
+    if ([26, 35, 43, 49, 51].includes(lesson.lesson)) {
+      const answer = page.locator('details[data-guided-check]');
+      const summary = answer.locator('summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await answer.getAttribute('open'), '', 'keyboard must reveal worked answer');
+      if (lesson.lesson === 26) await screenshot('11-lesson-26-reveal', answer);
+    }
+    guidedChecks.push(lesson.lesson);
     assert.equal(await page.locator('.lesson-tools').getByRole('link', { name: '工程实验', exact: true }).count(), 1);
     const download = page.getByRole('link', { name: '下载实验 ZIP', exact: true });
     const folder = 'lesson' + String(lesson.lesson).padStart(2, '0');
@@ -365,7 +387,7 @@ try {
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: version, catalog: 51, rendered: report.rendered,
     localTargets: targets.size, foundationLessons: report.foundationLessons, handbookFormulas: report.handbookFormulas, originalLessonsChecked: report.originalLessons, originalVisual,
-    continuationPagesChecked: newer.length, navigation: { mapRanges, navigatorOptions: routes.length },
+    continuationPagesChecked: newer.length, guidedChecks, navigation: { mapRanges, navigatorOptions: routes.length },
     interactiveLabs: { bendDegrees: 150, lbsWidthMeters: .129, standardsPercent: 80, oldRate: 85, newRate: 88.3 },
     supplement, samples, blocked, errors }, null, 2));
 } finally {

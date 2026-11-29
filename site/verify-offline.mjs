@@ -62,6 +62,10 @@ try {
     } else {
       assert.equal(await page.locator('[data-message-id]').count(), 0);
       assert.ok(await page.locator('a[href$=".zip"]').count());
+      const firstReveal = page.locator('#foundation-example ~ details:not([class])').first();
+      assert.equal(await firstReveal.getAttribute('open'), null);
+      await firstReveal.locator('summary').click();
+      assert.equal(await firstReveal.getAttribute('open'), '');
     }
     const replacement = page.locator('.visual-fallback img');
     if ([8, 9, 20].includes(lesson)) {

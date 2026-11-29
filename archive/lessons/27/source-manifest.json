@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "lessons/lesson-27-geometric-metrics.md",
-      "bytes": 36936,
-      "sha256": "c219b5922c597942664580427effd5058b79831cf7e74f16f9601d8fb721743d"
+      "bytes": 39930,
+      "sha256": "bdf82470239cd59832dbf838ab93164759faee3a5b4be30ca38b5139ec2f886c"
     },
     {
       "path": "archive/lessons/27/transcript.md",
-      "bytes": 36936,
-      "sha256": "c219b5922c597942664580427effd5058b79831cf7e74f16f9601d8fb721743d"
+      "bytes": 39930,
+      "sha256": "bdf82470239cd59832dbf838ab93164759faee3a5b4be30ca38b5139ec2f886c"
     },
     {
       "path": "archive/lessons/27/matching-workflow.mmd",
@@ -58,5 +58,17 @@
       "sha256": "da72b580353d44becddc0bc7ab0d2f8e24ea38074c785dce65521dd85a0a5937"
     }
   ],
-  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file."
+  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
+  "pedagogy_reordering": {
+    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
+    "method": "problem and prediction before the worked answer; advanced formalism retained",
+    "unchanged_chapters": [
+      3,
+      4,
+      7,
+      8,
+      9
+    ],
+    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+  }
 }

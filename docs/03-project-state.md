@@ -7,7 +7,7 @@ Last updated: 2026-11-29 (Asia/Shanghai)
 - Active unit: Course 3, Lesson 25 — 3D Data Pipeline & Automated QA.
 - Teaching status: taught in this delivery; individual assessment not verified.
 - The private reader imports the source-checked web replies for lessons 1–25, including lessons 13, 17, and 23. The Lesson 24 snapshot begins at §2.9. The standalone archive records missing media.
-- Lessons 1–25 have additive foundation guides in `lessons/foundations`. Each lesson 26–51 now integrates a beginner orientation, a worked trace, and answered checks alongside the existing advanced manuscript and reproducible lab. The reader handbook covers units, vectors, matrices, rates, pixels and evidence.
+- Lessons 1–25 have additive foundation guides in `lessons/foundations`. Each lesson 26–51 now opens with a concrete decision and an initially closed reasoning check. A worked trace introduces the formal treatment. The implementation and metric sections point back to the lead case or give an explicit prediction to check against retained lab output. The reader handbook covers units, vectors, matrices, rates, pixels and evidence.
 - No learner quiz answers or practice results have been verified. Repository presence and maintainer-run code do not imply learner mastery.
 
 ## Repository

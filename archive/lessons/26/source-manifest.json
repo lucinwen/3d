@@ -19,11 +19,11 @@
     "archive/lessons/26/execution-verification.json"
   ],
   "file_sha256": {
-    "lessons/lesson-26-benchmark-design.md": "08e560fef666288b45dab72782df325e7eb0d914eaac0f5f2997191931600b25",
+    "lessons/lesson-26-benchmark-design.md": "99defacee6592dfd29aa5f79b4a70dd5190e31e47c812b4b317a96ddab713554",
     "examples/lesson26/benchmark_lab.py": "00c627e9b0505f94126dad01081173608569d15d62dfa08d6c7c218c5b2aa763",
     "examples/lesson26/README.md": "98cffb3852111d7f11c287c9fd23da6b5ec6a71277dd152ac126f3979402b131",
     "examples/lesson26/example-report.json": "ddf3c5df2083eec29171b3155a178fcbcecb35a07c6c20f81b6c9841cff66ec4",
-    "archive/lessons/26/transcript.md": "08e560fef666288b45dab72782df325e7eb0d914eaac0f5f2997191931600b25",
+    "archive/lessons/26/transcript.md": "99defacee6592dfd29aa5f79b4a70dd5190e31e47c812b4b317a96ddab713554",
     "archive/lessons/26/assets/benchmark-flow.mmd": "be269e1cf8ee3c22836c271fa09af106c7523ae09f8edebc9ba5664d503bda08",
     "archive/lessons/26/asset-manifest.csv": "75aa08e471114337f7f6397529aaee1854fb3ad49fd7b9ddbbe170bea6c07a56",
     "archive/lessons/26/citation-map.json": "c967793a7d28085f0e79e22d2af53d2a2e670cabd402eed8fa18cba9d9996b97",
@@ -36,5 +36,17 @@
       "external_binary": false
     }
   ],
-  "missing_items": []
+  "missing_items": [],
+  "pedagogy_reordering": {
+    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
+    "method": "problem and prediction before the worked answer; advanced formalism retained",
+    "unchanged_chapters": [
+      3,
+      4,
+      7,
+      8,
+      9
+    ],
+    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+  }
 }

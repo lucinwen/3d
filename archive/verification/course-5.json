@@ -9,7 +9,7 @@
       "lesson": 34,
       "findings": [],
       "source": "lessons/lesson-34-rigging.md",
-      "source_sha256": "1c1f8de8ecf43f06f229fb04b535ce7cd3a646c96a2c77da4e595d9221981712",
+      "source_sha256": "14f29a5304f9c87d287e828043bd80c115cef332bce14a03abc569a6251675e3",
       "sections": [
         "一、概念",
         "二、原理",
@@ -41,7 +41,7 @@
         {
           "command": "python -B -m unittest examples/lesson34/test_rigging_lab.py",
           "exit_code": 0,
-          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n",
+          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.004s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -51,7 +51,7 @@
       "lesson": 35,
       "findings": [],
       "source": "lessons/lesson-35-skinning.md",
-      "source_sha256": "88bb5a51692c0ce7778e051a14e5428d9b9e3243bc17644e9e8a51a94b29f9ae",
+      "source_sha256": "c5aa55b269edb9ccfd0cb83f12a884c7891ab9037bd7eafaa99944a6ee502713",
       "sections": [
         "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
         "二、原理 · 把每个候选位置算到同一空间",
@@ -78,7 +78,7 @@
       "lesson": 36,
       "findings": [],
       "source": "lessons/lesson-36-animation.md",
-      "source_sha256": "a28ad02d0ed511ae34b64cc40a2727282c8e7cc22216bf3912740b0ad5fef380",
+      "source_sha256": "c72d549746aae7ac1ffb8b4093aeef47316dafe423c99e068a64a5902cbbbd40",
       "sections": [
         "一、概念 · 动画数据给出什么？",
         "二、原理 · 时间、变换与接缝",
@@ -105,7 +105,7 @@
       "lesson": 37,
       "findings": [],
       "source": "lessons/lesson-37-blendshape.md",
-      "source_sha256": "543a337c67512ac6273a289aecc7a44b61403f412878c9378c819aac5850815d",
+      "source_sha256": "1f2cd538be5e8e48c05c4cde97acc0ddf787b13c0563ba9c60459b2ac5eda7eb",
       "sections": [
         "一、概念 · 左眼闭合是一项几何目标，也是一项控制语义",
         "二、原理 · 在同一顶点、同一局部空间叠加增量",
@@ -147,7 +147,7 @@
       "lesson": 38,
       "findings": [],
       "source": "lessons/lesson-38-spring-bone-physics.md",
-      "source_sha256": "22083a03469054b305c84b5030b65c91e4a32853973333979f59c53e34616783",
+      "source_sha256": "1faa1cf608fdec5380dc320cca0be6ca5882d7ebe7035864151bc8530ee59298",
       "sections": [
         "1. 概念",
         "2. 原理",
@@ -189,7 +189,7 @@
       "lesson": 39,
       "findings": [],
       "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
-      "source_sha256": "7d03d690941f6f4db9a593147116645f434a6c0cf85204102a9de2c2074959ec",
+      "source_sha256": "a9d90170322215130cd109d0e271da1bb1314e00fabf11f0f745203c749a3e8a",
       "sections": [
         "1. 概念",
         "2. 原理",
@@ -216,7 +216,7 @@
       "lesson": 40,
       "findings": [],
       "source": "lessons/lesson-40-procedural-content-generation.md",
-      "source_sha256": "b8801e8ed87083d596bac0c00f3dd8d108fb2cc64a473dc3a7852f08eb98121d",
+      "source_sha256": "6aef70c8f86668e797a1c4a9b6da8c859e139ed5ebf9c59788fce40d4f99856d",
       "sections": [
         "一、概念 · 先定义控制空间",
         "二、原理 · 接受谓词和稳定随机",
@@ -243,7 +243,7 @@
       "lesson": 41,
       "findings": [],
       "source": "lessons/lesson-41-spatial-scene-understanding.md",
-      "source_sha256": "5b37b6a5257773f8b6ed981bdd9eaab74bcd501c0c164dc93890b5e3db8263d4",
+      "source_sha256": "ef948e48e80998905b4f28481e1c8a4977ed3068bc7fc45835532c82e2125ebf",
       "sections": [
         "一、概念 · 同一场景的四种约束",
         "二、原理 · 拓扑、状态与尺度",
@@ -270,7 +270,7 @@
       "lesson": 42,
       "findings": [],
       "source": "lessons/lesson-42-ta-acceptance.md",
-      "source_sha256": "afadfe0b5bbfc22d010cae316a67ea9d4ea534a2c8d80aec1ddaeb2b72dc6fd8",
+      "source_sha256": "ed424c671b2fa971922142bf3b75a075fca91ed4c92f7167075f463f6bf3a21a",
       "sections": [
         "一、概念 · 给验收决定找出可复核依据",
         "二、原理 · 分层门禁与目标环境",

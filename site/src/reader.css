@@ -259,3 +259,23 @@ html { scroll-padding-top: .9rem; }
 @media (max-width: 25rem) {
   .topbar nav a[href="visual-labs.html"] { display: none; }
 }
+
+[data-guided-lesson] .lesson-body details:not([class]) {
+  margin-block: .9rem 1.1rem;
+  border: 1px solid #c3d5ef;
+  background: #f6f9ff;
+  border-radius: .65rem;
+}
+[data-guided-lesson] .lesson-body details:not([class]) > summary {
+  padding: .66rem .9rem;
+  color: #214786;
+  cursor: pointer;
+  font-weight: 700;
+}
+[data-guided-lesson] .lesson-body details:not([class])[open] {
+  padding: 0 .9rem .35rem;
+}
+[data-guided-lesson] .lesson-body details:not([class])[open] > summary {
+  margin-inline: -.9rem;
+  border-bottom: 1px solid #d7e2f4;
+}

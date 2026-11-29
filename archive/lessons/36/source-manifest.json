@@ -49,17 +49,17 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-36-animation.md": "a28ad02d0ed511ae34b64cc40a2727282c8e7cc22216bf3912740b0ad5fef380",
+    "lessons/lesson-36-animation.md": "c72d549746aae7ac1ffb8b4093aeef47316dafe423c99e068a64a5902cbbbd40",
     "examples/lesson36/animation_lab.py": "66d6c66434c1dd6015b4d643970349f006a6102cf0b2efd4e01b0bc75ffe3c7a",
     "examples/lesson36/README.md": "892f0ffd4369978917d24f3c44d58e177448a15c04a2872b18806c94b518c284",
     "examples/lesson36/example-report.json": "59d6af18a8b31df82cf449a20c3c07903507d8525af0b1924204242c818ef089",
-    "archive/lessons/36/transcript.md": "a28ad02d0ed511ae34b64cc40a2727282c8e7cc22216bf3912740b0ad5fef380",
+    "archive/lessons/36/transcript.md": "c72d549746aae7ac1ffb8b4093aeef47316dafe423c99e068a64a5902cbbbd40",
     "archive/lessons/36/assets/animation-validation-flow.mmd": "db04bae176fce45e4098c291e4818d3338fd06b0195243523338ab2ee0fd9495",
     "archive/lessons/36/execution-verification.json": "f0d0a9e6d472880e18c0f98ccc10cb34f826861f5aab1188255e6cc93bb52439"
   },
   "file_bytes": {
-    "lessons/lesson-36-animation.md": 37232,
-    "archive/lessons/36/transcript.md": 37232
+    "lessons/lesson-36-animation.md": 39648,
+    "archive/lessons/36/transcript.md": 39648
   },
   "local_source_copy_verified": true
 }

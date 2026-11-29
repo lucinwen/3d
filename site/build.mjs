@@ -254,7 +254,8 @@ function coursePage(lesson, sourceTitle, outline, links, content) {
   }
 
   return page(sourceTitle + ' · 3D AI Data Academy',
-    '<main id="main" data-lesson="' + lesson.number + '" data-lesson-title="' + escape(lesson.title) + '">' +
+    '<main id="main" data-lesson="' + lesson.number + '" data-lesson-title="' + escape(lesson.title) + '"' +
+    (lesson.number >= 26 ? ' data-guided-lesson' : '') + '>' +
     '<header class="lesson-hero" data-course="' + lesson.course + '"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a>' +
     '<span aria-hidden="true">/</span><a href="index.html#course-' + lesson.course + '">' + mapLabels[lesson.course - 1] + '</a></nav>' + picker + '</div>' +
     '<p class="lesson-position">第 ' + lesson.number + ' 讲 <span aria-hidden="true">/</span> 51</p>' +

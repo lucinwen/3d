@@ -13,12 +13,24 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-33-production-metrics.md": "db17a1dfec793b7ea942abdfa7efafb4cfc0fe6e4f5bb074f7be3eba98c22a60",
+    "lessons/lesson-33-production-metrics.md": "8c395624f797b22abfd893d6b9550d35ecc42240dd04eec7cf91fccf6aa3b6b5",
     "examples/lesson33/production_metrics_lab.py": "e517335f719262b1fa6acef1c69d4915cb9edf7c8ee18fbacdb1df9efb2db192",
     "examples/lesson33/README.md": "7f60633a26f8ff4ba5fd8de39ef94a0139ef9e578fcf9fcc160ebeb4597229cc",
     "examples/lesson33/example-report.json": "17e74e82144d652829f998cfc288f85d60ca183e24d9af47078053b97672ffea",
-    "archive/lessons/33/transcript.md": "db17a1dfec793b7ea942abdfa7efafb4cfc0fe6e4f5bb074f7be3eba98c22a60",
+    "archive/lessons/33/transcript.md": "8c395624f797b22abfd893d6b9550d35ecc42240dd04eec7cf91fccf6aa3b6b5",
     "archive/lessons/33/assets/production-metrics-flow.mmd": "8dd4339393afc74821195cd6ac4d2b83b4e5d8a4bec3d163ee12ed784057acc5",
     "archive/lessons/33/execution-verification.json": "fceeb70900b4de161bbbb0fbdef3f4067985387af62a3d352d816f887b59786f"
+  },
+  "pedagogy_reordering": {
+    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
+    "method": "problem and prediction before the worked answer; advanced formalism retained",
+    "unchanged_chapters": [
+      3,
+      4,
+      7,
+      8,
+      9
+    ],
+    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
   }
 }

@@ -13,11 +13,11 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-49-exception-recovery.md": "833e8f59c5cb53427af7aa79c6af85baf498e5affbfd35c833d836ff8e13cc90",
+    "lessons/lesson-49-exception-recovery.md": "364ab4cce80bfa792aff3af5b6f3e68f459657eefd6b1e298bddb6d22eefd58f",
     "examples/lesson49/recovery_lab.py": "9ecfc27f15e30ec98486f85521ea3dea32094b4ad4078548ed8632a23453cb28",
     "examples/lesson49/README.md": "8f71e05a039346369dfa3bb386a884d54a031aca13b9372123e904e47fe0ba74",
     "examples/lesson49/example-report.json": "5d93a2bbe4bf20dbfe56763325265dfb69ac87c0952e66029d1a4d4a922b2c1f",
-    "archive/lessons/49/transcript.md": "833e8f59c5cb53427af7aa79c6af85baf498e5affbfd35c833d836ff8e13cc90",
+    "archive/lessons/49/transcript.md": "364ab4cce80bfa792aff3af5b6f3e68f459657eefd6b1e298bddb6d22eefd58f",
     "archive/lessons/49/assets/exception-recovery-flow.mmd": "9abf6d41180a0b1e0ed8b89c93261fb945b66e470161b4db1cd9a74dc502dc0a",
     "archive/lessons/49/execution-verification.json": "242d89f02c94d662af7ee77b371843bd1d03dd846e6c4554317c50f089f7052d"
   }
