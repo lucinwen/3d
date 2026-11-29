@@ -43,21 +43,36 @@ if (reader) {
   for (const link of document.querySelectorAll('.mobile-toc a')) {
     link.addEventListener('click', () => { document.querySelector('.mobile-toc').open = false; });
   }
-  const sections = [...document.querySelectorAll('.lesson-outline a')];
-  if (window.IntersectionObserver) {
-    let selected;
-    const observer = new IntersectionObserver((entries) => {
-      const hit = entries.find((entry) => entry.isIntersecting);
-      if (!hit) return;
-      selected?.removeAttribute('aria-current');
-      selected = sections.find((link) => link.hash === '#' + hit.target.id);
-      selected?.setAttribute('aria-current', 'location');
-    }, { rootMargin: '0px 0px -75% 0px' });
-    for (const link of sections) {
-      const target = document.getElementById(link.hash.slice(1));
-      if (target) observer.observe(target);
+  const sections = [...document.querySelectorAll('.lesson-outline a')].map((link) =>
+    ({ link, heading: document.getElementById(link.hash.slice(1)) })).filter(({ heading }) => heading);
+  let selected;
+  let outlineQueued = false;
+  function updateOutline() {
+    outlineQueued = false;
+    const readingLine = 32;
+    const atEnd = window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    let current;
+    for (const { link, heading } of sections) {
+      const { top, height } = heading.getBoundingClientRect();
+      if (!height) continue;
+      if (!atEnd && top > readingLine) break;
+      current = link;
     }
+    if (current === selected) return;
+    selected?.removeAttribute('aria-current');
+    current?.setAttribute('aria-current', 'location');
+    selected = current;
   }
+  function queueOutline() {
+    if (outlineQueued) return;
+    outlineQueued = true;
+    window.requestAnimationFrame(updateOutline);
+  }
+  window.addEventListener('scroll', queueOutline, { passive: true });
+  window.addEventListener('resize', queueOutline);
+  if (window.ResizeObserver) new ResizeObserver(queueOutline).observe(reader);
+  queueOutline();
   for (const button of reader.querySelectorAll('.copy-code')) {
     button.addEventListener('click', async () => {
       const code = button.parentElement.querySelector('pre code');

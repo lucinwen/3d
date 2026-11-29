@@ -7,7 +7,8 @@ import { chromium } from 'playwright-core';
 const mime = new Map([
   ['.mjs', 'text/javascript'], ['.js', 'text/javascript'], ['.html', 'text/html'],
   ['.css', 'text/css'], ['.svg', 'image/svg+xml'], ['.json', 'application/json'],
-  ['.woff2', 'font/woff2'], ['.woff', 'font/woff'], ['.png', 'image/png'], ['.jpg', 'image/jpeg']
+  ['.woff2', 'font/woff2'], ['.woff', 'font/woff'], ['.png', 'image/png'], ['.jpg', 'image/jpeg'],
+  ['.zip', 'application/zip']
 ]);
 
 export async function localServer(directory, { fallback } = {}) {

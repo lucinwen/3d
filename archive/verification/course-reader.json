@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.88",
+  "catalog": 51,
+  "rendered": 48,
+  "localTargets": 257,
+  "continuationPagesChecked": 26,
+  "samples": [
+    25,
+    26,
+    27,
+    34,
+    43,
+    51
+  ],
+  "blocked": [],
+  "errors": [],
+  "build": {
+    "diagrams": 32,
+    "diagramErrors": [],
+    "mathErrors": 0,
+    "formulas": 1595
+  },
+  "offline": {
+    "archive_sha256": "31d094f00bbad0dc7208d7479698e2dd8f9f98cd3ecec4c4ec8cd64c22a7ce54",
+    "browser_transport": "file:// with browser offline",
+    "catalog": 51,
+    "lesson_checked": 51,
+    "local_formula_rendered": true,
+    "local_diagram_decoded": true,
+    "remote_requests": 0
+  }
+}

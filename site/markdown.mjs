@@ -5,6 +5,14 @@ export const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) =>
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[ch]));
 
+export function diagramFigure(id, description) {
+  const svg = 'assets/' + id + '.svg';
+  return '<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0">' +
+    '<img src="' + svg + '" alt="' + escape(description) + '" loading="lazy"></div>' +
+    '<figcaption><a href="' + svg + '" target="_blank" rel="noreferrer">查看大图</a>' +
+    '<a href="assets/' + id + '.mmd">查看图示源文件</a></figcaption></figure>';
+}
+
 function mathAt(source, index, displayOnly = false) {
   const pair = source.startsWith('\\[', index) ? ['\\[', '\\]'] :
     source.startsWith('$$', index) ? ['$$', '$$'] :
@@ -92,9 +100,7 @@ export function makeRenderer() {
   const fence = defaults.fence;
   defaults.fence = (tokens, index, options, env, self) => {
     if (tokens[index].info.trim() === 'mermaid') {
-      const id = env.diagram(tokens[index].content);
-      return '<figure class="lesson-diagram"><img src="assets/' + id + '.svg" alt="课程流程图" loading="lazy">' +
-        '<figcaption><a href="assets/' + id + '.mmd">查看图示源文件</a></figcaption></figure>';
+      return diagramFigure(env.diagram(tokens[index].content), '课程流程图');
     }
     return '<div class="code-frame"><button type="button" class="copy-code">复制代码</button>' +
       fence(tokens, index, options, env, self) + '</div>';

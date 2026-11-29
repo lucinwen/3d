@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unzipSync } from 'fflate';
 import { launchBrowser, localServer } from './browser.mjs';
 
 const site = path.dirname(fileURLToPath(import.meta.url));
@@ -45,6 +46,38 @@ try {
   await page.locator('#lesson-search').clear();
   assert.equal(await page.locator('.lesson-row:not([hidden])').count(), 51);
 
+  const newer = report.lessons.filter((record) => record.lesson >= 26);
+  for (const lesson of newer) {
+    const route = '/lesson-' + String(lesson.lesson).padStart(2, '0') + '.html';
+    await page.goto(server.url + route);
+    assert.equal(await page.locator('main').getAttribute('data-lesson'), String(lesson.lesson));
+    assert.ok(await page.locator('article h2').count() >= 9, 'missing teaching sections in ' + route);
+    assert.equal(await page.locator('article .katex').count(), lesson.formulas, 'formula count in ' + route);
+    assert.equal(await page.locator('.lesson-tools').getByRole('link', { name: '工程实验', exact: true }).count(), 1);
+    const download = page.getByRole('link', { name: '下载实验 ZIP', exact: true });
+    const folder = 'lesson' + String(lesson.lesson).padStart(2, '0');
+    const relativeDir = 'examples/' + folder;
+    const archive = 'downloads/' + relativeDir + '.zip';
+    assert.equal(await download.getAttribute('href'), archive);
+    assert.equal(await download.getAttribute('download'), '');
+    const sourceDir = path.join(site, '..', relativeDir);
+    const files = (await readdir(sourceDir, { withFileTypes: true }))
+      .filter((entry) => entry.isFile() && (entry.name === 'README.md' || /\.(?:py|json)$/.test(entry.name)))
+      .map((entry) => entry.name).sort();
+    assert.ok(files.includes('README.md') && files.some((file) => file.endsWith('_lab.py')), 'incomplete lab in ' + folder);
+    const contents = unzipSync(await readFile(path.join(build, archive)));
+    assert.deepEqual(Object.keys(contents).sort(), files.map((file) => relativeDir + '/' + file));
+    for (const file of files) {
+      const relativeFile = relativeDir + '/' + file;
+      const source = await readFile(path.join(sourceDir, file));
+      assert.deepEqual(Buffer.from(contents[relativeFile]), source, relativeFile);
+      assert.deepEqual(await readFile(path.join(build, 'downloads', relativeFile)), source, relativeFile);
+    }
+    const missing = await page.locator('.lesson-outline a').evaluateAll((links) =>
+      links.filter((link) => !document.getElementById(link.hash.slice(1))).map((link) => link.hash));
+    assert.deepEqual(missing, [], 'outline targets in ' + route);
+  }
+
   const samples = [25, 26, 27, 34, 43, 51].filter((item) => report.lessons.some((record) => record.lesson === item));
   for (const lesson of samples) {
     await page.goto(server.url + '/lesson-' + String(lesson).padStart(2, '0') + '.html');
@@ -68,6 +101,19 @@ try {
       ]));
       assert.ok(await image.evaluate((element) => element.naturalWidth > 10));
     }
+    if (lesson === 43) {
+      const outline = page.locator('.lesson-outline a');
+      const prior = await outline.nth(5).getAttribute('href');
+      const next = await outline.nth(6).getAttribute('href');
+      const isCurrent = (href) => document.querySelector('.lesson-outline [aria-current="location"]')?.hash === href;
+      await outline.nth(6).click();
+      await page.waitForFunction(isCurrent, next);
+      await page.evaluate((hash) => {
+        const heading = document.querySelector(hash);
+        window.scrollBy(0, heading.getBoundingClientRect().top + 40);
+      }, prior);
+      await page.waitForFunction(isCurrent, prior);
+    }
     if (lesson === 25) {
       const code = page.locator('.copy-code').first();
       assert.ok(await code.count());
@@ -81,6 +127,13 @@ try {
     }
     await page.setViewportSize({ width: 390, height: 830 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    if (lesson === 51) {
+      const scroller = page.locator('.diagram-scroll').first();
+      assert.ok(await scroller.evaluate((section) =>
+        section.scrollWidth > section.clientWidth && section.querySelector('img').width >= 640));
+      await scroller.focus();
+      assert.ok(await scroller.evaluate((section) => section === document.activeElement));
+    }
     const toc = page.locator('.mobile-toc');
     await toc.locator('summary').click();
     await toc.locator('a').first().click();
@@ -92,7 +145,7 @@ try {
   assert.deepEqual(blocked, []);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ browser: version, catalog: 51, rendered: report.rendered,
-    localTargets: targets.size, samples, blocked, errors }, null, 2));
+    localTargets: targets.size, continuationPagesChecked: newer.length, samples, blocked, errors }, null, 2));
 } finally {
   await browser?.close();
   await server.close();

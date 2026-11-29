@@ -102,7 +102,7 @@ a:hover { text-decoration-thickness: .12em; }
 .lesson-body tr:nth-child(even) { background: #f7f9fc; }
 .extra-diagram, .lesson-diagram { margin: .8rem 0; }
 .lesson-diagram { border: 1px solid var(--line); padding: .72rem; border-radius: .5rem; }
-.lesson-diagram figcaption { color: var(--muted); text-align: right; font-size: .9rem; }
+.lesson-diagram figcaption { display: flex; flex-wrap: wrap; justify-content: end; gap: .3rem .8rem; color: var(--muted); font-size: .9rem; }
 .sequential { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; margin-top: 1rem; }
 .sequential > * { background: var(--paper); padding: .7rem; text-decoration: none; line-height: 1.4; border: 1px solid var(--line); border-radius: .42rem; min-width: 0; overflow-wrap: anywhere; }
 .sequential > * span { display: block; color: var(--muted); font-size: .87rem; margin-bottom: .18rem; }
@@ -118,6 +118,8 @@ a:hover { text-decoration-thickness: .12em; }
   .lesson-row .state { grid-column: 2; justify-self: start; }
   .course header { padding: .85rem; }
   .math-inline { display: inline-block; overflow-x: auto; max-width: 100%; vertical-align: -.18em; }
+  .diagram-scroll { overflow-x: auto; }
+  .lesson-diagram .diagram-scroll img { max-width: none; }
 }
 @media (max-width: 25rem) {
   .topbar nav { gap: .55rem; }

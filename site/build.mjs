@@ -3,8 +3,9 @@ import { existsSync } from 'node:fs';
 import { cp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { zipSync } from 'fflate';
 import { readCurriculum } from './curriculum.mjs';
-import { escape, makeRenderer } from './markdown.mjs';
+import { diagramFigure, escape, makeRenderer } from './markdown.mjs';
 import { launchBrowser, localServer } from './browser.mjs';
 
 const home = await realpath(path.dirname(fileURLToPath(import.meta.url)));
@@ -86,6 +87,31 @@ function resolveLink(href, origin) {
   return target.split('/').map(encodeURIComponent).join('/') + (fragment ? '#' + fragment : '');
 }
 
+async function labLinks(lessonNumber, origin) {
+  const folder = 'lesson' + String(lessonNumber).padStart(2, '0');
+  const relativeDir = 'examples/' + folder;
+  const directory = path.join(root, relativeDir);
+  if (!existsSync(path.join(directory, 'README.md'))) return '';
+  const readme = resolveLink('../' + relativeDir + '/README.md', origin);
+  const guideLink = '<a href="' + readme + '">工程实验</a>';
+  if (lessonNumber < 26) return guideLink;
+
+  const entries = (await readdir(directory, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && (entry.name === 'README.md' || /\.(?:py|json)$/.test(entry.name)))
+    .map((entry) => entry.name)
+    .sort();
+  const files = await Promise.all(entries.map(async (name) => {
+    const relative = relativeDir + '/' + name;
+    const source = path.join(directory, name);
+    collectedFiles.set('downloads/' + relative, source);
+    return [relative, await readFile(source)];
+  }));
+  const archive = 'downloads/examples/' + folder + '.zip';
+  await mkdir(path.dirname(path.join(out, archive)), { recursive: true });
+  await writeFile(path.join(out, archive), zipSync(Object.fromEntries(files), { mtime: new Date(2000, 0, 1) }));
+  return guideLink + '<a href="' + archive + '" download>下载实验 ZIP</a>';
+}
+
 async function lessonPage(lesson) {
   const origin = path.join(root, 'lessons', lesson.file);
   const raw = await readFile(origin, 'utf8');
@@ -96,9 +122,7 @@ async function lessonPage(lesson) {
   if (source === lesson.route) collectedFiles.set(rawTarget, origin);
   const env = { diagram: registerDiagram, mathErrors: [], formulaCount: 0, resolveLink: (href) => resolveLink(href, origin) };
   const { outline, html } = render(body, env);
-  const lessonFolder = 'lesson' + String(lesson.number).padStart(2, '0');
-  const lab = path.join(root, 'examples', lessonFolder, 'README.md');
-  const labLink = existsSync(lab) ? '<a href="' + resolveLink('../examples/' + lessonFolder + '/README.md', origin) + '">工程实验</a>' : '';
+  const labLink = await labLinks(lesson.number, origin);
   const archiveDir = path.join(root, 'archive', 'lessons', String(lesson.number).padStart(2, '0'), 'assets');
   const flowFiles = [];
   for (const directory of [archiveDir, path.dirname(archiveDir)]) {
@@ -113,8 +137,7 @@ async function lessonPage(lesson) {
   for (const file of flowFiles) {
     const id = registerDiagram(await readFile(file, 'utf8'));
     if (preexistingDiagrams.has(id) && html.includes(id)) continue;
-    extra.push('<figure class="lesson-diagram"><img src="assets/' + id + '.svg" alt="本讲工程流程图" loading="lazy">' +
-      '<figcaption><a href="assets/' + id + '.mmd">查看图示源文件</a></figcaption></figure>');
+    extra.push(diagramFigure(id, '本讲工程流程图'));
   }
   const toc = '<nav aria-label="本讲目录"><ol>' + outline.filter((item) => [1, 2, 3].includes(item.level)).map((item) =>
     '<li class="depth-' + item.level + '"><a href="#' + item.id + '">' + escape(item.label) + '</a></li>').join('') + '</ol></nav>';
@@ -164,6 +187,11 @@ async function buildDiagrams() {
       try {
         const rendered = await page.evaluate(async ([id, text]) => window.courseMermaid.render(id, text), [id, drawing]);
         svg = rendered.svg;
+        const viewBox = /^<svg\b[^>]*\bviewBox="([^"]+)"/.exec(svg)?.[1];
+        const width = Number(viewBox?.split(/\s+/)[2]);
+        if (width > 0 && Number.isFinite(width)) {
+          svg = svg.replace(/^(<svg\b[^>]*?) width="100%"/, '$1 width="' + width + '"');
+        }
       } catch (error) {
         const description = error.message.split('\n')[0];
         errors.push({ id, description });
