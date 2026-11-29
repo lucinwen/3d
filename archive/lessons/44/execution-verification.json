@@ -1,0 +1,35 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 44,
+  "execution_status": "local-run-passed",
+  "executed_on": "2026-11-29",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson44/mcp_lab.py --self-test --output examples/lesson44/example-report.json",
+  "stdout": "10 fixture checks passed; repeat report matched",
+  "checks": [
+    "direct_read_without_discovery",
+    "discovery_reports_version_and_features",
+    "hidden_tool_is_denied_even_when_named",
+    "invalid_argument_is_tool_error",
+    "malformed_call_is_rpc_error",
+    "prompt_returns_messages",
+    "resource_list_and_read_agree",
+    "tool_success_can_report_failed_qa",
+    "unknown_uri_is_unavailable",
+    "unsupported_version_identifies_supported_revision"
+  ],
+  "report_sha256": "f3aab07d7a0c6b1bb71abd9d67637abe6f39d382a88561b995dfa2c901051ae4",
+  "verification": {
+    "self_test_deterministic": true,
+    "repeat_stdout_json_matches_report": true
+  },
+  "limitations": [
+    "synthetic in-process JSON request subset for MCP 2026-07-28",
+    "no standard transport, OAuth, legacy handshake, subscriptions, SDK interoperability, model or 3D execution",
+    "no learner results"
+  ]
+}

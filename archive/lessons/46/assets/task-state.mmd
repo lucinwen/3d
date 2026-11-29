@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> RECEIVED
+    RECEIVED --> RECEIVED: UPGRADE from schema 1 to 2
+    RECEIVED --> RUNNING: START with current version
+    RUNNING --> VALIDATING: OUTPUT_RECORDED with output ref
+    VALIDATING --> DELIVERED: QA_PASSED for current output
+    VALIDATING --> NEEDS_REVIEW: QA_REJECTED for current output
+    DELIVERED --> [*]
+    NEEDS_REVIEW --> [*]

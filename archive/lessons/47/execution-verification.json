@@ -1,0 +1,68 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 47,
+  "execution_status": "local-run-passed",
+  "run_date": "2026-11-29",
+  "timezone_context": "Asia/Shanghai",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson47/planner_lab.py --self-test --output examples/lesson47/example-report.json",
+  "stdout": "8 check groups passed",
+  "repeat_report_byte_match": true,
+  "checks": [
+    "six stop and completion scenarios",
+    "success dependencies, resource capacity, timeline, external approval and budget invariant at every admission",
+    "pending and granted ledgers, optional budget protection and critical path",
+    "required failure stops new dispatch and drains in-flight commitments",
+    "critical-tail priority and deterministic task-ID tie-break",
+    "cycle, missing dependency and optional-to-required dependency rejected",
+    "repeat report matches and second-process bytes identical"
+  ],
+  "scenarios": {
+    "budget_stop": {
+      "status": "STOP_BUDGET",
+      "last_event_minute": 5,
+      "spent": 9,
+      "peak_active": 3
+    },
+    "deadline_stop": {
+      "status": "STOP_DEADLINE",
+      "last_event_minute": 7,
+      "spent": 11,
+      "peak_active": 3
+    },
+    "denied_fixture": {
+      "status": "BLOCKED_POLICY",
+      "last_event_minute": 9,
+      "spent": 13,
+      "peak_active": 3
+    },
+    "granted_fixture": {
+      "status": "COMPLETE",
+      "last_event_minute": 10,
+      "spent": 16,
+      "peak_active": 3
+    },
+    "pending_approval": {
+      "status": "NEEDS_HUMAN",
+      "last_event_minute": 9,
+      "spent": 13,
+      "peak_active": 3
+    },
+    "required_failure": {
+      "status": "STOP_FAILED",
+      "last_event_minute": 5,
+      "spent": 9,
+      "peak_active": 3
+    }
+  },
+  "report_sha256": "af6865db0c9582220470f72343a1b70c0debcccc405336a50bf69aff5faa0147",
+  "limitations": [
+    "synthetic fixed integer time and fee units",
+    "no real assets, renderer, tool calls, authorization, publication or distributed state",
+    "no learner assessment"
+  ]
+}

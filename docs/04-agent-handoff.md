@@ -19,6 +19,7 @@ Enable another AI agent to continue the academy using repository evidence, not a
 - Learner state: taught, not individually assessed.
 - Lesson 23 Hard Sample Mining was delivered in chat but remains archive-pending on GitHub.
 - Next teaching unit: Course 4, Lesson 26 — Benchmark Design. Its authored source and lab are available.
+- Lessons 26–51 have authored sources, companion labs, answers, and evidence. These files are ready to teach in roadmap order. Learner progress remains at Lesson 25 until subsequent delivery is recorded.
 - Format: Concept → Principle → Data Structures → Algorithms → Engineering → Metrics → Case Study → Interview Follow-ups → Quiz.
 
 ## Lesson 25 guardrails
@@ -47,6 +48,8 @@ Lesson 13 and Lesson 17 teaching files remain missing. Lessons 1–18 original t
 ## Continue
 
 Teach exactly one requested unit. For Course 4, next is Lesson 26 — Benchmark Design. Read the roadmap and relevant source before proceeding. Mark taught after delivery; mark practiced/assessed/mastered only when learner evidence supports it. Read committed files back from GitHub before claiming publication success.
+
+Core paths for the continuation are [the lesson index](../lessons/README.md), per-lesson lab instructions in examples, evidence in [archive](../archive/lessons/), and [the course reader](../site/README.md). To reproduce lesson checks, run python scripts/verify_curriculum.py --rerun from the repository root. For the scope of each reported measurement, inspect that lab’s evidence and limitations.
 
 
 ## Lesson 25 publication evidence

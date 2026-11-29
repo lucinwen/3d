@@ -1,0 +1,26 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 43,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson43/tool_contract_lab.py --self-test --output examples/lesson43/example-report.json",
+  "cases": 21,
+  "checks": [
+    "independent repeat report bytes match",
+    "invalid arguments, denied tool, wrong resource scope and stale revision do not create jobs",
+    "bounded retry scenario reuses the frozen operation identity after known precommit failure",
+    "same operation returns the original job and different arguments return a conflict",
+    "lost acknowledgment and wrong-asset write output stay unknown until authoritative lookup",
+    "absent evidence stays unknown and read output validation failure is reported as failed"
+  ],
+  "report_sha256": "0067d77ad0d24e607ee382c1b5e18cc15998602f4a810646d02c202f4ab0e4a1",
+  "limitations": [
+    "synthetic single-process fixture with an in-memory ledger and fixed schema predicates",
+    "no network, provider calls, credentials, 3D files, actual preview jobs, time measurement, restart or concurrent writes",
+    "maintainer execution only, learner assessment pending"
+  ]
+}

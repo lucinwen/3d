@@ -13,11 +13,11 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-40-procedural-content-generation.md": "5f33f2569233ff3685f1895e8d9b5aeb7f43fb95de633e8b546428a38ff80f72",
+    "lessons/lesson-40-procedural-content-generation.md": "031f8e38067de6011fc54cb205a71efa7df86552b67850313f6bb9fe0912ad86",
     "examples/lesson40/pcg_lab.py": "698ef83f183e84e422ff1988ab602745767a7c52b985e1c9eb11bee50ba3ed54",
     "examples/lesson40/README.md": "00289c43817a2632e8bc0c78836e661a1e90e782c29171fd0171833a928543bd",
     "examples/lesson40/example-report.json": "a54608463bb65bc5b971d2ef973e1cd26201c5f9fc6f26d449edb59300ad3c8f",
-    "archive/lessons/40/transcript.md": "5f33f2569233ff3685f1895e8d9b5aeb7f43fb95de633e8b546428a38ff80f72",
+    "archive/lessons/40/transcript.md": "031f8e38067de6011fc54cb205a71efa7df86552b67850313f6bb9fe0912ad86",
     "archive/lessons/40/assets/pcg-flow.mmd": "845e48524142f17020afe54b822b6042b317dd3b6657fb8e69fb027fb1131d49",
     "archive/lessons/40/execution-verification.json": "1a3a8e76e7b800aac55ca70b0c33a148c70586e1194492fde562144a477e8b19"
   }

@@ -114,6 +114,8 @@ python examples/lesson42/acceptance_lab.py --self-test
 2. 分析换装后偶发帧时尖峰。满分 4，分别看复现场景、采样与线程、对照组、回归证据。
 3. 设计「两项待补证、一项告警、一项硬失败」的前端和报告。满分 4，分别看结论逻辑、适用分母、责任与补证、版本和审批要求。
 
+答错后的复习：重新绑定资产、目标平台和证据版本，在同一目标配置下分别测量冷启动与稳定运行延迟。用实验报告标出分位数、有无越界及责任人。
+
 ### 参考资料
 
 - [Epic Games · Data Validation](https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation-in-unreal-engine)。

@@ -1,0 +1,650 @@
+{
+  "fixture": "4 generated planar vertices and 2\u20133 declared triangles",
+  "interrupted": {
+    "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+    "phase": "REPAIR",
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "PLAN",
+        "next": "GENERATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": null,
+        "outputs": {
+          "policy": "synthetic-surface-v1",
+          "repair_limit": 1
+        },
+        "event_sha256": "71a79a1e6bff76dfb17efe5a62aabde882eb308f8b4a76850d5bafebd3fc3959"
+      },
+      {
+        "sequence": 2,
+        "stage": "GENERATE",
+        "next": "PROCESS",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "71a79a1e6bff76dfb17efe5a62aabde882eb308f8b4a76850d5bafebd3fc3959",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e"
+        },
+        "event_sha256": "6618a3b893f89c923e69ddccde2500134ea214f5b7ab45b134377b08ff9c6cc3"
+      },
+      {
+        "sequence": 3,
+        "stage": "PROCESS",
+        "next": "VALIDATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "6618a3b893f89c923e69ddccde2500134ea214f5b7ab45b134377b08ff9c6cc3",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "coordinates": "right-handed XYZ with Z up"
+        },
+        "event_sha256": "6769cefde9ebfe2c913f159e73caf9afd98a1776edbce00b58566bdf5096c3a4"
+      },
+      {
+        "sequence": 4,
+        "stage": "VALIDATE",
+        "next": "REPAIR",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "6769cefde9ebfe2c913f159e73caf9afd98a1776edbce00b58566bdf5096c3a4",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [
+            "duplicate_triangle"
+          ],
+          "pass": false
+        },
+        "event_sha256": "53951e05381818b17246e24018bdebaa14d8e8843221f24c315ef51e1a71a5c8"
+      }
+    ],
+    "mesh": {
+      "units": "m",
+      "frame": "right-handed XYZ with Z up",
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "evidence": {
+      "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+      "ruleset": "synthetic-surface-v1",
+      "issues": [
+        "duplicate_triangle"
+      ],
+      "pass": false
+    },
+    "repair_count": 0,
+    "release": null
+  },
+  "resumed": {
+    "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+    "phase": "DELIVERED",
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "PLAN",
+        "next": "GENERATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": null,
+        "outputs": {
+          "policy": "synthetic-surface-v1",
+          "repair_limit": 1
+        },
+        "event_sha256": "71a79a1e6bff76dfb17efe5a62aabde882eb308f8b4a76850d5bafebd3fc3959"
+      },
+      {
+        "sequence": 2,
+        "stage": "GENERATE",
+        "next": "PROCESS",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "71a79a1e6bff76dfb17efe5a62aabde882eb308f8b4a76850d5bafebd3fc3959",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e"
+        },
+        "event_sha256": "6618a3b893f89c923e69ddccde2500134ea214f5b7ab45b134377b08ff9c6cc3"
+      },
+      {
+        "sequence": 3,
+        "stage": "PROCESS",
+        "next": "VALIDATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "6618a3b893f89c923e69ddccde2500134ea214f5b7ab45b134377b08ff9c6cc3",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "coordinates": "right-handed XYZ with Z up"
+        },
+        "event_sha256": "6769cefde9ebfe2c913f159e73caf9afd98a1776edbce00b58566bdf5096c3a4"
+      },
+      {
+        "sequence": 4,
+        "stage": "VALIDATE",
+        "next": "REPAIR",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "6769cefde9ebfe2c913f159e73caf9afd98a1776edbce00b58566bdf5096c3a4",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [
+            "duplicate_triangle"
+          ],
+          "pass": false
+        },
+        "event_sha256": "53951e05381818b17246e24018bdebaa14d8e8843221f24c315ef51e1a71a5c8"
+      },
+      {
+        "sequence": 5,
+        "stage": "REPAIR",
+        "next": "REVALIDATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "53951e05381818b17246e24018bdebaa14d8e8843221f24c315ef51e1a71a5c8",
+        "outputs": {
+          "parent_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48"
+        },
+        "event_sha256": "c70e8434566f90699e6b9768ab5bba3e8069fde9dd96f6b0e2800336cb741030"
+      },
+      {
+        "sequence": 6,
+        "stage": "REVALIDATE",
+        "next": "RELEASE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "c70e8434566f90699e6b9768ab5bba3e8069fde9dd96f6b0e2800336cb741030",
+        "outputs": {
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [],
+          "pass": true
+        },
+        "event_sha256": "636d566de6c23cf39cd64b31a68c98c9242ade716f6ad7d3850c8bac429fb2e0"
+      },
+      {
+        "sequence": 7,
+        "stage": "RELEASE",
+        "next": "DELIVERED",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "636d566de6c23cf39cd64b31a68c98c9242ade716f6ad7d3850c8bac429fb2e0",
+        "outputs": {
+          "manifest": {
+            "asset_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+            "evidence_sha256": "366b58ba79227d4b6d97965927812e4532ed07a3c473bc4c09f707324c03d341",
+            "policy": "synthetic-surface-v1",
+            "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f"
+          },
+          "release_sha256": "37ce6d6cfe33efae6178143077b6199a0c332f04cf46bb205087e94d82be9d75"
+        },
+        "event_sha256": "55e8fe5119e85bea6a1cf2ba597a63d2c54be28187c202b99eb6b69bd0e78ad9"
+      }
+    ],
+    "mesh": {
+      "units": "m",
+      "frame": "right-handed XYZ with Z up",
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "evidence": {
+      "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+      "ruleset": "synthetic-surface-v1",
+      "issues": [],
+      "pass": true
+    },
+    "repair_count": 1,
+    "release": {
+      "manifest": {
+        "asset_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+        "evidence_sha256": "366b58ba79227d4b6d97965927812e4532ed07a3c473bc4c09f707324c03d341",
+        "policy": "synthetic-surface-v1",
+        "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f"
+      },
+      "release_sha256": "37ce6d6cfe33efae6178143077b6199a0c332f04cf46bb205087e94d82be9d75"
+    }
+  },
+  "replay": {
+    "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+    "phase": "DELIVERED",
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "PLAN",
+        "next": "GENERATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": null,
+        "outputs": {
+          "policy": "synthetic-surface-v1",
+          "repair_limit": 1
+        },
+        "event_sha256": "71a79a1e6bff76dfb17efe5a62aabde882eb308f8b4a76850d5bafebd3fc3959"
+      },
+      {
+        "sequence": 2,
+        "stage": "GENERATE",
+        "next": "PROCESS",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "71a79a1e6bff76dfb17efe5a62aabde882eb308f8b4a76850d5bafebd3fc3959",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e"
+        },
+        "event_sha256": "6618a3b893f89c923e69ddccde2500134ea214f5b7ab45b134377b08ff9c6cc3"
+      },
+      {
+        "sequence": 3,
+        "stage": "PROCESS",
+        "next": "VALIDATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "6618a3b893f89c923e69ddccde2500134ea214f5b7ab45b134377b08ff9c6cc3",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "coordinates": "right-handed XYZ with Z up"
+        },
+        "event_sha256": "6769cefde9ebfe2c913f159e73caf9afd98a1776edbce00b58566bdf5096c3a4"
+      },
+      {
+        "sequence": 4,
+        "stage": "VALIDATE",
+        "next": "REPAIR",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "6769cefde9ebfe2c913f159e73caf9afd98a1776edbce00b58566bdf5096c3a4",
+        "outputs": {
+          "artifact_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [
+            "duplicate_triangle"
+          ],
+          "pass": false
+        },
+        "event_sha256": "53951e05381818b17246e24018bdebaa14d8e8843221f24c315ef51e1a71a5c8"
+      },
+      {
+        "sequence": 5,
+        "stage": "REPAIR",
+        "next": "REVALIDATE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "53951e05381818b17246e24018bdebaa14d8e8843221f24c315ef51e1a71a5c8",
+        "outputs": {
+          "parent_sha256": "447087fcd331fc73858cb0df5ef55f019339e494c87319589e27f1daafdd9d2e",
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48"
+        },
+        "event_sha256": "c70e8434566f90699e6b9768ab5bba3e8069fde9dd96f6b0e2800336cb741030"
+      },
+      {
+        "sequence": 6,
+        "stage": "REVALIDATE",
+        "next": "RELEASE",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "c70e8434566f90699e6b9768ab5bba3e8069fde9dd96f6b0e2800336cb741030",
+        "outputs": {
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [],
+          "pass": true
+        },
+        "event_sha256": "636d566de6c23cf39cd64b31a68c98c9242ade716f6ad7d3850c8bac429fb2e0"
+      },
+      {
+        "sequence": 7,
+        "stage": "RELEASE",
+        "next": "DELIVERED",
+        "input_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f",
+        "predecessor_sha256": "636d566de6c23cf39cd64b31a68c98c9242ade716f6ad7d3850c8bac429fb2e0",
+        "outputs": {
+          "idempotent_release_sha256": "37ce6d6cfe33efae6178143077b6199a0c332f04cf46bb205087e94d82be9d75"
+        },
+        "event_sha256": "13df5755a2f07dad5fbcb5739e4a328bae76e44fc7ab246f6c527fabb1fed7c8"
+      }
+    ],
+    "mesh": {
+      "units": "m",
+      "frame": "right-handed XYZ with Z up",
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "evidence": {
+      "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+      "ruleset": "synthetic-surface-v1",
+      "issues": [],
+      "pass": true
+    },
+    "repair_count": 1,
+    "release": {
+      "manifest": {
+        "asset_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+        "evidence_sha256": "366b58ba79227d4b6d97965927812e4532ed07a3c473bc4c09f707324c03d341",
+        "policy": "synthetic-surface-v1",
+        "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f"
+      },
+      "release_sha256": "37ce6d6cfe33efae6178143077b6199a0c332f04cf46bb205087e94d82be9d75"
+    }
+  },
+  "invalid_geometry": {
+    "request_sha256": "2e056a3481403fed6181d4c037f25513be328d3b05eb930ae333068d4c4e4b7a",
+    "phase": "NEEDS_HUMAN",
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "PLAN",
+        "next": "GENERATE",
+        "input_sha256": "2e056a3481403fed6181d4c037f25513be328d3b05eb930ae333068d4c4e4b7a",
+        "predecessor_sha256": null,
+        "outputs": {
+          "policy": "synthetic-surface-v1",
+          "repair_limit": 1
+        },
+        "event_sha256": "53483a87fa2e314e174a499a49adab6e61007890d001ee6115f1c01ab4572fcf"
+      },
+      {
+        "sequence": 2,
+        "stage": "GENERATE",
+        "next": "PROCESS",
+        "input_sha256": "2e056a3481403fed6181d4c037f25513be328d3b05eb930ae333068d4c4e4b7a",
+        "predecessor_sha256": "53483a87fa2e314e174a499a49adab6e61007890d001ee6115f1c01ab4572fcf",
+        "outputs": {
+          "artifact_sha256": "e2c2e41f8023c8104aeb9007c5aa3fc2b7ffab45752e459be047f6bde6ffd16e"
+        },
+        "event_sha256": "f9320643514852c7dec6ae3d0eeaece8ec6b8d644799ae1b3d410ae653a151ce"
+      },
+      {
+        "sequence": 3,
+        "stage": "PROCESS",
+        "next": "VALIDATE",
+        "input_sha256": "2e056a3481403fed6181d4c037f25513be328d3b05eb930ae333068d4c4e4b7a",
+        "predecessor_sha256": "f9320643514852c7dec6ae3d0eeaece8ec6b8d644799ae1b3d410ae653a151ce",
+        "outputs": {
+          "artifact_sha256": "e2c2e41f8023c8104aeb9007c5aa3fc2b7ffab45752e459be047f6bde6ffd16e",
+          "coordinates": "right-handed XYZ with Z up"
+        },
+        "event_sha256": "75e7734d7eb0bea3caa4efc670a06ae0cd950ffc50ffddb4498e6990622c1378"
+      },
+      {
+        "sequence": 4,
+        "stage": "VALIDATE",
+        "next": "NEEDS_HUMAN",
+        "input_sha256": "2e056a3481403fed6181d4c037f25513be328d3b05eb930ae333068d4c4e4b7a",
+        "predecessor_sha256": "75e7734d7eb0bea3caa4efc670a06ae0cd950ffc50ffddb4498e6990622c1378",
+        "outputs": {
+          "artifact_sha256": "e2c2e41f8023c8104aeb9007c5aa3fc2b7ffab45752e459be047f6bde6ffd16e",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [
+            "degenerate_triangle",
+            "expected_two_unique_triangles"
+          ],
+          "pass": false
+        },
+        "event_sha256": "a85dc96aa65148ba218cbd8ffa30c6cb7ac2d4544a7242cd00e21746c52d660a"
+      }
+    ],
+    "mesh": {
+      "units": "m",
+      "frame": "right-handed XYZ with Z up",
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    "evidence": {
+      "artifact_sha256": "e2c2e41f8023c8104aeb9007c5aa3fc2b7ffab45752e459be047f6bde6ffd16e",
+      "ruleset": "synthetic-surface-v1",
+      "issues": [
+        "degenerate_triangle",
+        "expected_two_unique_triangles"
+      ],
+      "pass": false
+    },
+    "repair_count": 0,
+    "release": null
+  },
+  "pointer_conflict": {
+    "request_sha256": "2aa8ea3290deaad52368f013dafd2c946966470daad81f6e47333c619e78c3d0",
+    "phase": "NEEDS_HUMAN",
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "PLAN",
+        "next": "GENERATE",
+        "input_sha256": "2aa8ea3290deaad52368f013dafd2c946966470daad81f6e47333c619e78c3d0",
+        "predecessor_sha256": null,
+        "outputs": {
+          "policy": "synthetic-surface-v1",
+          "repair_limit": 1
+        },
+        "event_sha256": "c583c78301ad75e286c8da6c83232bd35aa0fa6d75f69435815128b0cd3e523e"
+      },
+      {
+        "sequence": 2,
+        "stage": "GENERATE",
+        "next": "PROCESS",
+        "input_sha256": "2aa8ea3290deaad52368f013dafd2c946966470daad81f6e47333c619e78c3d0",
+        "predecessor_sha256": "c583c78301ad75e286c8da6c83232bd35aa0fa6d75f69435815128b0cd3e523e",
+        "outputs": {
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48"
+        },
+        "event_sha256": "aee854bf4845d67e0ec0ee2e9063d3fc76d865edf9016c7901eca581c1feecb6"
+      },
+      {
+        "sequence": 3,
+        "stage": "PROCESS",
+        "next": "VALIDATE",
+        "input_sha256": "2aa8ea3290deaad52368f013dafd2c946966470daad81f6e47333c619e78c3d0",
+        "predecessor_sha256": "aee854bf4845d67e0ec0ee2e9063d3fc76d865edf9016c7901eca581c1feecb6",
+        "outputs": {
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+          "coordinates": "right-handed XYZ with Z up"
+        },
+        "event_sha256": "1340456215dce6bf5a0f0271a351330f2eebf3177652974790590321959eb55d"
+      },
+      {
+        "sequence": 4,
+        "stage": "VALIDATE",
+        "next": "RELEASE",
+        "input_sha256": "2aa8ea3290deaad52368f013dafd2c946966470daad81f6e47333c619e78c3d0",
+        "predecessor_sha256": "1340456215dce6bf5a0f0271a351330f2eebf3177652974790590321959eb55d",
+        "outputs": {
+          "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+          "ruleset": "synthetic-surface-v1",
+          "issues": [],
+          "pass": true
+        },
+        "event_sha256": "11bca1744eb8bd0db205450cdb219a3f1a438187291fcea38856f20bc8c29e37"
+      },
+      {
+        "sequence": 5,
+        "stage": "RELEASE",
+        "next": "NEEDS_HUMAN",
+        "input_sha256": "2aa8ea3290deaad52368f013dafd2c946966470daad81f6e47333c619e78c3d0",
+        "predecessor_sha256": "11bca1744eb8bd0db205450cdb219a3f1a438187291fcea38856f20bc8c29e37",
+        "outputs": {
+          "reason": "release approval or expected pointer mismatch"
+        },
+        "event_sha256": "41d137b342864181938a9ba3cefc9fb884bf77517051529bc153b6f8e524f6cb"
+      }
+    ],
+    "mesh": {
+      "units": "m",
+      "frame": "right-handed XYZ with Z up",
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "evidence": {
+      "artifact_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+      "ruleset": "synthetic-surface-v1",
+      "issues": [],
+      "pass": true
+    },
+    "repair_count": 0,
+    "release": null
+  },
+  "releases": {
+    "square": {
+      "manifest": {
+        "asset_sha256": "45ee051ea6ccf270ad43662cf480798445291494e92ac0c6692abdc4a0208e48",
+        "evidence_sha256": "366b58ba79227d4b6d97965927812e4532ed07a3c473bc4c09f707324c03d341",
+        "policy": "synthetic-surface-v1",
+        "request_sha256": "91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f"
+      },
+      "release_sha256": "37ce6d6cfe33efae6178143077b6199a0c332f04cf46bb205087e94d82be9d75"
+    }
+  }
+}

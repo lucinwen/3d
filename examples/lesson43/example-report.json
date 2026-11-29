@@ -1,0 +1,240 @@
+{
+  "schema_version": "tool-contract-lab/1",
+  "cases": [
+    {
+      "case": "valid-read",
+      "result": {
+        "call_id": "valid-read",
+        "status": "ok",
+        "code": "ASSET_INSPECTED",
+        "data": {
+          "asset_id": "robot-mesh",
+          "revision": "v7",
+          "triangle_count": 12400
+        }
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "unknown-tool",
+      "result": {
+        "call_id": "unknown-tool",
+        "status": "rejected",
+        "code": "UNKNOWN_TOOL",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "malformed-args",
+      "result": {
+        "call_id": "malformed-args",
+        "status": "rejected",
+        "code": "INVALID_ARGUMENT_JSON",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "duplicate-args",
+      "result": {
+        "call_id": "duplicate-args",
+        "status": "rejected",
+        "code": "INVALID_ARGUMENT_JSON",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "non-finite-args",
+      "result": {
+        "call_id": "non-finite-args",
+        "status": "rejected",
+        "code": "INVALID_ARGUMENT_JSON",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "extra-field",
+      "result": {
+        "call_id": "extra-field",
+        "status": "rejected",
+        "code": "INVALID_ARGUMENT_SCHEMA",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "denied-write",
+      "result": {
+        "call_id": "denied-write",
+        "status": "rejected",
+        "code": "TOOL_DENIED",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "outside-scope",
+      "result": {
+        "call_id": "outside-scope",
+        "status": "rejected",
+        "code": "ASSET_UNAVAILABLE_IN_SCOPE",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "stale-revision",
+      "result": {
+        "call_id": "stale-revision",
+        "status": "rejected",
+        "code": "REVISION_MISMATCH",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "invalid-resolution",
+      "result": {
+        "call_id": "invalid-resolution",
+        "status": "rejected",
+        "code": "INVALID_ARGUMENT_SCHEMA",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "invalid-read",
+      "result": {
+        "call_id": "invalid-read",
+        "status": "failed",
+        "code": "INVALID_TOOL_OUTPUT",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "missing-operation",
+      "result": {
+        "call_id": "missing-operation",
+        "status": "rejected",
+        "code": "MISSING_OPERATION_ID",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "before-commit",
+      "result": {
+        "call_id": "before-commit",
+        "status": "retryable",
+        "code": "NO_COMMIT_TRANSIENT",
+        "data": null
+      },
+      "committed_jobs": 0
+    },
+    {
+      "case": "retry-commit",
+      "result": {
+        "call_id": "retry-commit",
+        "status": "ok",
+        "code": "JOB_ENQUEUED",
+        "data": {
+          "asset_id": "robot-mesh",
+          "revision": "v7",
+          "resolution_px": 1024,
+          "job_id": "job-001"
+        }
+      },
+      "committed_jobs": 1
+    },
+    {
+      "case": "same-operation",
+      "result": {
+        "call_id": "same-operation",
+        "status": "ok",
+        "code": "EXISTING_JOB",
+        "data": {
+          "asset_id": "robot-mesh",
+          "revision": "v7",
+          "resolution_px": 1024,
+          "job_id": "job-001"
+        }
+      },
+      "committed_jobs": 1
+    },
+    {
+      "case": "operation-conflict",
+      "result": {
+        "call_id": "operation-conflict",
+        "status": "rejected",
+        "code": "OPERATION_CONFLICT",
+        "data": null
+      },
+      "committed_jobs": 1
+    },
+    {
+      "case": "lost-ack",
+      "result": {
+        "call_id": "lost-ack",
+        "status": "unknown",
+        "code": "ACKNOWLEDGMENT_LOST",
+        "data": null
+      },
+      "committed_jobs": 2
+    },
+    {
+      "case": "reconcile-ack",
+      "result": {
+        "call_id": "reconcile-ack",
+        "status": "ok",
+        "code": "JOB_RECONCILED",
+        "data": {
+          "asset_id": "robot-mesh",
+          "revision": "v7",
+          "resolution_px": 1024,
+          "job_id": "job-002"
+        }
+      },
+      "committed_jobs": 2
+    },
+    {
+      "case": "invalid-write",
+      "result": {
+        "call_id": "invalid-write",
+        "status": "unknown",
+        "code": "INVALID_TOOL_OUTPUT",
+        "data": null
+      },
+      "committed_jobs": 3
+    },
+    {
+      "case": "reconcile-output",
+      "result": {
+        "call_id": "reconcile-output",
+        "status": "ok",
+        "code": "JOB_RECONCILED",
+        "data": {
+          "asset_id": "robot-mesh",
+          "revision": "v7",
+          "resolution_px": 1024,
+          "job_id": "job-003"
+        }
+      },
+      "committed_jobs": 3
+    },
+    {
+      "case": "absent-ledger",
+      "result": {
+        "call_id": "absent-ledger",
+        "status": "unknown",
+        "code": "NO_COMMIT_EVIDENCE",
+        "data": null
+      },
+      "committed_jobs": 3
+    }
+  ],
+  "self_test_passed": true
+}

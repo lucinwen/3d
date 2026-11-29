@@ -1,0 +1,24 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 48,
+  "title": "Automated Acceptance",
+  "source_status": "authored-current-turn",
+  "source_scope": "complete new lesson and exact local archive copy",
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "assets": [
+    {
+      "kind": "Mermaid diagram",
+      "path": "archive/lessons/48/assets/acceptance-flow.mmd"
+    }
+  ],
+  "file_sha256": {
+    "lessons/lesson-48-automated-acceptance.md": "5a09b708fa0b7b3e4ddc689fa6af56a735ec028850cd094adc778d6ad50d772e",
+    "examples/lesson48/verification_lab.py": "9fc271805fd1eac9aa95cfb01460f3a17001f4f475ae6e0a13e3bee2ad0dd08e",
+    "examples/lesson48/README.md": "280b4b6b1c6145d76120c86e2afdbb8589f3d58d14422ec581626f6a873b3009",
+    "examples/lesson48/example-report.json": "9da304b7d1a159c23e043980448fa45f71178d1e8244444e25d3602e11ec74df",
+    "archive/lessons/48/transcript.md": "5a09b708fa0b7b3e4ddc689fa6af56a735ec028850cd094adc778d6ad50d772e",
+    "archive/lessons/48/assets/acceptance-flow.mmd": "1f494d76b30d14f23da7feb759fb9d2c3004c27ea94aa275961f71d1fedd92f8",
+    "archive/lessons/48/execution-verification.json": "8c90a2539cfe87e5baaff040e8c8a57466344f8798eb3a474c29e6e0023a5a93"
+  }
+}

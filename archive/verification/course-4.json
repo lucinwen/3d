@@ -27,14 +27,16 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "ddf3c5df2083eec29171b3155a178fcbcecb35a07c6c20f81b6c9841cff66ec4",
-          "stdout_excerpt": "{\n  \"equal_family_mean_known_pass_rate_delta\": 0.08333333333333333,\n  \"interpretation\": \"Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.\",\n  \"models\": {\n    \"baseline\": {\n      \"by_family\": {\n        \"family-chair\": {\n          \"eligible_geometry\":"
+          "stdout_excerpt": "{\n  \"equal_family_mean_known_pass_rate_delta\": 0.08333333333333333,\n  \"interpretation\": \"Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.\",\n  \"models\": {\n    \"baseline\": {\n      \"by_family\": {\n        \"family-chair\": {\n          \"eligible_geometry\":",
+          "matches_retained_json": true
         },
         {
           "command": "python examples/lesson26/benchmark_lab.py --self-test --output examples/lesson26/example-report.json",
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "ddf3c5df2083eec29171b3155a178fcbcecb35a07c6c20f81b6c9841cff66ec4",
-          "stdout_excerpt": "{\n  \"equal_family_mean_known_pass_rate_delta\": 0.08333333333333333,\n  \"interpretation\": \"Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.\",\n  \"models\": {\n    \"baseline\": {\n      \"by_family\": {\n        \"family-chair\": {\n          \"eligible_geometry\":"
+          "stdout_excerpt": "{\n  \"equal_family_mean_known_pass_rate_delta\": 0.08333333333333333,\n  \"interpretation\": \"Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.\",\n  \"models\": {\n    \"baseline\": {\n      \"by_family\": {\n        \"family-chair\": {\n          \"eligible_geometry\":",
+          "matches_retained_json": true
         }
       ]
     },
@@ -42,7 +44,7 @@
       "lesson": 27,
       "findings": [],
       "source": "lessons/lesson-27-geometric-metrics.md",
-      "source_sha256": "91c95a9fd2046087a90a2f2cc8c3b3e6f25a8f1ed1cf4d75bd1dcc9bd08cb5db",
+      "source_sha256": "352a5153ecbb7184974348a7080cf65c897a24c44aeaf6f9900b3f9faa5dceb1",
       "sections": [
         "一、概念：先确定要比较怎样的几何",
         "二、原理：把误差分布分为两个方向",
@@ -58,7 +60,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.036s\n\nOK\n",
+          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.022s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         },
@@ -67,14 +69,16 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "5d67a45a5ffbf9729bf6f990ca7deaea5040b5c0d17161688949f40f36f64836",
-          "stdout_excerpt": "{\n  \"report_kind\": \"deterministic_synthetic_teaching_fixture\",\n  \"protocol\": {\n    \"id\": \"lesson27.geometry.v1\",\n    \"frame\": \"canonical_xyz\",\n    \"coordinates\": \"XYZ points prealigned in the same frame\",\n    \"length_unit\": \"mm\",\n    \"distance\": \"Euclidean\",\n    \"alignment\": \"none; prealigned coordi"
+          "stdout_excerpt": "{\n  \"report_kind\": \"deterministic_synthetic_teaching_fixture\",\n  \"protocol\": {\n    \"id\": \"lesson27.geometry.v1\",\n    \"frame\": \"canonical_xyz\",\n    \"coordinates\": \"XYZ points prealigned in the same frame\",\n    \"length_unit\": \"mm\",\n    \"distance\": \"Euclidean\",\n    \"alignment\": \"none; prealigned coordi",
+          "matches_retained_json": true
         },
         {
           "command": "python -B examples/lesson27/geometry_metrics_lab.py --output examples/lesson27/example-report.json",
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "stdout_excerpt": ""
+          "stdout_excerpt": "",
+          "matches_retained_json": true
         }
       ]
     },
@@ -82,7 +86,7 @@
       "lesson": 28,
       "findings": [],
       "source": "lessons/lesson-28-visual-semantic-metrics.md",
-      "source_sha256": "e561db28315229d3c005cc22a81154f689897adc3dab5ae5286c510299042bd8",
+      "source_sha256": "f485b0f403e56b18a011aec26a6ad2d7c9b927e51cf3f85ead77f8f73b2ea277",
       "sections": [
         "一、概念",
         "二、原理",
@@ -100,12 +104,13 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "253560162f5d46a5741d2a6a5b218f4e40bf015573dc388a80d6d31ea15c4351",
-          "stdout_excerpt": "{\n  \"lab\": \"lesson28-visual-semantic-metrics\",\n  \"scope\": \"synthetic_gray_images_and_manual_stub_predictions\",\n  \"fixture\": {\n    \"height\": 16,\n    \"width\": 16,\n    \"channels\": 1,\n    \"sample_range\": [\n      0,\n      1\n    ]\n  },\n  \"ssim_protocol\": \"3x3 valid uniform windows; population moments; L=1"
+          "stdout_excerpt": "{\n  \"lab\": \"lesson28-visual-semantic-metrics\",\n  \"scope\": \"synthetic_gray_images_and_manual_stub_predictions\",\n  \"fixture\": {\n    \"height\": 16,\n    \"width\": 16,\n    \"channels\": 1,\n    \"sample_range\": [\n      0,\n      1\n    ]\n  },\n  \"ssim_protocol\": \"3x3 valid uniform windows; population moments; L=1",
+          "matches_retained_json": true
         },
         {
           "command": "python -B -m unittest discover -s examples/lesson28 -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nOK\n",
+          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.033s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -133,14 +138,16 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
-          "stdout_excerpt": "{\n  \"experiment\": \"deterministic synthetic pinhole fixture\",\n  \"gauge_reprojection\": {\n    \"observation_count\": 12,\n    \"max_shift_px\": 0.0,\n    \"reference_depth_m\": 4,\n    \"model_depth_in_reconstruction_units\": 12\n  },\n  \"held_out_observations\": {\n    \"collectible_tracks\": 3,\n    \"observed\": 2,\n   "
+          "stdout_excerpt": "{\n  \"experiment\": \"deterministic synthetic pinhole fixture\",\n  \"gauge_reprojection\": {\n    \"observation_count\": 12,\n    \"max_shift_px\": 0.0,\n    \"reference_depth_m\": 4,\n    \"model_depth_in_reconstruction_units\": 12\n  },\n  \"held_out_observations\": {\n    \"collectible_tracks\": 3,\n    \"observed\": 2,\n   ",
+          "matches_retained_json": true
         },
         {
           "command": "python examples/lesson29/reconstruction_metrics_lab.py --self-test --output examples/lesson29/example-report.json",
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
-          "stdout_excerpt": "{\n  \"experiment\": \"deterministic synthetic pinhole fixture\",\n  \"gauge_reprojection\": {\n    \"observation_count\": 12,\n    \"max_shift_px\": 0.0,\n    \"reference_depth_m\": 4,\n    \"model_depth_in_reconstruction_units\": 12\n  },\n  \"held_out_observations\": {\n    \"collectible_tracks\": 3,\n    \"observed\": 2,\n   "
+          "stdout_excerpt": "{\n  \"experiment\": \"deterministic synthetic pinhole fixture\",\n  \"gauge_reprojection\": {\n    \"observation_count\": 12,\n    \"max_shift_px\": 0.0,\n    \"reference_depth_m\": 4,\n    \"model_depth_in_reconstruction_units\": 12\n  },\n  \"held_out_observations\": {\n    \"collectible_tracks\": 3,\n    \"observed\": 2,\n   ",
+          "matches_retained_json": true
         }
       ]
     },
@@ -166,14 +173,16 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
-          "stdout_excerpt": "{\n  \"scope\": \"synthetic ratings and opaque tile IDs; no captured human data\",\n  \"seed\": 3017,\n  \"schedule_sha256\": \"b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674\",\n  \"calibration_anchor_absolute_point_error\": {\n    \"r01\": 0,\n    \"r02\": 1,\n    \"r03\": 1,\n    \"r04\": 1,\n    \"r05\": 6\n "
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic ratings and opaque tile IDs; no captured human data\",\n  \"seed\": 3017,\n  \"schedule_sha256\": \"b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674\",\n  \"calibration_anchor_absolute_point_error\": {\n    \"r01\": 0,\n    \"r02\": 1,\n    \"r03\": 1,\n    \"r04\": 1,\n    \"r05\": 6\n ",
+          "matches_retained_json": true
         },
         {
           "command": "python examples/lesson30/blinded_review_lab.py --self-test --output examples/lesson30/example-report.json",
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
-          "stdout_excerpt": "{\n  \"scope\": \"synthetic ratings and opaque tile IDs; no captured human data\",\n  \"seed\": 3017,\n  \"schedule_sha256\": \"b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674\",\n  \"calibration_anchor_absolute_point_error\": {\n    \"r01\": 0,\n    \"r02\": 1,\n    \"r03\": 1,\n    \"r04\": 1,\n    \"r05\": 6\n "
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic ratings and opaque tile IDs; no captured human data\",\n  \"seed\": 3017,\n  \"schedule_sha256\": \"b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674\",\n  \"calibration_anchor_absolute_point_error\": {\n    \"r01\": 0,\n    \"r02\": 1,\n    \"r03\": 1,\n    \"r04\": 1,\n    \"r05\": 6\n ",
+          "matches_retained_json": true
         }
       ]
     },
@@ -181,7 +190,7 @@
       "lesson": 31,
       "findings": [],
       "source": "lessons/lesson-31-rater-agreement.md",
-      "source_sha256": "03cdd8952d05363d7e0cd6468338a0777c14218b0352fd4c920ddbf0a812313f",
+      "source_sha256": "b52da64143a72a1766925307694a92c614737ced7b364aff518e290f5985a260",
       "sections": [
         "一、概念：一致性、信度和准确性",
         "二、原理：机会基线和方差成分",
@@ -199,14 +208,16 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
-          "stdout_excerpt": "{\n  \"scope\": \"synthetic teaching fixtures only; no real reviewers, models, or learner submission\",\n  \"cohen_hand_example\": {\n    \"observed\": 0.7,\n    \"expected\": 0.5,\n    \"kappa\": 0.3999999999999999,\n    \"exact_agreement\": 0.7,\n    \"pairs\": 10,\n    \"counts\": [\n      [\n        4,\n        1\n      ],\n "
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic teaching fixtures only; no real reviewers, models, or learner submission\",\n  \"cohen_hand_example\": {\n    \"observed\": 0.7,\n    \"expected\": 0.5,\n    \"kappa\": 0.3999999999999999,\n    \"exact_agreement\": 0.7,\n    \"pairs\": 10,\n    \"counts\": [\n      [\n        4,\n        1\n      ],\n ",
+          "matches_retained_json": true
         },
         {
           "command": "python examples/lesson31/agreement_lab.py --self-test --output examples/lesson31/example-report.json",
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
-          "stdout_excerpt": "{\n  \"scope\": \"synthetic teaching fixtures only; no real reviewers, models, or learner submission\",\n  \"cohen_hand_example\": {\n    \"observed\": 0.7,\n    \"expected\": 0.5,\n    \"kappa\": 0.3999999999999999,\n    \"exact_agreement\": 0.7,\n    \"pairs\": 10,\n    \"counts\": [\n      [\n        4,\n        1\n      ],\n "
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic teaching fixtures only; no real reviewers, models, or learner submission\",\n  \"cohen_hand_example\": {\n    \"observed\": 0.7,\n    \"expected\": 0.5,\n    \"kappa\": 0.3999999999999999,\n    \"exact_agreement\": 0.7,\n    \"pairs\": 10,\n    \"counts\": [\n      [\n        4,\n        1\n      ],\n ",
+          "matches_retained_json": true
         }
       ]
     },
@@ -232,14 +243,16 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
-          "stdout_excerpt": "{\n  \"scope\": \"synthetic paired family-level score comparison\",\n  \"unit\": \"score points, candidate minus baseline\",\n  \"family_count\": 12,\n  \"strata\": {\n    \"rare\": {\n      \"n\": 4,\n      \"mean\": -2.5,\n      \"sample_sd\": 1.2909944487358056,\n      \"target_weight\": 0.5\n    },\n    \"routine\": {\n      \"n\": "
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic paired family-level score comparison\",\n  \"unit\": \"score points, candidate minus baseline\",\n  \"family_count\": 12,\n  \"strata\": {\n    \"rare\": {\n      \"n\": 4,\n      \"mean\": -2.5,\n      \"sample_sd\": 1.2909944487358056,\n      \"target_weight\": 0.5\n    },\n    \"routine\": {\n      \"n\": ",
+          "matches_retained_json": true
         },
         {
           "command": "python examples/lesson32/statistics_lab.py --self-test --output examples/lesson32/example-report.json",
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
-          "stdout_excerpt": "{\n  \"scope\": \"synthetic paired family-level score comparison\",\n  \"unit\": \"score points, candidate minus baseline\",\n  \"family_count\": 12,\n  \"strata\": {\n    \"rare\": {\n      \"n\": 4,\n      \"mean\": -2.5,\n      \"sample_sd\": 1.2909944487358056,\n      \"target_weight\": 0.5\n    },\n    \"routine\": {\n      \"n\": "
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic paired family-level score comparison\",\n  \"unit\": \"score points, candidate minus baseline\",\n  \"family_count\": 12,\n  \"strata\": {\n    \"rare\": {\n      \"n\": 4,\n      \"mean\": -2.5,\n      \"sample_sd\": 1.2909944487358056,\n      \"target_weight\": 0.5\n    },\n    \"routine\": {\n      \"n\": ",
+          "matches_retained_json": true
         }
       ]
     },
@@ -247,7 +260,7 @@
       "lesson": 33,
       "findings": [],
       "source": "lessons/lesson-33-production-metrics.md",
-      "source_sha256": "6d2ef1be31e2ff2cc8c9ad96902710e22e18793698e19108e3ab86bd21ca2e59",
+      "source_sha256": "fa0296f1931ec71c11328e753a8ba40b1eddee9365282488c8d69de7504049c0",
       "sections": [
         "一、概念 · 生产到底在量什么？",
         "二、原理 · 同一分母，才能比较",
@@ -265,7 +278,8 @@
           "exit_code": 0,
           "stderr_excerpt": "",
           "stdout_sha256": "17e74e82144d652829f998cfc288f85d60ca183e24d9af47078053b97672ffea",
-          "stdout_excerpt": "{\n  \"protocol\": \"eligible_admitted_cohort_v1\",\n  \"as_of_ms\": 160,\n  \"jobs\": 6,\n  \"delivered\": 3,\n  \"terminal_failed\": 1,\n  \"pending\": 2,\n  \"pending_before_deadline\": 1,\n  \"pending_past_deadline\": 1,\n  \"deadline_delivery\": {\n    \"numerator\": 2,\n    \"denominator\": 5,\n    \"value\": 0.4\n  },\n  \"eventual_"
+          "stdout_excerpt": "{\n  \"protocol\": \"eligible_admitted_cohort_v1\",\n  \"as_of_ms\": 160,\n  \"jobs\": 6,\n  \"delivered\": 3,\n  \"terminal_failed\": 1,\n  \"pending\": 2,\n  \"pending_before_deadline\": 1,\n  \"pending_past_deadline\": 1,\n  \"deadline_delivery\": {\n    \"numerator\": 2,\n    \"denominator\": 5,\n    \"value\": 0.4\n  },\n  \"eventual_",
+          "matches_retained_json": true
         }
       ]
     }

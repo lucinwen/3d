@@ -1,0 +1,45 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 45,
+  "title": "Agent Architecture",
+  "source_status": "authored-current-turn",
+  "authored_on": "2026-11-29",
+  "source_scope": "complete Chinese lesson with all diagrams, interview questions, quiz answers and rubrics",
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "transcript_exactness": {
+    "kind": "byte-identical local authored source",
+    "source": "lessons/lesson-45-agent-architecture.md",
+    "archive": "archive/lessons/45/transcript.md",
+    "message_order": [
+      "archive/lessons/45/transcript.md"
+    ]
+  },
+  "assets": [
+    {
+      "kind": "original Mermaid diagram source",
+      "path": "archive/lessons/45/assets/agent-observation-loop.mmd",
+      "body_matches_lesson": true
+    }
+  ],
+  "missing": [
+    "independently exported chat message"
+  ],
+  "sources_checked_on": "2026-11-29",
+  "primary_sources": [
+    "https://www.anthropic.com/research/building-effective-agents",
+    "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+    "https://docs.langchain.com/oss/python/concepts/memory",
+    "https://arxiv.org/abs/2210.03629v3",
+    "https://docs.langchain.com/oss/python/langgraph/persistence"
+  ],
+  "file_sha256": {
+    "lessons/lesson-45-agent-architecture.md": "581e7cec19cd7d17ea5d30811df4d3edb2ebdf3af8204cc80f55d5793753ab13",
+    "archive/lessons/45/transcript.md": "581e7cec19cd7d17ea5d30811df4d3edb2ebdf3af8204cc80f55d5793753ab13",
+    "archive/lessons/45/assets/agent-observation-loop.mmd": "dde7b0abf37f53aa0cf41325bc0677d194338eeda56df0d35b1c7b093647318e",
+    "examples/lesson45/agent_loop_lab.py": "106833021785b22d48e7ae3d4fe963010b41ed6b95dd66f71b46f59519d528ae",
+    "examples/lesson45/README.md": "26a0d76d4dc9a07a080f3703f85643622fc51a0e5fd7d9f65dac158a64fbec42",
+    "examples/lesson45/example-report.json": "2d0a000042877687f9f986bdb6b87742812d5be9e3bca6615dcf57eac739bdc9",
+    "archive/lessons/45/execution-verification.json": "37cee150f5b051346cdaf375af22dfa028803e144da1aa066629fcfa20db94e3"
+  }
+}

@@ -244,6 +244,8 @@ $P/N$ 数的是自动证据中确认符合预设答案的比例。未知项有�
 | Region of Interest（ROI） | 感兴趣区域，由评测协议冻结 |
 | Determinate coverage | 有效覆盖率，分母来自适用项定义 |
 
+答错后的复习：先用同一图像对检查裁剪、数值范围和颜色预处理，再换一个类别重做实验。保留每组的逐项分数和人工标签，判断原阈值是否仍适用。
+
 ## 参考资料
 
 1. R1 · Radford 等，ICML 2021。[Learning Transferable Visual Models From Natural Language Supervision](https://proceedings.mlr.press/v139/radford21a.html)

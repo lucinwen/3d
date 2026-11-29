@@ -4,7 +4,7 @@
 
 本仓库包含六门课程、51 个知识单元的总规划，统一教学规范，逐讲教学文档、工程练习与面试验收，以及供其他 AI 协作者接续维护的项目状态和交接记录。
 
-当前单元为 **课程 3 · 第二十五讲：3D Data Pipeline & Automated QA**。第二十三讲已在此前聊天中授课，但本仓库尚缺对应课程文件，归档待补；第二十四、二十五讲已保存教学源与工程实验。教学文档的存在不代表学习者已掌握；测验和实践尚未验收。
+最近完成授课的是 **课程 3 · 第 25 讲 3D Data Pipeline & Automated QA**。第 26–51 讲的讲义、实验、答案及来源证据已准备，可从第 26 讲按顺序学习。测验与实践验收待学习者提交。第 13、17、23 讲的历史课程文件仍待单独补档。
 
 ## 导航
 
@@ -13,6 +13,7 @@
 - [教学与验收规范](docs/01-teaching-standard.md)
 - [课程教学索引](lessons/README.md)
 - [课程阅读页构建与核验](site/README.md)
+- [第 26–51 讲复跑核验](archive/verification/lessons-26-51.json)
 - [第二十讲](lessons/lesson-20-data-quality-scoring.md)
 - [第二十讲工程实验](examples/lesson20/README.md)
 - [第二十一讲：数据版本与血缘](lessons/lesson-21-data-versioning-and-lineage.md)

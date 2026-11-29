@@ -177,7 +177,7 @@ python -B examples/lesson38/spring_bone_lab.py --output examples/lesson38/exampl
 
 | 指标 | 定义、方向和局限 |
 | --- | --- |
-| 长度残差 | $e_L=|\|\mathbf p-\mathbf a\|-L|$，单位 m，越小表示越满足资产骨段长度。记录所有有效骨段样本的 P95/max。该参考来自约束定义 |
+| 长度残差 | $e_L=\left\lvert\lVert\mathbf p-\mathbf a\rVert-L\right\rvert$，单位 m，越小表示越满足资产骨段长度。记录所有有效骨段样本的 P95/max。该参考来自约束定义 |
 | 代理穿透深度 | $d=\max(0,r_c+r_t-\operatorname{dist}(\mathbf p,\Gamma))$，单位 m。$\Gamma$ 为球心或胶囊轴段，$\operatorname{dist}$ 为点到其最近距离。对每个尾端先取碰撞体最坏值，再报告 P95/max 与超过阈值的尾端样本比例，越小越接近代理约束。需配合渲染表面检查 |
 | 匹配时刻的尾端偏差 | $e(t,i)=\|\mathbf p_A(t,i)-\mathbf p_B(t,i)\|$，单位 m。$t$ 为相同求解或对齐采样时间（s），$i$ 为相同段索引，$A,B$ 为运行配置。报告有效匹配数、P95/max、缺失或丢弃时段。较小表示运行结果接近已定义的参考；更小的步长也只能充当数值参考 |
 | 停稳时间 | 从主动作停下到尾端角速度落入约定阈值并持续指定时间的间隔，单位 s。需与风格窗口匹配。重启、环形角度展开和抖动门槛会改变读数 |

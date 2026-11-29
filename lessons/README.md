@@ -61,6 +61,22 @@
 
 这些实验验证合成夹具、数学约定和验收规则。真实引擎与目标设备的结果需要在对应环境中采集。
 
+## 课程 6 · Agent Harness 与工程落地
+
+| 讲次 | 主题 | 讲义与实验 |
+| --- | --- | --- |
+| 43 | Tool Calling | [讲义](lesson-43-tool-calling.md) · [实验](../examples/lesson43/README.md) |
+| 44 | MCP | [讲义](lesson-44-mcp.md) · [实验](../examples/lesson44/README.md) |
+| 45 | Agent 架构 | [讲义](lesson-45-agent-architecture.md) · [实验](../examples/lesson45/README.md) |
+| 46 | 状态管理 | [讲义](lesson-46-state-management.md) · [实验](../examples/lesson46/README.md) |
+| 47 | 任务规划 | [讲义](lesson-47-task-planning.md) · [实验](../examples/lesson47/README.md) |
+| 48 | 自动画验收 | [讲义](lesson-48-automated-acceptance.md) · [实验](../examples/lesson48/README.md) |
+| 49 | 异常恢复 | [讲义](lesson-49-exception-recovery.md) · [实验](../examples/lesson49/README.md) |
+| 50 | Human-in-the-loop | [讲义](lesson-50-human-in-the-loop.md) · [实验](../examples/lesson50/README.md) |
+| 51 | 端到端 3D Agent Harness | [讲义](lesson-51-end-to-end-3d-agent-harness.md) · [实验](../examples/lesson51/README.md) |
+
+第 26–51 讲的综合复跑证据见 [归档核验](../archive/verification/lessons-26-51.json)。材料就绪与逐讲授课分开记录。
+
 ## 历史归档说明
 
 第 13、17 讲教学文件缺失；第 19、20 讲为新编完整教学源，不等于历史聊天恢复。历史原文与图片必须分别核验。所有讲次均需以学习者练习和测验决定是否 mastered。

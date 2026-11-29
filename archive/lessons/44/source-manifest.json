@@ -1,0 +1,59 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 44,
+  "title": "Model Context Protocol",
+  "source_status": "authored-current-turn",
+  "authored_on": "2026-11-29",
+  "source_scope": "complete Chinese lesson with all diagrams, interview questions, and quiz answers",
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "transcript_exactness": {
+    "kind": "byte-identical local authored source",
+    "source": "lessons/lesson-44-mcp.md",
+    "archive": "archive/lessons/44/transcript.md",
+    "message_order": [
+      "archive/lessons/44/transcript.md"
+    ],
+    "relative_links_resolve_from": "lessons"
+  },
+  "assets": [
+    {
+      "kind": "original Mermaid diagram source",
+      "path": "archive/lessons/44/assets/mcp-asset-qa-flow.mmd",
+      "body_matches_lesson": true
+    }
+  ],
+  "missing": [
+    "independently exported chat message"
+  ],
+  "sources_checked_on": "2026-11-29",
+  "primary_sources": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning",
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning",
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+    "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+    "https://modelcontextprotocol.io/specification/2024-11-05/basic/transports",
+    "https://modelcontextprotocol.io/specification/2026-07-28",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/discover",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#request-metadata",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+  ],
+  "file_sha256": {
+    "lessons/lesson-44-mcp.md": "ba745fa086a32a55edde0139d220dd144862d38fc89dbba11a7cc90c32c309d8",
+    "archive/lessons/44/transcript.md": "ba745fa086a32a55edde0139d220dd144862d38fc89dbba11a7cc90c32c309d8",
+    "examples/lesson44/mcp_lab.py": "4a7012f038cdbd151216d569958fdf68bc1f604cc9853d94ea9c416cd66eced5",
+    "examples/lesson44/README.md": "ce83a1cf70f7012c8cf61c92d74381e56c20afe3163cdfcb6d7eb4002495e13d",
+    "examples/lesson44/example-report.json": "f3aab07d7a0c6b1bb71abd9d67637abe6f39d382a88561b995dfa2c901051ae4",
+    "archive/lessons/44/assets/mcp-asset-qa-flow.mmd": "9bb7269ac6711220b6a362edde7e91e9d09c488709dbb1db6eeed72a02e15c9f",
+    "archive/lessons/44/execution-verification.json": "a98792706ec9cdb8b1ea7549f83851241680ed12217ae6354dfa2ed73493964f"
+  }
+}

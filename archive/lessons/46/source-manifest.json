@@ -1,0 +1,49 @@
+{
+  "schema_version": "lesson-source-manifest/1",
+  "lesson": 46,
+  "title": "状态管理 State Management",
+  "source_status": "authored-current-turn",
+  "authored_on": "2026-11-29",
+  "source_scope": "complete authored nine-section Mandarin lesson, including diagram, interview Q&A, quiz answers and rubrics",
+  "historical_chat_export_verified": false,
+  "learner_assessment": "not verified",
+  "transcript_exactness": {
+    "kind": "byte-identical local authored source",
+    "source": "lessons/lesson-46-state-management.md",
+    "archive": "archive/lessons/46/transcript.md",
+    "message_order": [
+      "archive/lessons/46/transcript.md"
+    ],
+    "relative_links_resolve_from": "lessons"
+  },
+  "assets": [
+    {
+      "kind": "original Mermaid diagram source",
+      "path": "archive/lessons/46/assets/task-state.mmd",
+      "body_matches_lesson": true
+    }
+  ],
+  "missing": [
+    "independently exported chat message"
+  ],
+  "sources_checked_on": "2026-11-29",
+  "primary_sources": [
+    "https://www.w3.org/TR/scxml/#transition",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match",
+    "https://www.sqlite.org/atomiccommit.html",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+    "https://www.sqlite.org/lang_transaction.html",
+    "https://docs.temporal.io/workflow-execution#replays",
+    "https://docs.temporal.io/patching"
+  ],
+  "file_sha256": {
+    "lessons/lesson-46-state-management.md": "692a771f8ebd3e650472a0bf5060271e9fafba313c54c9af559b2cc7d850e7df",
+    "archive/lessons/46/transcript.md": "692a771f8ebd3e650472a0bf5060271e9fafba313c54c9af559b2cc7d850e7df",
+    "examples/lesson46/state_lab.py": "6daa249a8170366bf3049a4b9bed455f9007b73b3cc9217fa8d7ca5c2a9c4e75",
+    "examples/lesson46/README.md": "768a4c282036e22e7c97a81cad5146f25c93f6ab894c999670082eb81c55959f",
+    "examples/lesson46/example-report.json": "a2a034e5404cec7e3e470684d070bbff71264b8f7d7838f22711ad49adcd4e9e",
+    "archive/lessons/46/assets/task-state.mmd": "e24d7361f90710128273427a4691856ea3e58867ea939a5de833e0b19ea0c519",
+    "archive/lessons/46/execution-verification.json": "d790efdd12aa2a555076e4daa187d1c3e1605e307a34dedc4f0e345c34b14973"
+  }
+}

@@ -124,6 +124,8 @@ python examples/lesson40/pcg_lab.py --self-test
 2. 两个块边界出现重叠，写定位方案。满分 4，看复现 seed、边界半径、冲突仲裁、回归。
 3. 设计本地随机放置的对照实验。满分 4，看同输入一致性、换 seed 分布、失败覆盖、实际引擎验证界限。
 
+答错后的复习：固定规则版本和种子重跑实验，再分别调整输入顺序和添加无解约束。核对制品摘要、拒绝原因和每次尝试的上限。
+
 ### 参考资料
 
 - [Epic Games · PCG Development Guides](https://dev.epicgames.com/documentation/en-us/unreal-engine/pcg-development-guides)。

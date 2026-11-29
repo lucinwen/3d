@@ -225,6 +225,8 @@ flowchart LR
 
 客观题每题 4 分，三道开放题每题 20 分。开放题按定义与计算、关键证据、适用范围、可复现表达各 5 分。实践题运行实验，先算出阈值改为 2 mm 后缺失尾部的 Recall，再修改阈值测试。另试将一侧共享网格原点平移 1 mm，解释程序为什么拒绝直接对格索引。提交手算、命令、输出与解释。验收以学习者实际提交为准。
 
+答错后的复习：先回到第二节区分距离定义、覆盖方向和归一化尺度，再用第五节实验同时记录两个方向的样本数、距离和汇总结果，解释两方向为什么会不同。
+
 ## 参考资料
 
 1. Knapitsch、Park、Zhou、Koltun，Tanks and Temples，SIGGRAPH 2017。双向距离、阈值和精确率/召回率。[官方教程](https://tanksandtemples.org/tutorial/) · [原论文](https://storage.googleapis.com/t2-downloads/paper/tanks-and-temples.pdf)

@@ -1,0 +1,25 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 49,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson49/recovery_lab.py --self-test --output examples/lesson49/example-report.json",
+  "checks": [
+    "two JSON reports match",
+    "known absence allows bounded retry",
+    "timeout after commit reconciles existing receipt",
+    "same logical key replays without duplicate effect",
+    "unknown, permanent and exhausted states are separate",
+    "conditional compensation tolerates repeats and rejects a different receipt"
+  ],
+  "report_sha256": "5d93a2bbe4bf20dbfe56763325265dfb69ac87c0952e66029d1a4d4a922b2c1f",
+  "limitations": [
+    "authoritative lookup is an in-memory assumption in the fixture",
+    "no actual waiting, external tool, service credentials or effect",
+    "no learner assessment"
+  ]
+}

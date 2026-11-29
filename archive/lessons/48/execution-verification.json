@@ -1,0 +1,24 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 48,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson48/verification_lab.py --self-test --output examples/lesson48/example-report.json",
+  "checks": [
+    "two replay reports are byte-identical",
+    "synthetic landmark drift exceeds known tolerance",
+    "unbound parent is a failure but downstream residual remains unmeasured",
+    "missing input requires review instead of passing",
+    "non-finite input is rejected"
+  ],
+  "report_sha256": "9da304b7d1a159c23e043980448fa45f71178d1e8244444e25d3602e11ec74df",
+  "limitations": [
+    "reference tied to a three-point synthetic fixture",
+    "no real conversion, engine, camera or developer workload",
+    "threshold is illustrative"
+  ]
+}

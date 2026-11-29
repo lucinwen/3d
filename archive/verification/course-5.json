@@ -41,7 +41,7 @@
         {
           "command": "python -B -m unittest examples/lesson34/test_rigging_lab.py",
           "exit_code": 0,
-          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.025s\n\nOK\n",
+          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.006s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -51,7 +51,7 @@
       "lesson": 35,
       "findings": [],
       "source": "lessons/lesson-35-skinning.md",
-      "source_sha256": "785a387df5aaa96e478f1b508db96a45b1c31bac96e19f3ba906582713155cad",
+      "source_sha256": "aa54fcf33bdb2ec7f1ca6dc4536f000eb09bde005d94a55da54b6d77041648f4",
       "sections": [
         "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
         "二、原理 · 把每个候选位置算到同一空间",
@@ -147,7 +147,7 @@
       "lesson": 38,
       "findings": [],
       "source": "lessons/lesson-38-spring-bone-physics.md",
-      "source_sha256": "3380594069c6209cbaa788bb09c53f3ef76270b7e783981a9af16d0e941ae8b3",
+      "source_sha256": "b5b91a66a5c54b70b9d9fb2adca7d6403b4fd3f358faedb360cf727517c0619f",
       "sections": [
         "1. 概念",
         "2. 原理",
@@ -216,7 +216,7 @@
       "lesson": 40,
       "findings": [],
       "source": "lessons/lesson-40-procedural-content-generation.md",
-      "source_sha256": "5f33f2569233ff3685f1895e8d9b5aeb7f43fb95de633e8b546428a38ff80f72",
+      "source_sha256": "031f8e38067de6011fc54cb205a71efa7df86552b67850313f6bb9fe0912ad86",
       "sections": [
         "一、概念 · 先定义控制空间",
         "二、原理 · 接受谓词和稳定随机",
@@ -270,7 +270,7 @@
       "lesson": 42,
       "findings": [],
       "source": "lessons/lesson-42-ta-acceptance.md",
-      "source_sha256": "b9f26cdeba35560083a656d16620362fd6a5534e6f715998107945f419090820",
+      "source_sha256": "3b7fea72c682b03d988b1fdc6423bc617b08cd4e8f25122893cfef51ed772994",
       "sections": [
         "一、概念 · 给验收决定找出可复核依据",
         "二、原理 · 分层门禁与目标环境",

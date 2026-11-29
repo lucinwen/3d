@@ -39,8 +39,8 @@
     "archive/lessons/28/execution-verification.json"
   ],
   "sha256": {
-    "lessons/lesson-28-visual-semantic-metrics.md": "e561db28315229d3c005cc22a81154f689897adc3dab5ae5286c510299042bd8",
-    "archive/lessons/28/transcript.md": "e561db28315229d3c005cc22a81154f689897adc3dab5ae5286c510299042bd8",
+    "lessons/lesson-28-visual-semantic-metrics.md": "f485b0f403e56b18a011aec26a6ad2d7c9b927e51cf3f85ead77f8f73b2ea277",
+    "archive/lessons/28/transcript.md": "f485b0f403e56b18a011aec26a6ad2d7c9b927e51cf3f85ead77f8f73b2ea277",
     "archive/lessons/28/assets/visual-evaluation-flow.mmd": "979528cf38cca40f9d05028509127fbb52c2549ce23b2ab41de2a4182c49671f",
     "examples/lesson28/visual_semantic_metrics_lab.py": "1a987804cd7ecc0b1bd058064bc278e73bdadc51040bc0d30cf451708a001326",
     "examples/lesson28/README.md": "9ce84f9225055944739ff2069366445be1080cddc7d41ce7429004273b1c12e2",

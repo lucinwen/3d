@@ -1,0 +1,31 @@
+{
+  "lesson": 25,
+  "original_content_commit": "32ede3f576990ce9c05239ba7b6d04f0fd677b34",
+  "main_tip_at_recheck": "29cfb284653aaa422d66fd1ef6eda1f258bdc086",
+  "original_recorded_blob_matches": 15,
+  "current_replay_python": "3.12.10",
+  "current_checks": {
+    "schema_validation_runs": true,
+    "unit_and_axis_canonicalization_runs": true,
+    "geometry_indices_checked": true,
+    "unknown_license_quarantined": true,
+    "invalid_geometry_rejected": true,
+    "missing_dependency_fault_quarantined": true,
+    "malformed_face_index_fault_rejected": true,
+    "release_member_digests_verified": true,
+    "release_contains_only_accepted_members": true,
+    "release_pointer_written_after_validation": true
+  },
+  "repeated_current_report_matches_bytes": true,
+  "original_recorded_release_sha256": "a002ac5684a4a206ef89f0c907da5b10760421735311ef6440894e1732faa4d1",
+  "current_replay_release_sha256": "3eed083717a1ed33605aee319920624704e7546631909cbd869cc501a078ea26",
+  "original_release_sha256_reproduced": false,
+  "same_original_fixture_results_excluding_release_hash_and_runtime": true,
+  "canonical_report_replayed_sha256": "07c6e99c8729b560e0cf85eea3e2167b0c0fbf5b4bbf7b1f040bd733bac24ca1",
+  "normalized_historical_json_trailers": [
+    "archive/lessons/25/source-manifest.json",
+    "archive/lessons/25/execution-verification.json"
+  ],
+  "fix": "Persist the canonical record payload under its own digest; verify each member on disk before updating the local release pointer.",
+  "scope": "Synthetic fixture and Git blob readback. Historical release digest was not reproduced. No learner assessment."
+}

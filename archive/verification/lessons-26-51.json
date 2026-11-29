@@ -1,0 +1,842 @@
+{
+  "scope": [
+    26,
+    51
+  ],
+  "replayed": true,
+  "lessons": [
+    {
+      "lesson": 26,
+      "findings": [],
+      "source": "lessons/lesson-26-benchmark-design.md",
+      "source_sha256": "de32752a1e7e063cbd22852b50f9121c6529705d50c534111b0bde355098b7c9",
+      "sections": [
+        "一、概念：什么是 Benchmark？",
+        "二、原理：可比、可复现与可外推",
+        "三、数据结构：让每一个结果都能追溯",
+        "四、算法：从采样到报告",
+        "五、工程实现：冻结协议并运行最小实验",
+        "六、评价指标：分母、方向、真值与报告边界",
+        "七、实际案例：单图物件重建的离线验证",
+        "八、面试追问：把评测设计讲清楚",
+        "九、小测：检验评测设计能力"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson26/benchmark_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "ddf3c5df2083eec29171b3155a178fcbcecb35a07c6c20f81b6c9841cff66ec4",
+          "stdout_excerpt": "{\n  \"equal_family_mean_known_pass_rate_delta\": 0.08333333333333333,\n  \"interpretation\": \"Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.\",\n  \"models\": {\n    \"baseline\": {\n      \"by_family\": {\n        \"family-chair\": {\n          \"eligible_geometry\":",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson26/benchmark_lab.py --self-test --output examples/lesson26/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "ddf3c5df2083eec29171b3155a178fcbcecb35a07c6c20f81b6c9841cff66ec4",
+          "stdout_excerpt": "{\n  \"equal_family_mean_known_pass_rate_delta\": 0.08333333333333333,\n  \"interpretation\": \"Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.\",\n  \"models\": {\n    \"baseline\": {\n      \"by_family\": {\n        \"family-chair\": {\n          \"eligible_geometry\":",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 27,
+      "findings": [],
+      "source": "lessons/lesson-27-geometric-metrics.md",
+      "source_sha256": "352a5153ecbb7184974348a7080cf65c897a24c44aeaf6f9900b3f9faa5dceb1",
+      "sections": [
+        "一、概念：先确定要比较怎样的几何",
+        "二、原理：把误差分布分为两个方向",
+        "三、数据结构：让报告能复跑",
+        "四、算法：从网格或点云走到可解释报告",
+        "五、工程实现：运行几何指标实验",
+        "六、评价指标：设计一组能排障的报表",
+        "七、实际案例：角色配件重建的误差归因",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
+          "exit_code": 0,
+          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.023s\n\nOK\n",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": ""
+        },
+        {
+          "command": "python -B examples/lesson27/geometry_metrics_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "5d67a45a5ffbf9729bf6f990ca7deaea5040b5c0d17161688949f40f36f64836",
+          "stdout_excerpt": "{\n  \"report_kind\": \"deterministic_synthetic_teaching_fixture\",\n  \"protocol\": {\n    \"id\": \"lesson27.geometry.v1\",\n    \"frame\": \"canonical_xyz\",\n    \"coordinates\": \"XYZ points prealigned in the same frame\",\n    \"length_unit\": \"mm\",\n    \"distance\": \"Euclidean\",\n    \"alignment\": \"none; prealigned coordi",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson27/geometry_metrics_lab.py --output examples/lesson27/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 28,
+      "findings": [],
+      "source": "lessons/lesson-28-visual-semantic-metrics.md",
+      "source_sha256": "f485b0f403e56b18a011aec26a6ad2d7c9b927e51cf3f85ead77f8f73b2ea277",
+      "sections": [
+        "一、概念",
+        "二、原理",
+        "三、数据结构",
+        "四、算法",
+        "五、工程实现",
+        "六、评价指标",
+        "七、实际案例",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson28/visual_semantic_metrics_lab.py --output examples/lesson28/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "253560162f5d46a5741d2a6a5b218f4e40bf015573dc388a80d6d31ea15c4351",
+          "stdout_excerpt": "{\n  \"lab\": \"lesson28-visual-semantic-metrics\",\n  \"scope\": \"synthetic_gray_images_and_manual_stub_predictions\",\n  \"fixture\": {\n    \"height\": 16,\n    \"width\": 16,\n    \"channels\": 1,\n    \"sample_range\": [\n      0,\n      1\n    ]\n  },\n  \"ssim_protocol\": \"3x3 valid uniform windows; population moments; L=1",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B -m unittest discover -s examples/lesson28 -v",
+          "exit_code": 0,
+          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nOK\n",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": ""
+        }
+      ]
+    },
+    {
+      "lesson": 29,
+      "findings": [],
+      "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
+      "source_sha256": "c012c26b9a6f0d706abe408e30a925a136f4d62c7aa03f4eceadf006b6e3d6d4",
+      "sections": [
+        "一、概念",
+        "二、原理",
+        "三、数据结构",
+        "四、算法",
+        "五、工程实现",
+        "六、评价指标",
+        "七、实际案例",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson29/reconstruction_metrics_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
+          "stdout_excerpt": "{\n  \"experiment\": \"deterministic synthetic pinhole fixture\",\n  \"gauge_reprojection\": {\n    \"observation_count\": 12,\n    \"max_shift_px\": 0.0,\n    \"reference_depth_m\": 4,\n    \"model_depth_in_reconstruction_units\": 12\n  },\n  \"held_out_observations\": {\n    \"collectible_tracks\": 3,\n    \"observed\": 2,\n   ",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson29/reconstruction_metrics_lab.py --self-test --output examples/lesson29/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
+          "stdout_excerpt": "{\n  \"experiment\": \"deterministic synthetic pinhole fixture\",\n  \"gauge_reprojection\": {\n    \"observation_count\": 12,\n    \"max_shift_px\": 0.0,\n    \"reference_depth_m\": 4,\n    \"model_depth_in_reconstruction_units\": 12\n  },\n  \"held_out_observations\": {\n    \"collectible_tracks\": 3,\n    \"observed\": 2,\n   ",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 30,
+      "findings": [],
+      "source": "lessons/lesson-30-blinded-human-evaluation.md",
+      "source_sha256": "3cfe6acea37a735ef0575bc43b8d2046a9803ff92e2460f19afedb074e1edee6",
+      "sections": [
+        "一、概念：让评审判断可以复核",
+        "二、原理：配对、盲法与校准如何各自减偏",
+        "三、数据结构：将公开刺激、投票和解盲映射分开",
+        "四、算法：从预注册到可解释的结果",
+        "五、工程实现：用合成票验证排程和聚合",
+        "六、评价指标：先写分母，再解释结果",
+        "七、实际案例：比较两套单图 3D 角色的评审流程",
+        "八、面试追问：把方法和局限说具体",
+        "九、小测：设计、执行并解释一轮盲测"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson30/blinded_review_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic ratings and opaque tile IDs; no captured human data\",\n  \"seed\": 3017,\n  \"schedule_sha256\": \"b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674\",\n  \"calibration_anchor_absolute_point_error\": {\n    \"r01\": 0,\n    \"r02\": 1,\n    \"r03\": 1,\n    \"r04\": 1,\n    \"r05\": 6\n ",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson30/blinded_review_lab.py --self-test --output examples/lesson30/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic ratings and opaque tile IDs; no captured human data\",\n  \"seed\": 3017,\n  \"schedule_sha256\": \"b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674\",\n  \"calibration_anchor_absolute_point_error\": {\n    \"r01\": 0,\n    \"r02\": 1,\n    \"r03\": 1,\n    \"r04\": 1,\n    \"r05\": 6\n ",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 31,
+      "findings": [],
+      "source": "lessons/lesson-31-rater-agreement.md",
+      "source_sha256": "b52da64143a72a1766925307694a92c614737ced7b364aff518e290f5985a260",
+      "sections": [
+        "一、概念：一致性、信度和准确性",
+        "二、原理：机会基线和方差成分",
+        "三、数据结构：先保持长表，再转成交叉矩阵",
+        "四、算法：从票据冻结到可信报告",
+        "五、工程实现：用合成夹具复现差异",
+        "六、评价指标：用多条证据做判断",
+        "七、实际案例：3D 角色交付评审怎样拆解",
+        "八、面试追问：先交代协议，再给系数",
+        "九、小测：从记录诊断方法能否使用"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson31/agreement_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic teaching fixtures only; no real reviewers, models, or learner submission\",\n  \"cohen_hand_example\": {\n    \"observed\": 0.7,\n    \"expected\": 0.5,\n    \"kappa\": 0.3999999999999999,\n    \"exact_agreement\": 0.7,\n    \"pairs\": 10,\n    \"counts\": [\n      [\n        4,\n        1\n      ],\n ",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson31/agreement_lab.py --self-test --output examples/lesson31/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic teaching fixtures only; no real reviewers, models, or learner submission\",\n  \"cohen_hand_example\": {\n    \"observed\": 0.7,\n    \"expected\": 0.5,\n    \"kappa\": 0.3999999999999999,\n    \"exact_agreement\": 0.7,\n    \"pairs\": 10,\n    \"counts\": [\n      [\n        4,\n        1\n      ],\n ",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 32,
+      "findings": [],
+      "source": "lessons/lesson-32-statistical-analysis.md",
+      "source_sha256": "5d694c642339a29d182a7642414cd273e5d2c94c0ca6ae84fcaddc827e25b1f3",
+      "sections": [
+        "一、概念：从得分到可以推广的结论",
+        "二、原理：抽样变异、配对与分层",
+        "三、数据结构：固定匹配键、权重和失败状态",
+        "四、算法：先定义问题，再计算区间与检验",
+        "五、工程实现：配对分层与样本规划实验",
+        "六、评价指标：报告精度，规划独立样本量",
+        "七、实际案例：常规物件得分上涨，罕见部件退步",
+        "八、面试追问：回答结构与进一步核查",
+        "九、小测：把统计量转为可验证决策"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson32/statistics_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic paired family-level score comparison\",\n  \"unit\": \"score points, candidate minus baseline\",\n  \"family_count\": 12,\n  \"strata\": {\n    \"rare\": {\n      \"n\": 4,\n      \"mean\": -2.5,\n      \"sample_sd\": 1.2909944487358056,\n      \"target_weight\": 0.5\n    },\n    \"routine\": {\n      \"n\": ",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson32/statistics_lab.py --self-test --output examples/lesson32/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
+          "stdout_excerpt": "{\n  \"scope\": \"synthetic paired family-level score comparison\",\n  \"unit\": \"score points, candidate minus baseline\",\n  \"family_count\": 12,\n  \"strata\": {\n    \"rare\": {\n      \"n\": 4,\n      \"mean\": -2.5,\n      \"sample_sd\": 1.2909944487358056,\n      \"target_weight\": 0.5\n    },\n    \"routine\": {\n      \"n\": ",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 33,
+      "findings": [],
+      "source": "lessons/lesson-33-production-metrics.md",
+      "source_sha256": "fa0296f1931ec71c11328e753a8ba40b1eddee9365282488c8d69de7504049c0",
+      "sections": [
+        "一、概念 · 生产到底在量什么？",
+        "二、原理 · 同一分母，才能比较",
+        "三、数据结构 · 记录任务、尝试与验收",
+        "四、算法 · 从事件到稳定报告",
+        "五、工程实现 · 复跑、核对和诊断",
+        "六、评价指标 · 分子、分母与解释",
+        "七、实际案例 · 角色资产上线，哪个优化有效？",
+        "八、面试追问 · 指标决定了什么动作？",
+        "九、小测 · 先写口径，再计算"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson33/production_metrics_lab.py --self-test --output examples/lesson33/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "17e74e82144d652829f998cfc288f85d60ca183e24d9af47078053b97672ffea",
+          "stdout_excerpt": "{\n  \"protocol\": \"eligible_admitted_cohort_v1\",\n  \"as_of_ms\": 160,\n  \"jobs\": 6,\n  \"delivered\": 3,\n  \"terminal_failed\": 1,\n  \"pending\": 2,\n  \"pending_before_deadline\": 1,\n  \"pending_past_deadline\": 1,\n  \"deadline_delivery\": {\n    \"numerator\": 2,\n    \"denominator\": 5,\n    \"value\": 0.4\n  },\n  \"eventual_",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 34,
+      "findings": [],
+      "source": "lessons/lesson-34-rigging.md",
+      "source_sha256": "ae53d58885e587ddaabde35d3867d4d300c15bbc968d6bc2be2150e28ed5f8bc",
+      "sections": [
+        "一、概念",
+        "二、原理",
+        "三、数据结构",
+        "四、算法",
+        "五、工程实现",
+        "六、评价指标",
+        "七、实际案例",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson34/rigging_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
+          "stdout_excerpt": "{\n  \"asset_id\": \"synthetic-arm-34\",\n  \"bind_identity_max_basis_component_error\": 4.440892098500626e-16,\n  \"bind_identity_max_position_error_m\": 9.930136612989092e-16,\n  \"input_sha256\": \"a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb\",\n  \"joint_count\": 5,\n  \"joint_order\": [\n    \"j-r",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson34/rigging_lab.py --input examples/lesson34/rig-fixture.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
+          "stdout_excerpt": "{\n  \"asset_id\": \"synthetic-arm-34\",\n  \"bind_identity_max_basis_component_error\": 4.440892098500626e-16,\n  \"bind_identity_max_position_error_m\": 9.930136612989092e-16,\n  \"input_sha256\": \"a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb\",\n  \"joint_count\": 5,\n  \"joint_order\": [\n    \"j-r",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B -m unittest examples/lesson34/test_rigging_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.007s\n\nOK\n",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": ""
+        }
+      ]
+    },
+    {
+      "lesson": 35,
+      "findings": [],
+      "source": "lessons/lesson-35-skinning.md",
+      "source_sha256": "aa54fcf33bdb2ec7f1ca6dc4536f000eb09bde005d94a55da54b6d77041648f4",
+      "sections": [
+        "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
+        "二、原理 · 把每个候选位置算到同一空间",
+        "三、数据结构 · 稀疏权重行、关节表和绑定映射",
+        "四、算法 · 初始化、清理和姿势回归",
+        "五、工程实现 · 在固定姿势下复现并修复",
+        "六、评价指标 · 数据门禁和姿势证据",
+        "七、实际案例 · 自动绑定的角色进入游戏验收",
+        "八、面试追问 · 用一项实验对应一类假设",
+        "九、小测 · 先定位假设，再解释现象"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson35/skinning_lab.py --self-test --output examples/lesson35/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 36,
+      "findings": [],
+      "source": "lessons/lesson-36-animation.md",
+      "source_sha256": "2012810a9807754c92b579e323ab70be4a6d9c0497b21b6b2287dbaba89f8dc9",
+      "sections": [
+        "一、概念 · 动画数据给出什么？",
+        "二、原理 · 时间、变换与接缝",
+        "三、数据结构 · 让轨迹和身份都可回读",
+        "四、算法 · 从采样到重定向",
+        "五、工程实现 · 可运行的动作回归实验",
+        "六、评价指标 · 判断错误发生在哪一层",
+        "七、实际案例 · 两个身材的角色同时走、转身、踩台阶",
+        "八、面试追问 · 用数据区分姿态、轨迹和显示",
+        "九、小测 · 先验收坐标、时间和相位"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson36/animation_lab.py --self-test --output examples/lesson36/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 37,
+      "findings": [],
+      "source": "lessons/lesson-37-blendshape.md",
+      "source_sha256": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386",
+      "sections": [
+        "一、概念 · 左眼闭合是一项几何目标，也是一项控制语义",
+        "二、原理 · 在同一顶点、同一局部空间叠加增量",
+        "三、数据结构 · 语义 ID、原始名称与运行槽位分别保存",
+        "四、算法 · 先证明能绑定，再证明动作正确",
+        "五、工程实现 · 用一份双端夹具检查映射和位置",
+        "六、评价指标 · 绑定错误直接拒收，局部表现保留证据",
+        "七、实际案例 · 生成头模需要接入已有的表情控制",
+        "八、面试追问 · 用可复现的姿势解释问题",
+        "九、小测 · 以索引证据和目标端回放作答"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson37/blendshape_lab.py",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
+          "stdout_excerpt": "{\n  \"status\": \"pass\",\n  \"asset_id\": \"synthetic-face-37\",\n  \"lod\": \"LOD0\",\n  \"source_neutral_sha256\": \"99c0ee94b289fd3414b4d9a47a0b4362b51d81896f74256c3a158cbb4b279695\",\n  \"source_index_sha256\": \"6c58fbfcfcddc2f131b94b34f65aed14bf42ad6b5406090f461ea7f07ec3ca0b\",\n  \"receiver_profile_version\": \"mock-re",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson37/blendshape_lab.py --input examples/lesson37/blendshape-fixture.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
+          "stdout_excerpt": "{\n  \"status\": \"pass\",\n  \"asset_id\": \"synthetic-face-37\",\n  \"lod\": \"LOD0\",\n  \"source_neutral_sha256\": \"99c0ee94b289fd3414b4d9a47a0b4362b51d81896f74256c3a158cbb4b279695\",\n  \"source_index_sha256\": \"6c58fbfcfcddc2f131b94b34f65aed14bf42ad6b5406090f461ea7f07ec3ca0b\",\n  \"receiver_profile_version\": \"mock-re",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson37/blendshape_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "4307df9c73f0e00ab0f9d4c135f6d48c97d2ac7e0cdbe4d8b63c89343f09d6b0",
+          "stdout_excerpt": "{\n  \"status\": \"pass\",\n  \"checks_passed\": 13,\n  \"checks\": [\n    \"five reference poses\",\n    \"receiver slot lookup\",\n    \"mixed weight calibration\",\n    \"empty single-channel probe rejected\",\n    \"same-count vertex reorder rejected\",\n    \"receiver index-buffer change rejected\",\n    \"stale target base "
+        }
+      ]
+    },
+    {
+      "lesson": 38,
+      "findings": [],
+      "source": "lessons/lesson-38-spring-bone-physics.md",
+      "source_sha256": "b5b91a66a5c54b70b9d9fb2adca7d6403b4fd3f358faedb360cf727517c0619f",
+      "sections": [
+        "1. 概念",
+        "2. 原理",
+        "3. 数据结构",
+        "4. 算法",
+        "5. 工程实现",
+        "6. 评价指标",
+        "7. 实际案例",
+        "8. 面试追问",
+        "9. 小测"
+      ],
+      "replays": [
+        {
+          "command": "python -B examples/lesson38/spring_bone_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e71ddd76658a82be68b18d7c865439faed08ad3656d1a6d851ccc5e0334a926a",
+          "stdout_excerpt": "PASS: 9 assertions\n"
+        },
+        {
+          "command": "python -B examples/lesson38/spring_bone_lab.py --output examples/lesson38/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python -B examples/lesson38/spring_bone_lab.py --self-test --output examples/lesson38/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e71ddd76658a82be68b18d7c865439faed08ad3656d1a6d851ccc5e0334a926a",
+          "stdout_excerpt": "PASS: 9 assertions\n",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 39,
+      "findings": [],
+      "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
+      "source_sha256": "287d00f52eef35e3b63834d0cf345c3fdbbb48e7b538b8ef5d3cb5ce673e610a",
+      "sections": [
+        "1. 概念",
+        "2. 原理",
+        "3. 数据结构",
+        "4. 算法",
+        "5. 工程实现",
+        "6. 评价指标",
+        "7. 实际案例",
+        "8. 面试追问",
+        "9. 小测"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson39/import_contract_lab.py --self-test --output examples/lesson39/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 40,
+      "findings": [],
+      "source": "lessons/lesson-40-procedural-content-generation.md",
+      "source_sha256": "031f8e38067de6011fc54cb205a71efa7df86552b67850313f6bb9fe0912ad86",
+      "sections": [
+        "一、概念 · 先定义控制空间",
+        "二、原理 · 接受谓词和稳定随机",
+        "三、数据结构 · 不让点和输入漂移",
+        "四、算法 · 从候选到受约束布局",
+        "五、工程实现 · 冻结一座合成庭院",
+        "六、评价指标 · 控制和重放的证据",
+        "七、实际案例 · 道具散布和可玩的走廊",
+        "八、面试追问 · 怎样说清可控与可复现？",
+        "九、小测 · 约束与重放"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson40/pcg_lab.py --self-test --output examples/lesson40/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "a54608463bb65bc5b971d2ef973e1cd26201c5f9fc6f26d449edb59300ad3c8f",
+          "stdout_excerpt": "{\n  \"fixture\": \"grid-defined courtyard; synthetic, no game engine\",\n  \"default\": {\n    \"status\": \"complete\",\n    \"profile\": \"courtyard-v1\",\n    \"seed\": 2026,\n    \"requested\": 8,\n    \"candidate_count\": 132,\n    \"placed\": 8,\n    \"placements\": [\n      {\n        \"id\": \"ebe2a96e228e8e45\",\n        \"xy_cm\"",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 41,
+      "findings": [],
+      "source": "lessons/lesson-41-spatial-scene-understanding.md",
+      "source_sha256": "35e4a06ec7ed14af81ebae16d9ed706c364e70f8fde4250f79f57245bcdb4e2f",
+      "sections": [
+        "一、概念 · 同一场景的四种约束",
+        "二、原理 · 拓扑、状态与尺度",
+        "三、数据结构 · 可复查的空间记录",
+        "四、算法 · 从生成关卡到验收查询",
+        "五、工程实现 · 复现可达与遮挡反例",
+        "六、评价指标 · 测量口径",
+        "七、实际案例 · 生成一座带动线的遗迹",
+        "八、面试追问 · 怎样证明路线能玩？",
+        "九、小测 · 指定空间证据"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson41/spatial_layout_lab.py --self-test --output examples/lesson41/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "bc8cba57d3cc738ed61368a53a776af6bc766f3352c4ca9be55e2c2a803c7311",
+          "stdout_excerpt": "{\n  \"fixture\": \"synthetic directed region graph and planar occluder\",\n  \"coordinate_units\": \"metres; XY floor plane; no Z physics\",\n  \"standard_complete_route\": {\n    \"distance_m\": 22.0,\n    \"route\": [\n      \"Entry\",\n      \"Hub\",\n      \"Cache\",\n      \"Hub\",\n      \"Bridge\",\n      \"Arena\",\n      \"Exit",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 42,
+      "findings": [],
+      "source": "lessons/lesson-42-ta-acceptance.md",
+      "source_sha256": "3b7fea72c682b03d988b1fdc6423bc617b08cd4e8f25122893cfef51ed772994",
+      "sections": [
+        "一、概念 · 给验收决定找出可复核依据",
+        "二、原理 · 分层门禁与目标环境",
+        "三、数据结构 · 用身份绑定规则和测量",
+        "四、算法 · 静态、导入、实测与回归",
+        "五、工程实现 · 重跑一套目标合同",
+        "六、评价指标 · 拆开质量、覆盖与成本",
+        "七、实际案例 · 主角人物进战斗关卡",
+        "八、面试追问 · 说清谁能凭什么放行",
+        "九、小测 · 判定测量能支撑什么"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson42/acceptance_lab.py --self-test --output examples/lesson42/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "bd25def8993490cd8929a0b4c732d54ef22eae5c07aa663db231aad7fc2df104",
+          "stdout_excerpt": "{\n  \"fixture\": \"invented QA evidence only\",\n  \"scenarios\": {\n    \"normal\": {\n      \"asset_sha256\": \"3b066804f6d1d077173cfe4d06002e6a61e6f21c2b2e648417962115f1afcd8e\",\n      \"profile\": \"teaching-target/arena/v4/locked-resolution\",\n      \"disposition\": \"PASS\",\n      \"hard_rules_verified\": 4,\n      \"ha",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 43,
+      "findings": [],
+      "source": "lessons/lesson-43-tool-calling.md",
+      "source_sha256": "43d067a25390ec808964365b81457698bbe1cfe53ab7570bbdf5255d9a96a8ae",
+      "sections": [
+        "一、概念 · 从模型提议到工具执行",
+        "二、原理 · 合法参数、可执行权限和完成证据",
+        "三、数据结构 · 给参数、上下文、结果各自的字段",
+        "四、算法 · 以提交证据决定重试",
+        "五、工程实现 · 同一工具跨越不同结果状态",
+        "六、评价指标 · 以意图、尝试和已知状态分别计量",
+        "七、实际案例 · 预览排队与渲染完成需要不同证据",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson43/tool_contract_lab.py --self-test --output examples/lesson43/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "72ce765ef70275da4afb3b906e855c1a017d05f03f01341cd7d6c1d96582bd23",
+          "stdout_excerpt": "21 synthetic cases\n",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson43/tool_contract_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "0067d77ad0d24e607ee382c1b5e18cc15998602f4a810646d02c202f4ab0e4a1",
+          "stdout_excerpt": "{\n  \"schema_version\": \"tool-contract-lab/1\",\n  \"cases\": [\n    {\n      \"case\": \"valid-read\",\n      \"result\": {\n        \"call_id\": \"valid-read\",\n        \"status\": \"ok\",\n        \"code\": \"ASSET_INSPECTED\",\n        \"data\": {\n          \"asset_id\": \"robot-mesh\",\n          \"revision\": \"v7\",\n          \"trian",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 44,
+      "findings": [],
+      "source": "lessons/lesson-44-mcp.md",
+      "source_sha256": "ba745fa086a32a55edde0139d220dd144862d38fc89dbba11a7cc90c32c309d8",
+      "sections": [
+        "一、概念 · 谁管理上下文，谁提供能力",
+        "二、原理 · 版本、生命周期与传输",
+        "三、数据结构 · 线上的请求与业务证据",
+        "四、算法 · 从服务发现到受控分派",
+        "五、工程实现 · 进程内复现消息",
+        "六、评价指标 · 互操作、权限和资产质量",
+        "七、实际案例 · 预算超限的道具评审",
+        "八、面试追问",
+        "九、小测"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson44/mcp_lab.py --self-test --output examples/lesson44/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "c8597dc1efb4e087445760602773d5f1d235a5844f479a6f671372a56b941dc9",
+          "stdout_excerpt": "10 fixture checks passed; repeat report matched\n",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 45,
+      "findings": [],
+      "source": "lessons/lesson-45-agent-architecture.md",
+      "source_sha256": "581e7cec19cd7d17ea5d30811df4d3edb2ebdf3af8204cc80f55d5793753ab13",
+      "sections": [
+        "一、概念 · 负责决策的模型与负责执行的系统",
+        "二、原理 · 动作与观察形成闭环",
+        "三、数据结构 · 让证据绑定对象、规则和轮次",
+        "四、算法 · 有界循环、授权门禁和终止条件",
+        "五、工程实现 · 只读的资产筛选实验",
+        "六、评价指标 · 任务效果、实际代价与权限判定",
+        "七、实际案例 · 道具候选进入技术美术检查",
+        "八、面试追问 · 从职责拆分到可验证交付",
+        "九、小测 · 10 道客观题与 3 道开放题"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson45/agent_loop_lab.py --self-test --output examples/lesson45/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "435e719c6e9203b5207a3e78af9b9026729acf9a5a76fff96cde856b09b71fab",
+          "stdout_excerpt": "10 checks passed\n",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 46,
+      "findings": [],
+      "source": "lessons/lesson-46-state-management.md",
+      "source_sha256": "692a771f8ebd3e650472a0bf5060271e9fafba313c54c9af559b2cc7d850e7df",
+      "sections": [
+        "一、概念 · 控制状态、运行事实与模型上下文",
+        "二、原理 · 合法转换、重复投递与并发版本",
+        "三、数据结构 · 任务状态、版本、证据与回执",
+        "四、算法 · 原子提交、续跑与版本迁移",
+        "五、工程实现 · 用 SQLite 暴露事务窗口",
+        "六、评价指标 · 用独立预期检查状态一致性",
+        "七、实际案例 · 道具加工、验收与发布",
+        "八、面试追问 · 推导、排障与权衡",
+        "九、小测 · 并发、重复与迁移"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson46/state_lab.py --self-test --output examples/lesson46/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "64cf196df4570a70b1a97611cf52c7dc9ae7d1ad4b9daa7991a005bf2a451460",
+          "stdout_excerpt": "12 fixture checks passed\n",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 47,
+      "findings": [],
+      "source": "lessons/lesson-47-task-planning.md",
+      "source_sha256": "98cf33f0fe8e88d9aab542d22fa180efd5045bd6373a42bf9c8eb1bb0e9ec320",
+      "sections": [
+        "一、概念 · 从交付物倒推可调度任务",
+        "二、原理 · 依赖下界、容量上界与费用预留",
+        "三、数据结构 · 让输入、权限和执行计算引用同一计划",
+        "四、算法 · 用事件推进就绪集合",
+        "五、工程实现 · 跑一遍可复盘的派发记录",
+        "六、评价指标 · 区分可行、完成和资源效率",
+        "七、实际案例 · 道具资产评审包的停止点",
+        "八、面试追问 · 从排程推导到排障",
+        "九、小测 · 计算与决策"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson47/planner_lab.py --self-test --output examples/lesson47/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "3092670c2c07e4c5379c22dfd18aa199ef3519703a4bc1f2cb44110cfff090bf",
+          "stdout_excerpt": "8 check groups passed\n",
+          "matches_retained_json": true
+        },
+        {
+          "command": "python examples/lesson47/planner_lab.py --self-test",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "3092670c2c07e4c5379c22dfd18aa199ef3519703a4bc1f2cb44110cfff090bf",
+          "stdout_excerpt": "8 check groups passed\n"
+        },
+        {
+          "command": "python examples/lesson47/planner_lab.py --output examples/lesson47/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_excerpt": "",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 48,
+      "findings": [],
+      "source": "lessons/lesson-48-automated-acceptance.md",
+      "source_sha256": "5a09b708fa0b7b3e4ddc689fa6af56a735ec028850cd094adc778d6ad50d772e",
+      "sections": [
+        "一、概念 · 用独立证据判断验收",
+        "二、原理 · 独立参考、阈值和适用范围",
+        "三、数据结构 · 可回读的验收记录",
+        "四、算法 · 前置、断言、证据与报告",
+        "五、工程实现 · 验收一个米制转换",
+        "六、评价指标 · 区分坏结果和漏检查",
+        "七、实际案例 · 角色资产导入后脸左右互换",
+        "八、面试追问 · 如何证明验收报告可信？",
+        "九、小测 · 证据到结论"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson48/verification_lab.py --self-test --output examples/lesson48/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "9da304b7d1a159c23e043980448fa45f71178d1e8244444e25d3602e11ec74df",
+          "stdout_excerpt": "{\n  \"fixture\": \"3 synthetic 3D points with independent expected coordinates\",\n  \"valid\": {\n    \"contract\": \"point-migration-v1\",\n    \"decision\": \"PASS\",\n    \"candidate_sha256\": \"caf2b02e22b7952d16bff8cdc62a7187c159c8d8406419967067386781beb93c\",\n    \"rows\": [\n      {\n        \"rule_id\": \"preflight\",\n ",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 49,
+      "findings": [],
+      "source": "lessons/lesson-49-exception-recovery.md",
+      "source_sha256": "5f6161bafeb32d2517432eb63c6bb9b424a7b32e00f092f087bf15672559adc8",
+      "sections": [
+        "一、概念 · 超时意味着结果要重新确认",
+        "二、原理 · 幂等、超时和预算",
+        "三、数据结构 · 把尝试、动作和补偿分开",
+        "四、算法 · 先确定前一次是否生效",
+        "五、工程实现 · 让故障有可见状态",
+        "六、评价指标 · 从故障中度量可恢复性",
+        "七、实际案例 · 发布指针更新时断网",
+        "八、面试追问 · 证明重放安全",
+        "九、小测 · 从失败到决策"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson49/recovery_lab.py --self-test --output examples/lesson49/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "5d93a2bbe4bf20dbfe56763325265dfb69ac87c0952e66029d1a4d4a922b2c1f",
+          "stdout_excerpt": "{\n  \"before_commit_timeout\": {\n    \"terminal\": \"DONE\",\n    \"key\": \"5c794b1b96f652c59be6879e0ab61ced43ba4d1e9044d28ed191b472bbb413a8\",\n    \"events\": [\n      {\n        \"attempt\": 1,\n        \"outcome\": \"TIMEOUT\",\n        \"reconciliation\": \"AUTHORITATIVELY_ABSENT\",\n        \"next_backoff_ms\": 100\n      }",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 50,
+      "findings": [],
+      "source": "lessons/lesson-50-human-in-the-loop.md",
+      "source_sha256": "81abc261092a88d5b09e67f0c8716a41064dca9349cb484418ec0906e1a6d9e8",
+      "sections": [
+        "一、概念 · 把决定交给正确的人",
+        "二、原理 · 作用域、信心和职责分离",
+        "三、数据结构 · 人能明白、系统能审计",
+        "四、算法 · 从触发到确认执行",
+        "五、工程实现 · 合成双签策略门",
+        "六、评价指标 · 人工反馈是否有效",
+        "七、实际案例 · 可疑的角色动作验收",
+        "八、面试追问 · 怎么让人有效地介入？",
+        "九、小测 · 批准与执行分开"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson50/review_gate_lab.py --self-test --output examples/lesson50/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "cdf6af30e4fc9b7159602a8a3d177d9aa4b02bc9fca1000a7cf88da37f982444",
+          "stdout_excerpt": "{\n  \"policy_trigger\": {\n    \"low_confidence\": \"REQUEST_REVIEW\",\n    \"detected_hard_fail\": \"STOP_FOR_REPAIR\"\n  },\n  \"current\": {\n    \"disposition\": \"APPROVED_CONTRACT\",\n    \"candidate_hash\": \"1b0d9f6192f7c0c1e155affffe172930cb1e7dfd5ef0c56481d50b121c6a544d\",\n    \"decision_audit\": [\n      {\n        \"r",
+          "matches_retained_json": true
+        }
+      ]
+    },
+    {
+      "lesson": 51,
+      "findings": [],
+      "source": "lessons/lesson-51-end-to-end-3d-agent-harness.md",
+      "source_sha256": "5e5a2bc525bc90412f448d0e5a41b8f21923a9f993a5caaaf5aa33935b215f16",
+      "sections": [
+        "一、概念 · 让模型提出方案，让系统验证交付",
+        "二、原理 · 候选、评估与指针是不同对象",
+        "三、数据结构 · 从用户要求到发布证据",
+        "四、算法 · 有界执行和错误升级",
+        "五、工程实现 · 跑通可恢复交付",
+        "六、评价指标 · 质量、可靠性与成本",
+        "七、实际案例 · 生成角色道具并交给引擎团队",
+        "八、面试追问 · 证明交付能复现",
+        "九、小测 · 综合验收与恢复"
+      ],
+      "replays": [
+        {
+          "command": "python examples/lesson51/workbench_lab.py --self-test --output examples/lesson51/example-report.json",
+          "exit_code": 0,
+          "stderr_excerpt": "",
+          "stdout_sha256": "de18f51783cd5eccae64712c23153f49b392dde82a35cf2b38a3e049fba56775",
+          "stdout_excerpt": "{\n  \"fixture\": \"4 generated planar vertices and 2\\u20133 declared triangles\",\n  \"interrupted\": {\n    \"request_sha256\": \"91cf8582da2ddda5d0096baec60d810ecabbd02d9bf95a9a825b7c3ab608b36f\",\n    \"phase\": \"REPAIR\",\n    \"events\": [\n      {\n        \"sequence\": 1,\n        \"stage\": \"PLAN\",\n        \"next\": \"G",
+          "matches_retained_json": true
+        }
+      ]
+    }
+  ],
+  "failed": []
+}

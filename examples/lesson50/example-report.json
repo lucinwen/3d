@@ -1,0 +1,130 @@
+{
+  "policy_trigger": {
+    "low_confidence": "REQUEST_REVIEW",
+    "detected_hard_fail": "STOP_FOR_REPAIR"
+  },
+  "current": {
+    "disposition": "APPROVED_CONTRACT",
+    "candidate_hash": "1b0d9f6192f7c0c1e155affffe172930cb1e7dfd5ef0c56481d50b121c6a544d",
+    "decision_audit": [
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "counted_approval"
+      },
+      {
+        "reviewer": "owner-1",
+        "role": "release_owner",
+        "state": "counted_approval"
+      }
+    ],
+    "release_executed": false
+  },
+  "revised_asset": {
+    "disposition": "WAIT_FOR_APPROVAL",
+    "candidate_hash": "cf0b4ac4a8b9328f814b935ece2b68e1aeafa0ad2827dc9882940307cd4ccc35",
+    "decision_audit": [
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "wrong_candidate_or_authority"
+      },
+      {
+        "reviewer": "owner-1",
+        "role": "release_owner",
+        "state": "wrong_candidate_or_authority"
+      }
+    ],
+    "release_executed": false
+  },
+  "changed_destination": {
+    "disposition": "WAIT_FOR_APPROVAL",
+    "candidate_hash": "dad724a0f2668b7953f4c6393d65d4be2e0aef5d3265b705ed13f49829bdc790",
+    "decision_audit": [
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "wrong_candidate_or_authority"
+      },
+      {
+        "reviewer": "owner-1",
+        "role": "release_owner",
+        "state": "wrong_candidate_or_authority"
+      }
+    ],
+    "release_executed": false
+  },
+  "expired": {
+    "disposition": "WAIT_FOR_APPROVAL",
+    "candidate_hash": "1b0d9f6192f7c0c1e155affffe172930cb1e7dfd5ef0c56481d50b121c6a544d",
+    "decision_audit": [
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "out_of_time_window"
+      },
+      {
+        "reviewer": "owner-1",
+        "role": "release_owner",
+        "state": "out_of_time_window"
+      }
+    ],
+    "release_executed": false
+  },
+  "single_signer": {
+    "disposition": "WAIT_FOR_APPROVAL",
+    "candidate_hash": "1b0d9f6192f7c0c1e155affffe172930cb1e7dfd5ef0c56481d50b121c6a544d",
+    "decision_audit": [
+      {
+        "reviewer": "dual-role",
+        "role": "quality_reviewer",
+        "state": "counted_approval"
+      },
+      {
+        "reviewer": "dual-role",
+        "role": "release_owner",
+        "state": "counted_approval"
+      }
+    ],
+    "release_executed": false
+  },
+  "rejection_remains": {
+    "disposition": "BLOCK",
+    "candidate_hash": "1b0d9f6192f7c0c1e155affffe172930cb1e7dfd5ef0c56481d50b121c6a544d",
+    "decision_audit": [
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "counted_approval"
+      },
+      {
+        "reviewer": "owner-1",
+        "role": "release_owner",
+        "state": "counted_approval"
+      },
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "counted_rejection"
+      }
+    ],
+    "release_executed": false
+  },
+  "hard_fail_blocks": {
+    "disposition": "BLOCK",
+    "candidate_hash": "1b0d9f6192f7c0c1e155affffe172930cb1e7dfd5ef0c56481d50b121c6a544d",
+    "decision_audit": [
+      {
+        "reviewer": "ta-1",
+        "role": "quality_reviewer",
+        "state": "counted_approval"
+      },
+      {
+        "reviewer": "owner-1",
+        "role": "release_owner",
+        "state": "counted_approval"
+      }
+    ],
+    "release_executed": false
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 45,
+  "execution_status": "local-run-passed",
+  "executed_on": "2026-11-29",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson45/agent_loop_lab.py --self-test --output examples/lesson45/example-report.json",
+  "stdout": "10 checks passed",
+  "checks": [
+    "boundary_count_passes",
+    "over_budget_branches_to_verified_fallback",
+    "business_rejection_is_successful_execution",
+    "all_candidates_fail",
+    "decision_cap_is_enforced",
+    "premature_finish_rejected",
+    "out_of_scope_read_rejected",
+    "fallback_evidence_binds_identity_and_policy",
+    "raw_note_excluded_from_report",
+    "repeat_report_matches"
+  ],
+  "report_sha256": "2d0a000042877687f9f986bdb6b87742812d5be9e3bca6615dcf57eac739bdc9",
+  "verification": {
+    "self_test_deterministic": true,
+    "independent_repeat_output_byte_identical": true,
+    "scenario_statuses": {
+      "primary_pass": "accepted",
+      "fallback_pass": "accepted",
+      "no_candidate": "no_candidate",
+      "budget_exhausted": "budget_exhausted",
+      "premature_finish": "blocked",
+      "out_of_scope": "blocked"
+    }
+  },
+  "limitations": [
+    "synthetic immutable manifests and a deterministic model stand-in",
+    "read-only local tools; no network, live models, mesh parsing, durable state or production acceptance",
+    "no learner-submitted results"
+  ]
+}

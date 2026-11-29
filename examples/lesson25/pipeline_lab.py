@@ -119,7 +119,14 @@ def run():
         root = Path(tmp)
         (root / "objects").mkdir()
         for row in accepted:
-            (root / "objects" / row["record_sha256"]).write_bytes(canonical(row))
+            payload = {key: value for key, value in row.items() if key not in {"record_sha256", "split"}}
+            (root / "objects" / row["record_sha256"]).write_bytes(canonical(payload))
+        member_hashes_verified = all(
+            sha((root / "objects" / member["record_sha256"]).read_bytes()) == member["record_sha256"]
+            for member in release["members"]
+        )
+        if not member_hashes_verified:
+            raise RuntimeError("release member bytes fail digest verification")
         staged = root / "current.json.tmp"
         staged.write_bytes(canonical({"release_sha256": release_hash}))
         staged.replace(root / "current.json")
@@ -146,6 +153,7 @@ def run():
         "invalid_geometry_rejected": any(f["asset_id"] == "chair-003" for f in failures),
         "missing_dependency_fault_quarantined": dep_decision == "quarantine",
         "malformed_face_index_fault_rejected": index_fault_rejected,
+        "release_member_digests_verified": member_hashes_verified,
         "release_contains_only_accepted_members": all(
             next(r for r in records if r["asset_id"] == m["asset_id"])["decision"] == "accept"
             for m in release["members"]),

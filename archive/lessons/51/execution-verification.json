@@ -1,0 +1,25 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 51,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson51/workbench_lab.py --self-test --output examples/lesson51/example-report.json",
+  "checks": [
+    "independent JSON reports are byte-identical",
+    "deserialize checkpoint after failed validation",
+    "retain original events, repair once and revalidate",
+    "replay yields same release without a second registration",
+    "degenerate mesh and changed release pointer both escalate",
+    "reject accidental checkpoint data change"
+  ],
+  "report_sha256": "de18f51783cd5eccae64712c23153f49b392dde82a35cf2b38a3e049fba56775",
+  "limitations": [
+    "fixed planar synthetic fixture",
+    "in-memory index and untrusted-digest model are not distributed or authenticated",
+    "no model, DCC, engine, actual release or user skills tested"
+  ]
+}

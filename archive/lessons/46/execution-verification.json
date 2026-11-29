@@ -1,0 +1,40 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 46,
+  "execution_status": "local-run-passed",
+  "executed_on": "2026-11-29",
+  "runtime": {
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "dependencies": "Python standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson46/state_lab.py --self-test --output examples/lesson46/example-report.json",
+  "stdout": "12 fixture checks passed",
+  "checks": [
+    "migration_preserves_input_and_advances_version",
+    "unknown_schema_stays_unchanged",
+    "premature_qa_is_rejected",
+    "stale_writer_is_rejected",
+    "interrupted_update_rolls_back",
+    "fresh_connection_applies_previously_uncommitted_key",
+    "qa_for_another_output_is_rejected",
+    "valid_evidence_delivers_exactly_one_version",
+    "late_duplicate_returns_historical_receipt",
+    "changed_payload_cannot_reuse_key",
+    "terminal_state_cannot_restart",
+    "quality_failure_routes_to_review_with_task_scoped_keys"
+  ],
+  "report_sha256": "a2a034e5404cec7e3e470684d070bbff71264b8f7d7838f22711ad49adcd4e9e",
+  "verification": {
+    "repeat_report_byte_identical": true,
+    "interruption_mode": "exception after UPDATE and before receipt INSERT",
+    "independent_database_connections": true,
+    "stale_writer_scenario": "sequential interleaving after reading one version on two connections"
+  },
+  "limitations": [
+    "synthetic asset metadata and in-process execution only",
+    "no simulated process kill, power failure, concurrent load, remote calls, or 3D operations",
+    "learner assessment unverified"
+  ]
+}

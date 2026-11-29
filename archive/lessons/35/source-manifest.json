@@ -29,11 +29,11 @@
     "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins"
   ],
   "file_sha256": {
-    "lessons/lesson-35-skinning.md": "785a387df5aaa96e478f1b508db96a45b1c31bac96e19f3ba906582713155cad",
+    "lessons/lesson-35-skinning.md": "aa54fcf33bdb2ec7f1ca6dc4536f000eb09bde005d94a55da54b6d77041648f4",
     "examples/lesson35/skinning_lab.py": "b30e0e786fa0beeb9fef477aff2b68cbc8efa62577849a5a37a277d32020a644",
     "examples/lesson35/README.md": "96d779977f68d88a6ba5d912d1445a8dd29e135b87ef909bee46a794d22b3839",
     "examples/lesson35/example-report.json": "f38f129d55db726e6507a8033f23db4800474f87a19a68fd3280d32a8401b46d",
-    "archive/lessons/35/transcript.md": "785a387df5aaa96e478f1b508db96a45b1c31bac96e19f3ba906582713155cad",
+    "archive/lessons/35/transcript.md": "aa54fcf33bdb2ec7f1ca6dc4536f000eb09bde005d94a55da54b6d77041648f4",
     "archive/lessons/35/assets/skinning-diagnostics.mmd": "13c47803fea82190c443b7c37f2b0844193eae75c8535550ce383a0e3bc555c8",
     "archive/lessons/35/execution-verification.json": "def2abb2ec803aac692e649775edf628e2d361a2d99e47b1c6cc91f80ba924f0"
   }

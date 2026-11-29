@@ -226,6 +226,8 @@ python examples/lesson31/agreement_lab.py --self-test --output examples/lesson31
 
 根据错题回到二、四部分复算公式，或回到三、六部分检查数据口径。工程实验通过仅表示示例计算可重复，学习者的讲解、开卷题和实践仍需独立验收。
 
+答错后的复习：取同一疑难样本的两份独立评分，先标出量表和配对单位，再确定应计算加权 κ 还是 ICC。按第五节实验复算一个指标，并说明结果适用于哪一类评分。
+
 ## 原始资料
 
 - Jacob Cohen（1960），名义尺度下指定两人的机会校正系数。[A Coefficient of Agreement for Nominal Scales](https://doi.org/10.1177/001316446002000104)
