@@ -3,7 +3,7 @@
   "lesson": 30,
   "title": "人工盲测",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
+  "source_scope": "Full rewrite across the nine instructional chapters. The continuation manuscript and its local archive transcript are byte-identical. Previous versions remain in Git.",
   "source_message_order": [
     {
       "order": 1,
@@ -25,11 +25,11 @@
     "archive/lessons/30/execution-verification.json"
   ],
   "file_sha256": {
-    "lessons/lesson-30-blinded-human-evaluation.md": "90a79deb4d72e330e58ecea86414c60d13a5c6a22e16e9212c02115e9c1a38c2",
+    "lessons/lesson-30-blinded-human-evaluation.md": "841fe6e42346a525a1f1956d877e8c340811038a7d091d2838aac12c10868a37",
     "examples/lesson30/blinded_review_lab.py": "e5f3ad841ee9d58ad36c2f6dca87f28395d81b38032ca30fcd4cad3949eea3b2",
     "examples/lesson30/README.md": "3ac43730deabf344e2bc0cee28188fe714fbecb3a6907869b1a34fc2de8df7de",
     "examples/lesson30/example-report.json": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
-    "archive/lessons/30/transcript.md": "90a79deb4d72e330e58ecea86414c60d13a5c6a22e16e9212c02115e9c1a38c2",
+    "archive/lessons/30/transcript.md": "841fe6e42346a525a1f1956d877e8c340811038a7d091d2838aac12c10868a37",
     "archive/lessons/30/assets/blind-review-protocol.mmd": "b2e713a989cab5e34f0c9ba4ad4bf3c67f21b059a6c69c12ed6cb17ba82912ef",
     "archive/lessons/30/asset-manifest.csv": "5a3d8d045b297aa4ba601b1e6f718eb61e696140e4b623d511957a1e92d862f9",
     "archive/lessons/30/citation-map.json": "8175eaa135b36a10b48454ade1df307d36ab6f7645bc7b9a5a9715cf97449cc0",
@@ -43,16 +43,24 @@
     }
   ],
   "missing_items": [],
-  "pedagogy_reordering": {
-    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
-    "method": "problem and prediction before the worked answer; advanced formalism retained",
-    "unchanged_chapters": [
+  "pedagogy_rewrite": {
+    "scope": [
+      1,
+      2,
       3,
       4,
+      5,
+      6,
       7,
       8,
       9
     ],
-    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+    "method": "Reauthored chapters through a running decision case, error analysis, progressive derivations, documented lab outcomes, and transfer assessment.",
+    "skills": [
+      "scenario-generation",
+      "assessment-design",
+      "content-editing"
+    ],
+    "supersedes_organization_pass": "4a1e932"
   }
 }

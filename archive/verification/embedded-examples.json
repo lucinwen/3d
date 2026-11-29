@@ -1,322 +1,205 @@
 {
-  "scope": "Independently executed local Python and PowerShell source snippets; Bash lab commands are recorded in lessons-26-51.json.",
-  "selected": 33,
-  "passed": 33,
+  "scope": "All fenced Python and PowerShell examples in rewritten lessons. CLI lab fixture replays are recorded in lessons-26-51.json.",
+  "selected": 22,
+  "passed": 22,
   "results": [
     {
       "lesson": 26,
       "source": "lessons/lesson-26-benchmark-design.md",
-      "line": 159,
-      "language": "powershell",
-      "code_sha256": "da0af99b7e5bd02d85438b3f4dc50473a248dab098d97bc241cd2c44fa4aeb58",
+      "line": 89,
+      "language": "python",
+      "code_sha256": "22b25115a573116930632e971f9c671c436333a8be394f0a4f692eab94d74436",
       "exit_code": 0,
-      "normalized_stdout_sha256": "7d0058f30593ee6311a8772130fb7e2bed986e38766dded2d623adf86bfb5af7"
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "lesson": 27,
       "source": "lessons/lesson-27-geometric-metrics.md",
-      "line": 167,
+      "line": 96,
       "language": "powershell",
       "code_sha256": "47996a2ceea11c74fe57f825e6bd6fc4b93edf489a4fa5d937ea92a2f529eb14",
       "exit_code": 0,
-      "normalized_stdout_sha256": "5d67a45a5ffbf9729bf6f990ca7deaea5040b5c0d17161688949f40f36f64836"
-    },
-    {
-      "lesson": 27,
-      "source": "lessons/lesson-27-geometric-metrics.md",
-      "line": 207,
-      "language": "powershell",
-      "code_sha256": "e71e004e809356828b520b9fbecbcc47dfba4dc743d6a903f925c303182578b8",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "0a5f67f29349fca3614b140184cf216bcacca515243d21c650673ad272fe7d9f"
-    },
-    {
-      "lesson": 28,
-      "source": "lessons/lesson-28-visual-semantic-metrics.md",
-      "line": 166,
-      "language": "powershell",
-      "code_sha256": "f17f69fe6b0b698c312d5b31aadfbca75b8aa4b609d99351e49b03ef838306c2",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "d5a262a83330a806eb6157b175352735c10536b2bf6624d1e5a2b3e673b4ba8b"
-    },
-    {
-      "lesson": 29,
-      "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
-      "line": 179,
-      "language": "powershell",
-      "code_sha256": "e94192ec63be806a8d4880357d5a5aab40f2910ccc8153e775e04b538570511e",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "40e536737874f9fd50eac458b11eb14ede5ea8eb0e3e7a82ea3b07fa60ad3c58"
-    },
-    {
-      "lesson": 30,
-      "source": "lessons/lesson-30-blinded-human-evaluation.md",
-      "line": 130,
-      "language": "powershell",
-      "code_sha256": "f690ee86ba48268e14b45e4735d29f53aa17b8c5f75acae16fc042b29c94809a",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "c01d4d2cd59b39a753c69e174fd15d60d3a429c2021595f4610d1b4c9a091bda"
-    },
-    {
-      "lesson": 31,
-      "source": "lessons/lesson-31-rater-agreement.md",
-      "line": 211,
-      "language": "powershell",
-      "code_sha256": "c1db14c85ec8b29a85717ae11b3c9d85a6b7595c20e8f84a0092dcaad6935b55",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "d11b2864976e6c1a406bd1660dd96162d241729fa2eaec5de970ff09abb4ed23"
-    },
-    {
-      "lesson": 32,
-      "source": "lessons/lesson-32-statistical-analysis.md",
-      "line": 160,
-      "language": "powershell",
-      "code_sha256": "a6b04680b5bd6c26e623892b3afc15c5d9c1a776b2647245ae6b8c00fb1d42c6",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "7276f1439f8d9ed3aa32d2445aec83770b4209b9013f191c8fad79f17228d78f"
+      "stdout_sha256": "5d67a45a5ffbf9729bf6f990ca7deaea5040b5c0d17161688949f40f36f64836"
     },
     {
       "lesson": 33,
       "source": "lessons/lesson-33-production-metrics.md",
-      "line": 134,
+      "line": 123,
       "language": "powershell",
       "code_sha256": "c79011022675eb418347cb78b6acc3631c12c05aed04ff110ebefc6461e5dc38",
       "exit_code": 0,
-      "normalized_stdout_sha256": "90167872482004c9e17f3e69e00525741d947e24e8984d31441f0bbd31d0c5f6"
+      "stdout_sha256": "eaef9c3a1ce3c7975812b1fe1dead77d50732dc5c9a2cdd23cc88697c1a647e7"
+    },
+    {
+      "lesson": 33,
+      "source": "lessons/lesson-33-production-metrics.md",
+      "line": 136,
+      "language": "python",
+      "code_sha256": "ce5823f72d657cc7c3dc6c0b42f41180456fbde5a38a4296d52d06a49e836485",
+      "exit_code": 0,
+      "stdout_sha256": "a33f1e62adfdf926a057723a403d5c7a24d59a3881d0ecc9422beb803e51f567"
     },
     {
       "lesson": 34,
       "source": "lessons/lesson-34-rigging.md",
-      "line": 144,
+      "line": 126,
       "language": "powershell",
       "code_sha256": "088d30f0a6dac14319281dcb053daecd93426ea8ca2f055362c1a269bbd768f0",
       "exit_code": 0,
-      "normalized_stdout_sha256": "b1b147ad4ba10fc790887848ee569656282d0a80276825a419c5d56350cad19a"
+      "stdout_sha256": "b1b147ad4ba10fc790887848ee569656282d0a80276825a419c5d56350cad19a"
     },
     {
       "lesson": 35,
       "source": "lessons/lesson-35-skinning.md",
-      "line": 141,
+      "line": 118,
       "language": "python",
       "code_sha256": "1422079a82b623d3f0e627383fcd88e18e17615c81bcf2d8d1dca02a5758a981",
       "exit_code": 0,
-      "normalized_stdout_sha256": "27ab36f3d35c1b7ad842165fc8a23587b8dedabc831f62eb757a83bd7bee3c8b"
+      "stdout_sha256": "27ab36f3d35c1b7ad842165fc8a23587b8dedabc831f62eb757a83bd7bee3c8b"
     },
     {
       "lesson": 36,
       "source": "lessons/lesson-36-animation.md",
-      "line": 154,
+      "line": 123,
       "language": "python",
       "code_sha256": "0783caa311cb6e643d7877d9381462a30807f95c4dbc41093e7724af84fa240c",
       "exit_code": 0,
-      "normalized_stdout_sha256": "d69c82316b4da458b5a66ca34dfa316dbc001c6d2fb5c101dab18781afe426ff"
+      "stdout_sha256": "d69c82316b4da458b5a66ca34dfa316dbc001c6d2fb5c101dab18781afe426ff"
     },
     {
       "lesson": 37,
       "source": "lessons/lesson-37-blendshape.md",
-      "line": 141,
+      "line": 108,
       "language": "python",
       "code_sha256": "f2674115f4b8d3a192ce07db424bf316a4262acbbe3cebfb30bdd208ba36d6e3",
       "exit_code": 0,
-      "normalized_stdout_sha256": "f80b2264b5db478b6f290a32314723193e752d51e7e942bddd9fb74d467f91b4"
+      "stdout_sha256": "f80b2264b5db478b6f290a32314723193e752d51e7e942bddd9fb74d467f91b4"
     },
     {
       "lesson": 38,
       "source": "lessons/lesson-38-spring-bone-physics.md",
-      "line": 200,
+      "line": 108,
       "language": "python",
       "code_sha256": "28db812dfc67a9ddb91cab1759fc4c23ab9b0f5de23add2066a5cb49716833d1",
       "exit_code": 0,
-      "normalized_stdout_sha256": "6475485bdbf0a20bcc82645fe7c6b987f6b045f6502a52aa84bf29a69aa13964"
+      "stdout_sha256": "6475485bdbf0a20bcc82645fe7c6b987f6b045f6502a52aa84bf29a69aa13964"
     },
     {
       "lesson": 39,
       "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
-      "line": 156,
+      "line": 122,
       "language": "python",
       "code_sha256": "b884a0af316a0971e4bcf32bbc6bfa70b00674ed84752eaa39c94be0473d4066",
       "exit_code": 0,
-      "normalized_stdout_sha256": "8d4f08eeb7dfcc641c6bb3ef6520343d7f0112467b7ef929fa8811cfb48c33f6"
+      "stdout_sha256": "8d4f08eeb7dfcc641c6bb3ef6520343d7f0112467b7ef929fa8811cfb48c33f6"
     },
     {
       "lesson": 40,
       "source": "lessons/lesson-40-procedural-content-generation.md",
-      "line": 157,
+      "line": 130,
       "language": "python",
       "code_sha256": "a3d3563464a6945ceea5b7d45b73858c2c6706d372f157fd9d4cc08aa28203af",
       "exit_code": 0,
-      "normalized_stdout_sha256": "e9396436ef6ff6252f745af9b142c59a59dc7477ad54fb4531b26fb385527ad2"
+      "stdout_sha256": "e9396436ef6ff6252f745af9b142c59a59dc7477ad54fb4531b26fb385527ad2"
     },
     {
       "lesson": 40,
       "source": "lessons/lesson-40-procedural-content-generation.md",
-      "line": 182,
+      "line": 149,
       "language": "python",
       "code_sha256": "8dc0e9e316ef6e8940f917b466ca0c26adee24a1f0279930f8acc160a0657851",
       "exit_code": 0,
-      "normalized_stdout_sha256": "58ea90a2c02b7a22db401e9a1951004ddca72924da59cad05c849c2eb009701a"
+      "stdout_sha256": "58ea90a2c02b7a22db401e9a1951004ddca72924da59cad05c849c2eb009701a"
     },
     {
       "lesson": 41,
       "source": "lessons/lesson-41-spatial-scene-understanding.md",
-      "line": 145,
+      "line": 132,
       "language": "python",
-      "code_sha256": "b8db7fbf741e76bd21bfa75a36b924ae950d5a4e39ac94d7d111032a76fa8bda",
+      "code_sha256": "9db4e13ae0acc6e8fffe255b5a3e2a0fc230bdb8a6ddb10419a7e9971d061f62",
       "exit_code": 0,
-      "normalized_stdout_sha256": "c4cca2b9d416efc496ec9a5dc74308d47185a4636a48be714828cc93edb39fa9"
-    },
-    {
-      "lesson": 41,
-      "source": "lessons/lesson-41-spatial-scene-understanding.md",
-      "line": 174,
-      "language": "python",
-      "code_sha256": "4ae87da55020271dd60a51acf7515e8df30509154fd106aa8251dfdc73ed4d59",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "471afdb4d43546ce83262189c65753a980271d05fce34b053733c76352846b0c"
+      "stdout_sha256": "863ca60a4d4a699372980f58a72d6d7b095b7e9e539b8c68f690e3be21a11edf"
     },
     {
       "lesson": 42,
       "source": "lessons/lesson-42-ta-acceptance.md",
-      "line": 145,
+      "line": 134,
       "language": "python",
-      "code_sha256": "9bfd52f1b1638f1623d7d6d46c3e424d31b7aac5bf86643738955ffca693538e",
+      "code_sha256": "2909dcc072ab90333729e999b71d2d4ed684bb144913ded8c884a5894062a290",
       "exit_code": 0,
-      "normalized_stdout_sha256": "61dc9a7bb8f98e19d0d1474ea8ac64088e300894c5243bf92d9ac7639f45387e"
-    },
-    {
-      "lesson": 42,
-      "source": "lessons/lesson-42-ta-acceptance.md",
-      "line": 171,
-      "language": "python",
-      "code_sha256": "c85ecbb056b35d41627894bb4d00a8ef4f3db9bdd96e376ed3d2519c2006f68c",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "f16fe418a474ce30d55a718425d6be2bd0e9e51f24579717ea0438ef14dd592c"
+      "stdout_sha256": "53b95af9d08568fcf39ba1bdf9f0c61c934979aa9ace6901eb9bc861e3b10683"
     },
     {
       "lesson": 43,
       "source": "lessons/lesson-43-tool-calling.md",
-      "line": 220,
-      "language": "powershell",
-      "code_sha256": "6b5889c70c27ff713afc584bebd61faa5fa2d374a5dd698f5bee6628f8635b97",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "72ce765ef70275da4afb3b906e855c1a017d05f03f01341cd7d6c1d96582bd23"
-    },
-    {
-      "lesson": 43,
-      "source": "lessons/lesson-43-tool-calling.md",
-      "line": 228,
+      "line": 157,
       "language": "python",
-      "code_sha256": "258bddd65e78bafe01efb87fb2e1902aeb146826a334acf914bec01d7d66eb62",
+      "code_sha256": "d248af43864e33f532555a802a15fbd1f06a479c45803f04347cb8dab3652fb1",
       "exit_code": 0,
-      "normalized_stdout_sha256": "ec1a6ada4e1ca1ddbe16fc52f348ea2f9e5a8b0da9f3f9c80cdfee321e5868f4"
+      "stdout_sha256": "b0c8a0d98bc594b4a1eeff26f106c4eb45fe61a47890bf3c83d521f235fee222"
     },
     {
       "lesson": 44,
       "source": "lessons/lesson-44-mcp.md",
-      "line": 178,
+      "line": 139,
       "language": "python",
-      "code_sha256": "b5c700b5c8692110d2505b53297da6d8c863b907b1bc7e6bc3bc83f6e04f072a",
+      "code_sha256": "4daa3e6f6e528b472f110681af44b7d7903bf02673cf5ae9f9739d2326f5ec9e",
       "exit_code": 0,
-      "normalized_stdout_sha256": "21c69c455bda3346565506f30c759e06f35543688f961004b789940ffb6ef5e2"
+      "stdout_sha256": "4f2376881af0bb2d655ee95eaac0b50901b92b6168a415ac33e755253886cc84"
     },
     {
       "lesson": 45,
       "source": "lessons/lesson-45-agent-architecture.md",
-      "line": 196,
+      "line": 130,
       "language": "python",
-      "code_sha256": "e83fc3bd6b2defce8abb4ff3d71cf93347a710729a106279948bca4a92cde8e5",
+      "code_sha256": "2334ababa37504bdd899fb87927a7b015f85ec9a4b8c29e5689171e91c66c61e",
       "exit_code": 0,
-      "normalized_stdout_sha256": "f547fadd0b3331ce246c2b84431d076983e529847420b1a335a46311d926737a"
+      "stdout_sha256": "b84d8b7706f24935890d73bf52b5f73754d7506b9d979ecfd4ef6d4f14687dfa"
     },
     {
       "lesson": 46,
       "source": "lessons/lesson-46-state-management.md",
-      "line": 199,
+      "line": 134,
       "language": "python",
-      "code_sha256": "ff01c1cfd5094109c7cce30b02e9706c6ef24d35d3b2e12edb4f8bee736ec99c",
+      "code_sha256": "a21283954d24ab237f9b68b11ad6f74769b8f518dc62b86dda7e5c61b8545ed8",
       "exit_code": 0,
-      "normalized_stdout_sha256": "6e6e31beb1ad04b8bf1b5c01f68d929d5440adb65569c41cb60d27ee1c3e2af2"
-    },
-    {
-      "lesson": 47,
-      "source": "lessons/lesson-47-task-planning.md",
-      "line": 166,
-      "language": "python",
-      "code_sha256": "cb9303d96b644ed532e0cf6dba1d3baeb93bda74bebdbbc11f5a57dd177e24fe",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "dae4562d4108a382416b12053f4c26e4808edb6f3debca8de64b7c454e09dcd9"
+      "stdout_sha256": "8a755ade13e2de0adbc0b6359606f274a87a993a671ac4b99352a87858938349"
     },
     {
       "lesson": 48,
       "source": "lessons/lesson-48-automated-acceptance.md",
-      "line": 162,
+      "line": 96,
       "language": "python",
-      "code_sha256": "4f3e3cb55067b84342fc5510410d44a467f33768dd15d925467bb7782a89fb68",
+      "code_sha256": "2114293f0f4ebd19345d94243f5f2ef0ed981e17a18e991e4fa29822b99159da",
       "exit_code": 0,
-      "normalized_stdout_sha256": "7b115ae83641648ceadea8aba90ecba38afa2f29df20983eb70f1bb546a15b9f"
-    },
-    {
-      "lesson": 48,
-      "source": "lessons/lesson-48-automated-acceptance.md",
-      "line": 190,
-      "language": "python",
-      "code_sha256": "9abcb5db30f7236edfbb3e613dfbee66aa905cd35bcc94d2482f28ca74539c53",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "63d60b68b183e79a50942f083ef83abb332153e4da909afce7f08ab3d745c569"
+      "stdout_sha256": "cfa7151794369a13c974f2a01e85de4494ccf69353b7a64334814b8a1f8aaaca"
     },
     {
       "lesson": 49,
       "source": "lessons/lesson-49-exception-recovery.md",
-      "line": 148,
+      "line": 90,
       "language": "python",
-      "code_sha256": "c6a5e361ecf45f5a114cc4f3f2301ab8e2f8c7b8d9cc71e92aac27d6242ae1d2",
+      "code_sha256": "a5d9b3a24836d4de09bf573aa82ebacd7c6ccda3eb8496fc2bf7f15aff3dc255",
       "exit_code": 0,
-      "normalized_stdout_sha256": "3b796a3b904e8ed5bb0f47cf3c77e72839dadb57d36d07586ae4db11ba6690fb"
-    },
-    {
-      "lesson": 49,
-      "source": "lessons/lesson-49-exception-recovery.md",
-      "line": 188,
-      "language": "python",
-      "code_sha256": "88d4fc9894b6629d295085ae4d5e8f516abce2d8a22e9417b07666a1e71455f3",
-      "exit_code": 0,
-      "normalized_stdout_sha256": "acfa1cf9b54647f6513bf25248c5bf54cba31f411652bc26f57a8134d38d1c36"
+      "stdout_sha256": "faef118ae02a2fe2b46e759f6aae99cd52e3b2c73031bd0598d51d819675b7f0"
     },
     {
       "lesson": 50,
       "source": "lessons/lesson-50-human-in-the-loop.md",
-      "line": 267,
-      "language": "powershell",
-      "code_sha256": "09a0edd0ccec7710d67143517fc1ecc446e74bbc6e5f02c3dd73522a6ec2377c",
+      "line": 131,
+      "language": "python",
+      "code_sha256": "4ff816b692059daaabdc2cec111634963a875d12674c2fc336e4ecf905f1eaa0",
       "exit_code": 0,
-      "normalized_stdout_sha256": "873e23d36bbcf17fbf64899b6e80f627e0a17b420f363b9da281a23936d85318"
+      "stdout_sha256": "09bb04c9c1f1899b529419fd7c3afbb2cfdfab24d80d3db23ac451db6e6e8e91"
     },
     {
       "lesson": 51,
       "source": "lessons/lesson-51-end-to-end-3d-agent-harness.md",
-      "line": 151,
+      "line": 133,
       "language": "python",
-      "code_sha256": "bc8e268cf02147b3d4d7b0437f7c15d93e24f1208286de3978532fbe93fc7c8a",
+      "code_sha256": "277e6f9afec824834b10485799d4d78d8ee830e336b33f32ff76f6d23d983edb",
       "exit_code": 0,
-      "normalized_stdout_sha256": "5a30040c65dfb9551acb2daf319c1b71294d7ad7d56e67df7a1bbd07aadf4279"
-    }
-  ],
-  "excluded": [
-    {
-      "lesson": 38,
-      "source": "lessons/lesson-38-spring-bone-physics.md",
-      "line": 168,
-      "language": "powershell",
-      "code_sha256": "a8ae610da1c934f0a7d0a018f29d93835defb834837f218bee7f367f7ba7add7",
-      "reason": "The baseline example updates a checked-in report. The curriculum replay redirects that write and compares its contents."
-    },
-    {
-      "lesson": 42,
-      "source": "lessons/lesson-42-ta-acceptance.md",
-      "line": 193,
-      "language": "powershell",
-      "code_sha256": "022111921fbf5f9f8f7c46a349e421059b80ad5f576602ed671ad52e3c16dd3c",
-      "reason": "The example invocation requires an Unreal Editor installation and an illustrative project."
+      "stdout_sha256": "549e7f5125596f27d878dc1946760605e86c763b233a2ce12689df1e175412b4"
     }
   ]
 }

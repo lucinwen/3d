@@ -3,7 +3,7 @@
   "lesson": 29,
   "title": "Camera and Reconstruction Metrics",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
+  "source_scope": "Full rewrite across the nine instructional chapters. The continuation manuscript and its local archive transcript are byte-identical. Previous versions remain in Git.",
   "original_conversation_reference": null,
   "message_order": [
     {
@@ -31,11 +31,11 @@
     "examples/lesson29/colmap_text_exercise.py"
   ],
   "file_sha256": {
-    "lessons/lesson-29-camera-reconstruction-metrics.md": "72732844fdd2616a9dbf7645269635186755fb97f9035fe3d0f063384c502f97",
+    "lessons/lesson-29-camera-reconstruction-metrics.md": "126956e93f3c6c4d0b527214367fbd32f3d9e11c3f8e0699d94b1a1e43f6db69",
     "examples/lesson29/reconstruction_metrics_lab.py": "7b51f5424bb90b54e8dacd02d426705d736a98156eb17685f21ad2956b8a15eb",
     "examples/lesson29/README.md": "dab1082462a19d6e30efa2a621473d59e992987e924d50c84e988733f898ef77",
     "examples/lesson29/example-report.json": "beb966124075059fb53452cf2ba87f1af26c7ce54f4234708187221016b479b0",
-    "archive/lessons/29/transcript.md": "72732844fdd2616a9dbf7645269635186755fb97f9035fe3d0f063384c502f97",
+    "archive/lessons/29/transcript.md": "126956e93f3c6c4d0b527214367fbd32f3d9e11c3f8e0699d94b1a1e43f6db69",
     "archive/lessons/29/assets/reconstruction-eval-flow.mmd": "698fe0d5c342ff3085188e6ec594012e102e27518602967afa45f66c349c807b",
     "archive/lessons/29/asset-manifest.csv": "0fc038b5cc63f15662a9974ca47835ad9354433f6b44d9e5e64809135537e62a",
     "archive/lessons/29/citation-map.json": "5a588fc898716db8c61d73ecf75699cc484815e13064e338c05557095fccfaa0",
@@ -53,16 +53,24 @@
     }
   ],
   "missing_items": [],
-  "pedagogy_reordering": {
-    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
-    "method": "problem and prediction before the worked answer; advanced formalism retained",
-    "unchanged_chapters": [
+  "pedagogy_rewrite": {
+    "scope": [
+      1,
+      2,
       3,
       4,
+      5,
+      6,
       7,
       8,
       9
     ],
-    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+    "method": "Reauthored chapters through a running decision case, error analysis, progressive derivations, documented lab outcomes, and transfer assessment.",
+    "skills": [
+      "scenario-generation",
+      "assessment-design",
+      "content-editing"
+    ],
+    "supersedes_organization_pass": "4a1e932"
   }
 }

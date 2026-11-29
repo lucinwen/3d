@@ -7,7 +7,7 @@ Last updated: 2026-11-29 (Asia/Shanghai)
 - Active unit: Course 3, Lesson 25 — 3D Data Pipeline & Automated QA.
 - Teaching status: taught in this delivery; individual assessment not verified.
 - The private reader imports the source-checked web replies for lessons 1–25, including lessons 13, 17, and 23. The Lesson 24 snapshot begins at §2.9. The standalone archive records missing media.
-- Lessons 1–25 have additive foundation guides in `lessons/foundations`. Each lesson 26–51 now opens with a concrete decision and an initially closed reasoning check. A worked trace introduces the formal treatment. The implementation and metric sections point back to the lead case or give an explicit prediction to check against retained lab output. The reader handbook covers units, vectors, matrices, rates, pixels and evidence.
+- Lessons 1–25 have additive foundation guides in `lessons/foundations`. Lessons 26–51 have new manuscripts across all 234 chapters. An observable decision opens each lesson, with a worked example before the formal derivation, diagnostic branches, replayable experiments and transfer questions with worked answers. The prior manuscripts remain in Git revision `4a1e932`. The reader handbook covers units, vectors, matrices, rates, pixels and evidence.
 - No learner quiz answers or practice results have been verified. Repository presence and maintainer-run code do not imply learner mastery.
 
 ## Repository
@@ -55,4 +55,4 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 - Course 6, Lessons 43–51 cover tool contracts, MCP, agent architecture, durable state, planning, automated acceptance, recovery, human oversight and the end-to-end capstone.
 - Each continuation is a separate knowledge unit. The repository includes these materials for future sequential study. Individual coursework remains unassessed.
 - Review experiment scope per lesson. The labs use synthetic fixtures to demonstrate engineering and evaluation protocols.
-- The [continuation verification](../archive/verification/lessons-26-51.json) records independent CLI replays and retained report comparisons. The [reader](../site/README.md) generates its ordered catalog from the roadmap.
+- The [continuation verification](../archive/verification/lessons-26-51.json) records CLI replays and retained report comparisons. The [chapter verification](../archive/verification/continuation-rewrite.json) records newly authored prose, worked case order and byte-identical manuscript copies. The [reader](../site/README.md) generates its ordered catalog from the roadmap.

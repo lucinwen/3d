@@ -3,7 +3,7 @@
   "lesson": 36,
   "title": "Animation",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored course continuation lesson and byte-identical local archival copy",
+  "source_scope": "Full editorial rewrite of all nine teaching chapters. The original lab scripts and archived run evidence were retained.",
   "source_date": "2026-11-29",
   "source_timezone": "Asia/Shanghai",
   "source_conversation_reference": null,
@@ -49,17 +49,26 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-36-animation.md": "c72d549746aae7ac1ffb8b4093aeef47316dafe423c99e068a64a5902cbbbd40",
+    "lessons/lesson-36-animation.md": "982b060c4604312dfd2e38299ba7bb982badf72f9f0e27b7f768a6d5ab30eb81",
     "examples/lesson36/animation_lab.py": "66d6c66434c1dd6015b4d643970349f006a6102cf0b2efd4e01b0bc75ffe3c7a",
     "examples/lesson36/README.md": "892f0ffd4369978917d24f3c44d58e177448a15c04a2872b18806c94b518c284",
     "examples/lesson36/example-report.json": "59d6af18a8b31df82cf449a20c3c07903507d8525af0b1924204242c818ef089",
-    "archive/lessons/36/transcript.md": "c72d549746aae7ac1ffb8b4093aeef47316dafe423c99e068a64a5902cbbbd40",
+    "archive/lessons/36/transcript.md": "982b060c4604312dfd2e38299ba7bb982badf72f9f0e27b7f768a6d5ab30eb81",
     "archive/lessons/36/assets/animation-validation-flow.mmd": "db04bae176fce45e4098c291e4818d3338fd06b0195243523338ab2ee0fd9495",
     "archive/lessons/36/execution-verification.json": "f0d0a9e6d472880e18c0f98ccc10cb34f826861f5aab1188255e6cc93bb52439"
   },
   "file_bytes": {
-    "lessons/lesson-36-animation.md": 39648,
-    "archive/lessons/36/transcript.md": 39648
+    "lessons/lesson-36-animation.md": 14621,
+    "archive/lessons/36/transcript.md": 14621
   },
-  "local_source_copy_verified": true
+  "local_source_copy_verified": true,
+  "manuscript_revision": {
+    "kind": "full-nine-chapter-rewrite",
+    "previous_git_ref": "4a1e932",
+    "preserved": [
+      "original lab and archived execution records",
+      "nine section syllabus",
+      "advanced technical coverage"
+    ]
+  }
 }

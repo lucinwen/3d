@@ -3,7 +3,7 @@
   "lesson": 40,
   "title": "Procedural Content Generation",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored course continuation lesson and byte-identical local archival copy",
+  "source_scope": "Full editorial rewrite of all nine teaching chapters. The original lab scripts and archived run evidence were retained.",
   "historical_chat_export_verified": false,
   "learner_assessment": "not verified",
   "assets": [
@@ -13,17 +13,26 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-40-procedural-content-generation.md": "6aef70c8f86668e797a1c4a9b6da8c859e139ed5ebf9c59788fce40d4f99856d",
+    "lessons/lesson-40-procedural-content-generation.md": "1b230e9f9276c3dd01a956581ff460d326d2f1eff74a1a21c26cd05a0f9beeb1",
     "examples/lesson40/pcg_lab.py": "698ef83f183e84e422ff1988ab602745767a7c52b985e1c9eb11bee50ba3ed54",
     "examples/lesson40/README.md": "00289c43817a2632e8bc0c78836e661a1e90e782c29171fd0171833a928543bd",
     "examples/lesson40/example-report.json": "a54608463bb65bc5b971d2ef973e1cd26201c5f9fc6f26d449edb59300ad3c8f",
-    "archive/lessons/40/transcript.md": "6aef70c8f86668e797a1c4a9b6da8c859e139ed5ebf9c59788fce40d4f99856d",
+    "archive/lessons/40/transcript.md": "1b230e9f9276c3dd01a956581ff460d326d2f1eff74a1a21c26cd05a0f9beeb1",
     "archive/lessons/40/assets/pcg-flow.mmd": "845e48524142f17020afe54b822b6042b317dd3b6657fb8e69fb027fb1131d49",
     "archive/lessons/40/execution-verification.json": "1a3a8e76e7b800aac55ca70b0c33a148c70586e1194492fde562144a477e8b19"
   },
   "file_bytes": {
-    "lessons/lesson-40-procedural-content-generation.md": 38563,
-    "archive/lessons/40/transcript.md": 38563
+    "lessons/lesson-40-procedural-content-generation.md": 18091,
+    "archive/lessons/40/transcript.md": 18091
   },
-  "local_source_copy_verified": true
+  "local_source_copy_verified": true,
+  "manuscript_revision": {
+    "kind": "full-nine-chapter-rewrite",
+    "previous_git_ref": "4a1e932",
+    "preserved": [
+      "original lab and archived execution records",
+      "nine section syllabus",
+      "advanced technical coverage"
+    ]
+  }
 }

@@ -9,17 +9,17 @@
       "lesson": 26,
       "findings": [],
       "source": "lessons/lesson-26-benchmark-design.md",
-      "source_sha256": "99defacee6592dfd29aa5f79b4a70dd5190e31e47c812b4b317a96ddab713554",
+      "source_sha256": "081492a144ac324176ba67c36ea77515d1ccd837110332a678cc0a69c87b1976",
       "sections": [
-        "一、概念：什么是 Benchmark？",
-        "二、原理：可比、可复现与可外推",
-        "三、数据结构：让每一个结果都能追溯",
-        "四、算法：从采样到报告",
-        "五、工程实现：冻结协议并运行最小实验",
-        "六、评价指标：分母、方向、真值与报告边界",
-        "七、实际案例：单图物件重建的离线验证",
-        "八、面试追问：把评测设计讲清楚",
-        "九、小测：检验评测设计能力"
+        "一、概念 · 什么样的成绩可以重做？",
+        "二、原理 · 比两套方案之前，先把分母写在标题旁",
+        "三、数据结构 · 别让超时订单跟着文件一起消失",
+        "四、算法 · 从星期五的决策反推这一周怎么跑",
+        "五、工程实现 · 交给别人一条可复见的命令",
+        "六、评价指标 · 让报告里同时看见失败、覆盖和时间",
+        "七、实际案例 · 把一张不敢签的上线申请改成行动",
+        "八、面试追问 · 把决定讲成别人能反驳的一句话",
+        "九、小测 · 换一组订单还能自己签吗？"
       ],
       "replays": [
         {
@@ -44,23 +44,23 @@
       "lesson": 27,
       "findings": [],
       "source": "lessons/lesson-27-geometric-metrics.md",
-      "source_sha256": "bdf82470239cd59832dbf838ab93164759faee3a5b4be30ca38b5139ec2f886c",
+      "source_sha256": "da5b7598baae2f25924eaa082a9aaa5d5bc53ebd2c1027ed8739c5c2713894cc",
       "sections": [
-        "一、概念：先确定要比较怎样的几何",
-        "二、原理：把误差分布分为两个方向",
-        "三、数据结构：让报告能复跑",
-        "四、算法：从网格或点云走到可解释报告",
-        "五、工程实现：运行几何指标实验",
-        "六、评价指标：设计一组能排障的报表",
-        "七、实际案例：角色配件重建的误差归因",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 先从两边各走一遍",
+        "二、原理 · 同两张距离表，做五种诊断",
+        "三、数据结构 · 把最坏点变回画面中的一个椅脚",
+        "四、算法 · 把样本和对齐方式锁定好再找近邻",
+        "五、工程实现 · 拉远一个点、重复它，再翻一次法线",
+        "六、评价指标 · 一组数对应一份修复清单",
+        "七、实际案例 · 决定哪把椅子可以进碰撞集",
+        "八、面试追问 · 用数字说清会遗漏哪个故障",
+        "九、小测 · 拿一把新的尺再试一次"
       ],
       "replays": [
         {
           "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.018s\n\nOK\n",
+          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.033s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         },
@@ -86,17 +86,17 @@
       "lesson": 28,
       "findings": [],
       "source": "lessons/lesson-28-visual-semantic-metrics.md",
-      "source_sha256": "8284c557de129e6db048e5fe44a9a99081ac8df8bf673e3d89a4c24dc0a0e442",
+      "source_sha256": "a6de88bc6a08cab12d9cafb28f39ea2c0bf907dfcee302af22eb02612455435c",
       "sections": [
-        "一、概念",
-        "二、原理",
-        "三、数据结构",
-        "四、算法",
-        "五、工程实现",
-        "六、评价指标",
-        "七、实际案例",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 把“像”翻译成可以评审的问题",
+        "二、原理 · 为什么多看背景会把物体错误藏住？",
+        "三、数据结构 · 每条分数找到对应的帧",
+        "四、算法 · 先验图能不能比，再问要求到底有没有",
+        "五、工程实现 · 用一处相同幅度的错误检验两种结论",
+        "六、评价指标 · 分开报告“哪里像”“何处看不到”",
+        "七、实际案例 · 蓝椅子缺梁，交一份能马上接手的复修单",
+        "八、面试追问 · 先问两张图为什么有资格比较",
+        "九、小测 · 让证据各回答自己的问题"
       ],
       "replays": [
         {
@@ -110,7 +110,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson28 -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.235s\n\nOK\n",
+          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -120,17 +120,17 @@
       "lesson": 29,
       "findings": [],
       "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
-      "source_sha256": "72732844fdd2616a9dbf7645269635186755fb97f9035fe3d0f063384c502f97",
+      "source_sha256": "126956e93f3c6c4d0b527214367fbd32f3d9e11c3f8e0699d94b1a1e43f6db69",
       "sections": [
-        "一、概念",
-        "二、原理",
-        "三、数据结构",
-        "四、算法",
-        "五、工程实现",
-        "六、评价指标",
-        "七、实际案例",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 从椅脚的一小粒墨点开始",
+        "二、原理 · 拿到一把真实的尺，照片才走回米制",
+        "三、数据结构 · 保留一条 track 跟到每张图片",
+        "四、算法 · 像素异常先查约定，米尺异常再查全局",
+        "五、工程实现 · 亲眼看像素零误差和尺度三倍同现",
+        "六、评价指标 · 给每种误差各一把尺",
+        "七、实际案例 · 镜面椅脚的诊断会怎么开？",
+        "八、面试追问 · 为什么这些检查不能互相替代？",
+        "九、小测 · 从一条像素线做一次准确交接"
       ],
       "replays": [
         {
@@ -162,17 +162,17 @@
       "lesson": 30,
       "findings": [],
       "source": "lessons/lesson-30-blinded-human-evaluation.md",
-      "source_sha256": "90a79deb4d72e330e58ecea86414c60d13a5c6a22e16e9212c02115e9c1a38c2",
+      "source_sha256": "841fe6e42346a525a1f1956d877e8c340811038a7d091d2838aac12c10868a37",
       "sections": [
-        "一、概念：让评审判断可以复核",
-        "二、原理：配对、盲法与校准如何各自减偏",
-        "三、数据结构：将公开刺激、投票和解盲映射分开",
-        "四、算法：从预注册到可解释的结果",
-        "五、工程实现：用合成票验证排程和聚合",
-        "六、评价指标：先写分母，再解释结果",
-        "七、实际案例：比较两套单图 3D 角色的评审流程",
-        "八、面试追问：把方法和局限说具体",
-        "九、小测：设计、执行并解释一轮盲测"
+        "一、概念 · 评审员应该看到什么",
+        "二、原理 · 重复、左右、顺序，各自解决哪个问题",
+        "三、数据结构 · 从公开题面接回原始证据",
+        "四、算法 · 从排程到冻结，再到解盲",
+        "五、工程实现 · 先走一遍可以复现的路径",
+        "六、评价指标 · 先把“谁的改善”写清楚",
+        "七、实际案例 · 周五真正该选择哪一步",
+        "八、面试追问 · 用一个最小反例说明设计",
+        "九、小测 · 把票读回真正的问题"
       ],
       "replays": [
         {
@@ -197,17 +197,17 @@
       "lesson": 31,
       "findings": [],
       "source": "lessons/lesson-31-rater-agreement.md",
-      "source_sha256": "4b05b72ab706ab201c7cc9856add448f4401140808676a65462736ab83f3b507",
+      "source_sha256": "86dbcac517c32211feb30dde4cd894682db343dbefcd530a861be9e08b1c9afd",
       "sections": [
-        "一、概念：一致性、信度和准确性",
-        "二、原理：机会基线和方差成分",
-        "三、数据结构：先保持长表，再转成交叉矩阵",
-        "四、算法：从票据冻结到可信报告",
-        "五、工程实现：用合成夹具复现差异",
-        "六、评价指标：用多条证据做判断",
-        "七、实际案例：3D 角色交付评审怎样拆解",
-        "八、面试追问：先交代协议，再给系数",
-        "九、小测：从记录诊断方法能否使用"
+        "一、概念 · 四件资产里有一种分歧最值得追",
+        "二、原理 · 量表和排班决定用哪个办法",
+        "三、数据结构 · 一行原始票只记一个评审的一次决定",
+        "四、算法 · 先诊断分配，再推导系数",
+        "五、工程实现 · 三种夹具揭示三种风险",
+        "六、评价指标 · 94% 和 94% 要采取同样行动吗",
+        "七、实际案例 · 两小时优先消化哪种分歧",
+        "八、面试追问 · 问清评审的可替代性",
+        "九、小测 · 用记录和统计选择队列"
       ],
       "replays": [
         {
@@ -232,17 +232,17 @@
       "lesson": 32,
       "findings": [],
       "source": "lessons/lesson-32-statistical-analysis.md",
-      "source_sha256": "7aa9d3a2965c8f2fdd70df7d485acd9838600c532fbf08a1adb79ebe4fc8de1b",
+      "source_sha256": "ce6fd3bd05778c8e726697d46c39ede875057bdc6cf6e9a2dd31a492cb45085f",
       "sections": [
-        "一、概念：从得分到可以推广的结论",
-        "二、原理：抽样变异、配对与分层",
-        "三、数据结构：固定匹配键、权重和失败状态",
-        "四、算法：先定义问题，再计算区间与检验",
-        "五、工程实现：配对分层与样本规划实验",
-        "六、评价指标：报告精度，规划独立样本量",
-        "七、实际案例：常规物件得分上涨，罕见部件退步",
-        "八、面试追问：回答结构与进一步核查",
-        "九、小测：把统计量转为可验证决策"
+        "一、概念 · 先规定什么算一次新证据",
+        "二、原理 · 配对、目标权重和区间各回答一个问题",
+        "三、数据结构 · 让配对能追到原文件和试验方案",
+        "四、算法 · 推断程序也得随着抽样设计走",
+        "五、工程实现 · 让 4,096 种分配自己说出计数",
+        "六、评价指标 · 规划需要的独立配对，而非截图数",
+        "七、实际案例 · 平均数翻面后，怎样排发布",
+        "八、面试追问 · 从假设一路问到实验重开",
+        "九、小测 · 从配对标识一直走到上线条件"
       ],
       "replays": [
         {
@@ -267,17 +267,17 @@
       "lesson": 33,
       "findings": [],
       "source": "lessons/lesson-33-production-metrics.md",
-      "source_sha256": "8c395624f797b22abfd893d6b9550d35ecc42240dd04eec7cf91fccf6aa3b6b5",
+      "source_sha256": "dcb8c27c76989cefd8836ecffb08b846449837a451e809eb0dbfd45723312207",
       "sections": [
-        "一、概念 · 生产到底在量什么？",
-        "二、原理 · 同一分母，才能比较",
-        "三、数据结构 · 记录任务、尝试与验收",
-        "四、算法 · 从事件到稳定报告",
-        "五、工程实现 · 复跑、核对和诊断",
-        "5.1 核对成本和尝试数，再与两条容易混淆的指标对读",
-        "七、实际案例 · 角色资产上线，哪个优化有效？",
-        "八、面试追问 · 指标决定了什么动作？",
-        "九、小测 · 先写口径，再计算"
+        "一、概念 · 一份素材到底“成功”了几次？",
+        "二、原理 · 先把任务放回时间轴，再取分母",
+        "三、数据结构 · 给任务、尝试和验收各留一张卡",
+        "四、算法 · 从事件重放一张可对账的日报",
+        "五、工程实现 · 从留档报告证明自己没有误读",
+        "六、评价指标 · 一个数字变好，谁真的受益？",
+        "七、实际案例 · 两份都是 75% 的评审稿",
+        "八、面试追问 · 从数字变化推出可行动的下一步",
+        "九、小测 · 给报告选正确的统计单位"
       ],
       "replays": [
         {
@@ -294,17 +294,17 @@
       "lesson": 34,
       "findings": [],
       "source": "lessons/lesson-34-rigging.md",
-      "source_sha256": "14f29a5304f9c87d287e828043bd80c115cef332bce14a03abc569a6251675e3",
+      "source_sha256": "287c8cedb42c5846f2c68a47f731586c97ae38d3f52053ef7f6c516840e33470",
       "sections": [
-        "一、概念",
-        "二、原理",
-        "三、数据结构",
-        "四、算法",
-        "五、工程实现",
-        "六、评价指标",
-        "七、实际案例",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 关节不是一根线，它有自己的坐标",
+        "二、原理 · 抬一次肩，挨个推腕与剑的位置",
+        "三、数据结构 · 同名的两根骨也能给出不同姿势",
+        "四、算法 · 结构先通，才谈求解",
+        "五、工程实现 · 用三组关节坐标读一份真实运行报告",
+        "六、评价指标 · 量点的位置，也要量箭头",
+        "七、实际案例 · 问题出在武器挂点还是整条手臂？",
+        "八、面试追问 · 让对方知道你会先查哪一层",
+        "九、小测 · 让每个判断都回到一支轴和一个点"
       ],
       "replays": [
         {
@@ -336,17 +336,17 @@
       "lesson": 35,
       "findings": [],
       "source": "lessons/lesson-35-skinning.md",
-      "source_sha256": "c5aa55b269edb9ccfd0cb83f12a884c7891ab9037bd7eafaa99944a6ee502713",
+      "source_sha256": "a6a63bf21ec6315cea46fe775e3dce7e4e6a9f7c19762aec3b853470c363e628",
       "sections": [
-        "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
-        "二、原理 · 把每个候选位置算到同一空间",
-        "三、数据结构 · 稀疏权重行、关节表和绑定映射",
-        "四、算法 · 初始化、清理和姿势回归",
-        "五、工程实现 · 在固定姿势下复现并修复",
-        "六、评价指标 · 数据门禁和姿势证据",
-        "七、实际案例 · 自动绑定的角色进入游戏验收",
-        "八、面试追问 · 用一项实验对应一类假设",
-        "九、小测 · 先定位假设，再解释现象"
+        "一、概念 · 关节能转，网格怎样知道自己应该跟谁？",
+        "二、原理 · 先给每根骨同一个点，再把提议汇合",
+        "三、数据结构 · 从作者看到的袖口追到一个运行时顶点",
+        "四、算法 · 先约束可以听哪根骨，再调平滑和预算",
+        "五、工程实现 · 一条坐标结果要与你的判断对应",
+        "六、评价指标 · 检查“好看”的那个区域，也检查不该动的区域",
+        "七、实际案例 · 修袖口，但先冻结另外两处表现",
+        "八、面试追问 · 用可实施的实验判断假设",
+        "九、小测 · 先算位置，再判断哪个条件不成立"
       ],
       "replays": [
         {
@@ -363,17 +363,17 @@
       "lesson": 36,
       "findings": [],
       "source": "lessons/lesson-36-animation.md",
-      "source_sha256": "c72d549746aae7ac1ffb8b4093aeef47316dafe423c99e068a64a5902cbbbd40",
+      "source_sha256": "982b060c4604312dfd2e38299ba7bb982badf72f9f0e27b7f768a6d5ab30eb81",
       "sections": [
-        "一、概念 · 动画数据给出什么？",
-        "二、原理 · 时间、变换与接缝",
-        "三、数据结构 · 让轨迹和身份都可回读",
-        "四、算法 · 从采样到重定向",
-        "五、工程实现 · 可运行的动作回归实验",
-        "六、评价指标 · 判断错误发生在哪一层",
-        "七、实际案例 · 两个身材的角色同时走、转身、踩台阶",
-        "八、面试追问 · 用数据区分姿态、轨迹和显示",
-        "九、小测 · 先验收坐标、时间和相位"
+        "一、概念 · 文件只知道什么时候该取什么姿势",
+        "二、原理 · 同一时刻，先把参照物搬进计算",
+        "三、数据结构 · 记清秒、帧号、属性与相位",
+        "四、算法 · 重定向是在保持一些任务性质时求新姿态",
+        "五、工程实现 · 对齐终点之后还要找出中间错误",
+        "六、评价指标 · 每种错误有不同的计量参照",
+        "七、实际案例 · 原角色走得好，短腿角色却踩进台阶",
+        "八、面试追问 · 把现象拆成空间、时间和控制者",
+        "九、小测 · 回到一把键和一个表面"
       ],
       "replays": [
         {
@@ -390,17 +390,17 @@
       "lesson": 37,
       "findings": [],
       "source": "lessons/lesson-37-blendshape.md",
-      "source_sha256": "1f2cd538be5e8e48c05c4cde97acc0ddf787b13c0563ba9c60459b2ac5eda7eb",
+      "source_sha256": "3b77f966222248a540db7cbeae28a2f1937a17f6b6a469237b8e05a85074987e",
       "sections": [
-        "一、概念 · 左眼闭合是一项几何目标，也是一项控制语义",
-        "二、原理 · 在同一顶点、同一局部空间叠加增量",
-        "三、数据结构 · 语义 ID、原始名称与运行槽位分别保存",
-        "四、算法 · 先证明能绑定，再证明动作正确",
-        "五、工程实现 · 用一份双端夹具检查映射和位置",
-        "六、评价指标 · 绑定错误直接拒收，局部表现保留证据",
-        "七、实际案例 · 生成头模需要接入已有的表情控制",
-        "八、面试追问 · 用可复现的姿势解释问题",
-        "九、小测 · 以索引证据和目标端回放作答"
+        "一、概念 · 从中性脸记下一支箭头",
+        "二、原理 · 顶点编号是契约",
+        "三、数据结构与流程 · 中性、单侧、组合依次来",
+        "四、算法 · 闭眼起止都安全也会穿插",
+        "五、工程实现 · 用能定位故障的观测",
+        "六、评价指标与实操 · 用六点逐一复现三种故障",
+        "七、实际案例 · 为会说话的化身约定接收合同",
+        "八、面试 · 说完结论，再说怎么证实",
+        "九、小测 · 给表情交付签字"
       ],
       "replays": [
         {
@@ -432,17 +432,17 @@
       "lesson": 38,
       "findings": [],
       "source": "lessons/lesson-38-spring-bone-physics.md",
-      "source_sha256": "1faa1cf608fdec5380dc320cca0be6ca5882d7ebe7035864151bc8530ee59298",
+      "source_sha256": "fe79ae2fafe7b4bad11236207b7ad11b41762051e3899fe2d135dd11fd5da00e",
       "sections": [
-        "1. 概念",
-        "2. 原理",
-        "3. 数据结构",
-        "4. 算法",
-        "5. 工程实现",
-        "6. 评价指标",
-        "7. 实际案例",
-        "8. 面试追问",
-        "9. 小测"
+        "一、概念 · 有惯性就要记得上一时刻",
+        "二、原理 · 先猜发尾，再让它满足形状",
+        "三、数据结构与流程 · 渲染时间进来，固定时刻的锚点进去",
+        "四、算法 · 先判断是爆炸、穿越还是约束打架",
+        "五、工程实现 · 把平均残差留给概览，把坏帧留下",
+        "六、评价指标与实操 · 同一个肩膀，测三种渲染节奏",
+        "七、实际案例 · 给主角和路人不同的物理预算",
+        "八、面试 · 用一个试验拆开一组现象",
+        "九、小测 · 发束验收卡"
       ],
       "replays": [
         {
@@ -474,17 +474,17 @@
       "lesson": 39,
       "findings": [],
       "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
-      "source_sha256": "a9d90170322215130cd109d0e271da1bb1314e00fabf11f0f745203c749a3e8a",
+      "source_sha256": "f6eafa10391480e862170a6c30d3a4995aa7d736515db9fb4dd029bb95f04fa5",
       "sections": [
-        "1. 概念",
-        "2. 原理",
-        "3. 数据结构",
-        "4. 算法",
-        "5. 工程实现",
-        "6. 评价指标",
-        "7. 实际案例",
-        "8. 面试追问",
-        "9. 小测"
+        "一、概念 · 导入成功只表示收件人打开了源文件",
+        "二、原理 · 渲染、运动与物理分别持有资产",
+        "三、数据结构与流程 · 给导入入口和重导入留下合约",
+        "四、算法 · 三个能分离根因的校准量",
+        "五、工程实现 · 将版本和设备写进每一道门禁",
+        "六、评价指标与实操 · 用五个合成资产给门禁做单元测试",
+        "七、实际案例 · 让石拱和角色有可追溯的签收单",
+        "八、面试 · 先说明用什么证据排哪一层",
+        "九、小测 · 决定哪些可以发到目标机"
       ],
       "replays": [
         {
@@ -501,17 +501,17 @@
       "lesson": 40,
       "findings": [],
       "source": "lessons/lesson-40-procedural-content-generation.md",
-      "source_sha256": "6aef70c8f86668e797a1c4a9b6da8c859e139ed5ebf9c59788fce40d4f99856d",
+      "source_sha256": "1b230e9f9276c3dd01a956581ff460d326d2f1eff74a1a21c26cd05a0f9beeb1",
       "sections": [
-        "一、概念 · 先定义控制空间",
-        "二、原理 · 接受谓词和稳定随机",
-        "三、数据结构 · 不让点和输入漂移",
-        "四、算法 · 从候选到受约束布局",
-        "五、工程实现 · 冻结一座合成庭院",
-        "六、评价指标 · 控制和重放的证据",
-        "七、实际案例 · 道具散布和可玩的走廊",
-        "八、面试追问 · 怎样说清可控与可复现？",
-        "九、小测 · 约束与重放"
+        "一、概念 · 随机性只是候选的一部分",
+        "二、原理 · 先候选，后过滤，再赋内容",
+        "三、数据结构与流程 · 给每个点一张长期有效的身份证",
+        "四、算法 · 中心净距够，盆沿还有可能进去",
+        "五、工程实现 · 流送边界、好看和可重复分别验证",
+        "六、评价指标与实操 · 不换算法，换种子和净距预测结果",
+        "七、实际案例 · 用同一合同把庭院做进 UE",
+        "八、面试 · 讲得出为什么，让人知道怎样复现",
+        "九、小测 · 给这张庭院图做交付审查"
       ],
       "replays": [
         {
@@ -528,17 +528,17 @@
       "lesson": 41,
       "findings": [],
       "source": "lessons/lesson-41-spatial-scene-understanding.md",
-      "source_sha256": "ef948e48e80998905b4f28481e1c8a4977ed3068bc7fc45835532c82e2125ebf",
+      "source_sha256": "7338ba84e8660eb7af3709734a953ee56265afbabe0cfbd0d1c82724dbd3ae52",
       "sections": [
-        "一、概念 · 同一场景的四种约束",
-        "二、原理 · 拓扑、状态与尺度",
-        "三、数据结构 · 可复查的空间记录",
-        "四、算法 · 从生成关卡到验收查询",
-        "五、工程实现 · 复现可达与遮挡反例",
-        "六、评价指标 · 测量口径",
-        "七、实际案例 · 生成一座带动线的遗迹",
-        "八、面试追问 · 怎样证明路线能玩？",
-        "九、小测 · 指定空间证据"
+        "一、概念 · 同一张地图为什么有四种判定",
+        "二、原理 · 从走错路推到状态、尺度与视线",
+        "三、数据结构 · 用记录分清问题落在哪一层",
+        "四、算法 · 从低成本图检走到真实角色归因",
+        "五、工程实现 · 亲手试一次只改一个条件",
+        "六、评价指标 · 路线的数字怎样才不误导",
+        "七、实际案例 · 同一场景的两个问题分两条线修",
+        "八、面试追问 · 问到哪里，就拿出那一层的证据",
+        "九、小测 · 一道题只变一个条件"
       ],
       "replays": [
         {
@@ -555,17 +555,17 @@
       "lesson": 42,
       "findings": [],
       "source": "lessons/lesson-42-ta-acceptance.md",
-      "source_sha256": "ed424c671b2fa971922142bf3b75a075fca91ed4c92f7167075f463f6bf3a21a",
+      "source_sha256": "189433c3d48cfd1046be79eb6250d186c6ec520d3edd4939bd3fc4e7ff2cee1c",
       "sections": [
-        "一、概念 · 给验收决定找出可复核依据",
-        "二、原理 · 分层门禁与目标环境",
-        "三、数据结构 · 用身份绑定规则和测量",
-        "四、算法 · 静态、导入、实测与回归",
-        "五、工程实现 · 重跑一套目标合同",
-        "六、评价指标 · 拆开质量、覆盖与成本",
-        "七、实际案例 · 主角人物进战斗关卡",
-        "八、面试追问 · 说清谁能凭什么放行",
-        "九、小测 · 判定测量能支撑什么"
+        "一、概念 · 交付决定要靠眼前这件东西的证据",
+        "二、原理 · 先认版本，再分预算和覆盖",
+        "三、数据结构 · 让“16.7”自动找到适用的测量",
+        "四、算法 · 读一项、绑一项，再决定是否豁免",
+        "五、工程实现 · 用留存输出验证优先级",
+        "六、评价指标 · 质量分数和执行成本分别量",
+        "七、实际案例 · 斗篷好看，为什么发布单退回两次",
+        "八、面试追问 · 现场给一段可核查的回答",
+        "九、小测 · 看到同一数字，做出不同决定"
       ],
       "replays": [
         {
@@ -582,17 +582,17 @@
       "lesson": 43,
       "findings": [],
       "source": "lessons/lesson-43-tool-calling.md",
-      "source_sha256": "b2f9daa5fd7d4ebbad07831afb9a844ed3295a8e3877c9f9e9cf84474bac849e",
+      "source_sha256": "ad2937540d2dd558d9b610475ecf16d6398d7be03623a46e4d558b23a6bf8111",
       "sections": [
-        "一、概念 · 从模型提议到工具执行",
-        "二、原理 · 合法参数、可执行权限和完成证据",
-        "三、数据结构 · 给参数、上下文、结果各自的字段",
-        "四、算法 · 以提交证据决定重试",
-        "五、工程实现 · 同一工具跨越不同结果状态",
-        "六、评价指标 · 以意图、尝试和已知状态分别计量",
-        "七、实际案例 · 预览排队与渲染完成需要不同证据",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 有一件事想做，不等于已经做了",
+        "二、原理 · 为每一次尝试和每一件事取不同的名字",
+        "三、数据结构 · 从日志找得回这一张图",
+        "四、算法 · 失败后先保留“知道到哪一步了”",
+        "五、工程实现 · 拿回包和计数器对照",
+        "六、评价指标 · 让每条统计回答一个阶段的问题",
+        "七、实际案例 · 下午五点的预览究竟能交什么",
+        "八、面试追问 · 不猜状态，用能验证的证据答",
+        "九、小测 · 先说知道了什么，再选下一步"
       ],
       "replays": [
         {
@@ -617,17 +617,17 @@
       "lesson": 44,
       "findings": [],
       "source": "lessons/lesson-44-mcp.md",
-      "source_sha256": "3014374cf091049dcb7d892023e0875ea746d12b89190be502fef3b1d9b94408",
+      "source_sha256": "d41b087d728335d55e2817d8ea2e3d5fb1732405fdd0b7bebc0d0568d477b518",
       "sections": [
-        "一、概念 · 谁管理上下文，谁提供能力",
-        "二、原理 · 版本、生命周期与传输",
-        "三、数据结构 · 线上的请求与业务证据",
-        "四、算法 · 从服务发现到受控分派",
-        "五、工程实现 · 进程内复现消息",
-        "六、评价指标 · 互操作、权限和资产质量",
-        "七、实际案例 · 预算超限的道具评审",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 共同语言解决连接，评审证据还要自己判断",
+        "二、原理 · 三个问号配三个不同的结果",
+        "三、数据结构 · 小小的回包带了四种版本",
+        "四、算法 · 接上以后，每个对象还要过授权和证据两道门",
+        "五、工程实现 · 先猜执行计数，再打开报告",
+        "六、评价指标 · 三类比率不能放在同一条轴上",
+        "七、实际案例 · 退回的是木箱，还是评审系统？",
+        "八、面试追问 · 请把三层结果讲成三个句子",
+        "九、小测 · 给同一句「失败」找出负责的层"
       ],
       "replays": [
         {
@@ -644,17 +644,17 @@
       "lesson": 45,
       "findings": [],
       "source": "lessons/lesson-45-agent-architecture.md",
-      "source_sha256": "321e84c4a78ea88406e93e7a83dc34a487d2026c88e353e85102f676c7f1df10",
+      "source_sha256": "8af381c879ef26146e62422279c00abbf2bd0efe197099873503ae49e19b4541",
       "sections": [
-        "一、概念 · 负责决策的模型与负责执行的系统",
-        "二、原理 · 动作与观察形成闭环",
-        "三、数据结构 · 让证据绑定对象、规则和轮次",
-        "四、算法 · 有界循环、授权门禁和终止条件",
-        "五、工程实现 · 只读的资产筛选实验",
-        "六、评价指标 · 任务效果、实际代价与权限判定",
-        "七、实际案例 · 道具候选进入技术美术检查",
-        "八、面试追问 · 从职责拆分到可验证交付",
-        "九、小测 · 10 道客观题与 3 道开放题"
+        "一、概念 · 读完检测结果，由谁决定下一步",
+        "二、原理 · 观察会喂给下一次决策",
+        "三、数据结构 · 经验可以被记住，事实需要可核对",
+        "四、算法 · 先查执行许可，再判断有没有进展",
+        "五、工程实现 · 读执行报告里的六条路径",
+        "六、评价指标 · 找到率、代价和错误结束各有分母",
+        "七、实际案例 · 木箱、门框、护栏需要不同处理",
+        "八、面试追问 · 用一次失败说清责任",
+        "九、小测 · 12 道客观题，3 道开放题"
       ],
       "replays": [
         {
@@ -671,17 +671,17 @@
       "lesson": 46,
       "findings": [],
       "source": "lessons/lesson-46-state-management.md",
-      "source_sha256": "b10ea7b65c7bddf5fa1ba58ec365a73addc3ace857510429808c12af8bbbfc50",
+      "source_sha256": "be4396eea371760e5f44345bef6f7583d580890d6bc9b1672eda2358d95346b4",
       "sections": [
-        "一、概念 · 控制状态、运行事实与模型上下文",
-        "二、原理 · 合法转换、重复投递与并发版本",
-        "三、数据结构 · 任务状态、版本、证据与回执",
-        "四、算法 · 原子提交、续跑与版本迁移",
-        "五、工程实现 · 用 SQLite 暴露事务窗口",
-        "六、评价指标 · 用独立预期检查状态一致性",
-        "七、实际案例 · 道具加工、验收与发布",
-        "八、面试追问 · 推导、排障与权衡",
-        "九、小测 · 并发、重复与迁移"
+        "一、概念 · 让第二个人接得上你的工作",
+        "二、原理 · 竞争、重复和证据各有一种判断",
+        "三、数据结构 · 把当前状态和当时发生的操作分别记清",
+        "四、算法 · 把恢复做成可选择的下一步",
+        "五、工程实现 · 看得见的 SQLite 故障窗口",
+        "六、评价指标 · 把未遂错误和最终业务结果分开统计",
+        "七、实际案例 · 两份候选先后下线，发布哪份",
+        "八、面试追问 · 让承诺能被查证",
+        "九、小测 · 12 道客观题，3 道开放题"
       ],
       "replays": [
         {
@@ -698,17 +698,17 @@
       "lesson": 47,
       "findings": [],
       "source": "lessons/lesson-47-task-planning.md",
-      "source_sha256": "73b6fb79f0ac3905372c4f510db7c514a5298d556699f06926c7c3ffa0f851b2",
+      "source_sha256": "98ec4fd2b697ae6959bf1231d8a2fa4282842175da61da1fe322d236e37e5fc4",
       "sections": [
-        "一、概念 · 从交付物倒推可调度任务",
-        "二、原理 · 依赖下界、容量上界与费用预留",
-        "三、数据结构 · 让输入、权限和执行计算引用同一计划",
-        "四、算法 · 用事件推进就绪集合",
-        "五、工程实现 · 跑一遍可复盘的派发记录",
-        "六、评价指标 · 区分可行、完成和资源效率",
-        "七、实际案例 · 道具资产评审包的停止点",
-        "八、面试追问 · 从排程推导到排障",
-        "九、小测 · 计算与决策"
+        "一、概念 · 卡在两张图的闸门评审",
+        "二、原理 · 从一张时间表推出关键路径和资源下界",
+        "三、数据结构 · 下一班同事需要哪些字段？",
+        "四、算法 · 从交付物倒找任务，再用事件驱动",
+        "五、工程实现 · 在事件序列上找到卡住的一刻",
+        "六、评价指标 · 把时间拆成三段再诊断",
+        "七、实际案例 · 第二张图用错版本且只剩五分钟",
+        "八、面试追问 · 把选择说到可验证",
+        "九、小测 · 用一张时间表检查结论"
       ],
       "replays": [
         {
@@ -740,17 +740,17 @@
       "lesson": 48,
       "findings": [],
       "source": "lessons/lesson-48-automated-acceptance.md",
-      "source_sha256": "f83b5aed56f2c7926010af890d56fc2d9de63f4a277ffd29c92c302dc8b15d73",
+      "source_sha256": "fd398e6a917b6b2afa62991f091e6f2c14efac81689f7efb7966a8ef18c76767",
       "sections": [
-        "一、概念 · 用独立证据判断验收",
-        "二、原理 · 独立参考、阈值和适用范围",
-        "三、数据结构 · 可回读的验收记录",
-        "四、算法 · 前置、断言、证据与报告",
-        "五、工程实现 · 验收一个米制转换",
-        "六、评价指标 · 区分坏结果和漏检查",
-        "七、实际案例 · 角色资产导入后脸左右互换",
-        "八、面试追问 · 如何证明验收报告可信？",
-        "九、小测 · 证据到结论"
+        "一、概念 · 给预览里那把弓一张真正的合格单",
+        "二、原理 · 从一把尺、两处点到一个有条件的结论",
+        "三、数据结构 · 一条红灯应该能让别人重做测量",
+        "四、算法 · 先判断能不能测，再讨论测到了什么",
+        "五、工程实现 · 用两次“失败”分辨测到了坏结果还是根本没资格测",
+        "六、评价指标 · 给过线、漏测和阈值分别留一列",
+        "七、实际案例 · 是美术建错了，还是引擎放反了？",
+        "八、面试追问 · 怎样说清“一份验收报告能证明什么”",
+        "九、小测 · 给每次判断附上自己查了什么"
       ],
       "replays": [
         {
@@ -767,17 +767,17 @@
       "lesson": 49,
       "findings": [],
       "source": "lessons/lesson-49-exception-recovery.md",
-      "source_sha256": "364ab4cce80bfa792aff3af5b6f3e68f459657eefd6b1e298bddb6d22eefd58f",
+      "source_sha256": "e970363b80f04093df71f14a276c1a65510f3e741033ddedfd689d3f409c58db",
       "sections": [
-        "一、概念 · 超时意味着结果要重新确认",
-        "二、原理 · 幂等、超时和预算",
-        "三、数据结构 · 把尝试、动作和补偿分开",
-        "四、算法 · 先确定前一次是否生效",
-        "五、工程实现 · 让故障有可见状态",
-        "六、评价指标 · 从故障中度量可恢复性",
-        "七、实际案例 · 发布指针更新时断网",
-        "八、面试追问 · 证明重放安全",
-        "九、小测 · 从失败到决策"
+        "一、概念 · 屏幕上失败，和库里没成功是两件事",
+        "二、原理 · 沿着一条操作键追回效果",
+        "三、数据结构 · 让历史、现在和未知各有一栏",
+        "四、算法 · 把故障放到提交边界的哪一侧",
+        "五、工程实现 · 看六行报告，再试一次真正的本机事务",
+        "六、评价指标 · 区分恢复不了与本来就该交给人",
+        "七、实际案例 · 部分上传、迟到通知和同一份工件",
+        "八、面试追问 · 把“我会重试”讲成一个安全条件",
+        "九、小测 · 让证据支持每一个选择"
       ],
       "replays": [
         {
@@ -794,17 +794,17 @@
       "lesson": 50,
       "findings": [],
       "source": "lessons/lesson-50-human-in-the-loop.md",
-      "source_sha256": "531d9a3745199ceeb33a8abd4b9318aa332c6b853798d4527e5620ee2db0ae63",
+      "source_sha256": "f61c01d0cb2e5e909d17f03d9ff2518da0ee927728f1c685809abf6ae93b2bae",
       "sections": [
-        "一、概念 · 把决定交给正确的人",
-        "二、原理 · 作用域、信心和职责分离",
-        "三、数据结构 · 人能明白、系统能审计",
-        "四、算法 · 从触发到确认执行",
-        "五、工程实现 · 合成双签策略门",
-        "六、评价指标 · 人工反馈是否有效",
-        "七、实际案例 · 可疑的角色动作验收",
-        "八、面试追问 · 怎么让人有效地介入？",
-        "九、小测 · 批准与执行分开"
+        "一、概念 · 先给正在等的事情起名字",
+        "二、原理 · 一个批准究竟指着什么",
+        "三、数据结构 · 怎样让评审者和重放器看到同一个对象",
+        "四、算法 · 手续办好之后，为什么还要在门口检查",
+        "五、工程实现 · 在本地逐个改变过门条件",
+        "六、评价指标 · 怎样判断人工复核确实提升了结果",
+        "七、实际案例 · 把角色动作准时交给下一个人",
+        "八、面试 · 能不能从报告里找出真正等待的那一步",
+        "九、小测 · 做一次发布值守"
       ],
       "replays": [
         {
@@ -821,17 +821,17 @@
       "lesson": 51,
       "findings": [],
       "source": "lessons/lesson-51-end-to-end-3d-agent-harness.md",
-      "source_sha256": "c9a33352619643d1c486374e994519e8ff47b67ff81f4011da3c32db1f9d325b",
+      "source_sha256": "48f8d90e9930361fcca1bdee2756471ad21160f7e5c7c0a56cc3296f379bf138",
       "sections": [
-        "一、概念 · 让模型提出方案，让系统验证交付",
-        "二、原理 · 候选、评估与指针是不同对象",
-        "三、数据结构 · 从用户要求到发布证据",
-        "四、算法 · 有界执行和错误升级",
-        "五、工程实现 · 跑通可恢复交付",
-        "六、评价指标 · 质量、可靠性与成本",
-        "七、实际案例 · 生成角色道具并交给引擎团队",
-        "八、面试追问 · 证明交付能复现",
-        "九、小测 · 综合验收与恢复"
+        "一、概念 · 给接手的人一件可核对的东西",
+        "二、原理 · 从握点位置推到交付许可",
+        "三、数据结构 · 从回读逆着找一件资产的来处",
+        "四、算法 · 正常路径和中断路径各走一趟",
+        "五、工程实现 · 自己拿到两个实验的证据",
+        "六、评价指标 · 通过率、交付率、恢复率各要一个分母",
+        "七、实际案例 · 快交付时正好有人切了版",
+        "八、面试 · 从需求倒推出最小 harness",
+        "九、小测 · 把证据交给第二个人复核"
       ],
       "replays": [
         {

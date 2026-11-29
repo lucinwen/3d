@@ -3,7 +3,7 @@
   "lesson": 35,
   "title": "Skinning",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored course continuation lesson and byte-identical local archival copy",
+  "source_scope": "Full editorial rewrite of all nine teaching chapters. The original lab scripts and archived run evidence were retained.",
   "authored_date": "2026-11-29",
   "historical_chat_export_verified": false,
   "learner_assessment": "not verified",
@@ -35,11 +35,11 @@
     "https://docs.blender.org/api/4.4/bpy.types.ArmatureModifier.html"
   ],
   "file_sha256": {
-    "lessons/lesson-35-skinning.md": "c5aa55b269edb9ccfd0cb83f12a884c7891ab9037bd7eafaa99944a6ee502713",
+    "lessons/lesson-35-skinning.md": "a6a63bf21ec6315cea46fe775e3dce7e4e6a9f7c19762aec3b853470c363e628",
     "examples/lesson35/skinning_lab.py": "b30e0e786fa0beeb9fef477aff2b68cbc8efa62577849a5a37a277d32020a644",
     "examples/lesson35/README.md": "834269d24328e2c35c829d2af5771d0026de36c5c21be7911a10176d888cabc1",
     "examples/lesson35/example-report.json": "f38f129d55db726e6507a8033f23db4800474f87a19a68fd3280d32a8401b46d",
-    "archive/lessons/35/transcript.md": "c5aa55b269edb9ccfd0cb83f12a884c7891ab9037bd7eafaa99944a6ee502713",
+    "archive/lessons/35/transcript.md": "a6a63bf21ec6315cea46fe775e3dce7e4e6a9f7c19762aec3b853470c363e628",
     "archive/lessons/35/assets/skinning-diagnostics.mmd": "13c47803fea82190c443b7c37f2b0844193eae75c8535550ce383a0e3bc555c8",
     "archive/lessons/35/execution-verification.json": "e624808a5a6a1e249e581148c74efb51e52a5199636f57437ff6d9cc487c973b",
     "examples/lesson35/blender_elbow_lab.py": "ab9c6efbdf4b3057a670f02a8639d34dcab0346ae9da932da73bfcad23f45b42",
@@ -47,8 +47,17 @@
     "examples/lesson35/blender-elbow-report.json": "4f0f468de5fbc9f09fcadf6d01159f5123e2f76560e8390cfdc87cf6bea84e56"
   },
   "file_bytes": {
-    "lessons/lesson-35-skinning.md": 42305,
-    "archive/lessons/35/transcript.md": 42305
+    "lessons/lesson-35-skinning.md": 18125,
+    "archive/lessons/35/transcript.md": 18125
   },
-  "local_source_copy_verified": true
+  "local_source_copy_verified": true,
+  "manuscript_revision": {
+    "kind": "full-nine-chapter-rewrite",
+    "previous_git_ref": "4a1e932",
+    "preserved": [
+      "original lab and archived execution records",
+      "nine section syllabus",
+      "advanced technical coverage"
+    ]
+  }
 }

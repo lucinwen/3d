@@ -3,7 +3,7 @@
   "lesson": 34,
   "title": "Rigging",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored course continuation lesson and byte-identical local archival copy",
+  "source_scope": "Full editorial rewrite of all nine teaching chapters. The original lab scripts and archived run evidence were retained.",
   "source_message_order": [
     {
       "order": 1,
@@ -29,7 +29,7 @@
     "archive/lessons/34/assets/rigging-workflow.mmd"
   ],
   "file_sha256": {
-    "lessons/lesson-34-rigging.md": "14f29a5304f9c87d287e828043bd80c115cef332bce14a03abc569a6251675e3",
+    "lessons/lesson-34-rigging.md": "287c8cedb42c5846f2c68a47f731586c97ae38d3f52053ef7f6c516840e33470",
     "examples/lesson34/example-report.json": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
     "examples/lesson34/README.md": "dc1faf78667321ca488a714561c6c2d142da9dc19e0b5d2ee8f243c8081e9c37",
     "examples/lesson34/rig-fixture.json": "a8079e4e1fbef3149b5463aee68b390820f7eba0b46cd24049c234d587f6edfb",
@@ -39,7 +39,7 @@
     "archive/lessons/34/citation-map.json": "a1545ddcd15f52d29ffe8cf20d30f400f465c826c1ccfd4e8b3f4d69c0445bcd",
     "archive/lessons/34/execution-verification.json": "697bee19d1f20aeabad52fc3fbb7c1193fb545f24ec3c9cf795b2f7d0ccec474",
     "archive/lessons/34/README.md": "1d8e48ca5d44f602d7b34361d9a7b84720f2a5cb522eb17e4068ce150836b652",
-    "archive/lessons/34/transcript.md": "14f29a5304f9c87d287e828043bd80c115cef332bce14a03abc569a6251675e3",
+    "archive/lessons/34/transcript.md": "287c8cedb42c5846f2c68a47f731586c97ae38d3f52053ef7f6c516840e33470",
     "archive/lessons/34/assets/rigging-workflow.mmd": "7aa3ef0aa1098e50f9b83e3d01f9c53fda4b0efb685885411ddedb1cfaa1caa0"
   },
   "assets": [
@@ -52,7 +52,16 @@
   ],
   "missing_items": [],
   "file_bytes": {
-    "lessons/lesson-34-rigging.md": 37682,
-    "archive/lessons/34/transcript.md": 37682
+    "lessons/lesson-34-rigging.md": 17647,
+    "archive/lessons/34/transcript.md": 17647
+  },
+  "manuscript_revision": {
+    "kind": "full-nine-chapter-rewrite",
+    "previous_git_ref": "4a1e932",
+    "preserved": [
+      "original lab and archived execution records",
+      "nine section syllabus",
+      "advanced technical coverage"
+    ]
   }
 }

@@ -3,7 +3,7 @@
   "lesson": 48,
   "title": "Automated Acceptance",
   "source_status": "authored-current-turn",
-  "source_scope": "complete new lesson and exact local archive copy",
+  "source_scope": "Every chapter of this new manuscript was rewritten. The archive transcript is a byte-identical copy of the teaching source.",
   "historical_chat_export_verified": false,
   "learner_assessment": "not verified",
   "assets": [
@@ -13,11 +13,11 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-48-automated-acceptance.md": "f83b5aed56f2c7926010af890d56fc2d9de63f4a277ffd29c92c302dc8b15d73",
+    "lessons/lesson-48-automated-acceptance.md": "fd398e6a917b6b2afa62991f091e6f2c14efac81689f7efb7966a8ef18c76767",
     "examples/lesson48/verification_lab.py": "9fc271805fd1eac9aa95cfb01460f3a17001f4f475ae6e0a13e3bee2ad0dd08e",
     "examples/lesson48/README.md": "280b4b6b1c6145d76120c86e2afdbb8589f3d58d14422ec581626f6a873b3009",
     "examples/lesson48/example-report.json": "9da304b7d1a159c23e043980448fa45f71178d1e8244444e25d3602e11ec74df",
-    "archive/lessons/48/transcript.md": "f83b5aed56f2c7926010af890d56fc2d9de63f4a277ffd29c92c302dc8b15d73",
+    "archive/lessons/48/transcript.md": "fd398e6a917b6b2afa62991f091e6f2c14efac81689f7efb7966a8ef18c76767",
     "archive/lessons/48/assets/acceptance-flow.mmd": "1f494d76b30d14f23da7feb759fb9d2c3004c27ea94aa275961f71d1fedd92f8",
     "archive/lessons/48/execution-verification.json": "8c90a2539cfe87e5baaff040e8c8a57466344f8798eb3a474c29e6e0023a5a93"
   }

@@ -13,17 +13,17 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-42-ta-acceptance.md": "ed424c671b2fa971922142bf3b75a075fca91ed4c92f7167075f463f6bf3a21a",
+    "lessons/lesson-42-ta-acceptance.md": "189433c3d48cfd1046be79eb6250d186c6ec520d3edd4939bd3fc4e7ff2cee1c",
     "examples/lesson42/acceptance_lab.py": "a5df8f370f08b0a5f8377ff916a4013dd622eccd74aae2524adc635dc032ce5f",
     "examples/lesson42/README.md": "0bfe2544fb4b325ac6ebfe9e551ad0559cd2355d2c5f0d1e80c3a47ba1004680",
     "examples/lesson42/example-report.json": "bd25def8993490cd8929a0b4c732d54ef22eae5c07aa663db231aad7fc2df104",
-    "archive/lessons/42/transcript.md": "ed424c671b2fa971922142bf3b75a075fca91ed4c92f7167075f463f6bf3a21a",
+    "archive/lessons/42/transcript.md": "189433c3d48cfd1046be79eb6250d186c6ec520d3edd4939bd3fc4e7ff2cee1c",
     "archive/lessons/42/assets/ta-acceptance-workflow.mmd": "417562365a9c434de4ee1b484086e16fbcde66c6c99444d5c7fbe380684a026c",
     "archive/lessons/42/execution-verification.json": "e6e6185219ea77be84ff7ed1a4ad88a608fe1b8742713718b26b8aa15db43737"
   },
   "file_bytes": {
-    "lessons/lesson-42-ta-acceptance.md": 42127,
-    "archive/lessons/42/transcript.md": 42127
+    "lessons/lesson-42-ta-acceptance.md": 24562,
+    "archive/lessons/42/transcript.md": 24562
   },
   "local_source_copy_verified": true
 }

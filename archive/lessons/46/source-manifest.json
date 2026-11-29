@@ -38,8 +38,8 @@
     "https://docs.temporal.io/patching"
   ],
   "file_sha256": {
-    "lessons/lesson-46-state-management.md": "b10ea7b65c7bddf5fa1ba58ec365a73addc3ace857510429808c12af8bbbfc50",
-    "archive/lessons/46/transcript.md": "b10ea7b65c7bddf5fa1ba58ec365a73addc3ace857510429808c12af8bbbfc50",
+    "lessons/lesson-46-state-management.md": "be4396eea371760e5f44345bef6f7583d580890d6bc9b1672eda2358d95346b4",
+    "archive/lessons/46/transcript.md": "be4396eea371760e5f44345bef6f7583d580890d6bc9b1672eda2358d95346b4",
     "examples/lesson46/state_lab.py": "6daa249a8170366bf3049a4b9bed455f9007b73b3cc9217fa8d7ca5c2a9c4e75",
     "examples/lesson46/README.md": "768a4c282036e22e7c97a81cad5146f25c93f6ab894c999670082eb81c55959f",
     "examples/lesson46/example-report.json": "a2a034e5404cec7e3e470684d070bbff71264b8f7d7838f22711ad49adcd4e9e",

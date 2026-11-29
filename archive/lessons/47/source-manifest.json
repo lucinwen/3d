@@ -3,7 +3,7 @@
   "lesson": 47,
   "title": "任务规划 Task Planning",
   "source_status": "authored-current-turn",
-  "source_scope": "complete newly authored teaching source including formulas, engineering commands, interview Q&A, quiz and references",
+  "source_scope": "Every chapter of this new manuscript was rewritten. The archive transcript is a byte-identical copy of the teaching source.",
   "authored_date": "2026-11-29",
   "timezone_context": "Asia/Shanghai",
   "message_order": [
@@ -32,11 +32,11 @@
   ],
   "learner_assessment": "not verified",
   "file_sha256": {
-    "lessons/lesson-47-task-planning.md": "73b6fb79f0ac3905372c4f510db7c514a5298d556699f06926c7c3ffa0f851b2",
+    "lessons/lesson-47-task-planning.md": "98ec4fd2b697ae6959bf1231d8a2fa4282842175da61da1fe322d236e37e5fc4",
     "examples/lesson47/planner_lab.py": "6a6fb443ad89323acc9073c4748f3ffbbb24aff4825878acdbf5dbffa3cbc1d3",
     "examples/lesson47/README.md": "5ceefa6a46ed4079394a360eaeeed78144a3952c7d25244002baa1b12b4b381f",
     "examples/lesson47/example-report.json": "af6865db0c9582220470f72343a1b70c0debcccc405336a50bf69aff5faa0147",
-    "archive/lessons/47/transcript.md": "73b6fb79f0ac3905372c4f510db7c514a5298d556699f06926c7c3ffa0f851b2",
+    "archive/lessons/47/transcript.md": "98ec4fd2b697ae6959bf1231d8a2fa4282842175da61da1fe322d236e37e5fc4",
     "archive/lessons/47/assets/task-planning-flow.mmd": "1bfdd1262c3c61bd9ead4def2fd852083552dcc3cb56066b80611fd933e86976",
     "archive/lessons/47/execution-verification.json": "2395817f5507a603e9a5f3b43811514b41dbd85873d6474fa3d320d3a0c699bb"
   }

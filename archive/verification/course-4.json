@@ -9,17 +9,17 @@
       "lesson": 26,
       "findings": [],
       "source": "lessons/lesson-26-benchmark-design.md",
-      "source_sha256": "99defacee6592dfd29aa5f79b4a70dd5190e31e47c812b4b317a96ddab713554",
+      "source_sha256": "081492a144ac324176ba67c36ea77515d1ccd837110332a678cc0a69c87b1976",
       "sections": [
-        "一、概念：什么是 Benchmark？",
-        "二、原理：可比、可复现与可外推",
-        "三、数据结构：让每一个结果都能追溯",
-        "四、算法：从采样到报告",
-        "五、工程实现：冻结协议并运行最小实验",
-        "六、评价指标：分母、方向、真值与报告边界",
-        "七、实际案例：单图物件重建的离线验证",
-        "八、面试追问：把评测设计讲清楚",
-        "九、小测：检验评测设计能力"
+        "一、概念 · 什么样的成绩可以重做？",
+        "二、原理 · 比两套方案之前，先把分母写在标题旁",
+        "三、数据结构 · 别让超时订单跟着文件一起消失",
+        "四、算法 · 从星期五的决策反推这一周怎么跑",
+        "五、工程实现 · 交给别人一条可复见的命令",
+        "六、评价指标 · 让报告里同时看见失败、覆盖和时间",
+        "七、实际案例 · 把一张不敢签的上线申请改成行动",
+        "八、面试追问 · 把决定讲成别人能反驳的一句话",
+        "九、小测 · 换一组订单还能自己签吗？"
       ],
       "replays": [
         {
@@ -44,23 +44,23 @@
       "lesson": 27,
       "findings": [],
       "source": "lessons/lesson-27-geometric-metrics.md",
-      "source_sha256": "bdf82470239cd59832dbf838ab93164759faee3a5b4be30ca38b5139ec2f886c",
+      "source_sha256": "da5b7598baae2f25924eaa082a9aaa5d5bc53ebd2c1027ed8739c5c2713894cc",
       "sections": [
-        "一、概念：先确定要比较怎样的几何",
-        "二、原理：把误差分布分为两个方向",
-        "三、数据结构：让报告能复跑",
-        "四、算法：从网格或点云走到可解释报告",
-        "五、工程实现：运行几何指标实验",
-        "六、评价指标：设计一组能排障的报表",
-        "七、实际案例：角色配件重建的误差归因",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 先从两边各走一遍",
+        "二、原理 · 同两张距离表，做五种诊断",
+        "三、数据结构 · 把最坏点变回画面中的一个椅脚",
+        "四、算法 · 把样本和对齐方式锁定好再找近邻",
+        "五、工程实现 · 拉远一个点、重复它，再翻一次法线",
+        "六、评价指标 · 一组数对应一份修复清单",
+        "七、实际案例 · 决定哪把椅子可以进碰撞集",
+        "八、面试追问 · 用数字说清会遗漏哪个故障",
+        "九、小测 · 拿一把新的尺再试一次"
       ],
       "replays": [
         {
           "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.014s\n\nOK\n",
+          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.021s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         },
@@ -86,17 +86,17 @@
       "lesson": 28,
       "findings": [],
       "source": "lessons/lesson-28-visual-semantic-metrics.md",
-      "source_sha256": "8284c557de129e6db048e5fe44a9a99081ac8df8bf673e3d89a4c24dc0a0e442",
+      "source_sha256": "a6de88bc6a08cab12d9cafb28f39ea2c0bf907dfcee302af22eb02612455435c",
       "sections": [
-        "一、概念",
-        "二、原理",
-        "三、数据结构",
-        "四、算法",
-        "五、工程实现",
-        "六、评价指标",
-        "七、实际案例",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 把“像”翻译成可以评审的问题",
+        "二、原理 · 为什么多看背景会把物体错误藏住？",
+        "三、数据结构 · 每条分数找到对应的帧",
+        "四、算法 · 先验图能不能比，再问要求到底有没有",
+        "五、工程实现 · 用一处相同幅度的错误检验两种结论",
+        "六、评价指标 · 分开报告“哪里像”“何处看不到”",
+        "七、实际案例 · 蓝椅子缺梁，交一份能马上接手的复修单",
+        "八、面试追问 · 先问两张图为什么有资格比较",
+        "九、小测 · 让证据各回答自己的问题"
       ],
       "replays": [
         {
@@ -110,7 +110,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson28 -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.199s\n\nOK\n",
+          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -120,17 +120,17 @@
       "lesson": 29,
       "findings": [],
       "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
-      "source_sha256": "72732844fdd2616a9dbf7645269635186755fb97f9035fe3d0f063384c502f97",
+      "source_sha256": "126956e93f3c6c4d0b527214367fbd32f3d9e11c3f8e0699d94b1a1e43f6db69",
       "sections": [
-        "一、概念",
-        "二、原理",
-        "三、数据结构",
-        "四、算法",
-        "五、工程实现",
-        "六、评价指标",
-        "七、实际案例",
-        "八、面试追问",
-        "九、小测"
+        "一、概念 · 从椅脚的一小粒墨点开始",
+        "二、原理 · 拿到一把真实的尺，照片才走回米制",
+        "三、数据结构 · 保留一条 track 跟到每张图片",
+        "四、算法 · 像素异常先查约定，米尺异常再查全局",
+        "五、工程实现 · 亲眼看像素零误差和尺度三倍同现",
+        "六、评价指标 · 给每种误差各一把尺",
+        "七、实际案例 · 镜面椅脚的诊断会怎么开？",
+        "八、面试追问 · 为什么这些检查不能互相替代？",
+        "九、小测 · 从一条像素线做一次准确交接"
       ],
       "replays": [
         {
@@ -162,17 +162,17 @@
       "lesson": 30,
       "findings": [],
       "source": "lessons/lesson-30-blinded-human-evaluation.md",
-      "source_sha256": "90a79deb4d72e330e58ecea86414c60d13a5c6a22e16e9212c02115e9c1a38c2",
+      "source_sha256": "841fe6e42346a525a1f1956d877e8c340811038a7d091d2838aac12c10868a37",
       "sections": [
-        "一、概念：让评审判断可以复核",
-        "二、原理：配对、盲法与校准如何各自减偏",
-        "三、数据结构：将公开刺激、投票和解盲映射分开",
-        "四、算法：从预注册到可解释的结果",
-        "五、工程实现：用合成票验证排程和聚合",
-        "六、评价指标：先写分母，再解释结果",
-        "七、实际案例：比较两套单图 3D 角色的评审流程",
-        "八、面试追问：把方法和局限说具体",
-        "九、小测：设计、执行并解释一轮盲测"
+        "一、概念 · 评审员应该看到什么",
+        "二、原理 · 重复、左右、顺序，各自解决哪个问题",
+        "三、数据结构 · 从公开题面接回原始证据",
+        "四、算法 · 从排程到冻结，再到解盲",
+        "五、工程实现 · 先走一遍可以复现的路径",
+        "六、评价指标 · 先把“谁的改善”写清楚",
+        "七、实际案例 · 周五真正该选择哪一步",
+        "八、面试追问 · 用一个最小反例说明设计",
+        "九、小测 · 把票读回真正的问题"
       ],
       "replays": [
         {
@@ -197,17 +197,17 @@
       "lesson": 31,
       "findings": [],
       "source": "lessons/lesson-31-rater-agreement.md",
-      "source_sha256": "4b05b72ab706ab201c7cc9856add448f4401140808676a65462736ab83f3b507",
+      "source_sha256": "86dbcac517c32211feb30dde4cd894682db343dbefcd530a861be9e08b1c9afd",
       "sections": [
-        "一、概念：一致性、信度和准确性",
-        "二、原理：机会基线和方差成分",
-        "三、数据结构：先保持长表，再转成交叉矩阵",
-        "四、算法：从票据冻结到可信报告",
-        "五、工程实现：用合成夹具复现差异",
-        "六、评价指标：用多条证据做判断",
-        "七、实际案例：3D 角色交付评审怎样拆解",
-        "八、面试追问：先交代协议，再给系数",
-        "九、小测：从记录诊断方法能否使用"
+        "一、概念 · 四件资产里有一种分歧最值得追",
+        "二、原理 · 量表和排班决定用哪个办法",
+        "三、数据结构 · 一行原始票只记一个评审的一次决定",
+        "四、算法 · 先诊断分配，再推导系数",
+        "五、工程实现 · 三种夹具揭示三种风险",
+        "六、评价指标 · 94% 和 94% 要采取同样行动吗",
+        "七、实际案例 · 两小时优先消化哪种分歧",
+        "八、面试追问 · 问清评审的可替代性",
+        "九、小测 · 用记录和统计选择队列"
       ],
       "replays": [
         {
@@ -232,17 +232,17 @@
       "lesson": 32,
       "findings": [],
       "source": "lessons/lesson-32-statistical-analysis.md",
-      "source_sha256": "7aa9d3a2965c8f2fdd70df7d485acd9838600c532fbf08a1adb79ebe4fc8de1b",
+      "source_sha256": "ce6fd3bd05778c8e726697d46c39ede875057bdc6cf6e9a2dd31a492cb45085f",
       "sections": [
-        "一、概念：从得分到可以推广的结论",
-        "二、原理：抽样变异、配对与分层",
-        "三、数据结构：固定匹配键、权重和失败状态",
-        "四、算法：先定义问题，再计算区间与检验",
-        "五、工程实现：配对分层与样本规划实验",
-        "六、评价指标：报告精度，规划独立样本量",
-        "七、实际案例：常规物件得分上涨，罕见部件退步",
-        "八、面试追问：回答结构与进一步核查",
-        "九、小测：把统计量转为可验证决策"
+        "一、概念 · 先规定什么算一次新证据",
+        "二、原理 · 配对、目标权重和区间各回答一个问题",
+        "三、数据结构 · 让配对能追到原文件和试验方案",
+        "四、算法 · 推断程序也得随着抽样设计走",
+        "五、工程实现 · 让 4,096 种分配自己说出计数",
+        "六、评价指标 · 规划需要的独立配对，而非截图数",
+        "七、实际案例 · 平均数翻面后，怎样排发布",
+        "八、面试追问 · 从假设一路问到实验重开",
+        "九、小测 · 从配对标识一直走到上线条件"
       ],
       "replays": [
         {
@@ -267,17 +267,17 @@
       "lesson": 33,
       "findings": [],
       "source": "lessons/lesson-33-production-metrics.md",
-      "source_sha256": "8c395624f797b22abfd893d6b9550d35ecc42240dd04eec7cf91fccf6aa3b6b5",
+      "source_sha256": "dcb8c27c76989cefd8836ecffb08b846449837a451e809eb0dbfd45723312207",
       "sections": [
-        "一、概念 · 生产到底在量什么？",
-        "二、原理 · 同一分母，才能比较",
-        "三、数据结构 · 记录任务、尝试与验收",
-        "四、算法 · 从事件到稳定报告",
-        "五、工程实现 · 复跑、核对和诊断",
-        "5.1 核对成本和尝试数，再与两条容易混淆的指标对读",
-        "七、实际案例 · 角色资产上线，哪个优化有效？",
-        "八、面试追问 · 指标决定了什么动作？",
-        "九、小测 · 先写口径，再计算"
+        "一、概念 · 一份素材到底“成功”了几次？",
+        "二、原理 · 先把任务放回时间轴，再取分母",
+        "三、数据结构 · 给任务、尝试和验收各留一张卡",
+        "四、算法 · 从事件重放一张可对账的日报",
+        "五、工程实现 · 从留档报告证明自己没有误读",
+        "六、评价指标 · 一个数字变好，谁真的受益？",
+        "七、实际案例 · 两份都是 75% 的评审稿",
+        "八、面试追问 · 从数字变化推出可行动的下一步",
+        "九、小测 · 给报告选正确的统计单位"
       ],
       "replays": [
         {

@@ -34,8 +34,8 @@
     "https://docs.langchain.com/oss/python/langgraph/persistence"
   ],
   "file_sha256": {
-    "lessons/lesson-45-agent-architecture.md": "321e84c4a78ea88406e93e7a83dc34a487d2026c88e353e85102f676c7f1df10",
-    "archive/lessons/45/transcript.md": "321e84c4a78ea88406e93e7a83dc34a487d2026c88e353e85102f676c7f1df10",
+    "lessons/lesson-45-agent-architecture.md": "8af381c879ef26146e62422279c00abbf2bd0efe197099873503ae49e19b4541",
+    "archive/lessons/45/transcript.md": "8af381c879ef26146e62422279c00abbf2bd0efe197099873503ae49e19b4541",
     "archive/lessons/45/assets/agent-observation-loop.mmd": "dde7b0abf37f53aa0cf41325bc0677d194338eeda56df0d35b1c7b093647318e",
     "examples/lesson45/agent_loop_lab.py": "106833021785b22d48e7ae3d4fe963010b41ed6b95dd66f71b46f59519d528ae",
     "examples/lesson45/README.md": "26a0d76d4dc9a07a080f3703f85643622fc51a0e5fd7d9f65dac158a64fbec42",

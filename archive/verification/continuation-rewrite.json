@@ -1,0 +1,1438 @@
+{
+  "result": "passed",
+  "baseline": "4a1e9322a6a1bc525d9804a1fcd79a8355f51762",
+  "scope": "Chapter identity, evidence of changed prose, guided case order and exact authored transcript copies.",
+  "limitation": "This checks manuscript and reading structure. It does not measure learner comprehension or topic equivalence.",
+  "lessons": [
+    {
+      "lesson": 26,
+      "source": "lessons/lesson-26-benchmark-design.md",
+      "source_sha256": "081492a144ac324176ba67c36ea77515d1ccd837110332a678cc0a69c87b1976",
+      "previous_source_characters": 17979,
+      "source_characters": 9160,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 15,
+          "new_substantial_paragraphs": 15
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 27,
+      "source": "lessons/lesson-27-geometric-metrics.md",
+      "source_sha256": "da5b7598baae2f25924eaa082a9aaa5d5bc53ebd2c1027ed8739c5c2713894cc",
+      "previous_source_characters": 19728,
+      "source_characters": 7657,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 16,
+          "new_substantial_paragraphs": 16
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 28,
+      "source": "lessons/lesson-28-visual-semantic-metrics.md",
+      "source_sha256": "a6de88bc6a08cab12d9cafb28f39ea2c0bf907dfcee302af22eb02612455435c",
+      "previous_source_characters": 20141,
+      "source_characters": 7363,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 17,
+          "new_substantial_paragraphs": 17
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        }
+      ]
+    },
+    {
+      "lesson": 29,
+      "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
+      "source_sha256": "126956e93f3c6c4d0b527214367fbd32f3d9e11c3f8e0699d94b1a1e43f6db69",
+      "previous_source_characters": 20851,
+      "source_characters": 9905,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 17,
+          "new_substantial_paragraphs": 17
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 30,
+      "source": "lessons/lesson-30-blinded-human-evaluation.md",
+      "source_sha256": "841fe6e42346a525a1f1956d877e8c340811038a7d091d2838aac12c10868a37",
+      "previous_source_characters": 16015,
+      "source_characters": 8050,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 7,
+          "new_substantial_paragraphs": 7
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        }
+      ]
+    },
+    {
+      "lesson": 31,
+      "source": "lessons/lesson-31-rater-agreement.md",
+      "source_sha256": "86dbcac517c32211feb30dde4cd894682db343dbefcd530a861be9e08b1c9afd",
+      "previous_source_characters": 18099,
+      "source_characters": 8668,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 13,
+          "new_substantial_paragraphs": 13
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        }
+      ]
+    },
+    {
+      "lesson": 32,
+      "source": "lessons/lesson-32-statistical-analysis.md",
+      "source_sha256": "ce6fd3bd05778c8e726697d46c39ede875057bdc6cf6e9a2dd31a492cb45085f",
+      "previous_source_characters": 16062,
+      "source_characters": 9066,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        }
+      ]
+    },
+    {
+      "lesson": 33,
+      "source": "lessons/lesson-33-production-metrics.md",
+      "source_sha256": "dcb8c27c76989cefd8836ecffb08b846449837a451e809eb0dbfd45723312207",
+      "previous_source_characters": 19480,
+      "source_characters": 9750,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 34,
+      "source": "lessons/lesson-34-rigging.md",
+      "source_sha256": "287c8cedb42c5846f2c68a47f731586c97ae38d3f52053ef7f6c516840e33470",
+      "previous_source_characters": 17483,
+      "source_characters": 8466,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 35,
+      "source": "lessons/lesson-35-skinning.md",
+      "source_sha256": "a6a63bf21ec6315cea46fe775e3dce7e4e6a9f7c19762aec3b853470c363e628",
+      "previous_source_characters": 19663,
+      "source_characters": 9130,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 10,
+          "new_substantial_paragraphs": 10
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 36,
+      "source": "lessons/lesson-36-animation.md",
+      "source_sha256": "982b060c4604312dfd2e38299ba7bb982badf72f9f0e27b7f768a6d5ab30eb81",
+      "previous_source_characters": 17935,
+      "source_characters": 7145,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 11,
+          "new_substantial_paragraphs": 11
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 37,
+      "source": "lessons/lesson-37-blendshape.md",
+      "source_sha256": "3b77f966222248a540db7cbeae28a2f1937a17f6b6a469237b8e05a85074987e",
+      "previous_source_characters": 17979,
+      "source_characters": 6725,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 1,
+          "new_substantial_paragraphs": 1
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 38,
+      "source": "lessons/lesson-38-spring-bone-physics.md",
+      "source_sha256": "fe79ae2fafe7b4bad11236207b7ad11b41762051e3899fe2d135dd11fd5da00e",
+      "previous_source_characters": 20964,
+      "source_characters": 7765,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 39,
+      "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
+      "source_sha256": "f6eafa10391480e862170a6c30d3a4995aa7d736515db9fb4dd029bb95f04fa5",
+      "previous_source_characters": 21872,
+      "source_characters": 8096,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 40,
+      "source": "lessons/lesson-40-procedural-content-generation.md",
+      "source_sha256": "1b230e9f9276c3dd01a956581ff460d326d2f1eff74a1a21c26cd05a0f9beeb1",
+      "previous_source_characters": 17382,
+      "source_characters": 8743,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 41,
+      "source": "lessons/lesson-41-spatial-scene-understanding.md",
+      "source_sha256": "7338ba84e8660eb7af3709734a953ee56265afbabe0cfbd0d1c82724dbd3ae52",
+      "previous_source_characters": 17216,
+      "source_characters": 10377,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 10,
+          "new_substantial_paragraphs": 10
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 7,
+          "new_substantial_paragraphs": 7
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        }
+      ]
+    },
+    {
+      "lesson": 42,
+      "source": "lessons/lesson-42-ta-acceptance.md",
+      "source_sha256": "189433c3d48cfd1046be79eb6250d186c6ec520d3edd4939bd3fc4e7ff2cee1c",
+      "previous_source_characters": 19025,
+      "source_characters": 11224,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 11,
+          "new_substantial_paragraphs": 11
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        }
+      ]
+    },
+    {
+      "lesson": 43,
+      "source": "lessons/lesson-43-tool-calling.md",
+      "source_sha256": "ad2937540d2dd558d9b610475ecf16d6398d7be03623a46e4d558b23a6bf8111",
+      "previous_source_characters": 21277,
+      "source_characters": 11147,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 7,
+          "new_substantial_paragraphs": 7
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 7,
+          "new_substantial_paragraphs": 7
+        }
+      ]
+    },
+    {
+      "lesson": 44,
+      "source": "lessons/lesson-44-mcp.md",
+      "source_sha256": "d41b087d728335d55e2817d8ea2e3d5fb1732405fdd0b7bebc0d0568d477b518",
+      "previous_source_characters": 23873,
+      "source_characters": 12128,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 7,
+          "new_substantial_paragraphs": 7
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        }
+      ]
+    },
+    {
+      "lesson": 45,
+      "source": "lessons/lesson-45-agent-architecture.md",
+      "source_sha256": "8af381c879ef26146e62422279c00abbf2bd0efe197099873503ae49e19b4541",
+      "previous_source_characters": 20244,
+      "source_characters": 10169,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 7,
+          "new_substantial_paragraphs": 7
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 10,
+          "new_substantial_paragraphs": 10
+        }
+      ]
+    },
+    {
+      "lesson": 46,
+      "source": "lessons/lesson-46-state-management.md",
+      "source_sha256": "be4396eea371760e5f44345bef6f7583d580890d6bc9b1672eda2358d95346b4",
+      "previous_source_characters": 22082,
+      "source_characters": 11265,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        }
+      ]
+    },
+    {
+      "lesson": 47,
+      "source": "lessons/lesson-47-task-planning.md",
+      "source_sha256": "98ec4fd2b697ae6959bf1231d8a2fa4282842175da61da1fe322d236e37e5fc4",
+      "previous_source_characters": 17583,
+      "source_characters": 8073,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 11,
+          "new_substantial_paragraphs": 11
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        }
+      ]
+    },
+    {
+      "lesson": 48,
+      "source": "lessons/lesson-48-automated-acceptance.md",
+      "source_sha256": "fd398e6a917b6b2afa62991f091e6f2c14efac81689f7efb7966a8ef18c76767",
+      "previous_source_characters": 17428,
+      "source_characters": 9536,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 13,
+          "new_substantial_paragraphs": 13
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 49,
+      "source": "lessons/lesson-49-exception-recovery.md",
+      "source_sha256": "e970363b80f04093df71f14a276c1a65510f3e741033ddedfd689d3f409c58db",
+      "previous_source_characters": 19212,
+      "source_characters": 9789,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 9,
+          "new_substantial_paragraphs": 9
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 50,
+      "source": "lessons/lesson-50-human-in-the-loop.md",
+      "source_sha256": "f61c01d0cb2e5e909d17f03d9ff2518da0ee927728f1c685809abf6ae93b2bae",
+      "previous_source_characters": 25154,
+      "source_characters": 10915,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 2,
+          "new_substantial_paragraphs": 2
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    },
+    {
+      "lesson": 51,
+      "source": "lessons/lesson-51-end-to-end-3d-agent-harness.md",
+      "source_sha256": "48f8d90e9930361fcca1bdee2756471ad21160f7e5c7c0a56cc3296f379bf138",
+      "previous_source_characters": 17312,
+      "source_characters": 9896,
+      "guided_case_before_first_display": true,
+      "chapter_results": [
+        {
+          "chapter": "一",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "二",
+          "substantial_paragraphs": 8,
+          "new_substantial_paragraphs": 8
+        },
+        {
+          "chapter": "三",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "四",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "五",
+          "substantial_paragraphs": 6,
+          "new_substantial_paragraphs": 6
+        },
+        {
+          "chapter": "六",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "七",
+          "substantial_paragraphs": 3,
+          "new_substantial_paragraphs": 3
+        },
+        {
+          "chapter": "八",
+          "substantial_paragraphs": 4,
+          "new_substantial_paragraphs": 4
+        },
+        {
+          "chapter": "九",
+          "substantial_paragraphs": 5,
+          "new_substantial_paragraphs": 5
+        }
+      ]
+    }
+  ]
+}

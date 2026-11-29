@@ -3,7 +3,7 @@
   "lesson": 32,
   "title": "Statistical Analysis",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
+  "source_scope": "Full rewrite across the nine instructional chapters. The continuation manuscript and its local archive transcript are byte-identical. Previous versions remain in Git.",
   "historical_chat_export_verified": false,
   "local_source_copy_verified": true,
   "learner_assessment": "not verified",
@@ -19,11 +19,11 @@
     "archive/lessons/32/asset-manifest.csv"
   ],
   "file_sha256": {
-    "lessons/lesson-32-statistical-analysis.md": "7aa9d3a2965c8f2fdd70df7d485acd9838600c532fbf08a1adb79ebe4fc8de1b",
+    "lessons/lesson-32-statistical-analysis.md": "ce6fd3bd05778c8e726697d46c39ede875057bdc6cf6e9a2dd31a492cb45085f",
     "examples/lesson32/statistics_lab.py": "a3cc19456275fa8b85ea9a6d173e468d4fe08042ca1ca023b45d67160e94b3ec",
     "examples/lesson32/README.md": "b8c0472cfde66ea02cbe715a6b0a952663c06cacb7677f0ab3eedc18bff12c4d",
     "examples/lesson32/example-report.json": "3d5fc1087236e3e12f4c4ae423c93778aa4ee480c932e6468882da0ca7b69142",
-    "archive/lessons/32/transcript.md": "7aa9d3a2965c8f2fdd70df7d485acd9838600c532fbf08a1adb79ebe4fc8de1b",
+    "archive/lessons/32/transcript.md": "ce6fd3bd05778c8e726697d46c39ede875057bdc6cf6e9a2dd31a492cb45085f",
     "archive/lessons/32/assets/paired-stratified-flow.mmd": "36566044c4ee8749462df784950b81682ff1ea22f5f56813139dfaa96a29935f",
     "archive/lessons/32/execution-verification.json": "3706efb9b7fda264a03ade64da1cb03165707c142a1e270b5b02af41fbcf9b01",
     "archive/lessons/32/citation-map.json": "41db2da2bbd8fed505fba560bd1fcf3b4bcb634b024378c4e3b10f9b68462f92",
@@ -37,16 +37,24 @@
     }
   ],
   "missing_items": [],
-  "pedagogy_reordering": {
-    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
-    "method": "problem and prediction before the worked answer; advanced formalism retained",
-    "unchanged_chapters": [
+  "pedagogy_rewrite": {
+    "scope": [
+      1,
+      2,
       3,
       4,
+      5,
+      6,
       7,
       8,
       9
     ],
-    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+    "method": "Reauthored chapters through a running decision case, error analysis, progressive derivations, documented lab outcomes, and transfer assessment.",
+    "skills": [
+      "scenario-generation",
+      "assessment-design",
+      "content-editing"
+    ],
+    "supersedes_organization_pass": "4a1e932"
   }
 }

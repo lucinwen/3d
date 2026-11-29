@@ -4,7 +4,7 @@
   "title": "Unreal Engine Asset Pipeline",
   "date": "2026-11-29",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete newly authored course continuation lesson and byte-identical local archival copy",
+  "source_scope": "Full editorial rewrite of all nine teaching chapters. The original lab scripts and archived run evidence were retained.",
   "exactness_scope": "exact authored file copy, no independent chat-export comparison",
   "historical_chat_export_verified": false,
   "conversation_reference": null,
@@ -26,24 +26,33 @@
   "missing_items": [],
   "verification_boundary": "runtime synthetic metadata only, no UE execution; publication readback is held separately",
   "file_sha256": {
-    "lessons/lesson-39-unreal-engine-asset-pipeline.md": "a9d90170322215130cd109d0e271da1bb1314e00fabf11f0f745203c749a3e8a",
+    "lessons/lesson-39-unreal-engine-asset-pipeline.md": "f6eafa10391480e862170a6c30d3a4995aa7d736515db9fb4dd029bb95f04fa5",
     "examples/lesson39/README.md": "3b6762d474e354608ccdde12f19e6e79ef08f7e0983213c59a7d917daad2a5f1",
     "examples/lesson39/import_contract_lab.py": "25f391801126267c1917c48f43d5ced1ec4659e1872a76979e081caacfd06a52",
     "examples/lesson39/synthetic-imports.json": "e4ba3f06035925c67ea845eeb16f7dd0594e9257c3e38d6aaf2863dba4b54bd0",
     "examples/lesson39/example-report.json": "b27a2e9b93d12d489672f7ceb536839852dead4ee4910f2352dc0c01737da013",
     "archive/lessons/39/README.md": "b84ef90d61786636664c51cacc34ca3b26ade961daed78bbd8cb288257195a58",
-    "archive/lessons/39/transcript.md": "a9d90170322215130cd109d0e271da1bb1314e00fabf11f0f745203c749a3e8a",
+    "archive/lessons/39/transcript.md": "f6eafa10391480e862170a6c30d3a4995aa7d736515db9fb4dd029bb95f04fa5",
     "archive/lessons/39/assets/unreal-asset-pipeline.mmd": "fa3006b02652cfc15d20856e64dcce338af9fad44df7bfcc5ad5e8c51f449a12",
     "archive/lessons/39/asset-manifest.csv": "2b74e87fda58e50a870a966d255085030bcf3e90bace22c1b52e2af8e9c2e17f",
     "archive/lessons/39/citation-map.json": "ba97b8417155a55407370817ae96e26cc4b4fc1adfd04e1c6d07c8b15059d891",
     "archive/lessons/39/execution-verification.json": "64d5f1ba3d8d41c8c2deff1f9e51e0fa83cfb2b3b29262f39f158608feaf4c92"
   },
   "file_bytes": {
-    "lessons/lesson-39-unreal-engine-asset-pipeline.md": 44408,
-    "archive/lessons/39/transcript.md": 44408
+    "lessons/lesson-39-unreal-engine-asset-pipeline.md": 17257,
+    "archive/lessons/39/transcript.md": 17257
   },
   "local_source_copy_verified": true,
   "primary_source_urls": [
     "https://www.w3.org/TR/css-color-4/#color-conversion-code"
-  ]
+  ],
+  "manuscript_revision": {
+    "kind": "full-nine-chapter-rewrite",
+    "previous_git_ref": "4a1e932",
+    "preserved": [
+      "original lab and archived execution records",
+      "nine section syllabus",
+      "advanced technical coverage"
+    ]
+  }
 }

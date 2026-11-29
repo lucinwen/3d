@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "lessons/lesson-27-geometric-metrics.md",
-      "bytes": 39930,
-      "sha256": "bdf82470239cd59832dbf838ab93164759faee3a5b4be30ca38b5139ec2f886c"
+      "bytes": 16284,
+      "sha256": "da5b7598baae2f25924eaa082a9aaa5d5bc53ebd2c1027ed8739c5c2713894cc"
     },
     {
       "path": "archive/lessons/27/transcript.md",
-      "bytes": 39930,
-      "sha256": "bdf82470239cd59832dbf838ab93164759faee3a5b4be30ca38b5139ec2f886c"
+      "bytes": 16284,
+      "sha256": "da5b7598baae2f25924eaa082a9aaa5d5bc53ebd2c1027ed8739c5c2713894cc"
     },
     {
       "path": "archive/lessons/27/matching-workflow.mmd",
@@ -58,17 +58,25 @@
       "sha256": "da72b580353d44becddc0bc7ab0d2f8e24ea38074c785dce65521dd85a0a5937"
     }
   ],
-  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
-  "pedagogy_reordering": {
-    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
-    "method": "problem and prediction before the worked answer; advanced formalism retained",
-    "unchanged_chapters": [
+  "source_scope": "Full rewrite across the nine instructional chapters. The continuation manuscript and its local archive transcript are byte-identical. Previous versions remain in Git.",
+  "pedagogy_rewrite": {
+    "scope": [
+      1,
+      2,
       3,
       4,
+      5,
+      6,
       7,
       8,
       9
     ],
-    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+    "method": "Reauthored chapters through a running decision case, error analysis, progressive derivations, documented lab outcomes, and transfer assessment.",
+    "skills": [
+      "scenario-generation",
+      "assessment-design",
+      "content-editing"
+    ],
+    "supersedes_organization_pass": "4a1e932"
   }
 }

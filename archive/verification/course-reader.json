@@ -10,13 +10,13 @@
     "foundationLessons": 51,
     "handbookFormulas": 34,
     "mathErrors": 0,
-    "formulas": 4699
+    "formulas": 3238
   },
   "browser": {
     "browser": "158.0.8127.88",
     "catalog": 51,
     "rendered": 51,
-    "localTargets": 1321,
+    "localTargets": 1335,
     "foundationLessons": 51,
     "handbookFormulas": 34,
     "originalLessonsChecked": 25,
@@ -153,15 +153,147 @@
       },
       {
         "lesson": 26,
-        "math": 70,
+        "math": 26,
         "images": 0,
         "replacements": 0
       },
       {
         "lesson": 51,
-        "math": 21,
+        "math": 28,
         "images": 0,
         "replacements": 0
+      }
+    ],
+    "continuation": [
+      {
+        "lesson": 26,
+        "formulas": 26,
+        "diagrams": 1
+      },
+      {
+        "lesson": 27,
+        "formulas": 23,
+        "diagrams": 1
+      },
+      {
+        "lesson": 28,
+        "formulas": 39,
+        "diagrams": 1
+      },
+      {
+        "lesson": 29,
+        "formulas": 94,
+        "diagrams": 1
+      },
+      {
+        "lesson": 30,
+        "formulas": 12,
+        "diagrams": 1
+      },
+      {
+        "lesson": 31,
+        "formulas": 63,
+        "diagrams": 1
+      },
+      {
+        "lesson": 32,
+        "formulas": 49,
+        "diagrams": 1
+      },
+      {
+        "lesson": 33,
+        "formulas": 18,
+        "diagrams": 1
+      },
+      {
+        "lesson": 34,
+        "formulas": 64,
+        "diagrams": 1
+      },
+      {
+        "lesson": 35,
+        "formulas": 67,
+        "diagrams": 1
+      },
+      {
+        "lesson": 36,
+        "formulas": 42,
+        "diagrams": 1
+      },
+      {
+        "lesson": 37,
+        "formulas": 10,
+        "diagrams": 1
+      },
+      {
+        "lesson": 38,
+        "formulas": 55,
+        "diagrams": 1
+      },
+      {
+        "lesson": 39,
+        "formulas": 19,
+        "diagrams": 1
+      },
+      {
+        "lesson": 40,
+        "formulas": 20,
+        "diagrams": 1
+      },
+      {
+        "lesson": 41,
+        "formulas": 45,
+        "diagrams": 1
+      },
+      {
+        "lesson": 42,
+        "formulas": 12,
+        "diagrams": 1
+      },
+      {
+        "lesson": 43,
+        "formulas": 13,
+        "diagrams": 1
+      },
+      {
+        "lesson": 44,
+        "formulas": 6,
+        "diagrams": 1
+      },
+      {
+        "lesson": 45,
+        "formulas": 14,
+        "diagrams": 1
+      },
+      {
+        "lesson": 46,
+        "formulas": 10,
+        "diagrams": 1
+      },
+      {
+        "lesson": 47,
+        "formulas": 37,
+        "diagrams": 1
+      },
+      {
+        "lesson": 48,
+        "formulas": 60,
+        "diagrams": 1
+      },
+      {
+        "lesson": 49,
+        "formulas": 15,
+        "diagrams": 1
+      },
+      {
+        "lesson": 50,
+        "formulas": 35,
+        "diagrams": 1
+      },
+      {
+        "lesson": 51,
+        "formulas": 28,
+        "diagrams": 1
       }
     ],
     "contextReplacement": true,
@@ -170,39 +302,38 @@
     "failed": [],
     "errors": []
   },
+  "zip": {
+    "members": 1502,
+    "bytes": 137473859,
+    "sha256": "37deeef25cf11ae8472bc40947686e64b8505360ab69294ba99f1c8ae8c0f407",
+    "all_members_match_build": true
+  },
   "historicalScope": {
     "firstLesson": 1,
     "lastAvailableLesson": 25,
     "lesson24StartsAt": "2.9",
     "olderLesson23VariantSaved": true
   },
+  "baselineComparison": {
+    "unchangedBaselinePages": 28,
+    "updatedContinuationPages": 26,
+    "unchangedHistoricalMediaFiles": 1029,
+    "unchangedLabZips": 26,
+    "continuationMathOccurrences": 876,
+    "labReplays": 45
+  },
   "continuation": {
+    "chapterRewrites": 234,
     "firstLesson": 26,
     "lastLesson": 51,
-    "labRuns": 45,
-    "embeddedExamples": 33,
-    "nativeFixtureChecks": {
-      "29": "COLMAP text reprojection from extracted lab",
-      "35": "Blender 4.4.3 reopen and measured pose from extracted lab",
-      "51": "exact recovered receipt from extracted OBJ/bound contract lab"
-    }
-  },
-  "foundations": {
-    "lessons": 51,
-    "historicalFoundationOverlays": 25,
-    "expandedContinuationManuscripts": 26,
-    "newNavigationAnchors": 153,
-    "historicalManuscriptsModified": 0,
-    "continuationOldLinesPreservedInOrder": 26,
-    "scope": "Structured authoring and technical QA; student comprehension has not been empirically measured"
-  },
-  "guidedTeaching": {
-    "lessons": 26,
-    "firstWorkedCaseBeforeDisplayDerivation": true,
-    "initiallyClosedCaseAnswers": 26,
-    "preexistingDisplayedAndInlineTexOccurrencesPreserved": 2286,
-    "preexistingCodeAndDiagramFencesPreserved": 106,
-    "teachingChaptersPreserved": 26,
-    "scope": "Structural, computational, and browser QA; learner comprehension not measured"
+    "labReplays": 45,
+    "embeddedExamples": 22,
+    "chapterVerification": "archive/verification/continuation-rewrite.json",
+    "editingMethods": [
+      "scenario generation",
+      "application and transfer assessment design",
+      "content editing"
+    ],
+    "limits": "Course editorial and technical QA. Learner comprehension was not independently measured."
   }
 }

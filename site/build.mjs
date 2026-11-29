@@ -420,7 +420,7 @@ await writeFile(path.join(out, 'fundamentals.html'), page('基础手册 · 3D AI
   '<h1>基础手册</h1><p>从任意一讲遇到的概念返回这里，补齐算式、单位、坐标和证据。</p></header>' +
   '<article class="lesson-body handbook-body">' + handbookBody.html + '</article></main>', 'visual-page'));
 await writeFile(path.join(out, 'README.md'), '# 3D AI Data 课程阅读版\n\n解压整个目录后，用浏览器打开 `index.html`。正文、公式、已取得的图片和实验文件可离线查看。外部引用链接需要联网。\n\n' +
-  (webArchive ? '网页原文的覆盖范围、缺失与校验值见 `web-archive-report.json`。第 26–51 讲为续写讲义。\n' : '此构建包含仓库讲义。\n') +
+  (webArchive ? '网页原文的覆盖范围、缺失与校验值见 `web-archive-report.json`。第 26–51 讲为逐章重写的续写讲义。每讲提供跟算示例、工程实验和迁移题。\n' : '此构建包含仓库讲义。\n') +
   '课程构建结果见 `build-report.json`。\n');
 const verifiedLessons = [];
 for (const lesson of ordered.filter(available)) verifiedLessons.push(await lessonPage(lesson));

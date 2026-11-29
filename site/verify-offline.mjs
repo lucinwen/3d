@@ -8,6 +8,7 @@ const [directory, ...extra] = process.argv.slice(2);
 assert.ok(directory && extra.length === 0, 'Usage: node verify-offline.mjs <extracted reader directory>');
 const root = path.resolve(directory);
 const data = JSON.parse(await readFile(path.join(root, 'web-archive-report.json'), 'utf8'));
+const build = JSON.parse(await readFile(path.join(root, 'build-report.json'), 'utf8'));
 const files = await readdir(root);
 assert.equal(files.filter((file) => /^lesson-\d{2}\.html$/.test(file)).length, 51);
 const browser = await launchBrowser();
@@ -83,6 +84,25 @@ try {
     }
     samples.push({ lesson, math, images, replacements: await replacement.count() });
   }
+  const continuation = [];
+  for (const lesson of build.lessons.filter((item) => item.lesson >= 26)) {
+    const destination = 'lesson-' + lesson.lesson + '.html';
+    await page.goto(new URL(destination, start).href);
+    assert.equal(await page.locator('main').getAttribute('data-lesson'), String(lesson.lesson));
+    assert.equal(await page.locator('article h2').count(), 9, destination);
+    assert.equal(await page.locator('article .katex').count(), lesson.formulas, destination);
+    const disclosure = page.locator('#foundation-example ~ details:not([class])').first();
+    assert.equal(await disclosure.getAttribute('open'), null, destination);
+    await disclosure.locator('summary').click();
+    assert.equal(await disclosure.getAttribute('open'), '', destination);
+    const diagrams = await page.locator('.diagram-scroll img').evaluateAll(async (images) => {
+      await Promise.all(images.map((image) => { image.loading = 'eager'; return image.decode(); }));
+      return images.map((image) => image.naturalWidth);
+    });
+    assert.ok(diagrams.length && diagrams.every((width) => width > 0), destination);
+    continuation.push({ lesson: lesson.lesson, formulas: lesson.formulas, diagrams: diagrams.length });
+  }
+  assert.equal(continuation.length, 26);
   await page.goto(new URL('lesson-26.html', start).href);
   const navigator = page.locator('.lesson-navigator').getByRole('combobox', { name: '跳转到讲次' });
   await Promise.all([page.waitForURL('**/lesson-51.html'), navigator.selectOption('lesson-51.html')]);
@@ -102,7 +122,8 @@ try {
   assert.deepEqual(requests, []);
   assert.deepEqual(failed, []);
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ browser: browser.version(), offline: true, protocol: 'file:', lessonPages: 51, samples, contextReplacement: true, interactiveLabs: 2, requests, failed, errors }, null, 2));
+  console.log(JSON.stringify({ browser: browser.version(), offline: true, protocol: 'file:', lessonPages: 51, samples,
+    continuation, contextReplacement: true, interactiveLabs: 2, requests, failed, errors }, null, 2));
 } finally {
   await browser.close();
 }

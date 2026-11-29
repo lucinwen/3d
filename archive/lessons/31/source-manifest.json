@@ -4,7 +4,7 @@
   "title": "Inter-Rater Agreement",
   "source_status": "authored-current-turn",
   "source_reference": "Complete newly authored in-repository lesson source, not a historical chat message.",
-  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
+  "source_scope": "Full rewrite across the nine instructional chapters. The continuation manuscript and its local archive transcript are byte-identical. Previous versions remain in Git.",
   "authored_date": "2026-11-29 (Asia/Shanghai)",
   "historical_chat_export_verified": false,
   "learner_assessment": "not verified",
@@ -22,11 +22,11 @@
     "archive/lessons/31/execution-verification.json"
   ],
   "file_sha256": {
-    "lessons/lesson-31-rater-agreement.md": "4b05b72ab706ab201c7cc9856add448f4401140808676a65462736ab83f3b507",
+    "lessons/lesson-31-rater-agreement.md": "86dbcac517c32211feb30dde4cd894682db343dbefcd530a861be9e08b1c9afd",
     "examples/lesson31/agreement_lab.py": "49fd73ad7b2fa2f070fcabcd33d8cdbd4d4b26d70193f7c1a25c82495e28207a",
     "examples/lesson31/example-report.json": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
     "examples/lesson31/README.md": "e3bea9323e3e27c39017994389300469064cb301c7b5de4e75a111a3027a625b",
-    "archive/lessons/31/transcript.md": "4b05b72ab706ab201c7cc9856add448f4401140808676a65462736ab83f3b507",
+    "archive/lessons/31/transcript.md": "86dbcac517c32211feb30dde4cd894682db343dbefcd530a861be9e08b1c9afd",
     "archive/lessons/31/assets/agreement-decision.mmd": "b9e9f10bb3228c8de840374c9b11f668a0551bfade36abc60970bdef2e97feee",
     "archive/lessons/31/asset-manifest.csv": "fbffd663904e365443db656efcf5aa580b7a2e1f155add3a71d5053b32ea3a14",
     "archive/lessons/31/execution-verification.json": "0b2f05c39af41fdebb558b5f977c26a25b20573a6103a1cf39a094fb9e7015de"
@@ -39,16 +39,24 @@
     }
   ],
   "missing_items": [],
-  "pedagogy_reordering": {
-    "scope": "teaching sequence in concept/principle and continuity at the start of implementation/metrics",
-    "method": "problem and prediction before the worked answer; advanced formalism retained",
-    "unchanged_chapters": [
+  "pedagogy_rewrite": {
+    "scope": [
+      1,
+      2,
       3,
       4,
+      5,
+      6,
       7,
       8,
       9
     ],
-    "chapters_5_and_6": "added links to the original lab readings, no pre-existing material removed"
+    "method": "Reauthored chapters through a running decision case, error analysis, progressive derivations, documented lab outcomes, and transfer assessment.",
+    "skills": [
+      "scenario-generation",
+      "assessment-design",
+      "content-editing"
+    ],
+    "supersedes_organization_pass": "4a1e932"
   }
 }

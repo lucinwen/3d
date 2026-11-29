@@ -1,6 +1,6 @@
 # Agent Handoff Protocol
 
-The reader now connects all 51 lessons to a foundation entry, worked example and answered checkpoints. Keep the first 25 guides external to historical replies and maintain byte-identical transcript copies for lessons 26–51. In the continuation, put observable data and a question ahead of the reasoning disclosure, then show how the case maps to the first formal derivation and the real lab output.
+The reader connects all 51 lessons to a foundation entry, worked example and answered checkpoints. Keep the first 25 guides external to historical replies and maintain byte-identical transcript copies for lessons 26–51. The continuation's nine chapters per lesson were rewritten from the opening through the worked answers. Use a plausible job decision, observable evidence, and feedback that explains mistakes. Work through a small example before deriving the general result, then return to actual lab output and a transfer exercise. The prior manuscripts are available at revision `4a1e932` for technical coverage checks.
 
 ## Purpose
 Enable another AI agent to continue the academy using repository evidence, not assumptions from prior chat.
