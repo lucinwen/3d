@@ -4,7 +4,7 @@
   "title": "Inter-Rater Agreement",
   "source_status": "authored-current-turn",
   "source_reference": "Complete newly authored in-repository lesson source, not a historical chat message.",
-  "source_scope": "Exact byte-identical lesson and archive transcript.",
+  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
   "authored_date": "2026-11-29 (Asia/Shanghai)",
   "historical_chat_export_verified": false,
   "learner_assessment": "not verified",
@@ -22,11 +22,11 @@
     "archive/lessons/31/execution-verification.json"
   ],
   "file_sha256": {
-    "lessons/lesson-31-rater-agreement.md": "b52da64143a72a1766925307694a92c614737ced7b364aff518e290f5985a260",
+    "lessons/lesson-31-rater-agreement.md": "89bfbb5c495701da1804a62656b3875ba3a88cc88a18fe604b01485d983e5d3a",
     "examples/lesson31/agreement_lab.py": "49fd73ad7b2fa2f070fcabcd33d8cdbd4d4b26d70193f7c1a25c82495e28207a",
     "examples/lesson31/example-report.json": "c1858aaefac4735a8506d8c1e6386efb13eccc15b9b9fecd840dff9ca60a8a4f",
     "examples/lesson31/README.md": "e3bea9323e3e27c39017994389300469064cb301c7b5de4e75a111a3027a625b",
-    "archive/lessons/31/transcript.md": "b52da64143a72a1766925307694a92c614737ced7b364aff518e290f5985a260",
+    "archive/lessons/31/transcript.md": "89bfbb5c495701da1804a62656b3875ba3a88cc88a18fe604b01485d983e5d3a",
     "archive/lessons/31/assets/agreement-decision.mmd": "b9e9f10bb3228c8de840374c9b11f668a0551bfade36abc60970bdef2e97feee",
     "archive/lessons/31/asset-manifest.csv": "fbffd663904e365443db656efcf5aa580b7a2e1f155add3a71d5053b32ea3a14",
     "archive/lessons/31/execution-verification.json": "0b2f05c39af41fdebb558b5f977c26a25b20573a6103a1cf39a094fb9e7015de"

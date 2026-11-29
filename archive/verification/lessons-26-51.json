@@ -9,7 +9,7 @@
       "lesson": 26,
       "findings": [],
       "source": "lessons/lesson-26-benchmark-design.md",
-      "source_sha256": "de32752a1e7e063cbd22852b50f9121c6529705d50c534111b0bde355098b7c9",
+      "source_sha256": "73e15f97bddd3248232aa6b1b699bcb7bafb4db1be37f1c721eeb5cc0ccf3be0",
       "sections": [
         "一、概念：什么是 Benchmark？",
         "二、原理：可比、可复现与可外推",
@@ -44,7 +44,7 @@
       "lesson": 27,
       "findings": [],
       "source": "lessons/lesson-27-geometric-metrics.md",
-      "source_sha256": "352a5153ecbb7184974348a7080cf65c897a24c44aeaf6f9900b3f9faa5dceb1",
+      "source_sha256": "0b7524abb1bf1c59836080e3041ef605a2d49d14eed4f0a3b6ba6c65f92d7671",
       "sections": [
         "一、概念：先确定要比较怎样的几何",
         "二、原理：把误差分布分为两个方向",
@@ -60,7 +60,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.023s\n\nOK\n",
+          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.017s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         },
@@ -86,7 +86,7 @@
       "lesson": 28,
       "findings": [],
       "source": "lessons/lesson-28-visual-semantic-metrics.md",
-      "source_sha256": "f485b0f403e56b18a011aec26a6ad2d7c9b927e51cf3f85ead77f8f73b2ea277",
+      "source_sha256": "342f9d8dcd0d645816ccbc86755520258db5a92d77c8ad95726a1a863c539733",
       "sections": [
         "一、概念",
         "二、原理",
@@ -110,7 +110,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson28 -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nOK\n",
+          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.027s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -120,7 +120,7 @@
       "lesson": 29,
       "findings": [],
       "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
-      "source_sha256": "c012c26b9a6f0d706abe408e30a925a136f4d62c7aa03f4eceadf006b6e3d6d4",
+      "source_sha256": "65eca54f4737cec22446b6e2e66bdb06c1bee0606859d50bb844e68bf4b1d7da",
       "sections": [
         "一、概念",
         "二、原理",
@@ -155,7 +155,7 @@
       "lesson": 30,
       "findings": [],
       "source": "lessons/lesson-30-blinded-human-evaluation.md",
-      "source_sha256": "3cfe6acea37a735ef0575bc43b8d2046a9803ff92e2460f19afedb074e1edee6",
+      "source_sha256": "95a328989819048ec8bf14116162ada92fc0a5fc2ff89c02dc3c3913fdd44250",
       "sections": [
         "一、概念：让评审判断可以复核",
         "二、原理：配对、盲法与校准如何各自减偏",
@@ -190,7 +190,7 @@
       "lesson": 31,
       "findings": [],
       "source": "lessons/lesson-31-rater-agreement.md",
-      "source_sha256": "b52da64143a72a1766925307694a92c614737ced7b364aff518e290f5985a260",
+      "source_sha256": "89bfbb5c495701da1804a62656b3875ba3a88cc88a18fe604b01485d983e5d3a",
       "sections": [
         "一、概念：一致性、信度和准确性",
         "二、原理：机会基线和方差成分",
@@ -225,7 +225,7 @@
       "lesson": 32,
       "findings": [],
       "source": "lessons/lesson-32-statistical-analysis.md",
-      "source_sha256": "5d694c642339a29d182a7642414cd273e5d2c94c0ca6ae84fcaddc827e25b1f3",
+      "source_sha256": "30ee3426e6f6d801a8e892accbd9020f890188d15c86b1f93f97f49c091a05bf",
       "sections": [
         "一、概念：从得分到可以推广的结论",
         "二、原理：抽样变异、配对与分层",
@@ -260,14 +260,14 @@
       "lesson": 33,
       "findings": [],
       "source": "lessons/lesson-33-production-metrics.md",
-      "source_sha256": "fa0296f1931ec71c11328e753a8ba40b1eddee9365282488c8d69de7504049c0",
+      "source_sha256": "de56a1c6a549a54d6b8dbcf41c4f78fc9f6c040bba9f2a82951506a9854ce271",
       "sections": [
         "一、概念 · 生产到底在量什么？",
         "二、原理 · 同一分母，才能比较",
         "三、数据结构 · 记录任务、尝试与验收",
         "四、算法 · 从事件到稳定报告",
         "五、工程实现 · 复跑、核对和诊断",
-        "六、评价指标 · 分子、分母与解释",
+        "5.1 核对成本和尝试数，再与两条容易混淆的指标对读",
         "七、实际案例 · 角色资产上线，哪个优化有效？",
         "八、面试追问 · 指标决定了什么动作？",
         "九、小测 · 先写口径，再计算"
@@ -287,7 +287,7 @@
       "lesson": 34,
       "findings": [],
       "source": "lessons/lesson-34-rigging.md",
-      "source_sha256": "ae53d58885e587ddaabde35d3867d4d300c15bbc968d6bc2be2150e28ed5f8bc",
+      "source_sha256": "966693b38641a33ed96be904b317a17380362d5e9a2755e5f31c6aeaa9828346",
       "sections": [
         "一、概念",
         "二、原理",
@@ -329,7 +329,7 @@
       "lesson": 35,
       "findings": [],
       "source": "lessons/lesson-35-skinning.md",
-      "source_sha256": "aa54fcf33bdb2ec7f1ca6dc4536f000eb09bde005d94a55da54b6d77041648f4",
+      "source_sha256": "a5737651cc742e1215db70491fd3c36209f2908c1826e53cc0a2395c7c67d7cf",
       "sections": [
         "一、概念 · 一根骨只动一点，为什么袖口会飞出去？",
         "二、原理 · 把每个候选位置算到同一空间",
@@ -356,7 +356,7 @@
       "lesson": 36,
       "findings": [],
       "source": "lessons/lesson-36-animation.md",
-      "source_sha256": "2012810a9807754c92b579e323ab70be4a6d9c0497b21b6b2287dbaba89f8dc9",
+      "source_sha256": "6ecea539206e55f7b9a031206e068f52b5396782cd4f7a5d9d777c36eac075b4",
       "sections": [
         "一、概念 · 动画数据给出什么？",
         "二、原理 · 时间、变换与接缝",
@@ -383,7 +383,7 @@
       "lesson": 37,
       "findings": [],
       "source": "lessons/lesson-37-blendshape.md",
-      "source_sha256": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386",
+      "source_sha256": "c91af4e0afe81128ea336182051e1549a732c4b6a590758d6ce0a50621117001",
       "sections": [
         "一、概念 · 左眼闭合是一项几何目标，也是一项控制语义",
         "二、原理 · 在同一顶点、同一局部空间叠加增量",
@@ -425,7 +425,7 @@
       "lesson": 38,
       "findings": [],
       "source": "lessons/lesson-38-spring-bone-physics.md",
-      "source_sha256": "b5b91a66a5c54b70b9d9fb2adca7d6403b4fd3f358faedb360cf727517c0619f",
+      "source_sha256": "efb245957e82a298e4917fed574d5cd2643af40b5223435534ce155d631cf4f4",
       "sections": [
         "1. 概念",
         "2. 原理",
@@ -467,7 +467,7 @@
       "lesson": 39,
       "findings": [],
       "source": "lessons/lesson-39-unreal-engine-asset-pipeline.md",
-      "source_sha256": "287d00f52eef35e3b63834d0cf345c3fdbbb48e7b538b8ef5d3cb5ce673e610a",
+      "source_sha256": "fd10e2561330d5186ad9e7228b86c998d816a25df7877e1030cd62d064549b25",
       "sections": [
         "1. 概念",
         "2. 原理",
@@ -494,7 +494,7 @@
       "lesson": 40,
       "findings": [],
       "source": "lessons/lesson-40-procedural-content-generation.md",
-      "source_sha256": "031f8e38067de6011fc54cb205a71efa7df86552b67850313f6bb9fe0912ad86",
+      "source_sha256": "d4e860ad9b81f5f0d001b8df52c49de0171f05f51cefd4d5cda5d8775bb40821",
       "sections": [
         "一、概念 · 先定义控制空间",
         "二、原理 · 接受谓词和稳定随机",
@@ -521,7 +521,7 @@
       "lesson": 41,
       "findings": [],
       "source": "lessons/lesson-41-spatial-scene-understanding.md",
-      "source_sha256": "35e4a06ec7ed14af81ebae16d9ed706c364e70f8fde4250f79f57245bcdb4e2f",
+      "source_sha256": "b37d35319226d5353f50995f5be646bfd447dcc2b0c47a99fb0484022ed7751d",
       "sections": [
         "一、概念 · 同一场景的四种约束",
         "二、原理 · 拓扑、状态与尺度",
@@ -548,7 +548,7 @@
       "lesson": 42,
       "findings": [],
       "source": "lessons/lesson-42-ta-acceptance.md",
-      "source_sha256": "3b7fea72c682b03d988b1fdc6423bc617b08cd4e8f25122893cfef51ed772994",
+      "source_sha256": "390370881d215a5ba1b2dea8ceefa0cc9ac75509d86291d6e6dfd97a5d10c9a4",
       "sections": [
         "一、概念 · 给验收决定找出可复核依据",
         "二、原理 · 分层门禁与目标环境",
@@ -575,7 +575,7 @@
       "lesson": 43,
       "findings": [],
       "source": "lessons/lesson-43-tool-calling.md",
-      "source_sha256": "43d067a25390ec808964365b81457698bbe1cfe53ab7570bbdf5255d9a96a8ae",
+      "source_sha256": "83e1ee853c01468a5f100881acdace6607687358aed1f2d95446814ed25a6e9c",
       "sections": [
         "一、概念 · 从模型提议到工具执行",
         "二、原理 · 合法参数、可执行权限和完成证据",
@@ -610,7 +610,7 @@
       "lesson": 44,
       "findings": [],
       "source": "lessons/lesson-44-mcp.md",
-      "source_sha256": "ba745fa086a32a55edde0139d220dd144862d38fc89dbba11a7cc90c32c309d8",
+      "source_sha256": "265bfbea2629aef8962f65b4c0561165f5e137559bb9c37912e6f219b5ab7d30",
       "sections": [
         "一、概念 · 谁管理上下文，谁提供能力",
         "二、原理 · 版本、生命周期与传输",
@@ -637,7 +637,7 @@
       "lesson": 45,
       "findings": [],
       "source": "lessons/lesson-45-agent-architecture.md",
-      "source_sha256": "581e7cec19cd7d17ea5d30811df4d3edb2ebdf3af8204cc80f55d5793753ab13",
+      "source_sha256": "812a781dc634e89395c9d2cfcf8c992f3f61cec60ed5a2f7c1dae88969f77250",
       "sections": [
         "一、概念 · 负责决策的模型与负责执行的系统",
         "二、原理 · 动作与观察形成闭环",
@@ -664,7 +664,7 @@
       "lesson": 46,
       "findings": [],
       "source": "lessons/lesson-46-state-management.md",
-      "source_sha256": "692a771f8ebd3e650472a0bf5060271e9fafba313c54c9af559b2cc7d850e7df",
+      "source_sha256": "6c4ecd868402112c70d0be6bf211b6881ee8ebb127167ca5f24ab1949a69ee0e",
       "sections": [
         "一、概念 · 控制状态、运行事实与模型上下文",
         "二、原理 · 合法转换、重复投递与并发版本",
@@ -691,7 +691,7 @@
       "lesson": 47,
       "findings": [],
       "source": "lessons/lesson-47-task-planning.md",
-      "source_sha256": "98cf33f0fe8e88d9aab542d22fa180efd5045bd6373a42bf9c8eb1bb0e9ec320",
+      "source_sha256": "ed56e4d89bd91cc2505d4974c2d2a4a9bc95c04ad982b215f3c994caf79c3f38",
       "sections": [
         "一、概念 · 从交付物倒推可调度任务",
         "二、原理 · 依赖下界、容量上界与费用预留",
@@ -733,7 +733,7 @@
       "lesson": 48,
       "findings": [],
       "source": "lessons/lesson-48-automated-acceptance.md",
-      "source_sha256": "5a09b708fa0b7b3e4ddc689fa6af56a735ec028850cd094adc778d6ad50d772e",
+      "source_sha256": "7601caa76d61b1e049e5300a69d1df69bed835a7441587e2430899f18f9cbf81",
       "sections": [
         "一、概念 · 用独立证据判断验收",
         "二、原理 · 独立参考、阈值和适用范围",
@@ -760,7 +760,7 @@
       "lesson": 49,
       "findings": [],
       "source": "lessons/lesson-49-exception-recovery.md",
-      "source_sha256": "5f6161bafeb32d2517432eb63c6bb9b424a7b32e00f092f087bf15672559adc8",
+      "source_sha256": "667b8069fcab54e4339b06e6e675dfec15abc21c1934cbef5d63db0c31ae82de",
       "sections": [
         "一、概念 · 超时意味着结果要重新确认",
         "二、原理 · 幂等、超时和预算",
@@ -787,7 +787,7 @@
       "lesson": 50,
       "findings": [],
       "source": "lessons/lesson-50-human-in-the-loop.md",
-      "source_sha256": "81abc261092a88d5b09e67f0c8716a41064dca9349cb484418ec0906e1a6d9e8",
+      "source_sha256": "af48de513b99405de4b57a63be14305797c9706945ff22b88247fedf5a23311a",
       "sections": [
         "一、概念 · 把决定交给正确的人",
         "二、原理 · 作用域、信心和职责分离",
@@ -814,7 +814,7 @@
       "lesson": 51,
       "findings": [],
       "source": "lessons/lesson-51-end-to-end-3d-agent-harness.md",
-      "source_sha256": "5e5a2bc525bc90412f448d0e5a41b8f21923a9f993a5caaaf5aa33935b215f16",
+      "source_sha256": "84c02d4538d72a7b2ae662bfcada23887529ef989ab5fd86892da7a524930cb8",
       "sections": [
         "一、概念 · 让模型提出方案，让系统验证交付",
         "二、原理 · 候选、评估与指针是不同对象",

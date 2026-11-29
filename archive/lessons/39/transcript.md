@@ -4,6 +4,8 @@
 
 **版本基线**为 UE 5.8，官方资料核验于 2026-11-29。Epic 已发布 5.8，另有 5.9 Preview。给生产项目写规则时，应固定实际补丁号、导入器、渲染路径、目标设备和项目设置。下文的 5.8 能力边界按对应官方文档说明。 [Epic · UE 5.8 发布](https://www.unrealengine.com/news/unreal-engine-5-8-is-now-available) · [Epic · UE 5.9 Preview 2](https://forums.unrealengine.com/t/preview-2-unreal-engine-5-9-preview/2852840)
 
+把此前角色、表情与衣摆放进同一座教学遗迹，门楼和道具也一起交付。用一件门楼和一个需要近景开口说话的角色贯穿本讲。完成后你应能从原始网格算出一个不会因换手性而翻转的基准，说明同一资源为什么有桌面与移动两条批准路径，并把一次失败定位到导入、构建、实际运行中的某个有证据的边界。
+
 ## 1. 概念
 
 **资产管线（asset pipeline）**把上游可交换数据变成有版本、有依赖、可在目标设备加载的引擎资源。导入器按配置解释文件并构建资源。编辑器里可以检查资源属性、编辑关卡和预演玩法。烹制（Cook）将内容转换为目标平台可用的数据。打包构建（packaged build）提供目标机加载、渲染、物理与性能验证的环境。
@@ -22,6 +24,10 @@
 | Lumen 全局光照（Global Illumination，GI）与反射 | 处理动态间接光和反射，消耗与几何表示、光追路径、分辨率和场景构成有关 |
 
 骨架与物理资产的职责会落到不同 Unreal 资产上。Cook 测试还要覆盖项目自己的引用与打包规则。 [Epic · Skeletons](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) · [Epic · Physics Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) · [Epic · Packaging](https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.8)
+
+### 1.1 三个产物对应三道不同的问题
+
+原始交换文件包含渲染网格、材料槽和作者坐标约定。导入到 Unreal Engine 后，项目拥有 Skeletal Mesh、Skeleton、Physics Asset、材质实例等资产及它们的引用。目标 Cook 则选择要转换成目标平台资源的包与依赖，打包和部署用于在目标环境实际检查。导入预览中能显示的纹理可能只在编辑器引用链上。某设备包能启动，也仍要进入关卡触发角色动作和门洞碰撞。每一阶段可读取的证据与故障类型因此不同。
 
 ## 2. 原理
 
@@ -62,6 +68,14 @@ Skeletal Mesh 在参考姿势中显示几何，Skeleton 管理骨骼层级与动
 
 Windows 桌面示例固定 Deferred、DirectX 12、Shader Model 6（SM6）和批准设备，Nanite 还须满足官方所列原子操作等要求。Lumen 可独立使用兼容的传统渲染网格。在 UE 5.8，Lumen Lite 的 Medium GI 可使用辐照度场；Medium Reflections 对光滑表面使用屏幕空间反射（Screen Space Reflections，SSR），并结合来自 Lumen GI 的粗糙镜面贡献。项目应保存实际设置与实测结果。 [Epic · Nanite Overview](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.8) · [Epic · Working with Nanite Content](https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8) · [Epic · Hardware Specifications](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8) · [Epic · Lumen Technical Details](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8) · [Epic · Lumen Performance Guide](https://dev.epicgames.com/documentation/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.8)
 
+### 2.4 手算一次反射如何改变面朝向
+
+在示例源坐标中取三角形 $A=(0,0,0)$、$B=(1,0,0)$、$C=(0,1,0)$ m，按照右手叉积 $(B-A)\times(C-A)$ 取源有向法线 $+Z$。用 2.1 的换基做轴变换并乘以 100，得到 $A'=(0,0,0)$、$B'=(100,0,0)$、$C'=(0,-100,0)$ cm。在固定同一数值叉积约定下，原索引次序算出的法线为 $-Z$，直接换基的源法线却仍为 $+Z$。负行列式反射改变了三点定向；如果目标边界采用相同数值叉积和有向法线规则，应翻转索引次序，而导入器是否已完成处理要按其实际生效行为核查。三角形只比较面方向不区分法线贴图的切线基底和硬边。生产 probe 同时用不对称标记和带 UV 的几何点，读回顶点、索引、法线方向和紫色诊断材质的正反面显示。
+
+### 2.5 传统 LOD 的切换与成本为何要分别测？
+
+对针孔相机的教学模型，若局部长方体近似正对相机、物体各点的深度变化相对于 $z$ 很小，屏幕像素高度 $h_{px}\approx f_{px}H/z$。$f_{px}$ 是像素焦距，$H$ 是物体高度，$z$ 是相机光轴深度，两者统一用 cm。门楼高 400 cm，$f_{px}=1000$ px，放在 20 m 处约占 200 px，放到 40 m 处约占 100 px。真正 UE 传统 LOD 由资产和目标端的屏幕大小、视图与相关设置求值，不能将此公式当作 UE 阈值实现。可用这一估算设计相机停点，再在真实引擎逐个读取当前 LOD。同时保留材质区段、绘制路径、阴影和渲染负载。三角面减少后，若瓶颈来自大量半透明叶片或 GPU 阴影，帧时间未必按比例改善。
+
 ## 3. 数据结构
 
 把预期、观察值与运行证据分成可独立寻址的记录。每运行一次就创建运行 ID。重新导入同一个目标能追到当时的源、配置和引擎构建。
@@ -75,6 +89,10 @@ Windows 桌面示例固定 Deferred、DirectX 12、Shader Model 6（SM6）和批
 | 运行证据 | `build_id`、平台、设备、渲染接口、画质、地图、资产/实例、用例、日志、截图、trace | `pass`、`fail`、`not_run`、`not_applicable`；保留发生时间、帧区间和定位信息 |
 
 入库可用稳定 ID 加文件摘要定义身份，用 UE 对象路径记录产物引用。导入规则改变时固定旧预设进行同源对照，并明确哪些项目设置作为上游依赖。若键只取文件名，同一文件经不同轴设置导入所产生的资产会被错误地视为相同。实验采用缩小版结构，具体字段见[实验说明](../examples/lesson39/README.md)。
+
+### 3.1 给导入结果和目标运行结果各写一个身份
+
+一个工程清单至少保存源文件摘要、导入产物的包路径和身份、实际生效的导入器及版本、源轴单位、目标轴单位、材质和依赖引用身份。运行条目进一步保存 Cook 目标、构建摘要、运行地图、设备规格、RHI、画质设定和实际加载资产身份。假设 `SM_Arch` 的两个平台包都含此名字，但移动包应改用传统 LOD。验证需要具体的资产或包版本与渲染路径观测。两行相同名字或编辑器中的引用字符串，无法建立相同加载身份。
 
 ## 4. 算法
 
@@ -105,6 +123,10 @@ flowchart LR
 
 使用哈希字典比对一个资产的槽、贴图和骨骼名，平均成本与被检查条目数相近。全量构建更容易受密集几何简化、纹理压缩、Shader 编译和依赖数量影响。引擎自动简化适合大量规则化道具，关键轮廓、薄结构、脸部或复杂材质区段常需 DCC 定制 LOD。碰撞可比较项目约定的原语组合、自动凸分解和手工凸包，并用玩法轨迹验证。不能通过调低三角面数直接推断绘制或物理耗时。 [Epic · FBX Import Options](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) · [Epic · Interchange Import Reference](https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine?application_version=5.8)
 
+### 4.1 把导入前后差异做成单变因对照
+
+先为门楼保留一组故意左右不对称的三维定位点，带已知高度与门洞宽度。创建独立临时导入资产，固定导入路径，只改变一个轴或单位字段，再比较原点、尺寸与方向。换同名材质之前先保存材质槽与实际 Section 使用关系，因为两个槽空壳都可能存在但绑定交换。某移动回退引用有文件路径却在手机包空白，沿目标构建依赖检查是否被包含，并从目标运行日志确认选中资源。若规则缺观察，先补实际读取，不能把默认值当作验证。
+
 ## 5. 工程实现
 
 ### 5.1 标准库实验
@@ -127,6 +149,22 @@ python examples/lesson39/import_contract_lab.py --self-test --output examples/le
 4. 除常规场景外准备一份固定镜头回放，覆盖密集实例、快进到新区域、室内出门、快速转头、角色靠近和远离。分别检查 Nanite 可视化、Lumen Surface Cache、软件 Mesh Distance Fields 或硬件光追回退。为路径差异保留相同镜头、曝光与资产实例。
 5. 为每目标实际执行 Cook 和打包，将批准的地图和资源部署到目标机。检查依赖加载、角色表情与动画、碰撞配置、远处 LOD、冷启动和流送。在可采样的性能构建中用 Unreal Insights 回看 Game、Render、RHI（Rendering Hardware Interface）线程与 GPU 的时序。记录整个回放的帧时间、运行版本和画质，必要时另用目标发行配置做功能冒烟。 [Epic · Packaging](https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.8) · [Epic · Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8)
 
+### 5.3 运行一个独立的基准方向验证
+
+保存为临时 Python 3.10+ 文件后运行，标准库即可。下面只确认 2.4 的解析换基和有向面积。前三点构成与主实验不同的独立坐标夹具。
+
+~~~python
+source = ((0, 0, 0), (1, 0, 0), (0, 1, 0))
+mapped = tuple((100*x, -100*y, 100*z) for x, y, z in source)
+a, b, c = mapped
+cross_z = (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+print(mapped)
+print("twice signed area, cm²", cross_z, -cross_z)
+assert mapped[2] == (0, -100, 0) and cross_z == -10000
+~~~
+
+预期第三点为 $(0,-100,0)$ cm，顺序翻转前后有向面积的两倍分别为 $-10000$、$10000$ cm²。若怀疑重复米到厘米转换，可用同一三点在实际文件和导入前后测三角边长，若每段多出第二次百倍比例再回看导入器。保留 `--self-test` 的基准报告后，在临时合成夹具中改一项材质映射或移动回退的观察，再以 `--input` 验证出现的是哪条规则。
+
 ## 6. 评价指标
 
 每个规则报告分母、适用对象和缺测原因。通过率可以分别定义为已执行用例通过数除以已执行用例数、以及已执行用例数除以必测用例数的覆盖率。分母为零时标 `未定义`。例如目标平台各需 8 个用例，只跑了桌面 8 个且全过，桌面通过率为 $8/8$，整体覆盖为 $8/16$，移动端仍待运行。这里的 8 是教学示例。
@@ -141,6 +179,10 @@ python examples/lesson39/import_contract_lab.py --self-test --output examples/le
 
 60 FPS 对应单帧约 $1000/60=16.67$ ms。帧预算的负责人应分配角色模拟、渲染、流送等预算并核对关键路径。试验 Nanite 或 Lumen 开关时，固定构建、设备、镜头等其它条件，并比较画面缺陷。缺少真实几何 Ground Truth 时仍可测内部契约一致性、回归轮廓和可玩性，按证据类型得出结论。
 
+### 6.1 把门洞通行和帧耗时写成可重跑合同
+
+教学门楼声明最终门洞允许标准胶囊半径 34 cm、高 180 cm，并在入口到出口方向扫掠指定轨迹。用在用的碰撞通道、地面坡度和碰撞启用状态回读实测。观察来源缺失时，几何尺寸或合成元数据通过也不能代填通过。性能则在同一目标硬件、包版本、固定机位串、场景负载和分辨率下记录预热后的采样。60 Hz 的理论帧时预算约 16.67 ms；若某合成角色单项动画为 2 ms，这个值无法独立决定整帧是否达标。需要在目标包看总帧及 CPU/GPU 关键路径，进一步解释哪段可优化。
+
 ## 7. 实际案例
 
 教学假设是一批用于小型遗迹的生成资产，包含石拱门、可移动箱子、带表情与发片的向导。以下两组证据属于不同阶段。
@@ -150,6 +192,10 @@ python examples/lesson39/import_contract_lab.py --self-test --output examples/le
 
 例如拱门对空射线能命中内侧，玩家却在门口被挡住。先复现 Pawn 胶囊扫掠，核对碰撞通道和请求形状，检查代理是否封死门洞；记录改动前后的命中 ID、位置、法向和设备录像。若仅打包版不一致，再核对运行中加载的资产路径、回退分支和 Cook 清单。两步分别追到玩法接触与资源构建。
 
+### 7.1 对照路线：静态门楼与近景角色
+
+门楼分桌面和移动方案，运行验证关注相机切换、实际碰撞和回退路径。近景角色优先核对左眨眼和张口、布料次级骨、循环接缝和资产 LOD，之后看它们在正式动画蓝图里是否被正确消费。若只有移动角色的嘴不动，先对比两端实际枚举的 Morph 目标、网格身份和 LOD，再看绑定权重或当下动画曲线。桌面和移动做两个独立判定。目标端测试补齐之前保留相应环境的待测状态。
+
 ## 8. 面试追问
 
 1. **静态网格、Skeleton、Skeletal Mesh、Physics Asset 如何分工？** 先按资源说明几何、骨骼与动画管理、蒙皮和物理体/关节，然后用会开合的门与能布娃娃的角色举例。追问角色 capsule 走路正常但打中手臂没有反馈时，查哪个组件与通道？
@@ -157,6 +203,9 @@ python examples/lesson39/import_contract_lab.py --self-test --output examples/le
 3. **脸在 LOD1 成了身体材质，如何定位？** 比较槽名与区段绑定、组件覆写、重导历史和 LOD 材质重映射。用材质纯色快照定位错绑，再回到真实贴图验证。追问为什么统计材质槽数量会漏掉该问题？
 4. **桌面 Nanite 角色说话嘴不动、Windows 地面反射轮廓也有偏差，怎么切分？** 对嘴先查 UE 5.8 Nanite Morph 支持边界以及同角色传统路径的曲线；对反射检查实际 Lumen 模式，分别观察屏幕追踪、Surface Cache 与光追中所用 Nanite 回退。追问普通 Mobile Renderer 为什么要独立选择光照方案？
 5. **如果编辑器通过、目标机有间歇白材质和卡顿，如何提供证据？** 固定目标构建和 Device Profile，保存首次加载和热运行轨迹、资产路径、引用、日志与计时，分别验证材质编译/引用及帧关键路径。追问为什么 60 FPS 的平均值可能掩盖转镜后的掉帧？
+
+6. **编辑器看起来正常，打包缺一张关键贴图，先查哪一步？** 检查目标 Cook 的依赖和包引用，区分导入构建时纹理存在、目标包包含和运行时实际加载。使用相同资产身份检索，附上真实包、路径和加载失败信息。追问用硬引用能否解决一切，需要结合资源加载策略、安装包大小、兼容与循环依赖验证。
+7. **同一尺寸的门洞，船桨状角色过不去，怎么解释？** 视觉网格尺寸证明的是轮廓，实际通行会受导航代理、角色碰撞形状、物理响应和局部轨迹影响。用指定胶囊和步骤复现，分开看导航可达与实际扫掠，再核对障碍代理是否占入门洞。
 
 ## 9. 小测
 
@@ -197,3 +246,7 @@ python examples/lesson39/import_contract_lab.py --self-test --output examples/le
 **题 3｜编辑器通过，客户端从冷启动进入关卡时门洞不可达，平均 FPS 合格。** 设计能定位问题的验收报告。满分 10，固定目标构建/地图/设备（2），用匹配的胶囊轨迹和碰撞通道复验（2），检查动态引用、回退和 Cook（2），报告覆盖率、帧 P95/P99 和 trace（2），把发现定位到可回放的镜头、日志、版本与责任环节（2）。补课读 §4、§5.2、§6。
 
 本讲学习者小测及引擎实践待提交。第 40 讲在可用资产和批准的目标配置上继续程序化内容生成（Procedural Content Generation，PCG）。
+
+### 9.3 故障诊断自查
+
+尺度和左右异常时先运行三点例，按源厘米比例与轴分别验算。碰撞题出错时，把渲染网格、碰撞几何和通道响应分别列清楚，再补一次体型扫掠路线。LOD、Nanite、Lumen 或打包题出错时，回到本讲 2.3 与 5.2，先写目标平台与实际渲染路径，再测相同地图和两套构建。

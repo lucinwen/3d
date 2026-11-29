@@ -32,11 +32,11 @@
   ],
   "learner_assessment": "not verified",
   "file_sha256": {
-    "lessons/lesson-47-task-planning.md": "98cf33f0fe8e88d9aab542d22fa180efd5045bd6373a42bf9c8eb1bb0e9ec320",
+    "lessons/lesson-47-task-planning.md": "ed56e4d89bd91cc2505d4974c2d2a4a9bc95c04ad982b215f3c994caf79c3f38",
     "examples/lesson47/planner_lab.py": "6a6fb443ad89323acc9073c4748f3ffbbb24aff4825878acdbf5dbffa3cbc1d3",
     "examples/lesson47/README.md": "5ceefa6a46ed4079394a360eaeeed78144a3952c7d25244002baa1b12b4b381f",
     "examples/lesson47/example-report.json": "af6865db0c9582220470f72343a1b70c0debcccc405336a50bf69aff5faa0147",
-    "archive/lessons/47/transcript.md": "98cf33f0fe8e88d9aab542d22fa180efd5045bd6373a42bf9c8eb1bb0e9ec320",
+    "archive/lessons/47/transcript.md": "ed56e4d89bd91cc2505d4974c2d2a4a9bc95c04ad982b215f3c994caf79c3f38",
     "archive/lessons/47/assets/task-planning-flow.mmd": "1bfdd1262c3c61bd9ead4def2fd852083552dcc3cb56066b80611fd933e86976",
     "archive/lessons/47/execution-verification.json": "2395817f5507a603e9a5f3b43811514b41dbd85873d6474fa3d320d3a0c699bb"
   }

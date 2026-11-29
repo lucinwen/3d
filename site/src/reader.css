@@ -62,8 +62,11 @@ a:hover { text-decoration-thickness: .12em; }
 .lesson-name > span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.55; margin-top: .24rem; }
 .state { display: inline-block; font-size: .87rem; border-radius: .35rem; padding: .23rem .48rem; color: #455b73; background: #eef2f6; white-space: nowrap; }
 .state-ready { color: #0a6457; background: #e5f5ed; }
-.state-taught { color: #175880; background: #e6f3f8; }
-.state-missing { color: #805025; background: #fff2df; }
+.state-original { color: #175880; background: #e6f3f8; }
+.state-missing, .state-unverified, .state-partial { color: #805025; background: #fff2df; }
+.web-coverage { color: var(--muted); line-height: 1.65; }
+.archive-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+.source-notice { margin: 0 0 .8rem; padding: .65rem .9rem; background: #fff2df; color: #654620; border-radius: .45rem; }
 .lesson-hero { padding: 1.75rem 0 1.4rem; border-bottom: 1px solid var(--line); }
 .lesson-hero nav, .lesson-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .62rem; color: var(--muted); font-size: .9rem; }
 .lesson-hero h1 { font-size: clamp(1.85rem, 4.8vw, 3.7rem); line-height: 1.14; letter-spacing: -.045em; margin: .7rem 0 .5rem; }

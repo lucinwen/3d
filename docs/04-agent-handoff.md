@@ -43,7 +43,7 @@ Lesson 23 Hard Sample Mining was delivered in chat, but no lesson source or exam
 
 ## Historical archive status
 
-Lesson 13 and Lesson 17 teaching files remain missing. Lessons 1–18 original transcripts and image binaries remain incompletely recovered. Newly authored lesson sources are not historical verbatim exports.
+The private reader and the standalone offline archive contain the recovered web replies for lessons 1–25. Lesson 24 starts at §2.9 in the available snapshot. The standalone archive lists unavailable media and differences between the snapshots. The public repository stores its own teaching material and the reader import code.
 
 ## Continue
 

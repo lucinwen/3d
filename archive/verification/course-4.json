@@ -9,7 +9,7 @@
       "lesson": 26,
       "findings": [],
       "source": "lessons/lesson-26-benchmark-design.md",
-      "source_sha256": "de32752a1e7e063cbd22852b50f9121c6529705d50c534111b0bde355098b7c9",
+      "source_sha256": "73e15f97bddd3248232aa6b1b699bcb7bafb4db1be37f1c721eeb5cc0ccf3be0",
       "sections": [
         "一、概念：什么是 Benchmark？",
         "二、原理：可比、可复现与可外推",
@@ -44,7 +44,7 @@
       "lesson": 27,
       "findings": [],
       "source": "lessons/lesson-27-geometric-metrics.md",
-      "source_sha256": "352a5153ecbb7184974348a7080cf65c897a24c44aeaf6f9900b3f9faa5dceb1",
+      "source_sha256": "0b7524abb1bf1c59836080e3041ef605a2d49d14eed4f0a3b6ba6c65f92d7671",
       "sections": [
         "一、概念：先确定要比较怎样的几何",
         "二、原理：把误差分布分为两个方向",
@@ -60,7 +60,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson27 -p test_*.py -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.022s\n\nOK\n",
+          "stderr_excerpt": "test_absent_reference_and_empty_prediction_are_distinct (test_geometry_metrics_lab.GeometryMetricsLabTests.test_absent_reference_and_empty_prediction_are_distinct) ... ok\ntest_common_scaling_and_threshold_scaling (test_geometry_metrics_lab.GeometryMetricsLabTests.test_common_scaling_and_threshold_scaling) ... ok\ntest_identical_and_flipped_normals (test_geometry_metrics_lab.GeometryMetricsLabTests.test_identical_and_flipped_normals) ... ok\ntest_invalid_coordinates_normals_and_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_invalid_coordinates_normals_and_threshold) ... ok\ntest_missing_tail_and_strict_threshold (test_geometry_metrics_lab.GeometryMetricsLabTests.test_missing_tail_and_strict_threshold) ... ok\ntest_outlier_can_disappear_from_robust_tail (test_geometry_metrics_lab.GeometryMetricsLabTests.test_outlier_can_disappear_from_robust_tail) ... ok\ntest_repeating_samples_reweights_unchanged_support (test_geometry_metrics_lab.GeometryMetricsLabTests.test_repeating_samples_reweights_unchanged_support) ... ok\ntest_shared_occupancy_grid (test_geometry_metrics_lab.GeometryMetricsLabTests.test_shared_occupancy_grid) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.009s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         },
@@ -86,7 +86,7 @@
       "lesson": 28,
       "findings": [],
       "source": "lessons/lesson-28-visual-semantic-metrics.md",
-      "source_sha256": "f485b0f403e56b18a011aec26a6ad2d7c9b927e51cf3f85ead77f8f73b2ea277",
+      "source_sha256": "342f9d8dcd0d645816ccbc86755520258db5a92d77c8ad95726a1a863c539733",
       "sections": [
         "一、概念",
         "二、原理",
@@ -110,7 +110,7 @@
         {
           "command": "python -B -m unittest discover -s examples/lesson28 -v",
           "exit_code": 0,
-          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.033s\n\nOK\n",
+          "stderr_excerpt": "test_cosine_inputs (test_visual_semantic_metrics_lab.VisualMetricsTests.test_cosine_inputs) ... ok\ntest_equal_pixel_error_need_not_mean_equal_ssim (test_visual_semantic_metrics_lab.VisualMetricsTests.test_equal_pixel_error_need_not_mean_equal_ssim) ... ok\ntest_identical_and_shifted_images (test_visual_semantic_metrics_lab.VisualMetricsTests.test_identical_and_shifted_images) ... ok\ntest_psnr_scale_and_unavailable_states (test_visual_semantic_metrics_lab.VisualMetricsTests.test_psnr_scale_and_unavailable_states) ... ok\ntest_semantic_unknown_and_negative_expectations (test_visual_semantic_metrics_lab.VisualMetricsTests.test_semantic_unknown_and_negative_expectations) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nOK\n",
           "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
           "stdout_excerpt": ""
         }
@@ -120,7 +120,7 @@
       "lesson": 29,
       "findings": [],
       "source": "lessons/lesson-29-camera-reconstruction-metrics.md",
-      "source_sha256": "c012c26b9a6f0d706abe408e30a925a136f4d62c7aa03f4eceadf006b6e3d6d4",
+      "source_sha256": "65eca54f4737cec22446b6e2e66bdb06c1bee0606859d50bb844e68bf4b1d7da",
       "sections": [
         "一、概念",
         "二、原理",
@@ -155,7 +155,7 @@
       "lesson": 30,
       "findings": [],
       "source": "lessons/lesson-30-blinded-human-evaluation.md",
-      "source_sha256": "3cfe6acea37a735ef0575bc43b8d2046a9803ff92e2460f19afedb074e1edee6",
+      "source_sha256": "95a328989819048ec8bf14116162ada92fc0a5fc2ff89c02dc3c3913fdd44250",
       "sections": [
         "一、概念：让评审判断可以复核",
         "二、原理：配对、盲法与校准如何各自减偏",
@@ -190,7 +190,7 @@
       "lesson": 31,
       "findings": [],
       "source": "lessons/lesson-31-rater-agreement.md",
-      "source_sha256": "b52da64143a72a1766925307694a92c614737ced7b364aff518e290f5985a260",
+      "source_sha256": "89bfbb5c495701da1804a62656b3875ba3a88cc88a18fe604b01485d983e5d3a",
       "sections": [
         "一、概念：一致性、信度和准确性",
         "二、原理：机会基线和方差成分",
@@ -225,7 +225,7 @@
       "lesson": 32,
       "findings": [],
       "source": "lessons/lesson-32-statistical-analysis.md",
-      "source_sha256": "5d694c642339a29d182a7642414cd273e5d2c94c0ca6ae84fcaddc827e25b1f3",
+      "source_sha256": "30ee3426e6f6d801a8e892accbd9020f890188d15c86b1f93f97f49c091a05bf",
       "sections": [
         "一、概念：从得分到可以推广的结论",
         "二、原理：抽样变异、配对与分层",
@@ -260,14 +260,14 @@
       "lesson": 33,
       "findings": [],
       "source": "lessons/lesson-33-production-metrics.md",
-      "source_sha256": "fa0296f1931ec71c11328e753a8ba40b1eddee9365282488c8d69de7504049c0",
+      "source_sha256": "de56a1c6a549a54d6b8dbcf41c4f78fc9f6c040bba9f2a82951506a9854ce271",
       "sections": [
         "一、概念 · 生产到底在量什么？",
         "二、原理 · 同一分母，才能比较",
         "三、数据结构 · 记录任务、尝试与验收",
         "四、算法 · 从事件到稳定报告",
         "五、工程实现 · 复跑、核对和诊断",
-        "六、评价指标 · 分子、分母与解释",
+        "5.1 核对成本和尝试数，再与两条容易混淆的指标对读",
         "七、实际案例 · 角色资产上线，哪个优化有效？",
         "八、面试追问 · 指标决定了什么动作？",
         "九、小测 · 先写口径，再计算"

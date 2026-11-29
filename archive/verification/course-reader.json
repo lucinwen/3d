@@ -1,32 +1,83 @@
 {
-  "browser": "158.0.8127.88",
-  "catalog": 51,
-  "rendered": 48,
-  "localTargets": 257,
-  "continuationPagesChecked": 26,
-  "samples": [
-    25,
-    26,
-    27,
-    34,
-    43,
-    51
-  ],
-  "blocked": [],
-  "errors": [],
+  "result": "passed",
   "build": {
-    "diagrams": 32,
+    "curriculum": 51,
+    "rendered": 51,
+    "diagrams": 26,
     "diagramErrors": [],
+    "originalLessons": 25,
+    "originalSourceMathFallbacks": 0,
     "mathErrors": 0,
-    "formulas": 1595
+    "formulas": 3916
   },
-  "offline": {
-    "archive_sha256": "31d094f00bbad0dc7208d7479698e2dd8f9f98cd3ecec4c4ec8cd64c22a7ce54",
-    "browser_transport": "file:// with browser offline",
+  "browser": {
+    "browser": "158.0.8127.88",
     "catalog": 51,
-    "lesson_checked": 51,
-    "local_formula_rendered": true,
-    "local_diagram_decoded": true,
-    "remote_requests": 0
+    "rendered": 51,
+    "localTargets": 1310,
+    "originalLessonsChecked": 25,
+    "originalVisual": {
+      "lesson": 12,
+      "decoded": 43,
+      "sourceBytes": 71470
+    },
+    "continuationPagesChecked": 26,
+    "samples": [
+      26,
+      27,
+      34,
+      43,
+      51
+    ],
+    "blocked": [],
+    "errors": []
+  },
+  "extractedZipOffline": {
+    "browser": "158.0.8127.88",
+    "offline": true,
+    "protocol": "file:",
+    "lessonPages": 51,
+    "samples": [
+      {
+        "lesson": 12,
+        "math": 131,
+        "images": 43
+      },
+      {
+        "lesson": 24,
+        "math": 18,
+        "images": 36
+      },
+      {
+        "lesson": 25,
+        "math": 21,
+        "images": 17
+      },
+      {
+        "lesson": 26,
+        "math": 56,
+        "images": 0
+      },
+      {
+        "lesson": 51,
+        "math": 13,
+        "images": 0
+      }
+    ],
+    "requests": [],
+    "failed": [],
+    "errors": []
+  },
+  "historicalScope": {
+    "firstLesson": 1,
+    "lastAvailableLesson": 25,
+    "lesson24StartsAt": "2.9",
+    "olderLesson23VariantSaved": true
+  },
+  "continuation": {
+    "firstLesson": 26,
+    "lastLesson": 51,
+    "labRuns": 43,
+    "embeddedExamples": 33
   }
 }

@@ -2,6 +2,12 @@
 
 课程目录由仓库的课程大纲和讲义文件生成。读者可以按讲次或主题筛选，按课序切换，查看本讲目录及图示，并下载 Markdown 与实验文件。第 26–51 讲可下载每讲的实验 ZIP。解压后，按 `examples/lessonNN/README.md` 的说明从解压目录运行，Python 脚本与 JSON 文件均随包提供。浏览器只在本机保存最近阅读讲次。讲义就绪、原网页已授课和学习者验收分别记录。
 
+## 网页原文阅读版
+
+授权的本地 ChatGPT 归档通过 `ACADEMY_WEB_ARCHIVE_DIR` 导入。归档目录应包含离线 `index.html`、`data/conversation.json`、`data/build-manifest.json`、`data/resources.json`、原始快照及本地资源。可设置 `ACADEMY_PREVIOUS_ARCHIVE_DIR`，同时保留第 23 讲旧快照的原文版本。原文阅读页和原文下载由脚本按消息 ID 和 SHA-256 核对。第 24 讲源快照从 2.9 节开始，页面将剩余原文与可另行下载的仓库讲义分开呈现。第 26–51 讲是扩充后的续写讲义。
+
+公开仓库保存阅读器和课程工程资料。网页消息与媒体随独立对话归档和私有阅读版交付。未提供本地归档时，构建输出为仓库讲义版，首页会标明来源范围。
+
 ## 在本机生成与核验
 
 需要 Node.js 22+、npm 和 Chrome、Edge 或 Chromium。构建时把 Mermaid 图转为静态 SVG，使用本地 KaTeX 生成数学排版。构建后只需静态文件即可阅读。浏览器装在其他位置时，设置 ACADEMY_BROWSER_PATH。

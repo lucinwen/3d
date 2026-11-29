@@ -3,7 +3,7 @@
   "lesson": 30,
   "title": "人工盲测",
   "source_status": "authored-current-turn",
-  "source_scope": "Complete new lesson prepared for repository publication, with exact byte-for-byte matching transcript.",
+  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file.",
   "source_message_order": [
     {
       "order": 1,
@@ -25,11 +25,11 @@
     "archive/lessons/30/execution-verification.json"
   ],
   "file_sha256": {
-    "lessons/lesson-30-blinded-human-evaluation.md": "3cfe6acea37a735ef0575bc43b8d2046a9803ff92e2460f19afedb074e1edee6",
+    "lessons/lesson-30-blinded-human-evaluation.md": "95a328989819048ec8bf14116162ada92fc0a5fc2ff89c02dc3c3913fdd44250",
     "examples/lesson30/blinded_review_lab.py": "e5f3ad841ee9d58ad36c2f6dca87f28395d81b38032ca30fcd4cad3949eea3b2",
     "examples/lesson30/README.md": "3ac43730deabf344e2bc0cee28188fe714fbecb3a6907869b1a34fc2de8df7de",
     "examples/lesson30/example-report.json": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
-    "archive/lessons/30/transcript.md": "3cfe6acea37a735ef0575bc43b8d2046a9803ff92e2460f19afedb074e1edee6",
+    "archive/lessons/30/transcript.md": "95a328989819048ec8bf14116162ada92fc0a5fc2ff89c02dc3c3913fdd44250",
     "archive/lessons/30/assets/blind-review-protocol.mmd": "b2e713a989cab5e34f0c9ba4ad4bf3c67f21b059a6c69c12ed6cb17ba82912ef",
     "archive/lessons/30/asset-manifest.csv": "5a3d8d045b297aa4ba601b1e6f718eb61e696140e4b623d511957a1e92d862f9",
     "archive/lessons/30/citation-map.json": "8175eaa135b36a10b48454ade1df307d36ab6f7645bc7b9a5a9715cf97449cc0",

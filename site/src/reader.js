@@ -90,3 +90,23 @@ if (reader) {
     });
   }
 }
+
+const originalViewer = document.getElementById('original-image-viewer');
+if (originalViewer && typeof originalViewer.showModal === 'function') {
+  const image = originalViewer.querySelector('img');
+  document.querySelector('.web-original')?.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-lightbox]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const thumbnail = link.querySelector('img');
+    if (!thumbnail) return;
+    event.preventDefault();
+    image.src = link.href;
+    image.alt = thumbnail.alt;
+    originalViewer.showModal();
+  });
+  originalViewer.querySelector('button').addEventListener('click', () => originalViewer.close());
+  originalViewer.addEventListener('click', (event) => {
+    if (event.target === originalViewer) originalViewer.close();
+  });
+  originalViewer.addEventListener('close', () => image.removeAttribute('src'));
+}

@@ -6,8 +6,8 @@ Last updated: 2026-11-29 (Asia/Shanghai)
 
 - Active unit: Course 3, Lesson 25 — 3D Data Pipeline & Automated QA.
 - Teaching status: taught in this delivery; individual assessment not verified.
-- Lesson 23 Hard Sample Mining was delivered in chat but its GitHub archive remains pending; do not claim it is published.
-- Lessons 13 and 17 teaching files remain missing. Original transcripts/images for Lessons 1–18 remain incompletely recovered.
+- The private reader imports the source-checked web replies for lessons 1–25, including lessons 13, 17, and 23. The Lesson 24 snapshot begins at §2.9. The standalone archive records missing media.
+- Lessons 26–51 are expanded authored continuation materials with reproducible labs.
 - No learner quiz answers or practice results have been verified. Repository presence and maintainer-run code do not imply learner mastery.
 
 ## Repository
@@ -37,8 +37,8 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 
 1. If the learner submits Lesson 20–25 answers or code, assess the exact submission and update learner state only from evidence.
 2. Continue with the prepared Course 4, Lesson 26 — Benchmark Design, when requested.
-3. Backfill Lesson 23 archive from the original chat response.
-4. Recover missing Lesson 13 and Lesson 17 sources and original images/transcripts for Lessons 1–18.
+3. Recover the opening of Lesson 24 when an original source becomes available.
+4. Recover the unresolved historical image placements when their source files become available.
 5. Keep each new lesson's complete authored source, code, report, diagram, source manifest, execution evidence and remote readback record together.
 
 

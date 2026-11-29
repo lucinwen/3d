@@ -26,7 +26,11 @@ An inline image rendered by the chat UI is not automatically a downloadable sour
 - Keep an index mapping lesson number to transcript, images/assets, code and quiz files.
 - If only a partial transcript is available, record the exact missing range and do not fill it with invented text.
 
-## Current recovery status (based on currently accessible historical context)
+## Verified web snapshot
+
+The separate offline ChatGPT archive preserves the visible main-line assistant messages through Lesson 25. The reader imports the exact captured bytes and rendered reply fragments from that archive. The captured Lesson 24 reply begins at §2.9, and the separate archive lists unavailable images and static components. The earlier Lesson 23 share variant is retained separately. Lessons 26–51 are expanded authored continuation materials with independent source and lab checks.
+
+## Earlier repository recovery notes
 
 - Lessons 1–4: some original long-form text is recoverable from historical conversation context; Lesson 4 source is partial/truncated in the retrieved summary.
 - Lessons 5–11: complete original message transcripts and image binaries have not yet been verified as available.

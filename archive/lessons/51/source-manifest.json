@@ -13,11 +13,11 @@
     }
   ],
   "file_sha256": {
-    "lessons/lesson-51-end-to-end-3d-agent-harness.md": "5e5a2bc525bc90412f448d0e5a41b8f21923a9f993a5caaaf5aa33935b215f16",
+    "lessons/lesson-51-end-to-end-3d-agent-harness.md": "84c02d4538d72a7b2ae662bfcada23887529ef989ab5fd86892da7a524930cb8",
     "examples/lesson51/workbench_lab.py": "3afd1ab8b055e9a98cf3be7f0f896b6301dfb480ba9a2cf506e2e1641a3f3947",
     "examples/lesson51/README.md": "fdfbd17f1399305b8ac924fb723369b92edbf8045f662b2176f0dd0572808cca",
     "examples/lesson51/example-report.json": "de18f51783cd5eccae64712c23153f49b392dde82a35cf2b38a3e049fba56775",
-    "archive/lessons/51/transcript.md": "5e5a2bc525bc90412f448d0e5a41b8f21923a9f993a5caaaf5aa33935b215f16",
+    "archive/lessons/51/transcript.md": "84c02d4538d72a7b2ae662bfcada23887529ef989ab5fd86892da7a524930cb8",
     "archive/lessons/51/assets/3d-harness-flow.mmd": "faa9142e05d91e2185a0254ba553d2da0533816fa1e0b104e5c522e3c196c155",
     "archive/lessons/51/execution-verification.json": "6124aa02bf9de84649d0f796408d6c370159d5d7c15e13d1699192981c3cff48"
   }

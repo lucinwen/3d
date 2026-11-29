@@ -14,13 +14,13 @@
   "files": [
     {
       "path": "lessons/lesson-27-geometric-metrics.md",
-      "bytes": 22904,
-      "sha256": "352a5153ecbb7184974348a7080cf65c897a24c44aeaf6f9900b3f9faa5dceb1"
+      "bytes": 32116,
+      "sha256": "0b7524abb1bf1c59836080e3041ef605a2d49d14eed4f0a3b6ba6c65f92d7671"
     },
     {
       "path": "archive/lessons/27/transcript.md",
-      "bytes": 22904,
-      "sha256": "352a5153ecbb7184974348a7080cf65c897a24c44aeaf6f9900b3f9faa5dceb1"
+      "bytes": 32116,
+      "sha256": "0b7524abb1bf1c59836080e3041ef605a2d49d14eed4f0a3b6ba6c65f92d7671"
     },
     {
       "path": "archive/lessons/27/matching-workflow.mmd",
@@ -57,5 +57,6 @@
       "bytes": 1581,
       "sha256": "da72b580353d44becddc0bc7ab0d2f8e24ea38074c785dce65521dd85a0a5937"
     }
-  ]
+  ],
+  "source_scope": "Complete newly authored and expanded teaching source; the archive copy is byte-identical to the lesson file."
 }

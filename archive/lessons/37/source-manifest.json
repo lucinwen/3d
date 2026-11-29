@@ -4,7 +4,7 @@
   "title": "BlendShape",
   "source_status": "authored-current-turn",
   "source_date_local": "2026-11-29",
-  "source_scope": "Complete newly authored teaching source and byte-identical archival copy",
+  "source_scope": "Complete newly authored course continuation lesson and byte-identical local archival copy",
   "source_message_order": [
     {
       "order": 1,
@@ -34,12 +34,12 @@
     "archive/lessons/37/assets/blendshape-workflow.mmd": "dea3da111e9c342e06d279a39810bbcbb2cfcd7fc718c60ad270fe07a779ea3a",
     "archive/lessons/37/citation-map.json": "679db25684c8680c49b8836d1faed71b0542b14d1627a9f40b95b24daae1a0ad",
     "archive/lessons/37/execution-verification.json": "759f72f73e610dd8ec7fa343e3342688472b0bd3f256d400f5c32dde7568f281",
-    "archive/lessons/37/transcript.md": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386",
+    "archive/lessons/37/transcript.md": "c91af4e0afe81128ea336182051e1549a732c4b6a590758d6ce0a50621117001",
     "examples/lesson37/README.md": "ec600d77762050a274b30513f9c4bdf189fa1aceeac6a32db2be65f1b11b792c",
     "examples/lesson37/blendshape-fixture.json": "c93dd78ebd18536d41f00dd74c2759c8f951827b867b42ff92567a1442bef9d4",
     "examples/lesson37/blendshape_lab.py": "0db1b037891f7ca0448889b1070272a1d22b689ee00d312f065770aa0c35e638",
     "examples/lesson37/example-report.json": "9295cc294e8ed172d399e04049a21e878f0109bb2f15dac0245db2136a8db035",
-    "lessons/lesson-37-blendshape.md": "658acba0a3aba6e1cbb49bf03a1e26ba4e439b0ccd4e2bf59efa268cafe59386"
+    "lessons/lesson-37-blendshape.md": "c91af4e0afe81128ea336182051e1549a732c4b6a590758d6ce0a50621117001"
   },
   "assets": [
     {
@@ -49,5 +49,9 @@
       "provenance": "authored for section 4"
     }
   ],
-  "missing_items": []
+  "missing_items": [],
+  "file_bytes": {
+    "lessons/lesson-37-blendshape.md": 34466,
+    "archive/lessons/37/transcript.md": 34466
+  }
 }
