@@ -1,0 +1,609 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 41 讲 · 空间场景理解 Spatial Scene Understanding · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="41" data-lesson-title="场景空间理解" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="5"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-5">游戏技术美术</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html" selected>第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 41 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg>空间场景理解</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>拓扑连通、功能语义、动线、可达性、遮挡、碰撞和关卡节奏。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-procedural-scene"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从程序化摆放到场景可达性</a><a class="motion-jump" href="#motion-hall-and-key"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>同一个大厅可以对应两个搜索状态</a><a class="motion-jump" href="#motion-two-door-width-controls"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>只加宽一扇门，重装角色会卡在哪里？</a><a class="motion-jump" href="#motion-walkable-but-hidden"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>路线可走，路标却被遮挡</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson41/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson41.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-41-spatial-scene-understanding.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（4）</summary><ul><li><a href="math-lab.html#vector-distance">向量、距离与单位方向</a></li><li><a href="math-lab.html#matrix-transform">矩阵复合与逆转置法线</a></li><li><a href="math-lab.html#spatial-constraints">散布半径、门洞净宽与坐标距离</a></li><li><a href="math-lab.html#route-cost">Dijkstra、A* 与带钥匙的路径</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、空间关系与玩家任务</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">在大厅上放两张不同的卡片</a></li><li><a href="#section-2">1.1 把一间储物室从网格读到玩家任务</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、路径状态、净空和视线</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：取钥匙前后经过同一大厅的路径</a></li><li><a href="#section-4">2.1 用一次从楼梯到落差的迁移理解方向</a></li><li><a href="#section-5">2.2 看得见与看得清，分别用什么量</a></li></ol></details></li><li><a href="#section-6" data-ce-chapter="section-6">三、场景、代理与查询记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-7">3.1 同给一份地图，重跑时别人还需要什么？</a></li><li><a href="#section-8">3.2 一份场景合同怎样同时支持搜索和审图</a></li></ol></details></li><li><a href="#section-9" data-ce-chapter="section-9">四、图搜索与几何复验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-10">4.1 手动检查搜索的不变量</a></li><li><a href="#section-12">4.2 先诊断哪一层不一致，再选求解器</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">五、导航回放和视线检查</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-14">5.1 独立复测门，而不是改动报告数字</a></li><li><a href="#section-15">5.2 从 UE 导航显示走到一次目标角色复测</a></li><li><a href="#section-16">5.3 看得见出口，却是不是一条可走路线</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、路径、覆盖和识别指标</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">6.1 孔洞、路径和识别三种分布要怎么报告</a></li></ol></details></li><li><a href="#section-19" data-ce-chapter="section-19">七、路线与路标归因案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-20">7.1 三次走错，哪次只改观察合同？</a></li><li><a href="#section-21">7.2 开场八码路标换地方，为什么要测近路和远路</a></li></ol></details></li><li><a href="#section-22" data-ce-chapter="section-22">八、面试追问</a></li><li><a href="#section-23" data-ce-chapter="section-23">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">情境选择题 11–12</a></li><li><a href="#section-25">9.1 两个小题，给出实际失效层</a></li><li><a href="#foundation-check">把一个失败交给下一位同学复验</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、空间关系与玩家任务</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">在大厅上放两张不同的卡片</a></li><li><a href="#section-2">1.1 把一间储物室从网格读到玩家任务</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、路径状态、净空和视线</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：取钥匙前后经过同一大厅的路径</a></li><li><a href="#section-4">2.1 用一次从楼梯到落差的迁移理解方向</a></li><li><a href="#section-5">2.2 看得见与看得清，分别用什么量</a></li></ol></details></li><li><a href="#section-6" data-ce-chapter="section-6">三、场景、代理与查询记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-7">3.1 同给一份地图，重跑时别人还需要什么？</a></li><li><a href="#section-8">3.2 一份场景合同怎样同时支持搜索和审图</a></li></ol></details></li><li><a href="#section-9" data-ce-chapter="section-9">四、图搜索与几何复验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-10">4.1 手动检查搜索的不变量</a></li><li><a href="#section-12">4.2 先诊断哪一层不一致，再选求解器</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">五、导航回放和视线检查</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-14">5.1 独立复测门，而不是改动报告数字</a></li><li><a href="#section-15">5.2 从 UE 导航显示走到一次目标角色复测</a></li><li><a href="#section-16">5.3 看得见出口，却是不是一条可走路线</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、路径、覆盖和识别指标</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">6.1 孔洞、路径和识别三种分布要怎么报告</a></li></ol></details></li><li><a href="#section-19" data-ce-chapter="section-19">七、路线与路标归因案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-20">7.1 三次走错，哪次只改观察合同？</a></li><li><a href="#section-21">7.2 开场八码路标换地方，为什么要测近路和远路</a></li></ol></details></li><li><a href="#section-22" data-ce-chapter="section-22">八、面试追问</a></li><li><a href="#section-23" data-ce-chapter="section-23">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">情境选择题 11–12</a></li><li><a href="#section-25">9.1 两个小题，给出实际失效层</a></li><li><a href="#foundation-check">把一个失败交给下一位同学复验</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>场景结构回答两个近似却不同的问题：哪些空间彼此连通，指定角色能否按规定状态实际走过去。大厅门都开着，桥后的门仍可能需要一把钥匙。相反，角色明明看得见目标，也可能因为过窄的通道走不到那里。</p>
+<p>本讲沿六区合成地图追踪 Entry 到 Exit 的同一次任务。基础角色经过大厅取钥匙，再回大厅去桥头。留档报告给出 22 m，用同一地图修改体型、拿钥匙的能力和搜索方向，会得到各自独立的失败原因。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、空间关系与玩家任务</h2>
+<div class="ce-case"><p>场景有入口 Entry、大厅 Hub、储物间 Cache、桥 Bridge、竞技场 Arena 和出口 Exit。区域是语义节点，门和通道是可带方向的边。储物间保存的是访问条件相关的钥匙，桥后的门依赖已领取的状态。</p>
+<p>第一次到 Hub 时还没拿钥匙，第二次经过的是同一个地点，却具备新的可行动作。因此任务状态应同时包含所在区域和钥匙标志。只按区域去重，会把取钥匙以后才可走的分支误删。</p>
+</div>
+
+<h3 id="foundation-entry">在大厅上放两张不同的卡片</h3>
+<figure class="depth-intro-preview" data-motion-preview="hall-and-key">
+  <div class="motion-stage" hidden></div>
+  <figcaption>同一个大厅可以对应两个搜索状态 <a href="#motion-hall-and-key">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>画六个框，分别写入口、大厅、储物间、桥、竞技场、出口。有门的框之间连线。门能来回走就画两根箭头，最后有一处落差只画朝出口的箭头。</p><p data-ce-break>框是<strong>区域（region）</strong>，箭头是有方向的<strong>通道边（directed portal edge）</strong>。这里的图是一组节点及连接。</p><p data-ce-break>大厅有一个区域名字，却包着许多实际位置。区域图能告诉你相邻关系，暂时不谈玩家在门的哪一侧或相机在哪个像素。</p>
+<p>给大厅放两张卡。一张写「没拿钥匙」，一张写「已经拿到」。第一次进大厅和从储物间回来都踩着同一块地板，第二次能做的事却已经变多。</p><p data-ce-break>钥匙是会改变下一步动作的<strong>状态（state）</strong>。只按地点记“到过这里”，就会把后一次进大厅误删。在图上叠一层状态，已经能解决一大类“明明连得上，怎么搜不到”的问题。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>要验证的对象</th>
+<th>留下的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地区怎么相邻？</td>
+<td>空间布局的方向和连接</td>
+<td>区域图、边方向与静态孤岛</td>
+</tr>
+<tr>
+<td>眼下玩家能到哪里？</td>
+<td>角色尺寸、钥匙和开关条件</td>
+<td>搜索轨迹、关键状态及第一条拒绝边</td>
+</tr>
+<tr>
+<td>游戏里真的走得过吗？</td>
+<td>导航网格、运动控制、碰撞与流送</td>
+<td>目标构建和角色轨迹</td>
+</tr>
+<tr>
+<td>玩家从入口看得见路标吗？</td>
+<td>相机、采样点、遮挡物和观察任务</td>
+<td>射线结果及目标画面的视觉证据</td>
+</tr>
+</tbody>
+</table>
+</div><p>一句「地图可玩」需要拆成这些可复验的提问。每个问题先固定障碍与地图修订，再说清“谁、从哪里、以什么状态、往哪里做哪件事”。知道程序化生成怎样产出候选，可以回看<a href="lesson-40.html">第 40 讲</a>。需要摆同一个眼点和屏幕坐标，先补<a href="lesson-06.html">第 6 讲</a>。</p>
+<h3 id="section-2">1.1 把一间储物室从网格读到玩家任务</h3>
+<p>三维场景理解（Spatial Scene Understanding）在本课的输出是一组可以验证的空间命题。</p><p data-ce-break>储物室的网格包含墙、地、梁和门，语义记录写它能让玩家取得钥匙，拓扑图把它连接到大厅，行为规则要求在这里按交互键。四条输出互相有依赖，但表达不同，满足一个命题不会凭空补齐下一层。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>你拿到的描述</th>
+<th>可回答的问题</th>
+<th>还应取哪类证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语义分割把一块几何标成门</td>
+<td>哪些三角或代理属于门</td>
+<td>门内外的净空、路线和互动</td>
+</tr>
+<tr>
+<td>两间房共享一段墙</td>
+<td>最可能在哪找门或洞</td>
+<td>通道是否真实存在、朝向和通行状态</td>
+</tr>
+<tr>
+<td>区域图有边</td>
+<td>在某个抽象布局中两个区域相接</td>
+<td>角色、路线条件、时间和移动证据</td>
+</tr>
+<tr>
+<td>导航查询给出路径</td>
+<td>指定代理和过滤器有候选走法</td>
+<td>目标是否实际落在正确楼层、角色能否到达</td>
+</tr>
+<tr>
+<td>玩家能走完</td>
+<td>该人在该构建的指定位姿去得到目标</td>
+<td>关卡是否自然引导其他玩家重复同样行为</td>
+</tr>
+</tbody>
+</table>
+</div><p>生成场景的应用有两个方向。模型训练需要房间边界、门和功能标签、连接图及可走条件一致，质量管理需要能从错误包回溯到哪个元素、生成种子和版本产生了错误。</p><p data-ce-break>一条能直接定位“地下仓库有 1.20 m 单向门”的标注，比给楼层整体打“87 分”更适合闭环改进。</p>
+<p>把位置画到纸上：大厅与储物室同层相邻，竞技场在楼上的投影正好覆盖入口，连接两层的楼梯在桥另一端。</p><p data-ce-break>如果用二维多边形相交推断两层直通，大厅会被误添捷径。给房间带楼层、高程、边的通行方向和真实组件，再对比俯视图和三维证据。接下来讨论每个资料怎样参与一个明确的可达问题。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、路径状态、净空和视线</h2>
+<div class="ce-case"><p>门能让角色通过还取决于净宽和净高。夹具的圆形水平投影需要宽度 2 ×（角色半径 + 每侧裕度）。基础角色是 2 × (0.45 + 0.10) = 1.10 m，能过 1.20 m 的储物间门。宽体需要 2 × (0.70 + 0.10) = 1.60 m，门存在也不能通过。</p>
+<p>视线用的是另一类条件。夹具把从 Entry 到目标的线段与矩形相交看作遮挡。向侧面移动后视线露出，可以改变看到目标的结论，却不会自动扩宽储物间门或满足钥匙条件。地图图纸与验收表应分别记可达和可见。</p>
+</div>
+
+<h3 id="foundation-example">算例：取钥匙前后经过同一大厅的路径</h3>
+<p>以下是本课 Python 夹具用的有向图。门距用米，数值是穿过通道增加的路程，不从房间中心的直线推算。双向边每走一个方向各计一次。</p>
+<figure class="course-motion" id="motion-hall-and-key" data-motion-anchor="foundation-example" aria-labelledby="motion-title-hall-and-key">
+  <figcaption id="motion-title-hall-and-key">同一个大厅可以对应两个搜索状态</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="同一个大厅可以对应两个搜索状态的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>首次进大厅</strong> · 蓝点从入口到大厅走了 2 m。钥匙在储物间，此时走到桥也过不了门。</li><li><strong>去储物间拿钥匙</strong> · 玩家走到储物间并取得钥匙，累计 6 m。门可通过，搜索状态应记下钥匙位。</li><li><strong>返回同一大厅</strong> · 蓝点回到原坐标，橙色钥匙跟着它。累计 10 m；若只按地点去重，这个已能通过门的状态会被丢掉。</li><li><strong>通过桥到出口</strong> · 带钥匙走过桥、竞技场和出口，再加 3＋5＋4 m。全程累计 22 m。</li></ol></noscript>
+</figure>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>通道</th>
+<th>条件</th>
+<th style="text-align:right">每次路程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>入口 ↔ 大厅</td>
+<td>无</td>
+<td style="text-align:right">2 m</td>
+</tr>
+<tr>
+<td>大厅 ↔ 储物间</td>
+<td>钥匙在储物间</td>
+<td style="text-align:right">4 m</td>
+</tr>
+<tr>
+<td>大厅 ↔ 桥</td>
+<td>无</td>
+<td style="text-align:right">3 m</td>
+</tr>
+<tr>
+<td>桥 → 竞技场</td>
+<td>持钥匙</td>
+<td style="text-align:right">5 m</td>
+</tr>
+<tr>
+<td>竞技场 → 出口</td>
+<td>单向</td>
+<td style="text-align:right">4 m</td>
+</tr>
+</tbody>
+</table>
+</div><p>第一次到大厅只走了 2 m，继续走 3 m 便到桥头，但没有钥匙。经过储物间后，返回的地点仍叫大厅，通行条件已因持有钥匙而改变。只按房间名去重，会在这一步漏掉可行路径。</p>
+<div class="ce-solution"><p class="ce-conclusion"><strong>有无钥匙是状态的一部分，同一房间可以再次进入</strong></p>
+<p>取钥匙并返回时已经走了 2＋4＋4＝10 m。只写「大厅已访问」的程序会在最后一次加 4 m、想重新进入大厅时跳过它，导致有钥匙的新机会没有被展开。</p><p data-ce-break>正确的是两行记录，「大厅 / 无钥匙 / 2 m」与「大厅 / 有钥匙 / 10 m」。持钥匙经过桥、竞技场和出口，加 3＋5＋4，总长 22 m。查询轨迹在地点名上重复大厅，实际上没有重复同一个状态。</p>
+</div>
+<p>把区域记作 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span>，手里有无钥匙记 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 或 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>，搜索节点便是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false">(</mo><mi>z</mi><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s=(z,k)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span></span></span></span></span>。设已知到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 的长度是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">d_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，从 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 接一条边到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">s&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span> 另花 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(s,s&#x27;)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span> 米。把新走法与旧记录对照，保留较短者：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mo>←</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>d</mi><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></msub><mo separator="true">,</mo><msub><mi>d</mi><mi>s</mi></msub><mo>+</mo><mi>c</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+d_{s&#x27;}\gets\min(d_{s&#x27;},d_s+c(s,s&#x27;)).
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.328em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.328em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6828em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">))</span><span class="mord">.</span></span></span></span></span></div><p>这叫松弛（relaxation）。待办队列按累计距离取最小的一行。边长非负，经过更多边不会让已有长度变小，因此弹出的最短状态可以确认。</p><p data-ce-break>这是 Dijkstra 的适用条件。只问能否到达时可用广度优先搜索，不再比较米数。只有边费用一样等情形才可把“边数少”当作“距离短”。</p><p data-ce-break>若用 A*，直线距离要确实是剩余路程下界，传送门会破坏这个假设。将风险、缩放与材质亮度随手塞成负边权，也会破坏本课算法前提。</p>
+<p>再给玩家加尺寸。门净宽为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span>，角色碰撞半径为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span>，每侧需留 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span>，净高和角色需求高度分别为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span></span></span></span></span>，均为米。在直门、余量左右等大的教学假设下：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>≥</mo><mn>2</mn><mo stretchy="false">(</mo><mi>r</mi><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>H</mi><mo>≥</mo><mi>h</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+w\ge 2(r+m),\qquad H\ge h.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mord">.</span></span></span></span></span></div><p>基础体型 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.45</mn><mo separator="true">,</mo><mi>m</mi><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">r=0.45,m=0.10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.45</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.10</span></span></span></span></span>，需要 1.10 m；宽体 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">r=0.70</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.70</span></span></span></span></span>，同样余量需要 1.60 m。净宽 1.20 m 的储物间门对前者剩总计 0.10 m，对后者差 0.40 m。</p><p data-ce-break>视觉模型的肩宽不能直接当作碰撞半径；会转弯、下蹲或载货的角色另看姿态和扫掠体的范围。</p>
+<p>引擎会离散化可走面。Recast 用世界单位设置平面格长 cs、竖向格长 ch。取 cs 为 0.20 m 时，半径 0.45 m 向上取整为 3 格，相当于格距 0.60 m；高度 1.8 m、ch 为 0.15 m 则对应 12 格。</p><p data-ce-break>这个换算解释了为什么边缘会因分辨率改变，不能单独预言某一项目门洞会不会保留。圆角、侵蚀、区域过滤、碰撞代理和门洞与网格的对齐都会影响实际结果。</p><p data-ce-break>引用配置时显式映射引擎坐标轴和教学 XY 平面。 <a href="https://recastnav.com/structrcConfig.html">Recast · rcConfig</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/navigation-system-in-unreal-engine">Epic · Navigation System</a></p>
+<p>最后单算观察。平面米制眼点为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">o</mi></mrow><annotation encoding="application/x-tex">\mathbf{o}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">o</span></span></span></span></span>，目标采样点为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">p</mi></mrow><annotation encoding="application/x-tex">\mathbf{p}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathbf">p</span></span></span></span></span>。线段写成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">o</mi><mo>+</mo><mi>t</mi><mo stretchy="false">(</mo><mi mathvariant="bold">p</mi><mo>−</mo><mi mathvariant="bold">o</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{o}+t(\mathbf{p}-\mathbf{o})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathbf">o</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">t</span><span class="mopen">(</span><span class="mord mathbf">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf">o</span><span class="mclose">)</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 从 0 到 1，无量纲。</p><p data-ce-break>夹具的遮挡矩形是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>4</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">]</mo><mo>×</mo><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[4,5]\times[-1,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span>。在入口 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span> 看 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>9</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(9,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span>，进入矩形 X 范围对应 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>9</mn><mo separator="true">,</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>9</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">t\in[4/9,5/9]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6542em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">4/9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5/9</span><span class="mclose">]</span></span></span></span></span>，Y 始终为零，因此有遮挡。</p><p data-ce-break>换到侧位 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span></span>，X 约束相同，Y 从 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">5/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">5/3</span></span></span></span></span> 降到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/3</span></span></span></span></span> 米，仍高于矩形 1 m 上边，因此无交。这种算法将两轴允许的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 区间与 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span> 相交。</p><p data-ce-break>某轴步进为零时，直接检查固定值是否落在矩形范围。夹具将相切也算作遮挡；真实项目还要处理 Z 高度、透明/碰撞通道、视锥、画面尺寸和标牌识别任务。</p>
+<h3 id="section-4">2.1 用一次从楼梯到落差的迁移理解方向</h3>
+<p>门洞在图里通常有两个方向，跳落、梯子、单向闸门则可以有一条或不对称条件。设下层 L 到上层 U 的楼梯高差 2 m，重装移动不能上该梯，普通体型可上。</p><p data-ce-break>U 到 L 的落差允许普通体型下落，重装因落地高度限制不能。若只把区域无向地互连，会让重装两方向都可达。</p><p data-ce-break>正确记录以 <code>(from,to,clearance,ability)</code> 表达，每种代理分别判。门是双向并不保证进入目标的最短路是反向路径，因为走行成本和触发也可不同。</p>
+<p>状态同样有方向。钥匙拿到且可反复使用可用一个布尔量；被消耗的钥匙需建数量或已开门状态。设玩家只得一把普通钥匙，岔路的左、右门各需一把，若在右门消耗后想再开左门，保留布尔 <code>had_key</code> 会使搜索误判。</p><p data-ce-break>正式模型至少记录可用钥匙数和开门状态；能把门退出后保持开启写入地图状态，才能允许走一圈后按合法捷径返回。先列“会改变未来可执行动作”的观测，再决定 (s) 的组成。</p>
+<h3 id="section-5">2.2 看得见与看得清，分别用什么量</h3>
+<p>仍以米为世界单位，镜头在目标中心水平高度，离一块正对相机的牌子 10 m，牌宽 0.50 m，水平焦距 800 像素。</p><p data-ce-break>在针孔近似下忽略透镜扭曲，投影宽约 (800×0.50/10=40) px。移到 20 m 只有 20 px。</p><p data-ce-break>射线在两处都没遮挡，只能说明中心附近有几何视线。若牌中箭头宽约全牌三分之一，在远位只有约 7 px，还要考虑字高、对比度、移动、视场与分辨率。视认门槛来自具体项目和用户任务，不能把课堂例值当普遍标准。</p>
+<p>对视场测另列相机前向和焦距。牌在相机后方时，中心线几何仍可无障碍，但无法进入同一帧。牌在屏幕里却对着侧面时，投影宽和观察任务也会变。</p><p data-ce-break>建议为图检保留至少两套相机位置与方向，例如入口自然朝向和允许抬头后的第二观察点，分别标记是否在视锥、被遮挡、屏幕像素和能否读出关键内容。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-6">
+<h2 id="section-6">三、场景、代理与查询记录</h2>
+<div class="ce-case"><p>这条路线的数据至少含区域 ID、有向起止、距离、门宽、门高和是否需要钥匙。距离是图上已经声明的路径权重，单位为米。正向边和反向边是分开的记录，单向落差只写物理允许的那一边。</p>
+<p>角色档案另有半径、裕度、身高和是否能领取物品。空间验证报告需要保留地图修订和角色档案，能说明是哪条边因几何、方向或道具不可走。坐标参数与世界格子只用于几何和视线检查，不能替代语义边身份。</p>
+</div>
+
+<p>同事只写「路不通」时，你需要问他从哪出发、用什么体型、带了什么物品、地图是哪一版。把这组问题变成记录。每张表都有稳定标识，区域显示名可以改，查询与证据仍能按 ID 对上。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>要固定的最少内容</th>
+<th>用处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景修订</td>
+<td>内容摘要、碰撞代理、引擎/导航参数</td>
+<td>区分不同生成种子或不同构建</td>
+</tr>
+<tr>
+<td>区域</td>
+<td>唯一 ID、语义用途、包围体或地标、局部至世界变换</td>
+<td>用于摆放及起终点投影</td>
+</tr>
+<tr>
+<td>通道</td>
+<td>起终点 ID、净尺寸、行走距离、方向、门条件</td>
+<td>判断哪扇门失败，为何失败</td>
+</tr>
+<tr>
+<td>代理配置</td>
+<td>碰撞半径、高度、余量、步高、斜率</td>
+<td>对基础与宽体给出不同结论</td>
+</tr>
+<tr>
+<td>查询合同</td>
+<td>起点、目标、初始钥匙、开关、成本规则</td>
+<td>复现指定的可达/最短命题</td>
+</tr>
+<tr>
+<td>观察合同</td>
+<td>相机/眼点、目标采样位置、可遮挡物规则</td>
+<td>复现路线标志测试</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>路点、状态轨迹、拒绝边、录像或采样值</td>
+<td>为发布或修复签核留来源</td>
+</tr>
+</tbody>
+</table>
+</div><p>写一个例子：路线查询 Q1，起点 Entry、无钥匙、基础体型、目标 Exit，必须曾经访问 Cache。</p><p data-ce-break>失败记录写净宽 1.20 m、需求 1.60 m、边 Hub→Cache，就远胜一句“宽体不可达”。另外保存路标查询 Q2 和眼点 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span></span>、目标点 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>9</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(9,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">9</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span>，两份查询共享地图版本，却各有结论。</p><p data-ce-break>动态门和流送层须保存实际运行状态。缓存键要包括会改变连通或量测的版本、代理、控制器、过滤和玩法状态。</p>
+<h3 id="section-7">3.1 同给一份地图，重跑时别人还需要什么？</h3>
+<p>地图名字相同，单位、世界原点或关卡实例却可能不同。设设计文档里门宽 120 cm，课件说 1.20 m，先进行单位换算再比较代理宽度。</p><p data-ce-break>编辑器中的门局部 X 可能经旋转成为世界 Y，量净宽时应在通行的截面上量两侧真正凸出的碰撞。这只是<strong>几何输入</strong>。</p><p data-ce-break>查导航时再记录查的是哪个代理的网格、障碍有没有生效、投影容差和搜索过滤器。当起点投影到上层时，路径 API 或许仍能给一条有效路线；同事按旧截图去找一层缺口会走错方向。让结果带投影前后坐标和所处分层。</p>
+<p>观察测试也要约定失败。对一个宽路牌只射中心可能见柱、边缘却仍可见；只射两侧可能报告可见，但方向箭头恰好遮住。</p><p data-ce-break>把中心、箭头和两侧文字分作有任务含义的采样点，存每个点的命中物和通道。设模块测试要求箭头和中心都可见，左边一个点可见不足以通过。</p><p data-ce-break>测相机实际看见方向，还要满足目标落在视锥内、占屏尺寸足够、材质渲染和显示条件对应。这样空间事实和可理解性都有可复核的入口。</p>
+<h3 id="section-8">3.2 一份场景合同怎样同时支持搜索和审图</h3>
+<p>下面是从某张遗迹写下的教学合同，坐标因简化选择世界米制 Z-up，日志中的引擎 cm 在录入时转换。引用地图 <code>ruin-r12</code>，用守门厅两端的坐标标出该 portal，而不把房间中心替代门的位置。这个片段表达字段，不直接输入 Python 实验或 UE。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  &quot;scene_rev&quot;: &quot;ruin-r12&quot;,
+  &quot;units&quot;: &quot;m&quot;,
+  &quot;up_axis&quot;: &quot;+Z&quot;,
+  &quot;portal&quot;: {
+    &quot;id&quot;: &quot;arena-north.entry&quot;,
+    &quot;from_region&quot;: &quot;bridge&quot;,
+    &quot;to_region&quot;: &quot;arena&quot;,
+    &quot;entry_world&quot;: [12.0, -4.0, 3.3],
+    &quot;exit_world&quot;: [13.2, -4.0, 3.3],
+    &quot;clear_width_m&quot;: 1.2,
+    &quot;clear_height_m&quot;: 2.4,
+    &quot;requires&quot;: [&quot;arena_key&quot;]
+  },
+  &quot;query&quot;: {&quot;agent&quot;: &quot;wide&quot;, &quot;goal&quot;: &quot;exit&quot;, &quot;initial_inventory&quot;: []}
+}
+</code></pre>
+</div><p><strong>同一个 portal 的量值怎样采。</strong> 两边门坐标固定到世界后，还要存所切高度、门开关时刻、实际碰撞物和用的判定方式。</p><p data-ce-break>若只含模型顶点拟合的宽度，万一门横梁以更大碰撞体表示就会误验。地面存在斜率时，横断面应该与通行方向正交，室内净高应沿角色向上轴量。</p><p data-ce-break>多层区域使用世界 Z、高程分组和唯一 ID。起终点投影若成功但超出容许距离，明确记录超差，不把“贴到可走区域”当用户起点匹配。</p>
+<p><strong>标注质量怎样查。</strong> 闸门资产被错误标成“装饰”时，几何图可能正确，玩法层却不会把它作为可打开对象。可抽取区域、门、任务物和边四种对象，用几何位置核关联，分别查孤立标签、同名重号、父子引用缺失及动态触发不一致。</p><p data-ce-break>对模型输出评测时再单列未标注或未知情况；不能把未标注入口直接算作没有入口。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-9">
+<h2 id="section-9">四、图搜索与几何复验</h2>
+<div class="ce-case"><p>在状态图搜索时，走到储物间会更新钥匙标志。最短路从 Entry 到 Hub 先耗 2 m，往返 Cache 又耗 8 m。第二次回 Hub 时已经走了 10 m，但状态不同，可以继续经过 Hub 到 Bridge、Bridge 到 Arena、Arena 到 Exit，三段为 3、5、4 m。</p>
+<p>夹具的边权为正，程序按累计距离取当前最近的状态。每次扩展前用门宽、门高和钥匙条件过滤。相同地点的新钥匙状态单独入队并记录前驱，所以最后能还原 22 m 的完整路线，而不会从一条早到但不可完成的路线停止。</p>
+</div>
+
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-6cb6acf20250a32e.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-6cb6acf20250a32e.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-6cb6acf20250a32e.mmd">查看图示源文件</a></figcaption></figure><p>先写必做和必须不能做的任务。例如能拾取钥匙，能走到出口，不能从出口沿落差回入口。查边引用和净尺寸是否合法，再做状态扩展。每次过一扇门，先判玩法条件和几何约束，再用目的地更新钥匙等状态。保留失败节点，便于找出最早阻断点。</p>
+<p>一个二值钥匙使每个地点最多对应两个状态，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span> 个独立二值标志原则上可组成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>K</mi></msup></mrow><annotation encoding="application/x-tex">2^K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span></span></span></span></span></span></span></span></span> 种组合。线上不必把无关剧情都装在这张图里。</p><p data-ce-break>用当前目标只依赖的标志、分阶段查询和缓存控制成本。若只需要跑过最小地图，先把图搜索、导航查询和实际角色轨迹分开跑，再用一次只改净宽、钥匙或遮挡之一的对照定位。</p><p data-ce-break>多人因网络或流送所见不同，必须结合观测时点；一次局部静态测量不能保证后续所有帧。路程最短按米，最快按秒，风险最低要另定代价。用同一条路时也可能换排序，报告先说清目标。</p>
+<p>对于视线，在同一地图修订选实际角色眼点，做包围盒候选过滤，再进行指定通道的精确检测。透明装饰或独立的碰撞代理不能简单由渲染结果推断。</p><p data-ce-break>引导验证还要安排代表性相机、测屏幕占比和观察者能否读懂。若角色到了位置却不知转弯，保留导航通过的结论，再单修路标环境。</p>
+<h3 id="section-10">4.1 手动检查搜索的不变量</h3>
+<p>写一张待处理纸条，记录位置、钥匙、到此的累计米数，并指向前驱状态。弹出最短条目后，逐一看它的边是否允许，先加路长，再更新钥匙与位置。</p><p data-ce-break>若旧待办含同状态的较长距离，保留较短的值；旧纸条出队时看其已不是标签里的最佳值，跳过。这里需要将“到过的完整状态”和“出现在待办里”看成两件事。</p><p data-ce-break>在找到出口之前，不要丢弃繁琐但能开新的门的返回状态。报告路径要按前驱从后向前追，最后反转，可保留两次大厅和每次的不同任务事实。</p>
+<p>令地图有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个区域、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span> 条有向通道，并且任务依赖 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span> 个独立二值标志。完全展开最多 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><msup><mn>2</mn><mi>K</mi></msup></mrow><annotation encoding="application/x-tex">N2^K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span></span></span></span></span></span></span></span></span> 个状态、至多 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><msup><mn>2</mn><mi>K</mi></msup></mrow><annotation encoding="application/x-tex">M2^K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8413em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span></span></span></span></span></span></span></span></span> 个边条件评估来源。</p><p data-ce-break>动态生成只在走到时才创建状态，避免许多不可达组合。若使用二叉堆实现 Dijkstra，按展开后的量 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><msup><mi>E</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">V&#x27;,E&#x27;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9463em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span>，带 decrease-key 的常见分析是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><msup><mi>V</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><msup><mi>E</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><msup><mi>V</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((V&#x27;+E&#x27;)\log V&#x27;)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">((</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>，惰性插入则要额外计堆里旧条目。</p><p data-ce-break>可以用状态精简缩小计算规模，但先证明被隐藏的两个状态拥有相同后续可能。比如门认为持钥与无钥不同，按位置合并就漏掉钥匙路线。</p>
+<p>另设选路线 A 为 20 m，其中 8 m 是登凳慢速段，速度 1 m/s，其他 12 m 以 3 m/s 行进。路线 B 平地 27 m，速度同为 3 m/s。</p><p data-ce-break>A 需 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>1</mn><mo>+</mo><mn>12</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">8/1+12/3=12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">8/1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">12/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span></span> s，B 需 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">27/3=9</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">27/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">9</span></span></span></span></span> s。站在“哪条更短”的评审面前先问单位，如果还有等候闸门和失误补救，就为停留时间另建成本。用到动态时机时，还要定义什么时候取门状态，能否等待以及搜索的时间范围。</p>
+<h4 id="section-11">为什么必须绕回大厅才能走最短的合法路线</h4>
+<p>图上写几张实际会出队的卡，括号里记录钥匙状态，距离是从起点已走的累计米数。分岔处暂且忽略不会改善已知距离的回边。结果能看出先到无钥桥头，与后来回到有钥大厅，不必互相踢掉。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-8b259ee1c6318c57.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-8b259ee1c6318c57.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-8b259ee1c6318c57.mmd">查看图示源文件</a></figcaption></figure><p>图名和边权需与本课夹具一致，Cache 回 Hub 这段是 4 m，原 Hub 到 Bridge 是 3 m。读图时把“曾经看到桥头失败”和“桥头从此不可达”区分。</p><p data-ce-break>记录新状态的前驱能精确找回合法离开路径。若设计增加可以取钥匙的侧门，审查它是否允许在无钥时经过某道门、是否真能通向同一宝箱，再跑 Dijkstra；不能从房间名字更新直接得出路径已经改变。</p>
+<h3 id="section-12">4.2 先诊断哪一层不一致，再选求解器</h3>
+<p>从生成模型输出的语义图开始时，可以先标记相邻边，把有尺寸和方向的 portal 与图边绑定。核对边的几何出处后，做两类图检查。</p><p data-ce-break>无向连通分量能找出孤岛；对于有向进出，用每个必需起点的可达查询或强连通分量找单向割断。若出口特意是单向终点，它和入口属于不同强连通分量很合理，是否有缺陷由任务给出。只对图做可达 BFS 的成本与展开节点及边近似线性，适合作第一道筛。</p>
+<p>引擎导航通常建立在可走区域上，区域图通过了设计合同，仍要核对几何的 agent 半径、步高、坡面和碰撞截断。</p><p data-ce-break>搜索到最后一个多边形与任务抵达不是同一命题。查询要检查结果是否 partial，终点是否在所需区域，行走还会受门状态、坡台、角色加速度和流送影响。</p><p data-ce-break>承诺复验时，给地图锁同一导航设置及动态障碍快照，保留最先失败的栅格或 portal。</p>
+<p>A* 的启发式应来自成本的下界。若地图空间的直线最短距离为 20 m，而内设传送短路只需经过 2 m，则直线距离超估真实费用。</p><p data-ce-break>用它过滤掉候选会错过正确路线；可以用零启发式回到 Dijkstra，或构造考虑传送门的抽象下界。另一个教学反例是把“走上宝箱路奖励 10 分”当负路程。</p><p data-ce-break>若可通过开关反复拿到奖励，负环意味着模型的最短费用甚至无下界，先把奖励和最短路拆成明确的优化合同。</p>
+<p>给验证器加三条变形关系（Metamorphic Checks）。在所有条件不变时只关闭一扇门，已可达集合不应变大。</p><p data-ce-break>只扩大同门尺寸，在不改其他几何、玩法和采样的理想图合同下，原无碰撞路径仍可作为候选。将地图与相机整体同向平移，固定地图本地相对变换后应保留遮挡结论。</p><p data-ce-break>若引擎层违背预期，查瓦片加载、坐标量化和局部投影，不能把理想图关系误作所有实现的定理。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-13">
+<h2 id="section-13">五、导航回放和视线检查</h2>
+<div class="ce-case"><p>spatial_layout_lab.py 在同一个图上实际重放了基础、宽体、禁止取钥匙和从出口反向出发四组输入。基础组走到出口，其余三组路线是空值。报告区分这三组身份，以便分别查门宽、钥匙规则和被省略的反向边。</p>
+<p>视线测试也保留输入位置。起点 (0, 0) 到 (9, 0) 的线穿过 x 为 4 到 5、y 为 −1 到 1 的矩形。从 (0, 3) 观察同一个目标时，这段 x 范围内的 y 高于 1，线能绕开。此处是二维几何记录，实际角色和镜头仍需在目标场景验证。</p>
+</div>
+
+<p>这份标准库实验在同一张图上记录四种代理或任务条件。每份报告都保留实际经过的入口和门，便于区分三条失败路径。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson41/spatial_layout_lab.py --self-test
+</code></pre>
+</div><p>真实留存 JSON 中 <code>standard_complete_route</code> 是 Entry、Hub、Cache、Hub、Bridge、Arena、Exit，路长 22.0；另外三条路线的 <code>route</code>、<code>distance_m</code> 均为 null。</p><p data-ce-break><code>target_visibility.from_entry</code> 为 false，<code>from_side</code> 为 true。</p><p data-ce-break>自检含矩形边界相切算遮挡、比边界高 0.1 m 不遮挡、未知区域引用须拒绝。 <a href="downloads/examples/lesson41/README.md">实验说明</a> · <a href="downloads/examples/lesson41/example-report.json">留存报告</a></p>
+<p>复制数据到练习副本，只将通往储物间的门改成 1.75 m。宽体现在拿得了钥匙，却仍过不了 Bridge→Arena 上 1.20 m 的闸门。</p><p data-ce-break>若只改桥门，也未必能取得钥匙；两个都修后再验证反向仍不可用。把原因、改动和意料之外的回归写一行报告。仅对照净宽不等于已经实测走动。</p>
+<p>如果有 Unreal 工程，下一步是冻结构建、地图、代理和碰撞层，先在最小空场复现，再放回道具与流送。</p><p data-ce-break>分别记录起终点 NavMesh 投影、导航查询路径和角色轨迹。回收失败录像时附该门碰撞形状、过滤器和导航 Tile。</p><p data-ce-break>这个课后方案与本地报告分开。本地程序没有运行 Unreal、Recast、碰撞、物理、动画、实时角色控制或真实玩家行为。 <a href="https://dev.epicgames.com/documentation/unreal-engine/custom-navigation-areas-and-query-filters-quick-start-in-unreal-engine">Epic · Navigation Areas and Query Filters</a></p>
+<h3 id="section-14">5.1 独立复测门，而不是改动报告数字</h3>
+<p>先预测“仅加宽储物两向门”和“仅加宽竞技场入门”分别卡在哪里。副本代码以不可变参数生成三张图，再跑相同代理与任务；这里没有编辑被留档的夹具。注意储物门要双向标记，而竞技场方向的门在 Bridge→Arena，Hub→Bridge 原来已经宽 2.30 m。</p>
+<figure class="course-motion" id="motion-two-door-width-controls" data-motion-anchor="section-14" aria-labelledby="motion-title-two-door-width-controls">
+  <figcaption id="motion-title-two-door-width-controls">只加宽一扇门，重装角色会卡在哪里？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="只加宽一扇门，重装角色会卡在哪里？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>仅加宽储物门</strong> · 角色含安全余量需要 1.60 m。储物门够宽，角色能取钥匙，但在 1.20 m 的竞技场入口被挡住。</li><li><strong>仅加宽竞技场入口</strong> · 竞技场入口足够宽，储物门却只有 1.20 m。角色无法取钥匙，通关路径仍不成立。</li><li><strong>两处都加宽</strong> · 两扇门都改为 1.75 m 时，此例的通关路径恢复到 22 m。边的距离没有改，变化的是可通行条件。</li></ol></noscript>
+</figure>
+
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from dataclasses import replace
+
+from examples.lesson41.spatial_layout_lab import PORTALS, WIDE, ZONES, shortest_route
+
+cache = {(&quot;Hub&quot;, &quot;Cache&quot;), (&quot;Cache&quot;, &quot;Hub&quot;)}
+arena = {(&quot;Bridge&quot;, &quot;Arena&quot;)}
+for label, changes, expected in (
+    (&quot;cache only&quot;, cache, None),
+    (&quot;arena only&quot;, arena, None),
+    (&quot;both&quot;, cache | arena, 22.0),
+):
+    variant = tuple(
+        replace(portal, clear_width_m=1.75)
+        if (portal.start, portal.end) in changes else portal
+        for portal in PORTALS
+    )
+    result = shortest_route(ZONES, variant, &quot;Entry&quot;, &quot;Exit&quot;, &quot;Cache&quot;, WIDE)
+    assert result[&quot;distance_m&quot;] == expected
+    print(label, result[&quot;distance_m&quot;])
+</code></pre>
+</div><p>两个 None 对应不同阶段：第一组重装能完成钥匙旅程、到桥后挡住；第二组桥门够宽但任务从未拿到钥匙。第三组两步都解除，距离恢复为 22 米，因为本次没有改边权。可再反向调用同样函数查 Exit→Entry，判断导向是否仍符合要求。</p>
+<p>对照<a href="downloads/archive/lessons/41/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-15">5.2 从 UE 导航显示走到一次目标角色复测</h3>
+<p>以下可在受控的教学工程实施，需先固定 UE 构建和角色配置。建立入口、大厅、双向储物门、单向闸门和出口五个区，标出每扇门两侧的位置。</p><p data-ce-break>先用两个简单方块作为静态障碍，后换实际模型，因此几何代理和艺术网格能够分开查。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/navigation-system-in-unreal-engine">Epic 导航系统</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/custom-navigation-areas-and-query-filters-quick-start-in-unreal-engine">Epic 导航区域及过滤器</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作顺序</th>
+<th>在报告里点名留下什么</th>
+<th>最小反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显示或查看 NavMesh，略过角色运动</td>
+<td>支持代理、导航数据身份、起终点投影、公差</td>
+<td>起点挪到楼梯下面，相近但层错</td>
+</tr>
+<tr>
+<td>发指定路径查询</td>
+<td>请求过滤器、完整/部分、目标到达容差、路径点</td>
+<td>锁门后的 partial path 应被区分</td>
+</tr>
+<tr>
+<td>让角色执行到达</td>
+<td>capsule、步高/斜率、时间序列、首碰与停留</td>
+<td>宽体在同门前要正确受阻</td>
+</tr>
+<tr>
+<td>加一块临时遮挡</td>
+<td>查询通道、眼点、采样点和命中物</td>
+<td>仅中心受遮，箭头可另观察</td>
+</tr>
+<tr>
+<td>在目标包重跑</td>
+<td>build、地图和代理状态、流送时序、录像</td>
+<td>房间未加载时按不可用或待测状态</td>
+</tr>
+</tbody>
+</table>
+</div><p>导航显示与查询有一个常见落差。某张截图可见绿色导航面，目标侧连接还可能未生成或不可用。对使用 Navigation Invokers、流送或动态更新的项目，基线先确保双方瓦片加载，再刻意让它超出生成范围，记录恢复时间和实际状态。</p><p data-ce-break>导航区域和 Query Filter 策略须标在 query identity 上；两种角色可以共享几何，但同一表面费用或是否允许穿过有差别。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-navigation-invokers-in-unreal-engine">Epic Navigation Invokers</a></p>
+<p>最后别忘了运行交互：入口已见牌、持钥匙按键和桥边等待同一轮记录。观察测试可以录取同眼点两版，冻结镜头和显示，而不是把后期截图配到已变化的相机。给同学换体型和初始钥匙时，只改这两个字段中的一个，报告第一处触发差异。</p>
+<h3 id="section-16">5.3 看得见出口，却是不是一条可走路线</h3>
+<p>从标准示例延伸一组教学边。入口 Start→Hall 是 2 m。Hall→Vault 是 4 m，取到钥匙后 Vault→Hall 仍是 4 m。</p><p data-ce-break>Hall→Gate 是 3 m，Gate→Exit 持钥可过，再走 5 m。Hall→View 有 1 m 的观景台，能看见出口，却没有连过去的通道。</p><p data-ce-break>初态手里没钥匙。问最短路线要走几米，为什么不能从 View 直接走向相机看见的方向？</p><figure class="cv-figure" id="visual-41-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-41-1.svg" data-cv-zoom aria-label="查看大图 · 路网搜索与平面视线各有输入"><img src="assets/course-visual/visual-41-1.svg" alt="有向路网的标准角色绕回大厅后到达出口，长22米。独立平面夹具中入口视线被挡，侧面视线开放。" loading="lazy" decoding="async" width="760" height="308"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">路网搜索与平面视线各有输入</strong><p>左侧表示有向拓扑，边长来自路网而非示意布局。右侧为独立二维几何夹具。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-41-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson41/example-report.json、3d-ai-data-academy/examples/lesson41/spatial_layout_lab.py</span></details></div></figcaption></figure>
+<p>从 Start 到 Hall 2 m，首次到 Gate 是 5 m，无法开闸。从 Vault 返回 Hall 距离变成 10 m，继续到 Gate 13 m，再到 Exit 共 18 m。</p><p data-ce-break>观察台并未提供新的边。现在给观景台到出口加一条定向跳越 View→Exit，距离 6 m，要求角色能跨栏。</p><p data-ce-break>普通角色在无必取钥匙要求时能走 2+1+6=9 m。不能跳的重装仍走 18 m。若任务要求离开前必须拿钥匙，普通人的这条捷径即使到位也不达成任务。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>修改</th>
+<th>裸拓扑是否能到</th>
+<th>附玩法条件的最短结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始图</td>
+<td>能</td>
+<td>钥匙往返后 18 m</td>
+</tr>
+<tr>
+<td>删除 Vault→Hall</td>
+<td>能，Hall→Gate→Exit 边仍在</td>
+<td>无钥初态无法过 Gate，也无法返回</td>
+</tr>
+<tr>
+<td>加 View→Exit 跳越边</td>
+<td>能，多一条有向边</td>
+<td>能跳且任务无取钥要求时 9 m</td>
+</tr>
+<tr>
+<td>仅把 View 的栏杆换成透明玻璃</td>
+<td>图不变</td>
+<td>探视条件可能变化，路径不变</td>
+</tr>
+</tbody>
+</table>
+</div><p>大型图可先做粗区域决策，再让导航处理区域内部。区域连接有两个入口时，不要将它们压缩成一条无权重的边，会丢掉分别前往两道门的代价和前置条件。</p><p data-ce-break>若最短路需要准确距离，记录真实入口位置、方向和各区内的入口到入口费用，不能将每房中心之间的直线当准确路程。</p>
+<p>正控从 Hall 到 Vault 用基础代理，路径完整且记录钥匙事件。负控只换一个体型或锁门状态，应在指定条件拒绝。</p><p data-ce-break>如果同样显示“查询成功”却没进入 Vault，查看 partial path、终点投影、终点容差和教学区域身份。任务完成要绑定该角色的取钥匙事件，三维位置距门口很近也不能代验道具。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-17">
+<h2 id="section-17">六、路径、覆盖和识别指标</h2>
+<div class="ce-case"><p>路线长度的分母是实际找到的一条有效路线。无路可走时距离保持空值，写作 0 会被误会成角色已经站在出口或存在零距离边。报告要连同起点、终点、体型、任务状态和失败阶段读取。</p>
+<p>对上线布局，可在几种必要体型与任务条件下记录可达覆盖，另外报告路径长度和可用净空。22 m 是本例的结果，并非场景设计的统一跑程标准；可见面积与可读性也要在独立镜位中检查。</p>
+</div>
+
+<p>对每个地图种子、体型、起始钥匙状态分别列「应测、实际执行、可判定、通过、失败、未测」。若图层测完 30 项都可达，目标端只测 12 项、9 项通过，应分别写图层 30/30、已测目标端 9/12，以及全批至少确认通过 9/30。目标端未执行的 18 项不补填数字。</p>
+<p>用净宽减需求宽度报告最窄边的裕量。标为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">+0.02</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">0.02</span></span></span></span></span> m 时，值得专测体素、碰撞、动态障碍和帧率。以实际路程除以正的可比基准，可得绕行因子。</p><p data-ce-break>若忽略钥匙的路长 14 m，而实际长 22 m，因子约 1.57，多出的 8 m 可能就在玩法合同里。视线覆盖是指定眼点满足条件的数量比例，观测点只测了两个，不能推断全体玩家的分布。</p><p data-ce-break>目标端再报查询耗时分位数、构建耗时、运行路径成功率、改动后旧玩法的回归，说明分母和适用范围。</p>
+<h3 id="section-18">6.1 孔洞、路径和识别三种分布要怎么报告</h3>
+<p>教学批次计划 12 个布局各两种体型、两种任务，共 48 次场景任务。两个体型的基础路径都可能通，问题却集中于重装、有钥匙任务。</p><p data-ce-break>在一个已测完的层 C 有 12 个任务，9 个到达；另层 D 有 12 个任务，12 个到达。把合并 21/24 报出来，还应公布 9/12 和 12/12，否则一部分关键需求被较容易的任务遮住。</p><p data-ce-break>按每个布局聚合不确定性时，同地图的多代理任务相关，不能学着把所有路点当独立大量样本。</p><figure class="cv-figure" id="visual-41-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-41-2.svg" data-cv-zoom aria-label="查看大图 · 三次不可达分别从哪里查"><img src="assets/course-visual/visual-41-2.svg" alt="没有钥匙卡在桥门，宽体型超过1.2米门洞，反向通行卡在单向落差。报告的三条路线均为空。" loading="lazy" decoding="async" width="760" height="198"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">三次不可达分别从哪里查</strong><p>合成规则的三种路线变量各自复验，空路径与零距离含义不同。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-41-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson41/example-report.json</span></details></div></figcaption></figure>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>要量的结果</th>
+<th>怎样取分子和参照</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务成功</td>
+<td>按“地图×体型×初态×目标”的计划表核对达到位置且触发任务</td>
+<td>到门口不保证互动，终点容差需要项目定义</td>
+</tr>
+<tr>
+<td>裕量</td>
+<td>最窄处实际宽度减该代理需求，单位 m</td>
+<td>采了平面也要单验台阶、转弯和路径执行</td>
+</tr>
+<tr>
+<td>绕行</td>
+<td>同初态、同目标的两个路长比值</td>
+<td>若把拿钥匙排除于基准，须标明故意简化</td>
+</tr>
+<tr>
+<td>导航可用时间</td>
+<td>从区域激活到可查完整路径，单位 ms 或 s</td>
+<td>热重试和冷流送不是同一个窗口</td>
+</tr>
+<tr>
+<td>路标可视</td>
+<td>代表性眼点里满足视锥、无遮挡和阅读条件的数</td>
+<td>人的自然停留和注意力需要另测</td>
+</tr>
+</tbody>
+</table>
+</div><p>生成数据还能对照语义标签，报告门与区域连接的精确度/召回率。若人工审查 10 个实际入口、模型给 9 个边、其中 7 个正确，精确率 7/9、召回率 7/10。</p><p data-ce-break>两者没有报告是否穿得过、对哪种体型有效；边匹配还要写容差以及方向能否相反。完整任务测试仍验证路线和玩法。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-19">
+<h2 id="section-19">七、路线与路标归因案例</h2>
+<div class="ce-case"><p>当测试反馈说宽角色走不通，布局修改应落到储物间通道和桥门净宽。若普通角色拿不到钥匙导致后门锁住，优先查任务条件或交互物。若镜头先看不到路标，调整观察线即可先做渲染复验，仍要用同一地图版本重跑实际行走。</p>
+<p>生产签收要保存同一角色胶囊、导航过滤器、钥匙脚本、单向段和起终点。合成图可以验证搜索与规则绑定，目标引擎还要用实际碰撞和角色控制器重放这条路径。</p>
+</div>
+
+<p>教学遗迹自动验了裸连通，同事又报告「重装拿不到钥匙」「普通角色从入口没看见路标」。第一条复现时观测重装走进大厅、在储物间门前触发半径拒绝。</p><p data-ce-break>改 1.75 m 后重装能拿钥匙，但桥门仍挡。请让设计先确认重装是否本来就应该过桥。如果答案是要，为两道门都安排复验；如果只允走替代路线，合同里应记录各自条件，不乱改原路径。</p>
+<p>第二条先比较入口与侧位同帧观察，撞到柱子算结构遮挡；若两处都无遮挡，再看路标朝向、屏幕占比、亮度和自然停留点。</p><p data-ce-break>移动路标可能让入口更容易看到，却太早暴露谜题。冻结摄像机与玩法目的，再测一次基础路线、宽体、无钥匙边界、单向落差和视认任务。以上数值是练习条件，项目发布应以真实运行证据为依据。</p>
+<h3 id="section-20">7.1 三次走错，哪次只改观察合同？</h3>
+<p>第一轮同学选了“强制所有角色拾钥”，结果让宽体失去设计原本给它的近路。第二轮选“改柱子网格颜色”，却发现柱子的碰撞代理仍遮挡指定射线。第三轮让设计确认各体型的目标与是否必须拿钥匙，让角色测试员先复跑门和跳落条件，让路标测试员固定视口做方向识别。学生的工作项从一次改美术，变成两份带因果证据的返修。对于刚接班的人，说明最先失败的约束以及还未测的后续；测试门失败，不自动意味着门后所有通道有缺陷。</p>
+<figure class="course-motion" id="motion-walkable-but-hidden" data-motion-anchor="section-20" aria-labelledby="motion-title-walkable-but-hidden">
+  <figcaption id="motion-title-walkable-but-hidden">路线可走，路标却被遮挡</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="路线可走，路标却被遮挡的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>先验角色路线</strong> · 青色折线表示角色能绕开柱体，通过门和碰撞验证。路标可见性需要另外取眼点。</li><li><strong>检测指定通道</strong> · 从固定眼点发出的观察射线被柱的碰撞代理截断。只改变柱的外观颜色不会移动代理。</li><li><strong>复测路标位置</strong> · 调整路标位置后对同一观察合同复测。走路轨迹仍相同，还应在人眼视口里检查路标是否读得懂。</li></ol></noscript>
+</figure>
+
+<p>编一条交付用记录：当前构建 B17、地图种子 42、重装代理、起始无钥匙。期望到达 Cache，随后到 Bridge。</p><p data-ce-break>旧版在 Hub→Cache 净宽证据处失败；只放大 Cache 门会把第一处阻断移至桥门。复测时记录门两端 NavMesh 投影、实际导航查询及角色是否完成穿越。</p><p data-ce-break>另保留普通体型在入口对箭头的失败截图，只换入口指示位置后再执行原观察合同。只有改变实际碰撞或场景修订会让路线证据跟着失效。</p>
+<h3 id="section-21">7.2 开场八码路标换地方，为什么要测近路和远路</h3>
+<p>设计希望玩家先见左边钥匙房，在进入竞技场前不看见出口捷径。练习把箭头标牌从柱后移到大厅中央。入口眼点原有中心射线打在柱上，改后无阻挡；侧位是正控，同一帧仍可识别方向。</p><p data-ce-break>不过它同时暴露了单向落差，误导没有钥匙的人提前去出口。这不是图连通错误。把路标期待拆为“入口识别储物室箭头”、“桥侧不提前暴露出口暗门”，用两个眼点和具体识别任务复测。两边基础角色的路径、宽体替代路线以及无钥匙门仍各跑一次。</p>
+<p>若问题只能在目标构建重现，保留相机、实际加载的标牌版、世界坐标、屏幕投影和遮挡通道，再排是语言 UI、灯光或几何。</p><p data-ce-break>开发环境摄像机可穿墙时看到很清楚，不等同于角色眼点能够看清。最终证据用一组原始帧和两项任务的通过/失败指派给设计，由其决定未暴露的捷径行为是否符合要求。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-22">
+<h2 id="section-22">八、面试追问</h2>
+<p><strong>为什么连通图和玩法状态图不同？</strong></p><details class="interview-answer" data-interview-question="为什么连通图和玩法状态图不同？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>空间连通图描述地点和潜在通道。玩法状态图上的节点还包含能影响后续动作的状态，例如（大厅，持钥匙=false）和（大厅，持钥匙=true）。玩家从大厅去仓库拿钥匙再回大厅时，空间位置相同，开门边的可用性已经不同。</p><p>把完成目标所需的状态放入主键或等价类，按边的前置条件和动作效果更新状态。可达性或最短路按玩法状态查，成本可选距离、耗时或风险等任务量。只对地点去重会误删重访后的有效路径。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>同一大厅有无钥匙，下一步可展开的边不同。举回到大厅的反例，说明怎么定义节点主键、更新条件和最短路权重。</p></details></div></details>
+<p><strong>门挺宽，NavMesh 为什么断？</strong></p><details class="interview-answer" data-interview-question="门挺宽，NavMesh 为什么断？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先验证真正参与导航的碰撞几何和代理配置。可视门洞宽度可能被碰撞壳、门框、门槛或动态障碍缩窄。还要核对代理半径和高度、最大坡度与台阶高度、体素分辨率、区域过滤、NavMesh bounds、流送和动态更新状态。</p><p>用当前代理配置，把门两边的起终点投影到对应导航数据，再发一次真实导航查询。如果有路但走不过，用胶囊扫掠和角色轨迹看执行约束；如果路径查询失败，就从门口瓦片、离散化与区域连接查起，修改后复测。</p><p class="interview-sources"><a href="https://dev.epicgames.com/documentation/unreal-engine/navigation-system-in-unreal-engine" rel="noreferrer">Unreal Engine 导航系统</a></p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先看真实碰撞和代理，再查网格尺度、区域过滤、流送及起终点投影。用角色轨迹区分“没有路径”和“给了路径但无法执行”。</p></details></div></details>
+<p><strong>为什么别用一个可玩率上线？</strong></p><details class="interview-answer" data-interview-question="为什么别用一个可玩率上线？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会分别验证空间连通、目标设备上的角色真实可达、玩家能否识别路线与目标。按构建、地图种子、任务、代理体型和玩法状态拆分，每层报计划样本、执行数、通过数、失败和未测。</p><p>任一关键出生点到撤离点失败，都可能触发硬门。总体比率可以做趋势追踪，但不能抵消已知必经路线阻断。问题单配 NavMesh 或路径日志、实际轨迹、玩家任务观察及复现条件。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>指标要对任务、体型和地图修订分层。裸图连通、目标端行走和玩家识别测的是三件事，分别保存证据和未测数量。</p></details></div></details>
+<p><strong>什么情况下更换搜索算法？</strong></p><details class="interview-answer" data-interview-question="什么情况下更换搜索算法？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>只关心可达或每一步成本相同，可以用广度优先搜索 BFS。边权非负、希望最小化总代价就用 Dijkstra。对单目标，若有有效的剩余代价下界，可用 A* 缩小搜索范围；可采纳启发式配合正确的节点重开，或用一致启发式，使最优性有保证。</p><p>例如步行距离可尝试直线距离下界，但传送门或代价有折扣时必须重新证明。先确定节点状态、边的合法性和目标函数，之后在同一地图上比较最优代价、展开量与耗时。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>只要可达，用广度优先。带非负路程，用 Dijkstra。大量查询希望加速且存在有效估计下界时考虑 A*。报告目标函数和近似边界。</p></details></div></details>
+<p><strong>“前面这条边打不开，但是绕路能到”，怎么算验收？</strong> 先读合同。若只要求能从 A 到达 B，记绕行的可用性与代价即可。</p><p data-ce-break>若设计要求玩家体验指定仪式、特定方向或者保留捷径，单独检查那条边与其触发状态。给出对照，把门相关前置条件日志和角色碰撞录像一起看。</p>
+<p><strong>空间语义预测把门标对了，为什么你还不信导航？</strong> 确认门与连通区域绑定、开放状态及角色净空，再从指定入口询问导航，查是否 partial，最后实际行走。遇到有隐含剧情门路径的关卡，可以用状态图约束路线，再用引擎执行和观察。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">九、小测</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>答案与理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 地点相同、钥匙不同，是同一搜索节点吗？</td>
+<td>两个。可采取的下一步不同。</td>
+</tr>
+<tr>
+<td>2. 入口到大厅 2 m，取钥匙往返各 4 m，回来累计多少？</td>
+<td>10 m，此时大厅状态已改变。</td>
+</tr>
+<tr>
+<td>3. 半径 0.45、每侧余量 0.10，恰好 1.10 m 的直门过吗？</td>
+<td>按本例 1.10≥1.10 通过，但裕量为零，需引擎复验。</td>
+</tr>
+<tr>
+<td>4. 门宽 1.7、净高 1.7，角色高 1.8 m 能过吗？</td>
+<td>不能。高度条件独立成立。</td>
+</tr>
+<tr>
+<td>5. 单向边可以让原路返回吗？</td>
+<td>仅当反向边确实存在且满足条件。</td>
+</tr>
+<tr>
+<td>6. 一条平面视线无遮挡就能跑过去吗？</td>
+<td>不能据此判断。射线无钥匙条件、净宽或碰撞体。</td>
+</tr>
+<tr>
+<td>7. 边数最少总是米数最少吗？</td>
+<td>否。不同门的经过长度可不同。</td>
+</tr>
+<tr>
+<td>8. 渲染上没有柱子，导航一定不会碰吗？</td>
+<td>否。代理与可见网格可以不同。</td>
+</tr>
+<tr>
+<td>9. 12 项已测全过，计划 20 项，确认比例的下界？</td>
+<td>12/20。条件通过率还应写 12/12。</td>
+</tr>
+<tr>
+<td>10. 相机变了，哪类缓存先失效？</td>
+<td>观察证据。若地图与导航查询条件无变化，路线证据不因相机单独变化而失效。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-24">情境选择题 11–12</h3>
+<ol start="11">
+<li>实机中基础角色已经在大厅，导航报告无路，地图几何看上去有门。在测试任务明确需要钥匙时，最小的下一步是？ A. 把两门都扩大 B. 先记录起点投影、代理与是否持钥，再定位第一条拒绝边 C. 从入口对出口发射线 D. 改用经过节点最少的路线。</li>
+<li>路牌中心射线撞柱，两侧射线能通过，测试要求读到中央箭头。哪条交付结论可核验？ A. 两侧通过，箭头也通过 B. 路标整体不可见 C. 中心箭头尚未通过合同；另附两侧可见证据 D. 把通行测试改判失败。</li>
+</ol>
+<details>
+<summary>展开选项反馈</summary>
+<p>11 选 B。可重跑的前置输入与拒绝原因先回答为什么无路。A 改了两个变量且可能破坏设计；C 测视线而非通过条件；D 换成本排序无法让禁用边开放。</p>
+<p>12 选 C。合同要测箭头，不能把其它通过替代。A 忽略箭头，B 把中心失败扩大到所有部分，D 混用视觉与通行两套独立判定。</p>
+</details>
+<h3 id="section-25">9.1 两个小题，给出实际失效层</h3>
+<p><strong>练习 A。</strong> 平台之间搭了落差，U→L 允许通过，L→U 没有梯子。从 L 走到 U 的导航端点恰好投影到 L。算法给出一条完整路线，你应怎样核对？</p>
+<details>
+<summary>查看练习 A 的推理</summary>
+<p>看请求前后坐标、目标楼层和区域 ID。查询在错误终点处完整，不等同于到达 U。以 U 的可走面修正测试点，复跑 L→U 预期失败、U→L 预期通过，再实际用角色检查落地姿态。</p>
+</details>
+<p><strong>练习 B。</strong> 方牌正对相机，宽 0.40 m，焦距 600 px，只在 8 m 与 16 m 各看一次。按课堂针孔近似算宽。若箭头约占牌宽一半，合同要求箭头至少 10 px，且两次均无遮挡，分别通过吗？</p>
+<details>
+<summary>查看练习 B 的推理</summary>
+<p>牌约 30 px、15 px，箭头约 15 px、7.5 px。近位满足像素条件，远位不满足。核相机实际分辨率和箭头采样点，必要时做识别验证。计算和两处测量边界各可得 1 分。</p>
+</details>
+<h3 id="foundation-check">把一个失败交给下一位同学复验</h3>
+<p><strong>开放题 1：两把钥匙，使用后会消耗，怎么搜？</strong> 写节点 <code>(zone,key_a,key_b)</code>；进房获得钥匙把对应位设为真，若开门消耗则过门后归零。</p><p data-ce-break>门必须先看到钥匙为真。最多四种同地点状态。先给最小地图手算失败分支，再用允许维度匹配的有向边搜索。答案需给状态、更新时机和一条反例。</p>
+<p><strong>开放题 2：门宽 1.22 m、需求 1.10 m，为什么卡？</strong> 把当前引擎实用代理、门框碰撞和导航 Tile 同屏，记录当前过滤与投影。</p><p data-ce-break>发实际移动请求，看它从未得到路径还是在哪段停住。用副本只改宽度或碰撞之一，复跑同一体型。用目标运行证据结案；无运行证据时应留待测。</p>
+<p><strong>开放题 3：9/12 台设备上能识别出口，报告怎样写？</strong> 明确设备、相机、分辨率、光照与任务终点。记录三个失败是否由遮挡、大小或停留点导致，再试仅移动标牌。</p><p data-ce-break>对应同版地图和人群分母，不能将设备覆盖率换成用户行为比例。附至少一条失败录像和匹配的观察合同。</p>
+<p>下一讲把图搜索、动作与视觉证据放进更完整的交付门禁：哪些结果能签字，哪些必须退回，哪些先找齐证据。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">从大厅入口判断角色能否拿到钥匙并离开</h2>
+      <p class="depth-lead">把同一个大厅的拓扑、钥匙状态、角色尺寸和目标可见性连起来，解释一条看着能走的路线为何仍会失败。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>把地图变成区域图</strong>
+        <span>区域、通道、门条件与遮挡几何</span></summary><p>登记入口、大厅、钥匙点、桥与出口，给有向通道写上门槛和通行尺寸，单独保留目标视线可能穿过的遮挡体。</p></details></li>
+      <li><details><summary><strong>带着钥匙状态搜索</strong>
+        <span>按区域和持钥匙状态展开的路线</span></summary><p>用区域与是否持钥匙作为联合状态。取钥匙后重返大厅是新状态，允许它开启先前不可用的通道。</p></details></li>
+      <li><details><summary><strong>用同一角色重放</strong>
+        <span>角色通过记录与目标射线结果</span></summary><p>重放路线，按角色尺寸核对窄门与桥；从入口和侧方各发一条目标射线，记录命中的遮挡物。</p></details></li>
+      <li><details><summary><strong>交付可复验的障碍定位</strong>
+        <span>失败位置、角色规格、状态及复现步骤</span></summary><p>报告卡在哪条边、持有什么状态、是角色过不去还是看不见目标。只改一项条件重跑，核对失败归因。</p></details></li></ol>
+      
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-40.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 40 讲 · PCG</strong></a><a href="lesson-42.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 42 讲 · TA 质量与生产验收</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":41,"id":"hall-and-key","anchor":"foundation-example","title":"同一个大厅可以对应两个搜索状态","frames":[{"label":"首次进大厅","note":"蓝点从入口到大厅走了 2 m。钥匙在储物间，此时走到桥也过不了门。","marks":[{"kind":"rect","id":"hallway","geometry":[43,154,539,24],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"hall-storage-passage","geometry":[170,81,22,78],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"offline-store","geometry":[130,39,102,59],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"main-hall","geometry":[126,117,110,78],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"bridge","geometry":[290,151,80,30],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"arena","geometry":[422,124,86,80],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"entry","geometry":[66,139],"tone":"ink","text":"入口","align":"middle"},{"kind":"label","id":"store","geometry":[181,32],"tone":"ink","text":"储物间","align":"middle"},{"kind":"label","id":"hall","geometry":[181,142],"tone":"ink","text":"大厅","align":"middle"},{"kind":"label","id":"bridge-text","geometry":[330,142],"tone":"ink","text":"桥","align":"middle"},{"kind":"label","id":"arena-text","geometry":[466,143],"tone":"ink","text":"竞技场","align":"middle"},{"kind":"label","id":"exit","geometry":[560,140],"tone":"ink","text":"出口","align":"middle"},{"kind":"line","id":"barrier","geometry":[395,146,395,186],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"door","geometry":[396,117],"tone":"red","text":"门锁住","align":"middle"},{"kind":"path","id":"route","geometry":[65,166,181,166],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"player","geometry":[181,166,8],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"keyring","geometry":[201,70,5],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"key-stem","geometry":[205,73,213,79,216,75],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"distance","geometry":[310,231],"tone":"ink","text":"无钥匙 · 已走 2 m","align":"middle"}]},{"label":"去储物间拿钥匙","note":"玩家走到储物间并取得钥匙，累计 6 m。门可通过，搜索状态应记下钥匙位。","marks":[{"kind":"rect","id":"hallway","geometry":[43,154,539,24],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"hall-storage-passage","geometry":[170,81,22,78],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"offline-store","geometry":[130,39,102,59],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"main-hall","geometry":[126,117,110,78],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"bridge","geometry":[290,151,80,30],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"arena","geometry":[422,124,86,80],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"entry","geometry":[66,139],"tone":"ink","text":"入口","align":"middle"},{"kind":"label","id":"store","geometry":[181,32],"tone":"ink","text":"储物间","align":"middle"},{"kind":"label","id":"hall","geometry":[181,142],"tone":"ink","text":"大厅","align":"middle"},{"kind":"label","id":"bridge-text","geometry":[330,142],"tone":"ink","text":"桥","align":"middle"},{"kind":"label","id":"arena-text","geometry":[466,143],"tone":"ink","text":"竞技场","align":"middle"},{"kind":"label","id":"exit","geometry":[560,140],"tone":"ink","text":"出口","align":"middle"},{"kind":"line","id":"barrier","geometry":[412,146,395,140],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"door","geometry":[396,117],"tone":"teal","text":"门开启","align":"middle"},{"kind":"path","id":"route","geometry":[65,166,181,166,181,73],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"player","geometry":[181,73,8],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"keyring","geometry":[193,86,5],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"key-stem","geometry":[197,89,205,95,208,91],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"distance","geometry":[310,231],"tone":"ink","text":"有钥匙 · 已走 6 m","align":"middle"}]},{"label":"返回同一大厅","note":"蓝点回到原坐标，橙色钥匙跟着它。累计 10 m；若只按地点去重，这个已能通过门的状态会被丢掉。","marks":[{"kind":"rect","id":"hallway","geometry":[43,154,539,24],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"hall-storage-passage","geometry":[170,81,22,78],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"offline-store","geometry":[130,39,102,59],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"main-hall","geometry":[126,117,110,78],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"bridge","geometry":[290,151,80,30],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"arena","geometry":[422,124,86,80],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"entry","geometry":[66,139],"tone":"ink","text":"入口","align":"middle"},{"kind":"label","id":"store","geometry":[181,32],"tone":"ink","text":"储物间","align":"middle"},{"kind":"label","id":"hall","geometry":[181,142],"tone":"ink","text":"大厅","align":"middle"},{"kind":"label","id":"bridge-text","geometry":[330,142],"tone":"ink","text":"桥","align":"middle"},{"kind":"label","id":"arena-text","geometry":[466,143],"tone":"ink","text":"竞技场","align":"middle"},{"kind":"label","id":"exit","geometry":[560,140],"tone":"ink","text":"出口","align":"middle"},{"kind":"line","id":"barrier","geometry":[412,146,395,140],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"door","geometry":[396,117],"tone":"teal","text":"门开启","align":"middle"},{"kind":"path","id":"route","geometry":[65,166,181,166],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"retraced","geometry":[200,96,200,157],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"player","geometry":[181,166,8],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"keyring","geometry":[193,179,5],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"key-stem","geometry":[197,182,205,188,208,184],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"distance","geometry":[310,231],"tone":"ink","text":"有钥匙 · 已走 10 m","align":"middle"}]},{"label":"通过桥到出口","note":"带钥匙走过桥、竞技场和出口，再加 3＋5＋4 m。全程累计 22 m。","marks":[{"kind":"rect","id":"hallway","geometry":[43,154,539,24],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"hall-storage-passage","geometry":[170,81,22,78],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"offline-store","geometry":[130,39,102,59],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"main-hall","geometry":[126,117,110,78],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"bridge","geometry":[290,151,80,30],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"arena","geometry":[422,124,86,80],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"entry","geometry":[66,139],"tone":"ink","text":"入口","align":"middle"},{"kind":"label","id":"store","geometry":[181,32],"tone":"ink","text":"储物间","align":"middle"},{"kind":"label","id":"hall","geometry":[181,142],"tone":"ink","text":"大厅","align":"middle"},{"kind":"label","id":"bridge-text","geometry":[330,142],"tone":"ink","text":"桥","align":"middle"},{"kind":"label","id":"arena-text","geometry":[466,143],"tone":"ink","text":"竞技场","align":"middle"},{"kind":"label","id":"exit","geometry":[560,140],"tone":"ink","text":"出口","align":"middle"},{"kind":"line","id":"barrier","geometry":[412,146,395,140],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"door","geometry":[396,117],"tone":"teal","text":"门开启","align":"middle"},{"kind":"path","id":"route","geometry":[65,166,181,166,181,73,181,166,330,166,465,166,561,166],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"player","geometry":[561,166,8],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"keyring","geometry":[573,179,5],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"key-stem","geometry":[577,182,585,188,588,184],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"distance","geometry":[310,231],"tone":"ink","text":"有钥匙 · 已走 22 m","align":"middle"}]}]},{"lesson":41,"id":"two-door-width-controls","anchor":"section-14","title":"只加宽一扇门，重装角色会卡在哪里？","frames":[{"label":"仅加宽储物门","note":"角色含安全余量需要 1.60 m。储物门够宽，角色能取钥匙，但在 1.20 m 的竞技场入口被挡住。","marks":[{"kind":"label","id":"door-title-0","geometry":[174,33],"tone":"ink","text":"储物间双向门","align":"middle"},{"kind":"rect","id":"wall-l-0","geometry":[71,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"wall-r-0","geometry":[209,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"opening-0","geometry":[139,125,209,125],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"width-0","geometry":[174,119],"tone":"teal","text":"1.75 m","align":"middle"},{"kind":"circle","id":"agent-margin-0","geometry":[174,84,32],"tone":"teal","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"agent-body-0","geometry":[174,84,28],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"door-title-1","geometry":[459,33],"tone":"ink","text":"竞技场入口","align":"middle"},{"kind":"rect","id":"wall-l-1","geometry":[356,129,79,15],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"wall-r-1","geometry":[483,129,79,15],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"opening-1","geometry":[435,125,483,125],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"width-1","geometry":[459,119],"tone":"red","text":"1.20 m","align":"middle"},{"kind":"circle","id":"agent-margin-1","geometry":[459,176,32],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"agent-body-1","geometry":[459,176,28],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"blocked-1-a","geometry":[453,137,465,149],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"blocked-1-b","geometry":[453,149,465,137],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"capsule-width","geometry":[310,239],"tone":"ink","text":"角色含安全余量需 1.60 m","align":"middle"}]},{"label":"仅加宽竞技场入口","note":"竞技场入口足够宽，储物门却只有 1.20 m。角色无法取钥匙，通关路径仍不成立。","marks":[{"kind":"label","id":"door-title-0","geometry":[174,33],"tone":"ink","text":"储物间双向门","align":"middle"},{"kind":"rect","id":"wall-l-0","geometry":[71,129,79,15],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"wall-r-0","geometry":[198,129,79,15],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"opening-0","geometry":[150,125,198,125],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"width-0","geometry":[174,119],"tone":"red","text":"1.20 m","align":"middle"},{"kind":"circle","id":"agent-margin-0","geometry":[174,176,32],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"agent-body-0","geometry":[174,176,28],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"blocked-0-a","geometry":[168,137,180,149],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"blocked-0-b","geometry":[168,149,180,137],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"door-title-1","geometry":[459,33],"tone":"ink","text":"竞技场入口","align":"middle"},{"kind":"rect","id":"wall-l-1","geometry":[356,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"wall-r-1","geometry":[494,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"opening-1","geometry":[424,125,494,125],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"width-1","geometry":[459,119],"tone":"teal","text":"1.75 m","align":"middle"},{"kind":"circle","id":"agent-margin-1","geometry":[459,195,32],"tone":"muted","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"agent-body-1","geometry":[459,195,28],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"capsule-width","geometry":[310,239],"tone":"ink","text":"角色含安全余量需 1.60 m","align":"middle"}]},{"label":"两处都加宽","note":"两扇门都改为 1.75 m 时，此例的通关路径恢复到 22 m。边的距离没有改，变化的是可通行条件。","marks":[{"kind":"label","id":"door-title-0","geometry":[174,33],"tone":"ink","text":"储物间双向门","align":"middle"},{"kind":"rect","id":"wall-l-0","geometry":[71,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"wall-r-0","geometry":[209,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"opening-0","geometry":[139,125,209,125],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"width-0","geometry":[174,119],"tone":"teal","text":"1.75 m","align":"middle"},{"kind":"circle","id":"agent-margin-0","geometry":[174,84,32],"tone":"teal","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"agent-body-0","geometry":[174,84,28],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"door-title-1","geometry":[459,33],"tone":"ink","text":"竞技场入口","align":"middle"},{"kind":"rect","id":"wall-l-1","geometry":[356,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"wall-r-1","geometry":[494,129,68,15],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"opening-1","geometry":[424,125,494,125],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"width-1","geometry":[459,119],"tone":"teal","text":"1.75 m","align":"middle"},{"kind":"circle","id":"agent-margin-1","geometry":[459,84,32],"tone":"teal","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"agent-body-1","geometry":[459,84,28],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"capsule-width","geometry":[310,239],"tone":"ink","text":"角色含安全余量需 1.60 m","align":"middle"}]}]},{"lesson":41,"id":"walkable-but-hidden","anchor":"section-20","title":"路线可走，路标却被遮挡","frames":[{"label":"先验角色路线","note":"青色折线表示角色能绕开柱体，通过门和碰撞验证。路标可见性需要另外取眼点。","marks":[{"kind":"rect","id":"floor","geometry":[57,47,506,154],"tone":"neutral","text":"","align":"middle"},{"kind":"path","id":"route","geometry":[94,118,156,177,483,177,535,119],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pillar","geometry":[270,100,78,63],"tone":"orange","text":"柱代理","align":"middle"},{"kind":"circle","id":"eye","geometry":[91,118,9],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"sign","geometry":[513,105,43,26],"tone":"blue","text":"路标","align":"middle"},{"kind":"label","id":"eye-caption","geometry":[104,77],"tone":"ink","text":"角色眼点","align":"middle"},{"kind":"label","id":"status","geometry":[310,229],"tone":"ink","text":"导航通过","align":"middle"}]},{"label":"检测指定通道","note":"从固定眼点发出的观察射线被柱的碰撞代理截断。只改变柱的外观颜色不会移动代理。","marks":[{"kind":"rect","id":"floor","geometry":[57,47,506,154],"tone":"neutral","text":"","align":"middle"},{"kind":"path","id":"route","geometry":[94,118,156,177,483,177,535,119],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pillar","geometry":[270,100,78,63],"tone":"orange","text":"柱代理","align":"middle"},{"kind":"circle","id":"eye","geometry":[91,118,9],"tone":"blue","text":"","align":"middle"},{"kind":"arrow","id":"ray","geometry":[103,118,268,118],"tone":"red","text":"","align":"middle"},{"kind":"rect","id":"sign","geometry":[513,105,43,26],"tone":"blue","text":"路标","align":"middle"},{"kind":"label","id":"eye-caption","geometry":[104,77],"tone":"ink","text":"角色眼点","align":"middle"},{"kind":"label","id":"status","geometry":[310,229],"tone":"ink","text":"观察射线被截断","align":"middle"}]},{"label":"复测路标位置","note":"调整路标位置后对同一观察合同复测。走路轨迹仍相同，还应在人眼视口里检查路标是否读得懂。","marks":[{"kind":"rect","id":"floor","geometry":[57,47,506,154],"tone":"neutral","text":"","align":"middle"},{"kind":"path","id":"route","geometry":[94,118,156,177,483,177,535,119],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pillar","geometry":[270,100,78,63],"tone":"orange","text":"柱代理","align":"middle"},{"kind":"circle","id":"eye","geometry":[91,118,9],"tone":"blue","text":"","align":"middle"},{"kind":"arrow","id":"ray","geometry":[103,118,514,61],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"sign","geometry":[513,48,43,26],"tone":"blue","text":"路标","align":"middle"},{"kind":"label","id":"eye-caption","geometry":[104,77],"tone":"ink","text":"角色眼点","align":"middle"},{"kind":"label","id":"status","geometry":[310,229],"tone":"ink","text":"固定眼点能看到新路标","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

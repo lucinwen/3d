@@ -1,0 +1,195 @@
+{
+  "fixture": "3 synthetic 3D points with independent expected coordinates",
+  "valid": {
+    "contract": "point-migration-v1",
+    "decision": "PASS",
+    "candidate_sha256": "caf2b02e22b7952d16bff8cdc62a7187c159c8d8406419967067386781beb93c",
+    "rows": [
+      {
+        "rule_id": "preflight",
+        "status": "PASS",
+        "evidence": {
+          "source_sha256": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab"
+        }
+      },
+      {
+        "rule_id": "output-shape",
+        "status": "PASS",
+        "evidence": {
+          "points": 3
+        }
+      },
+      {
+        "rule_id": "parent-digest",
+        "status": "PASS",
+        "evidence": {
+          "expected": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab",
+          "observed": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab"
+        }
+      },
+      {
+        "rule_id": "frame-unit",
+        "status": "PASS",
+        "evidence": {
+          "units": "m",
+          "frame": "rhs-z-up-x-right"
+        }
+      },
+      {
+        "rule_id": "stable-identity",
+        "status": "PASS",
+        "evidence": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "rule_id": "landmark-regression",
+        "status": "PASS",
+        "evidence": {
+          "value_m": 0.0,
+          "tolerance_m": 0.001,
+          "per_point_m": {
+            "p0": 0.0,
+            "p1": 0.0,
+            "p2": 0.0
+          },
+          "reference_sha256": "476686d75fdfd39ac327ab6edbe7da4c99ffdfce0d3afc3cdf9ca2110c291238"
+        }
+      }
+    ]
+  },
+  "offset": {
+    "contract": "point-migration-v1",
+    "decision": "BLOCK",
+    "candidate_sha256": "1e3313e8c5043f5b45a3c7cd8115d24596451ec7aff9ee44372bce3b50bf760f",
+    "rows": [
+      {
+        "rule_id": "preflight",
+        "status": "PASS",
+        "evidence": {
+          "source_sha256": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab"
+        }
+      },
+      {
+        "rule_id": "output-shape",
+        "status": "PASS",
+        "evidence": {
+          "points": 3
+        }
+      },
+      {
+        "rule_id": "parent-digest",
+        "status": "PASS",
+        "evidence": {
+          "expected": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab",
+          "observed": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab"
+        }
+      },
+      {
+        "rule_id": "frame-unit",
+        "status": "PASS",
+        "evidence": {
+          "units": "m",
+          "frame": "rhs-z-up-x-right"
+        }
+      },
+      {
+        "rule_id": "stable-identity",
+        "status": "PASS",
+        "evidence": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "rule_id": "landmark-regression",
+        "status": "FAIL",
+        "evidence": {
+          "value_m": 0.020000000000000018,
+          "tolerance_m": 0.001,
+          "per_point_m": {
+            "p0": 0.0,
+            "p1": 0.020000000000000018,
+            "p2": 0.0
+          },
+          "reference_sha256": "476686d75fdfd39ac327ab6edbe7da4c99ffdfce0d3afc3cdf9ca2110c291238"
+        }
+      }
+    ]
+  },
+  "wrong_parent": {
+    "contract": "point-migration-v1",
+    "decision": "BLOCK",
+    "candidate_sha256": "df9e0b90dbee3ea79ae02ff9062f1276d5a70dd592a0e757f86996bfcda8afc7",
+    "rows": [
+      {
+        "rule_id": "preflight",
+        "status": "PASS",
+        "evidence": {
+          "source_sha256": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab"
+        }
+      },
+      {
+        "rule_id": "output-shape",
+        "status": "PASS",
+        "evidence": {
+          "points": 3
+        }
+      },
+      {
+        "rule_id": "parent-digest",
+        "status": "FAIL",
+        "evidence": {
+          "expected": "6427bd988f19c2e8f6a64819a6ed5cb854d653f680c3a495178bf04a799234ab",
+          "observed": "b7dbfbdbc2846af363f0f4d38b4c158917d2d80a6eb07d8b2336c5d949e3767c"
+        }
+      },
+      {
+        "rule_id": "frame-unit",
+        "status": "PASS",
+        "evidence": {
+          "units": "m",
+          "frame": "rhs-z-up-x-right"
+        }
+      },
+      {
+        "rule_id": "stable-identity",
+        "status": "PASS",
+        "evidence": {
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      {
+        "rule_id": "landmark-regression",
+        "status": "NOT_RUN",
+        "evidence": {
+          "reason": "frame, provenance, or identity precondition did not hold"
+        }
+      }
+    ]
+  },
+  "no_source": {
+    "contract": "point-migration-v1",
+    "decision": "REVIEW",
+    "candidate_sha256": "caf2b02e22b7952d16bff8cdc62a7187c159c8d8406419967067386781beb93c",
+    "rows": [
+      {
+        "rule_id": "preflight",
+        "status": "MISSING_OR_INVALID",
+        "evidence": {
+          "message": "source and original point set are required"
+        }
+      },
+      {
+        "rule_id": "postconditions",
+        "status": "NOT_RUN",
+        "evidence": {
+          "reason": "precondition failed"
+        }
+      }
+    ]
+  },
+  "limits": "No actual asset formats, tools, rendered output or production thresholds validated."
+}

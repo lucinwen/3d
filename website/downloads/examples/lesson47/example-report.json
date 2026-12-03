@@ -1,0 +1,866 @@
+{
+  "fixture": "synthetic asset metadata planning only",
+  "scenarios": {
+    "budget_stop": {
+      "approval_fixture": "granted",
+      "budget": 10,
+      "deadline_minutes": 12,
+      "events": [
+        {
+          "end_minute": 1,
+          "event": "START",
+          "held": 1,
+          "minute": 0,
+          "pool": "cpu",
+          "spent": 0,
+          "task_id": "freeze"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 1,
+          "spent": 1,
+          "task_id": "freeze"
+        },
+        {
+          "end_minute": 4,
+          "event": "START",
+          "held": 4,
+          "minute": 1,
+          "pool": "gpu",
+          "spent": 1,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 5,
+          "event": "START",
+          "held": 7,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 3,
+          "event": "START",
+          "held": 8,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 7,
+          "minute": 3,
+          "spent": 2,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 3,
+          "minute": 4,
+          "spent": 6,
+          "task_id": "render_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 5,
+          "spent": 9,
+          "task_id": "check_mesh"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 5,
+          "reasons": [
+            "BUDGET"
+          ],
+          "spent": 9,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 5,
+          "reasons": [
+            "BUDGET"
+          ],
+          "spent": 9,
+          "task_id": "thumbnail"
+        }
+      ],
+      "frontier_blockers": {
+        "compare_views": [
+          "BUDGET"
+        ],
+        "thumbnail": [
+          "BUDGET"
+        ]
+      },
+      "held": 0,
+      "last_event_minute": 5,
+      "peak_active": 3,
+      "pool_capacity": {
+        "cpu": 2,
+        "gpu": 1
+      },
+      "required_critical_path_minutes": 10,
+      "required_task_ids": [
+        "bundle",
+        "check_mesh",
+        "compare_views",
+        "freeze",
+        "license_note",
+        "publish",
+        "render_views"
+      ],
+      "spent": 9,
+      "status": "STOP_BUDGET",
+      "task_states": {
+        "bundle": "PENDING",
+        "check_mesh": "SUCCEEDED",
+        "compare_views": "PENDING",
+        "freeze": "SUCCEEDED",
+        "license_note": "SUCCEEDED",
+        "publish": "PENDING",
+        "render_views": "SUCCEEDED",
+        "thumbnail": "PENDING"
+      }
+    },
+    "deadline_stop": {
+      "approval_fixture": "granted",
+      "budget": 14,
+      "deadline_minutes": 7,
+      "events": [
+        {
+          "end_minute": 1,
+          "event": "START",
+          "held": 1,
+          "minute": 0,
+          "pool": "cpu",
+          "spent": 0,
+          "task_id": "freeze"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 1,
+          "spent": 1,
+          "task_id": "freeze"
+        },
+        {
+          "end_minute": 4,
+          "event": "START",
+          "held": 4,
+          "minute": 1,
+          "pool": "gpu",
+          "spent": 1,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 5,
+          "event": "START",
+          "held": 7,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 3,
+          "event": "START",
+          "held": 8,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 7,
+          "minute": 3,
+          "spent": 2,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 3,
+          "minute": 4,
+          "spent": 6,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 7,
+          "event": "START",
+          "held": 5,
+          "minute": 4,
+          "pool": "cpu",
+          "spent": 6,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 2,
+          "minute": 5,
+          "spent": 9,
+          "task_id": "check_mesh"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 7,
+          "spent": 11,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 7,
+          "reasons": [
+            "DEADLINE"
+          ],
+          "spent": 11,
+          "task_id": "bundle"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 7,
+          "reasons": [
+            "DEADLINE",
+            "BUDGET"
+          ],
+          "spent": 11,
+          "task_id": "thumbnail"
+        }
+      ],
+      "frontier_blockers": {
+        "bundle": [
+          "DEADLINE"
+        ],
+        "thumbnail": [
+          "DEADLINE",
+          "BUDGET"
+        ]
+      },
+      "held": 0,
+      "last_event_minute": 7,
+      "peak_active": 3,
+      "pool_capacity": {
+        "cpu": 2,
+        "gpu": 1
+      },
+      "required_critical_path_minutes": 10,
+      "required_task_ids": [
+        "bundle",
+        "check_mesh",
+        "compare_views",
+        "freeze",
+        "license_note",
+        "publish",
+        "render_views"
+      ],
+      "spent": 11,
+      "status": "STOP_DEADLINE",
+      "task_states": {
+        "bundle": "PENDING",
+        "check_mesh": "SUCCEEDED",
+        "compare_views": "SUCCEEDED",
+        "freeze": "SUCCEEDED",
+        "license_note": "SUCCEEDED",
+        "publish": "PENDING",
+        "render_views": "SUCCEEDED",
+        "thumbnail": "PENDING"
+      }
+    },
+    "denied_fixture": {
+      "approval_fixture": "denied",
+      "budget": 14,
+      "deadline_minutes": 12,
+      "events": [
+        {
+          "end_minute": 1,
+          "event": "START",
+          "held": 1,
+          "minute": 0,
+          "pool": "cpu",
+          "spent": 0,
+          "task_id": "freeze"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 1,
+          "spent": 1,
+          "task_id": "freeze"
+        },
+        {
+          "end_minute": 4,
+          "event": "START",
+          "held": 4,
+          "minute": 1,
+          "pool": "gpu",
+          "spent": 1,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 5,
+          "event": "START",
+          "held": 7,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 3,
+          "event": "START",
+          "held": 8,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 7,
+          "minute": 3,
+          "spent": 2,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 3,
+          "minute": 4,
+          "spent": 6,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 7,
+          "event": "START",
+          "held": 5,
+          "minute": 4,
+          "pool": "cpu",
+          "spent": 6,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 2,
+          "minute": 5,
+          "spent": 9,
+          "task_id": "check_mesh"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 7,
+          "spent": 11,
+          "task_id": "compare_views"
+        },
+        {
+          "end_minute": 9,
+          "event": "START",
+          "held": 2,
+          "minute": 7,
+          "pool": "cpu",
+          "spent": 11,
+          "task_id": "bundle"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 9,
+          "spent": 13,
+          "task_id": "bundle"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 9,
+          "reasons": [
+            "APPROVAL_DENIED"
+          ],
+          "spent": 13,
+          "task_id": "publish"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 9,
+          "reasons": [
+            "BUDGET"
+          ],
+          "spent": 13,
+          "task_id": "thumbnail"
+        }
+      ],
+      "frontier_blockers": {
+        "publish": [
+          "APPROVAL_DENIED"
+        ],
+        "thumbnail": [
+          "BUDGET"
+        ]
+      },
+      "held": 0,
+      "last_event_minute": 9,
+      "peak_active": 3,
+      "pool_capacity": {
+        "cpu": 2,
+        "gpu": 1
+      },
+      "required_critical_path_minutes": 10,
+      "required_task_ids": [
+        "bundle",
+        "check_mesh",
+        "compare_views",
+        "freeze",
+        "license_note",
+        "publish",
+        "render_views"
+      ],
+      "spent": 13,
+      "status": "BLOCKED_POLICY",
+      "task_states": {
+        "bundle": "SUCCEEDED",
+        "check_mesh": "SUCCEEDED",
+        "compare_views": "SUCCEEDED",
+        "freeze": "SUCCEEDED",
+        "license_note": "SUCCEEDED",
+        "publish": "PENDING",
+        "render_views": "SUCCEEDED",
+        "thumbnail": "PENDING"
+      }
+    },
+    "granted_fixture": {
+      "approval_fixture": "granted",
+      "budget": 16,
+      "deadline_minutes": 12,
+      "events": [
+        {
+          "end_minute": 1,
+          "event": "START",
+          "held": 1,
+          "minute": 0,
+          "pool": "cpu",
+          "spent": 0,
+          "task_id": "freeze"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 1,
+          "spent": 1,
+          "task_id": "freeze"
+        },
+        {
+          "end_minute": 4,
+          "event": "START",
+          "held": 4,
+          "minute": 1,
+          "pool": "gpu",
+          "spent": 1,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 5,
+          "event": "START",
+          "held": 7,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 3,
+          "event": "START",
+          "held": 8,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 7,
+          "minute": 3,
+          "spent": 2,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 3,
+          "minute": 4,
+          "spent": 6,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 7,
+          "event": "START",
+          "held": 5,
+          "minute": 4,
+          "pool": "cpu",
+          "spent": 6,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 2,
+          "minute": 5,
+          "spent": 9,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 7,
+          "event": "START",
+          "held": 4,
+          "minute": 5,
+          "pool": "cpu",
+          "spent": 9,
+          "task_id": "thumbnail"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 2,
+          "minute": 7,
+          "spent": 11,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 7,
+          "spent": 13,
+          "task_id": "thumbnail"
+        },
+        {
+          "end_minute": 9,
+          "event": "START",
+          "held": 2,
+          "minute": 7,
+          "pool": "cpu",
+          "spent": 13,
+          "task_id": "bundle"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 9,
+          "spent": 15,
+          "task_id": "bundle"
+        },
+        {
+          "end_minute": 10,
+          "event": "START",
+          "held": 1,
+          "minute": 9,
+          "pool": "cpu",
+          "spent": 15,
+          "task_id": "publish"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 10,
+          "spent": 16,
+          "task_id": "publish"
+        }
+      ],
+      "frontier_blockers": {},
+      "held": 0,
+      "last_event_minute": 10,
+      "peak_active": 3,
+      "pool_capacity": {
+        "cpu": 2,
+        "gpu": 1
+      },
+      "required_critical_path_minutes": 10,
+      "required_task_ids": [
+        "bundle",
+        "check_mesh",
+        "compare_views",
+        "freeze",
+        "license_note",
+        "publish",
+        "render_views"
+      ],
+      "spent": 16,
+      "status": "COMPLETE",
+      "task_states": {
+        "bundle": "SUCCEEDED",
+        "check_mesh": "SUCCEEDED",
+        "compare_views": "SUCCEEDED",
+        "freeze": "SUCCEEDED",
+        "license_note": "SUCCEEDED",
+        "publish": "SUCCEEDED",
+        "render_views": "SUCCEEDED",
+        "thumbnail": "SUCCEEDED"
+      }
+    },
+    "pending_approval": {
+      "approval_fixture": "pending",
+      "budget": 14,
+      "deadline_minutes": 12,
+      "events": [
+        {
+          "end_minute": 1,
+          "event": "START",
+          "held": 1,
+          "minute": 0,
+          "pool": "cpu",
+          "spent": 0,
+          "task_id": "freeze"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 1,
+          "spent": 1,
+          "task_id": "freeze"
+        },
+        {
+          "end_minute": 4,
+          "event": "START",
+          "held": 4,
+          "minute": 1,
+          "pool": "gpu",
+          "spent": 1,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 5,
+          "event": "START",
+          "held": 7,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 3,
+          "event": "START",
+          "held": 8,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 7,
+          "minute": 3,
+          "spent": 2,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 3,
+          "minute": 4,
+          "spent": 6,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 7,
+          "event": "START",
+          "held": 5,
+          "minute": 4,
+          "pool": "cpu",
+          "spent": 6,
+          "task_id": "compare_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 2,
+          "minute": 5,
+          "spent": 9,
+          "task_id": "check_mesh"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 7,
+          "spent": 11,
+          "task_id": "compare_views"
+        },
+        {
+          "end_minute": 9,
+          "event": "START",
+          "held": 2,
+          "minute": 7,
+          "pool": "cpu",
+          "spent": 11,
+          "task_id": "bundle"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 9,
+          "spent": 13,
+          "task_id": "bundle"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 9,
+          "reasons": [
+            "APPROVAL_PENDING"
+          ],
+          "spent": 13,
+          "task_id": "publish"
+        },
+        {
+          "event": "WAIT",
+          "held": 0,
+          "minute": 9,
+          "reasons": [
+            "BUDGET"
+          ],
+          "spent": 13,
+          "task_id": "thumbnail"
+        }
+      ],
+      "frontier_blockers": {
+        "publish": [
+          "APPROVAL_PENDING"
+        ],
+        "thumbnail": [
+          "BUDGET"
+        ]
+      },
+      "held": 0,
+      "last_event_minute": 9,
+      "peak_active": 3,
+      "pool_capacity": {
+        "cpu": 2,
+        "gpu": 1
+      },
+      "required_critical_path_minutes": 10,
+      "required_task_ids": [
+        "bundle",
+        "check_mesh",
+        "compare_views",
+        "freeze",
+        "license_note",
+        "publish",
+        "render_views"
+      ],
+      "spent": 13,
+      "status": "NEEDS_HUMAN",
+      "task_states": {
+        "bundle": "SUCCEEDED",
+        "check_mesh": "SUCCEEDED",
+        "compare_views": "SUCCEEDED",
+        "freeze": "SUCCEEDED",
+        "license_note": "SUCCEEDED",
+        "publish": "PENDING",
+        "render_views": "SUCCEEDED",
+        "thumbnail": "PENDING"
+      }
+    },
+    "required_failure": {
+      "approval_fixture": "pending",
+      "budget": 14,
+      "deadline_minutes": 12,
+      "events": [
+        {
+          "end_minute": 1,
+          "event": "START",
+          "held": 1,
+          "minute": 0,
+          "pool": "cpu",
+          "spent": 0,
+          "task_id": "freeze"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 1,
+          "spent": 1,
+          "task_id": "freeze"
+        },
+        {
+          "end_minute": 4,
+          "event": "START",
+          "held": 4,
+          "minute": 1,
+          "pool": "gpu",
+          "spent": 1,
+          "task_id": "render_views"
+        },
+        {
+          "end_minute": 5,
+          "event": "START",
+          "held": 7,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "check_mesh"
+        },
+        {
+          "end_minute": 3,
+          "event": "START",
+          "held": 8,
+          "minute": 1,
+          "pool": "cpu",
+          "spent": 1,
+          "task_id": "license_note"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 7,
+          "minute": 3,
+          "spent": 2,
+          "task_id": "license_note"
+        },
+        {
+          "event": "FAILED",
+          "held": 3,
+          "minute": 4,
+          "spent": 6,
+          "task_id": "render_views"
+        },
+        {
+          "event": "SUCCEEDED",
+          "held": 0,
+          "minute": 5,
+          "spent": 9,
+          "task_id": "check_mesh"
+        }
+      ],
+      "frontier_blockers": {},
+      "held": 0,
+      "last_event_minute": 5,
+      "peak_active": 3,
+      "pool_capacity": {
+        "cpu": 2,
+        "gpu": 1
+      },
+      "required_critical_path_minutes": 10,
+      "required_task_ids": [
+        "bundle",
+        "check_mesh",
+        "compare_views",
+        "freeze",
+        "license_note",
+        "publish",
+        "render_views"
+      ],
+      "spent": 9,
+      "status": "STOP_FAILED",
+      "task_states": {
+        "bundle": "PENDING",
+        "check_mesh": "SUCCEEDED",
+        "compare_views": "PENDING",
+        "freeze": "SUCCEEDED",
+        "license_note": "SUCCEEDED",
+        "publish": "PENDING",
+        "render_views": "FAILED",
+        "thumbnail": "PENDING"
+      }
+    }
+  },
+  "schema_version": "lesson47-planner-simulation/1"
+}

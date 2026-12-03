@@ -1,0 +1,41 @@
+.web-context .lesson-content { max-width: 56rem; margin: 1.1rem auto; }
+.web-original .reply-header { display: flex; gap: .75rem; margin: 0 0 1rem; font-size: .85rem; }
+.web-original > .reply + .reply { border-top: 1px solid var(--line); margin-top: 2.2rem; padding-top: 1.5rem; }
+.web-original .reply-content { min-width: 0; }
+.web-original .reply-content > :first-child { margin-top: 0; }
+.web-original .display-math { display: block; max-width: 100%; overflow-x: auto; }
+.web-original .math-source { white-space: pre-wrap; }
+.web-original pre { margin: .85em 0; border: 1px solid var(--line); border-radius: .42rem; background: #edf3f9; }
+.web-original .native-box, .web-original .native-writingblock, .web-original .static-snapshot {
+  display: block; min-width: 0; border: 1px solid var(--line); border-radius: .5rem; padding: .55em .75em; margin: .55em 0;
+}
+.web-original .native-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em .6em; }
+.web-original .native-row > * { min-width: 0; max-width: 100%; }
+.web-original .native-row:has(> :is(h1,h2,h3,h4,pre,.table-scroll,blockquote,ul,ol)) { display: block; }
+.web-original .native-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .65em; }
+.web-original .native-grid:has(> :not(.native-grid-item)) { display: block; }
+.web-original .native-list { display: block; padding-inline-start: 1.2em; }
+.web-original .native-list-item { display: list-item; }
+.web-original .static-options { list-style: upper-alpha; }
+.web-original .native-title, .web-original .static-answer { font-weight: 700; }
+.web-original .native-caption, .web-original .archive-field { color: var(--muted); font-size: .85em; }
+.web-original .native-divider { display: block; border-top: 1px solid var(--line); margin: .55em 0; }
+.web-original .static-value, .web-original .genui-template pre { white-space: pre-wrap; }
+.web-original .archive-images { display: block; margin: .75rem 0; }
+.web-original .archive-images.image-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .6rem; }
+.web-original .archive-image { display: grid; place-items: center; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: .45rem; padding: .2rem; cursor: zoom-in; }
+.web-original .archive-image img { width: auto; max-height: 30rem; object-fit: contain; }
+.web-original .image-grid .archive-image { width: 100%; }
+.web-original .image-grid .archive-image img { max-height: 13rem; }
+.web-original .archive-favicon { display: inline; width: 1em; height: 1em; }
+.web-original .image-unavailable { display: block; margin: .4em 0; padding: .45em .75em; background: #fff2df; color: #654620; }
+.web-original .source-footnotes, .web-original .tool-output, .web-progress { margin: .55rem 0 1rem; padding: .45rem .75rem; border: 1px solid var(--line); border-radius: .45rem; }
+.web-progress > summary { cursor: pointer; color: var(--accent); }
+.web-progress .reply { margin-top: .85rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+#original-image-viewer { width: min(90vw, 75rem); max-height: 92vh; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem; }
+#original-image-viewer::backdrop { background: #142439db; }
+#original-image-viewer button { display: block; margin: 0 0 .4rem auto; padding: .35em .6em; font: inherit; cursor: pointer; }
+#original-image-viewer img { display: block; margin: auto; max-width: 100%; max-height: 80vh; object-fit: contain; }
+@media (max-width: 47rem) {
+  .web-original .archive-math:not(.display-math) { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: -.16em; }
+}

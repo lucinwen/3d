@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 8 讲：Text-to-3D · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="8" data-lesson-title="Text-to-3D"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html" selected>第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 8 讲 <span aria-hidden="true">/</span> 51</p><h1>第 8 讲：Text-to-3D</h1><p>文本编码、CLIP、优化式/前向式生成、DreamFusion、SDS、Janus Problem。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-08-text-to-3d.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（7）</summary><ul><li><a href="math-lab.html#dot-product">点积与投影</a></li><li><a href="math-lab.html#gradient-step">损失函数怎样告诉模型往哪走？</a></li><li><a href="math-lab.html#diffusion-noise">扩散模型怎样加噪，再估回干净信号？</a></li><li><a href="math-lab.html#diffusion-cfg">提示词引导为什么能推到预测之外？</a></li><li><a href="math-lab.html#cross-attention">一处图像特征，怎样从提示词取信息？</a></li><li><a href="math-lab.html#bayes-shape">贝叶斯公式与单图重建歧义</a></li><li><a href="math-lab.html#learned-feature-metrics">CLIP 与 LPIPS：在特征里比较</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 把一句话拆成可观察的条件</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 为什么只看正面容易漏掉第二张脸？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 从一个约束迁移到新题目</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-2"><a href="#section-3">3. 数据结构</a></li><li class="depth-2"><a href="#section-4">4. 算法：DreamFusion 与 SDS</a></li><li class="depth-2"><a href="#section-5">5. 工程实现</a></li><li class="depth-2"><a href="#section-6">6. 评价指标</a></li><li class="depth-2"><a href="#section-7">7. 实际案例</a></li><li class="depth-2"><a href="#section-8">8. 面试追问</a></li><li class="depth-2"><a href="#section-9">9. 小测</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 把一句话拆成可观察的条件</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 为什么只看正面容易漏掉第二张脸？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 从一个约束迁移到新题目</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-2"><a href="#section-3">3. 数据结构</a></li><li class="depth-2"><a href="#section-4">4. 算法：DreamFusion 与 SDS</a></li><li class="depth-2"><a href="#section-5">5. 工程实现</a></li><li class="depth-2"><a href="#section-6">6. 评价指标</a></li><li class="depth-2"><a href="#section-7">7. 实际案例</a></li><li class="depth-2"><a href="#section-8">8. 面试追问</a></li><li class="depth-2"><a href="#section-9">9. 小测</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 8 讲导读</b></div><h2 id="foundation-entry">入门导览 · 把一句话拆成可观察的条件</h2>
+<p>“红色木椅，四条腿，侧面有扶手”同时约束形状、材料表达和部件关系。<strong>文本条件</strong>是输入给系统的描述。<strong>三维表示</strong>是系统用来存物体的数据，比如第 1 讲的三角网格。<strong>渲染</strong>从指定相机和灯光把这个物体变成一张像素图，详见<a href="lesson-05.html">第 5 讲</a>。文字没有正面、背面和每条边的坐标，系统需要从学到的形状规律中选择某种合理的解释。</p>
+<p>把文生 3D 分成两条基本路径。一条路径从文字直接预测一种表示或隐变量，再解码为资产。另一条路径先有可调整的三维表示，从不同方向渲染，根据图与文本或图像先验的关系给参数更新方向。<strong>梯度</strong>描述小幅调整一个参数时，某个目标量往哪边改变。可微渲染把图像目标的变化传回形状、外观等参数。SDS（Score Distillation Sampling）用预训练扩散模型提供更新信号，这一信号仍依赖渲染相机和输入条件。扩散噪声的直觉见<a href="lesson-14.html#foundation-entry">第 14 讲导览</a>。</p>
+<h2 id="foundation-example">跟算示例 · 为什么只看正面容易漏掉第二张脸？</h2>
+<p>假设测试两个候选角色，只计一个小目标。在规定视角中确认“头出现在该出现的位置，背面没有人脸”，满足记 1，违反记 0，无法判断单列。下面是教学票，来自指定四个视图的人工记录。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>候选</th>
+<th style="text-align:right">正</th>
+<th style="text-align:right">右</th>
+<th style="text-align:right">后</th>
+<th style="text-align:right">左</th>
+<th style="text-align:right">通过视角数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+</tr>
+</tbody>
+</table>
+</div><p>两者正面都是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">1/1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/1</span></span></span></span></span>。相机固定各采一张，A 的四视图符合率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>75</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">3/4=75\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3/4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">75%</span></span></span></span></span>，B 是 100%。若目标明写“任何背视图不得出现第二张脸”，A 的这个约束已违反。平均值体验和某个必须满足的条件分别记载。侧面三个相邻角度即使都通过，也共用同一候选资产，不能作为三个独立生产结果。</p>
+<p>假设只用正面图更新。后脑的局部几何或颜色在这张图中被遮挡，正面像素目标可能对它几乎无变化。将相机移到后面会照亮之前不可见的参数。反过来，即使四帧都合格，两帧之间仍可能出现破面，应增设连续转台和网格验收。<a href="lesson-15.html">第 15 讲</a>讨论底层表示能保留哪些信息。</p>
+<h2 id="foundation-check">检查点 · 从一个约束迁移到新题目</h2>
+<ol>
+<li><strong>为什么把四张图都在正面附近截取，不能代替四方位？</strong> 它们主要增加正面附近的取样，给背面参数的约束仍很小。先画观测视锥，再按任务需要选侧面、后面和遮挡关系。</li>
+<li><strong>文案只说“红椅子”，候选没有扶手，要直接判失败吗？</strong> 先看任务卡是否要求扶手及是否有参考。若没有这项约束，无扶手也可能是合理解。新增扶手测试前冻结提示、观察范围和部件检查。避免拿某一可行资产的未指定拓扑当唯一真值。</li>
+</ol>
+</section><article class="lesson-body"><h2 id="section-1">1. 概念</h2>
+<p>Text-to-3D 以自然语言为条件生成三维表示。输出可能是 Point Cloud、Voxel、Mesh、NeRF、3DGS 或潜在表示；生成可渲染三维表示不等于生成可直接进入游戏生产的 Mesh。</p>
+<h2 id="section-2">2. 原理</h2>
+<p>文本先经过 Tokenization、Embedding 和上下文编码，形成文本条件。生成可分为：</p>
+<ul>
+<li>Optimization-based：对单个样本迭代优化三维表示。</li>
+<li>Feed-forward：训练模型直接预测三维潜在表示/几何。</li>
+<li>Hybrid：结合文本、图像、多视角、三维解码和后处理。</li>
+</ul>
+<p>CLIP 通过图像/文本双编码器把两种模态映射到共同语义空间，使用余弦相似度衡量匹配。CLIP 不能直接验证背面几何、拓扑或多视角结构。</p>
+<h2 id="section-3">3. 数据结构</h2>
+<p>Text Tokens、Text Embeddings、Latent、Camera Pose、3D Representation、Render、Mesh/Texture/Material。必须记录 Prompt、模型版本、采样参数、随机种子（若可用）和输出版本。</p>
+<h2 id="section-4">4. 算法：DreamFusion 与 SDS</h2>
+<p>DreamFusion（2022）利用预训练 2D Diffusion Model 监督可优化的 NeRF。流程：</p>
+<ol>
+<li>初始化三维场景。</li>
+<li>采样相机并渲染。</li>
+<li>对渲染图加噪。</li>
+<li>扩散模型预测噪声。</li>
+<li>根据预测噪声与实际噪声的差异构造 SDS 梯度。</li>
+<li>经可微渲染将梯度传回三维参数。</li>
+<li>迭代优化。</li>
+</ol>
+<p>常见 SDS 梯度形式：
+[</p>
+<p>abla_	heta L approx E[w(t)(epsilon_phi(x_t,t,y)-epsilon)partial I/partial	heta]
+]
+不同实现的参数化、符号和权重定义可能不同。</p>
+<p>Janus Problem 指不同视角出现重复正脸等不一致结构。原因之一是二维先验并不天然保证三维身份一致性。</p>
+<h2 id="section-5">5. 工程实现</h2>
+<p>Pipeline：Prompt Processing → Text Encoding → 3D Generation → Representation Extraction（如需要）→ Mesh Cleanup → UV/Texture/Material → Validation → Export。伪代码不能冒充可运行模型；每一步需绑定真实模型和接口。</p>
+<h2 id="section-6">6. 评价指标</h2>
+<p>Text Alignment（CLIP/VLM/人工）、Geometry（CD/F-score/NC）、Multi-view Consistency、Appearance、Structural Usability、Generation Efficiency。CLIP 高分不代表几何正确；无 GT 时不能报告真实 CD。</p>
+<h2 id="section-7">7. 实际案例</h2>
+<p>“白猫戴蓝色巫师帽”应检查主体、颜色属性绑定、帽子位置、数量、背面结构和多视角一致性。最后还需验证 Mesh、UV、Rig 和 UE 导入。</p>
+<h2 id="section-8">8. 面试追问</h2>
+<ul>
+<li>Text-to-3D 与 Text-to-Image 区别？</li>
+<li>CLIP 如何参与三维优化？</li>
+<li>DreamFusion 的贡献是什么？</li>
+<li>SDS 如何把二维监督传到三维？</li>
+<li>为什么出现 Janus Problem？</li>
+<li>如何建立 Text-to-3D Benchmark？</li>
+</ul>
+<h2 id="section-9">9. 小测</h2>
+<p>解释 SDS 公式各项；比较优化式与前向式生成；设计包含文本属性绑定、多视角和生产通过率的 Benchmark。</p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-07.html"><span>上一讲</span><strong>第 7 讲 · 3D Asset 综合质量评测</strong></a><a href="lesson-09.html"><span>下一讲</span><strong>第 9 讲 · Image-to-3D</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="cv-figure" id="visual-08-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-08-1.svg" data-cv-zoom aria-label="查看大图 · 同一文本如何进入两类三维生成路线"><img src="assets/course-visual/visual-08-1.svg" alt="同一提示词分别进入逐场景优化与前向生成。前者反复渲染并更新三维表示，后者从预训练模型一次前向或少步生成表示，最终都可能要导出加工。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">同一文本如何进入两类三维生成路线</strong><p>示例提示词「蓝色木凳，四腿，有横梁」。逐场景优化和预训练前向流程均取典型路径，实际模型的表示与扩散步数可不同。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-08-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-08-text-to-3d.md · 优化型和前向型技术路线；原创提示词示例</span></details></div></figcaption></figure><figure class="course-motion" id="motion-sds-cycle" aria-labelledby="motion-title-sds-cycle">
+  <figcaption id="motion-title-sds-cycle">SDS 怎样把二维指导传回三维表示</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="SDS 怎样把二维指导传回三维表示的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>渲染当前表示</strong> · 从采样得到的相机 A 渲染当前形状和外观，保留从像素到 3D 参数的可微路径。</li><li><strong>扩散模型给指导</strong> · 扩散模型在文本和噪声条件下给出指导信号。这里画的是迭代关系，省略具体梯度公式。</li><li><strong>更新并更换视角</strong> · 指导信号经渲染器回传到 3D 参数。下一轮可以换相机 B，继续约束同一个 3D 表示。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-janus-views" aria-labelledby="motion-title-janus-views">
+  <figcaption id="motion-title-janus-views">绕到背面为什么又出现一张脸</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="绕到背面为什么又出现一张脸的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>正面看起来正确</strong> · 正脸匹配提示词，单看相机 A 的结果很容易判为成功。</li><li><strong>从后方重新渲染</strong> · 相机绕转后仍看见一张正脸，说明各角度的条件缺少跨视角一致性。</li><li><strong>检查视角一致性</strong> · 使用有视角条件的指导或多视角约束，让背面呈现背面，再检查多个相机角度的结果。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-08-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-08-2.svg" data-cv-zoom aria-label="查看大图 · 从四个机位核对提示条件和交付状态"><img src="assets/course-visual/visual-08-2.svg" alt="正面、侧面、背面与俯视四张示意图，背面虚线表示横梁遗漏，俯视蓝色顶面只确认外观。四张都来自同一凳子场景的教学刻意缺陷设置。" loading="lazy" decoding="async" width="800" height="531"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">从四个机位核对提示条件和交付状态</strong><p>固定资产、世界尺度与四个正交机位。颜色和横梁靠多视图核对，四条腿可从侧后方或线框加查。生产仍需检查拓扑、UV、依赖与引擎导入。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-08-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-08-text-to-3d.md · 六个评价维度与多视角检查；原创蓝凳验收题</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

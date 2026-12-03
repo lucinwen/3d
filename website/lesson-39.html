@@ -1,0 +1,613 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 39 讲 · Unreal Engine 资产接收与验证 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><script src="assets/course-depth.js" defer></script><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="39" data-lesson-title="Unreal Engine 资产管线" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="5"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-5">游戏技术美术</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html" selected>第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 39 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg>Unreal Engine 资产接收与验证</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>导入、材质、骨骼网格、LOD、碰撞、Nanite/Lumen适用性、运行时验证。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-jump" href="#flow-character-to-engine">跨讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-character-to-engine"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从角色骨架与形变到引擎验收</a><a class="motion-jump" href="#motion-unit-calibration"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>用一米标尺区分导入单位和实例缩放</a><a class="motion-jump" href="#motion-arch-collision"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>石拱看得见洞口，角色为什么仍被挡住？</a><a class="motion-jump" href="#motion-mirrored-winding"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>镜像后顶点没丢，为什么正面变背面？</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson39/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson39.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-39-unreal-engine-asset-pipeline.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（10）</summary><ul><li><a href="math-lab.html#endpoint-centroids">顶点均值、端点中心与长度</a></li><li><a href="math-lab.html#uv-texel-density">UV 拉伸与纹素密度</a></li><li><a href="math-lab.html#joint-hierarchy">父子骨骼与挂点矩阵</a></li><li><a href="math-lab.html#linear-blend-skinning">线性混合蒙皮：顶点听哪根骨</a></li><li><a href="math-lab.html#keyframe-interpolation">关键帧插值：同一终点可以有不同速度</a></li><li><a href="math-lab.html#blendshape-deltas">BlendShape：把表情增量一层层加上去</a></li><li><a href="math-lab.html#spring-damping">弹簧与阻尼：头发为什么来回摆</a></li><li><a href="math-lab.html#unit-budget">单位换算、引擎尺度与屏幕大小</a></li><li><a href="math-lab.html#spatial-constraints">散布半径、门洞净宽与坐标距离</a></li><li><a href="math-lab.html#maximum-error">最大误差、允许偏差与验收证据</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、导入对象与交付范围</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">同一座拱门为什么需要三张照片</a></li><li><a href="#foundation-example">算例：1 米测试盒在导入和场景中的读数</a></li><li><a href="#foundation-check">修正应该在源文件、进口还是某个 Actor</a></li><li><a href="#section-2">1.1 用一件石拱认出四种交付对象</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、渲染、动画和碰撞</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-4">2.1 在拱门下走三次，读三种碰撞结果</a></li><li><a href="#section-6">2.2 材质槽、UV、法线怎样一路影响同一个石块</a></li></ol></details></li><li><a href="#section-7" data-ce-chapter="section-7">三、导入设置与版本记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-8">为什么两个同名资产未必是同一件成品</a></li><li><a href="#section-9">3.1 尺寸会变、名字会变，重导入后怎样找回失效项</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">四、尺寸、法线和轮廓校准</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">4.1 手算一个以为是法线、其实是缩放的反例</a></li><li><a href="#section-12">4.2 明确等宽，不等于所有胶囊都能过</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">五、编辑器与目标机验证</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#lecture39-ue-scale">P04 的 Unreal 编辑器尺寸实读</a></li><li><a href="#section-14">5.2 有 UE 5.8 时的复现规程</a></li><li><a href="#section-15">5.3 美术可以自己复现的最小实验地图</a></li></ol></details></li><li><a href="#section-16" data-ce-chapter="section-16">六、门禁、细节级和帧耗</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-17">验证三角面方向与单位</a></li><li><a href="#section-18">用帧时序判断优化是否交付</a></li><li><a href="#section-19">6.1 按真正的决策单位做一张测试矩阵</a></li><li><a href="#section-20">6.2 LOD 已切到 2，但为什么洞口仍在跳</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">七、拱门和角色交接</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">7.1 一张工作单如何把问题送到正确的人</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">八、面试追问</a></li><li><a href="#section-24" data-ce-chapter="section-24">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">客观题</a></li><li><a href="#section-26">开放题</a></li><li><a href="#section-27">9.1 用两张故意破坏的验收单检验你的答案</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、导入对象与交付范围</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">同一座拱门为什么需要三张照片</a></li><li><a href="#foundation-example">算例：1 米测试盒在导入和场景中的读数</a></li><li><a href="#foundation-check">修正应该在源文件、进口还是某个 Actor</a></li><li><a href="#section-2">1.1 用一件石拱认出四种交付对象</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、渲染、动画和碰撞</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-4">2.1 在拱门下走三次，读三种碰撞结果</a></li><li><a href="#section-6">2.2 材质槽、UV、法线怎样一路影响同一个石块</a></li></ol></details></li><li><a href="#section-7" data-ce-chapter="section-7">三、导入设置与版本记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-8">为什么两个同名资产未必是同一件成品</a></li><li><a href="#section-9">3.1 尺寸会变、名字会变，重导入后怎样找回失效项</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">四、尺寸、法线和轮廓校准</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">4.1 手算一个以为是法线、其实是缩放的反例</a></li><li><a href="#section-12">4.2 明确等宽，不等于所有胶囊都能过</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">五、编辑器与目标机验证</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#lecture39-ue-scale">P04 的 Unreal 编辑器尺寸实读</a></li><li><a href="#section-14">5.2 有 UE 5.8 时的复现规程</a></li><li><a href="#section-15">5.3 美术可以自己复现的最小实验地图</a></li></ol></details></li><li><a href="#section-16" data-ce-chapter="section-16">六、门禁、细节级和帧耗</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-17">验证三角面方向与单位</a></li><li><a href="#section-18">用帧时序判断优化是否交付</a></li><li><a href="#section-19">6.1 按真正的决策单位做一张测试矩阵</a></li><li><a href="#section-20">6.2 LOD 已切到 2，但为什么洞口仍在跳</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">七、拱门和角色交接</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">7.1 一张工作单如何把问题送到正确的人</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">八、面试追问</a></li><li><a href="#section-24" data-ce-chapter="section-24">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">客观题</a></li><li><a href="#section-26">开放题</a></li><li><a href="#section-27">9.1 用两张故意破坏的验收单检验你的答案</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>资产显示在编辑器窗口里，只表示这份文件已读入。导入时产生的网格、材质和碰撞仍要过合同，最终还要检查目标平台实际加载和使用的资源。三个结论需要三份范围明确的证据。</p>
+<p>用合成清单中的 P04 箱体贯穿这条线。源目标写的是 60 × 40 × 40 cm，导入记录却只有 0.6 × 0.4 × 0.4 cm。它还给出轴向、材质、贴图、LOD 和碰撞，能说明为什么放大一个 Actor 解决不了整个交付。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、导入对象与交付范围</h2>
+<div class="ce-case"><p>P04 的渲染网格标签是 SM_Box，源文件、导入网格、场景里的引用组件和 Cook 后实际包体属于不同层。由于合同读取的是导入网格的局部尺寸，关卡只把一只实例的比例调成 100，原始网格记录的尺寸仍然不匹配。</p>
+<p>这个箱体要求可参与简单形体模拟，还写了指定凸包命名。即使渲染网格在镜头里看起来正确，验收也要分别确认材质、实际简单碰撞和平台选择，不能朝一个视觉结果拼接其他功能的结论。</p>
+</div>
+
+<h3 id="foundation-entry">同一座拱门为什么需要三张照片</h3>
+<figure class="depth-intro-preview" data-motion-preview="arch-collision">
+  <div class="motion-stage" hidden></div>
+  <figcaption>石拱看得见洞口，角色为什么仍被挡住？ <a href="#motion-arch-collision">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>第一张来自 DCC 的源件，要知道正面、尺寸、原点和名称。第二张是 UE 的导入资产，要知道导入后产生什么网格、材质和碰撞。</p><p data-ce-break>第三张来自 Cook 之后的目标设备，要知道实际资源、渲染路径和行走碰撞。三者分别能回答哪里开始出现问题。角色也照此拍三次，最后一次要真的触发动画和嘴型。</p>
+<h3 id="foundation-example">算例：1 米测试盒在导入和场景中的读数</h3>
+<figure class="course-motion" id="motion-unit-calibration" data-motion-anchor="foundation-example" aria-labelledby="motion-title-unit-calibration">
+  <figcaption id="motion-title-unit-calibration">用一米标尺区分导入单位和实例缩放</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="用一米标尺区分导入单位和实例缩放的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>校准预期</strong> · 左侧的一米诊断盒是参照。正确导入时静态网格和比例为 1 的实例都对齐 100 cm。</li><li><strong>检查导入比例</strong> · 两个红色截面高仅 1 cm。因为静态网格已经变短，先查源单位和导入设置。</li><li><strong>检查实例变换</strong> · 静态网格恢复到 100 cm，只有 Actor 止于 50 cm。差异从实例层出现，应检查实例缩放。</li></ol></noscript>
+</figure>
+
+<div class="ce-solution"><p class="ce-conclusion"><strong>分别核对源尺寸、导入网格和场景实例尺度</strong></p>
+<p>约定源诊断盒的高为 1 m。UE 编辑器空间使用左手系、+X 前、+Y 右、+Z 上，长度默认厘米。设 f 是从源数值到在 UE 期待的网格数值的比例，导入额外比例为 i，Actor 上临时比例为 s。</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>H</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub><mi>f</mi><mi>i</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>H</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>=</mo><msub><mi>H</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi></mrow></msub><mi>s</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+H_{\rm mesh}=H_{\rm source}f i,\qquad
+H_{\rm actor}=H_{\rm mesh}s.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">mesh</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">source</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">i</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">actor</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">mesh</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">s</span><span class="mord">.</span></span></span></span></span></div><p>给 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H_{\rm source}=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">source</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">f=100</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>，都应为 100 cm。若网格资产实际是 1 cm，Actor 用 s=100 外观也能回到 100 cm，但修附着件、碰撞或重导入会再暴露网格的错误口径。</p><p data-ce-break>再用一支从原点伸出去的前向箭头验证轴，因为纯立方体看不出正反，也看不出上下一大堆误差。</p>
+</div>
+<h3 id="foundation-check">理解要点：修正应该在源文件、进口还是某个 Actor</h3>
+<p>先定位 1 cm 出现在静态网格数据、组件读数还是显示标尺。记录同一轴、参考姿势和单位，选择可复用的修复层，重新导入后再量。不要求每个项目全用同一导入选项，要求同一产品线的合同能够复现。</p>
+<h3 id="section-2">1.1 用一件石拱认出四种交付对象</h3>
+<p>试着把项目里的“拱门”翻译成具体名词。美术可以发出一份带材质槽和三个碰撞代理的 FBX。内容人员导入时选了合并节点，保存了一个 Static Mesh 资产。</p><p data-ce-break>关卡放了六个 Actor，各组件引用该网格，其中第三个改用夜景材质。打包时，目标设备得到的是该平台编译后纳入构建的资源，加载哪个组件、哪个变体取决于地图和配置。它们都可以叫拱门，接手排障的人需要的是具体层级和身份。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>你能操作的对象</th>
+<th>当场怎么认出来</th>
+<th>改这一层后要验证什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DCC 源件</td>
+<td>文件及依赖、节点路径、网格和本地轴</td>
+<td>重新导出的摆放、三角切法、材质槽、碰撞代理</td>
+</tr>
+<tr>
+<td>UE 资产</td>
+<td>Content Browser 里的包路径，和 Static Mesh Editor 里的构建属性</td>
+<td>共享依赖和重导入，所有引用可能受影响</td>
+</tr>
+<tr>
+<td>关卡组件</td>
+<td>地图、Actor、组件名及其变换和覆盖</td>
+<td>影响此实例的材质、尺寸、碰撞响应</td>
+</tr>
+<tr>
+<td>目标平台产物</td>
+<td>目标 Cook 构建 ID、日志与实际加载证据</td>
+<td>是否包含正确依赖，设备启用了哪条渲染和碰撞路径</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>动手前先问现象在哪一层可见。</strong> 拱门网格本身尺寸正确，但六个实例中唯有第三个小了一圈，先比较组件缩放与父级，导出格式无需成为第一个嫌疑。</p><p data-ce-break>六个都过亮且网格材质预览也偏亮，再查贴图、材质和导入选项。若编辑器里六个都正常，目标包第三个显示默认材质，才把排查重点移到这个实例的覆盖引用和实际 Cook 内容。按这一顺序记录，可以让制作侧和运行侧各得到一条可独立复验的任务。</p>
+<p>课程里把正确导入、可编辑、功能可用和目标可发布视为递进的四次签收。比如静态网格读进来之后仍可因碰撞不对被退回，碰撞修好也可能因目标机用错材质而不能发布。后面的测试会为每个结论保留可以反驳它的正控或负控。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、渲染、动画和碰撞</h2>
+<p>Static Mesh 提供静态渲染网格及相关设置。Skeletal Mesh 提供带骨骼索引、权重、材质 section、LOD、可选形态的可渲染网格。Skeleton 组织骨架和与动画共享有关的信息；Physics Asset 提供身体部件使用的刚体和约束。在典型 Character 里，移动胶囊承担角色行走阻挡等任务。点一个身体部件、碰撞身体、角色移动和渲染眼睛，可能各使用不同代理，即使都来自同一个角色素材。</p>
+<figure class="course-motion" id="motion-arch-collision" data-motion-anchor="section-3" aria-labelledby="motion-title-arch-collision">
+  <figcaption id="motion-title-arch-collision">石拱看得见洞口，角色为什么仍被挡住？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="石拱看得见洞口，角色为什么仍被挡住？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>查看可见网格</strong> · 正面能看见完整洞口。右侧俯视图的圆点是角色的碰撞占位，尚未到达门口。</li><li><strong>启用整块凸包</strong> · 包住整个倒 U 形拱门的凸碰撞体横跨通道。角色的占位圆到达红色凸包边缘后停止。</li><li><strong>拆为三个凸包</strong> · 角色尺寸小于开口时，两侧柱体和高于角色的横梁可各用一个碰撞体。沿同一路径复测，角色穿过了门。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>三轴观察尺寸都恰是预期的 1/100。这种同比例变化首先应排查米与厘米约定、导入器转换和上游变换。它是定位信号，故障层还要靠导入前后的独立尺寸确定。轴向也另有错误。观察记录为右手、−Y 向前、+Z 向上，合同则要求左手、+X 向前、+Z 向上。</p>
+<p>导入后再把 Metal 和 Wood 的材质引用读出来，才能发现槽名仍在、引用已互换。ORM 也有独立的线性采样约定。上述两项与尺寸修正没有相同的充分条件，所以每项都需要自己的证据。</p>
+</div>
+
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>东西</th>
+<th>能直接改变的观察</th>
+<th>谁容易被误当责任人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>材质槽与三角 section</td>
+<td>石板和苔藓各画到哪里</td>
+<td>纹理文件名相同不等于槽绑定</td>
+</tr>
+<tr>
+<td>组件材质覆盖</td>
+<td>同资源的某实例颜色</td>
+<td>资产编辑器不会显示现场覆盖</td>
+</tr>
+<tr>
+<td>静态简单碰撞代理</td>
+<td>角色能否过石拱</td>
+<td>视觉洞口无阻挡不说明凸包</td>
+</tr>
+<tr>
+<td>Physics Asset</td>
+<td>骨骼刚体与约束、模拟行为</td>
+<td>Character 行走胶囊仍要单测</td>
+</tr>
+<tr>
+<td>Skeleton 和动画数据</td>
+<td>骨、参考姿势、动画依赖</td>
+<td>有骨骼名字不自动保证姿势兼容</td>
+</tr>
+</tbody>
+</table>
+</div><p>一个包住整座倒 U 拱的凸体会跨过两侧立柱之间的空口。左右柱和横梁各自做合理凸包可以留空，尤其在可模拟资产上要检查项目的简单碰撞策略。</p><p data-ce-break>Legacy FBX 配方对 UCX 名称和凸包分组有规定，需保存实际导入选项，防止自动生成的碰撞替换掉内容人员的代理。视觉网格、简单查询、复杂查询、动态物理和导航不能靠一张截图代验。</p>
+<h3 id="section-4">2.1 在拱门下走三次，读三种碰撞结果</h3>
+<p>假设中心射线从门前到门后，进门方向沿 +X，起点与终点 y 都为 0。第一次查可见网格，射线穿过。第二次查简单碰撞，射线击中拱门中部。</p><p data-ce-break>第三次用玩家的胶囊做扫掠（Sweep），也在门前停下。三次观察指向一个很具体的假设：渲染孔洞存在，负责该查询的代理把洞口填上了。</p><p data-ce-break>若复杂查询能过、简单不能过，应优先看简单形状及项目的碰撞复杂度，盲加渲染三角面无法把错误凸包挖空。</p>
+<p>拆开左右柱和顶梁后还要做反向检验。中心应通，偏到立柱时理应挡。中心和立柱两条路线都通，可能是把碰撞关了，或通道误设为 Ignore。</p><p data-ce-break>分别留一个中心正控、柱边负控，并存起终点、半径、高度、通道、Simple/Complex、首个命中对象、法线。测试在编辑器和打包时都需要实际运动或查询，手工截图只能说明代理形状。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>UE 概念</th>
+<th>决定哪一类查询</th>
+<th>最容易漏掉的设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple Collision</td>
+<td>球、盒、胶囊、凸包等简化代理的碰撞与查询，取决于复杂度及用法</td>
+<td>同一份 Static Mesh 可挂多个凸包，凸包外形由构建确定</td>
+</tr>
+<tr>
+<td>Complex Collision</td>
+<td>可见网格的三角表示相关查询，行为受项目复杂度设置约束</td>
+<td>查询种类、是否启用物理模拟、是否由另一资源提供代理</td>
+</tr>
+<tr>
+<td>Collision Profile</td>
+<td>对其他 Object Channel 或 Trace Channel 的响应</td>
+<td>Pawn 被挡、Visibility 射线被忽略可以同时成立</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>把可走表面和连接转换成特定 Agent 使用的表示</td>
+<td>修改碰撞后重新构建或更新导航，再用真实 Agent 验</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>字符移动和布娃娃要分开测。</strong> 角色资产有胸、头、手臂刚体时，在布娃娃模式下可能正确掉到地上。相同角色在正常移动阶段却卡门，因为移动胶囊半径由角色配置决定。</p><p data-ce-break>反过来，缩小移动胶囊会使门更容易穿过，还可能让身体插墙，挂件的重叠与击中也仍取决于各自的代理。一次 Character 测试包含默认移动、指定动作、物理模拟切换与恢复，必须写清模式如何触发。</p>
+<h4 id="section-5">把三份碰撞证据放进同一张门洞图</h4>
+<p>在一个构建中，测试工具用相同的左右边界和中心线。先看视觉孔是否实际存在，再查测试通道使用哪种代理，最后查真实角色和导航。图中的“查”表示读取或运行。每条边都能单独失败，所以要保留具体的停止位置。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-c27ae1ca2a117b4a.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-c27ae1ca2a117b4a.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-c27ae1ca2a117b4a.mmd">查看图示源文件</a></figcaption></figure><p>使用项目定义的 Trace Channel 时，应当校准命中结果。给门架旁放一个确认锁定相同阻挡通道的箱，作为一定命中的正控。</p><p data-ce-break>给模型旁空路线作为应该无命中的负控。从简单模式切复杂后，碰撞响应依旧需要在 scope 内检查，避免因查询设置漏判。</p><p data-ce-break>若某套简化代理同时供 PCG 做地表排除，碰撞修复需要预告给关卡程序，因为场景的摆放区可能也会改变。</p>
+<h3 id="section-6">2.2 材质槽、UV、法线怎样一路影响同一个石块</h3>
+<p>三角面落在哪个 section 决定查哪个材质槽，组件可以覆盖该槽，材质从指定 UV 通道读贴图，再使用资产上的法线和切线解释法线纹理。</p><p data-ce-break>黑石块变亮可能出现在四层。修复方式随证据改变：同一素材的 UV 棋盘拉长，优先查 UV；棋盘正确、只有接缝高光跳变，查硬边、切线基及三角化；section 里整面变成苔藓，查绑定；只有实例变色，查组件覆盖。</p><p data-ce-break>先用不采样纹理的红、绿、蓝纯色材质给三槽上色，可以在一分钟内把槽交换与贴图读取区别开。</p>
+<p>还要区分两种 UV 任务。材质可允许重复平铺或重叠；使用烘焙光照的特定 lightmap 通道通常需要不重叠岛和目标分辨率需要的间距。</p><p data-ce-break>自动生成 lightmap UV 的选项是否会从某一通道重排取决于使用的管线。检查输出通道、有效 texel padding 和具体烘焙策略，不能因为材质 UV 显示正常就签光照 UV。</p><p data-ce-break>使用实时 Lumen 的测试也不能代替另一个使用 baked lighting 的目标配置。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine">Epic 静态网格管线</a></p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-7">
+<h2 id="section-7">三、导入设置与版本记录</h2>
+<div class="ce-case"><p>P04 合同需要一张资产级记录与一张目标级记录。前者含源网格名、局部包围尺寸、轴约定、槽名与材质引用、纹理空间、LOD 层级、源凸包名和导入形体数。后者描述目标设备和渲染配置，以及对应是否已运行。</p>
+<p>观察条目还应绑定实际导入配方与输入文件身份。重导入改变了网格，旧版的截图和碰撞试验便未必适用。JSON 摘要为留档报告指向一个确定的输入快照，装入真实资产后还要追溯实际制品与读取环境。</p>
+</div>
+
+<p>冻结导出 DCC/插件版本、FBX 或替代格式、UE 构建号、导入器、单位/轴、材质与法线选项、碰撞策略及目标配置。</p><p data-ce-break>课堂夹具以 UE 5.8 为文档基线，要求具体 UE 路径用自己的安装复核。Epic 的 FBX pipeline 资料列出格式版本与 UCX 规则；Legacy FBX 与 Interchange 的配置需按项目锁定，不应混用两套开关的名称。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine">Epic FBX Static Mesh Pipeline</a></p>
+<ol>
+<li>在空图 import 已知标尺和非对称朝向物，量 raw mesh bounds、pivot、正面、法线；在默认 Actor 变换下再量一次。</li>
+<li>导入石拱和角色，分别检查渲染网格、材质槽、Skeleton、Physics Asset、Morph 及 LOD 资源。</li>
+<li>实际走过石拱，在三种高度发 ray 或 sweep；把碰撞通道和查询种类写进报告。让角色播一短动作，单独触发一个眼睑或开颌形态。</li>
+<li>改资产的一个字段后重导入。核不会被覆盖的材质/导入设置，检查引用仍指向相同资产以及新形态真正进了可用的版本。</li>
+<li>Cook 目标平台，在清测试缓存的设备上打开。检查资源引用可达，否则编辑器里的依赖可能仍留在开发环境中。</li>
+</ol>
+<p>空间和外观诊断使用约定的非对称标尺和法线卡。先固定环境和灯光，避免把进口错误和场景光照区别混在一起。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinate-system-and-spaces-in-unreal-engine">Epic 坐标轴与空间</a></p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-c11fd3842c446170.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-c11fd3842c446170.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-c11fd3842c446170.mmd">查看图示源文件</a></figcaption></figure><h3 id="section-8">为什么两个同名资产未必是同一件成品</h3>
+<p>DCC 源用文件摘要与依赖表标识，导入资产用包路径、导入配置和资源修订标识，目标运行用 Cook build ID、目标 profile、地图、设备与实际加载 identity 标识。</p><p data-ce-break>桌面包和移动包可以都在画面上叫石拱，移动实际加载的是另一个传统网格。相同展示名不能当渲染路径证据。</p><p data-ce-break>记录碰撞是简单/复杂哪一层、实际材质 section 到槽名、配置的 Physics Asset 与加载后的对象是否一致。</p>
+<p>第一次导入如果自动生成材质，第二次重导入可能需要保留或替换人工绑定。选择单一材质测试卡，使 source、Editor asset、Actor override、Cook 实际槽这四项各保存一个观测。</p><p data-ce-break>把 UE 资产检查与目标运行检查分表，让编辑器里需手工作业和目标机待跑有不同状态。</p>
+<h3 id="section-9">3.1 尺寸会变、名字会变，重导入后怎样找回失效项</h3>
+<p>设石拱 v1 有 <code>Stone</code>、<code>Moss</code> 两个槽，关卡给 <code>Moss</code> 加了潮湿材质。v2 在 DCC 把苔藓拆成两片，同时交换了槽顺序。</p><p data-ce-break>只做热更新并看导入弹窗，有可能漏掉“包路径没变、现有实例覆盖意图被重绑”的变化。保留旧、新每个 slot 索引、导入时槽名称、当前绑定、组件覆盖、section 三角数、测试图上的可区分颜色。若同名两槽语义不同，先在源协议区分名称或使用项目稳定映射。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录对象</th>
+<th>教学字段</th>
+<th>修改后推荐复核的下游</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源文件与贴图</td>
+<td>source revision、每个依赖摘要、导出器版本、轴、单位、选中的节点</td>
+<td>导入 asset、材质和标签注册项</td>
+</tr>
+<tr>
+<td>导入配置</td>
+<td>engine/build、importer、preset digest、法线/UV/碰撞处理方式</td>
+<td>资产构建、重导入、规则分析</td>
+</tr>
+<tr>
+<td>静态网格资产</td>
+<td>object path、bounds、material slots、section 数、collision strategy、LODs</td>
+<td>地图组件、lightmap、导航、实际平台 Cook</td>
+</tr>
+<tr>
+<td>角色资产</td>
+<td>Skeletal Mesh、Skeleton、Physics Asset 引用，bone parent/rest，Morph 名</td>
+<td>Animation、Anim Blueprint、socket、Character 代理</td>
+</tr>
+<tr>
+<td>运行证据</td>
+<td>build、地图、source revision、Device Profile、具体设备、route</td>
+<td>回归、签收与故障定位</td>
+</tr>
+</tbody>
+</table>
+</div><p>教学记录字段按对象分层，可和脚本的 expected/observed 对照。下面的数组是供审查的示意数据，不能直接作为 Unreal 的 API 输入。source 绑定其下游实际对象，Cook 列在当次构建后补齐，避免有人把待测当作缺陷或通过。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  &quot;asset_key&quot;: &quot;courtyard.arch.a&quot;,
+  &quot;source_rev&quot;: &quot;arch-r17&quot;,
+  &quot;ue_object_path&quot;: &quot;/Game/Courtyard/SM_Arch_A.SM_Arch_A&quot;,
+  &quot;expected_slots&quot;: [&quot;Stone&quot;, &quot;Moss&quot;],
+  &quot;editor_evidence&quot;: {&quot;slot_order&quot;: [&quot;Moss&quot;, &quot;Stone&quot;], &quot;reimported&quot;: true},
+  &quot;cook_evidence&quot;: {&quot;desktop&quot;: null, &quot;mobile&quot;: null}
+}
+</code></pre>
+</div><p>在这条记录中，重导入成功只能关闭“能否重导”的检查，slot 顺序变化仍需审查。给变更设明确条件：若项目按名称绑定，且导入、组件、打包三层证据都表明语义一致，可接受顺序变化；若复制场景组件按索引覆盖，必须更正后再发。</p><p data-ce-break>切换 Import Normal/Compute Normal 也属于配置变化，通过源文件摘要无法察觉。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-import-options-reference-in-unreal-engine">Epic 导入选项参考</a></p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-10">
+<h2 id="section-10">四、尺寸、法线和轮廓校准</h2>
+<div class="ce-case"><p>尺寸规则先对同一局部参考状态分别测三轴。本例每轴允许偏差取 0.5 cm 和目标尺寸 1% 中较大的一个，因此 X 轴容差为 0.6 cm。X 轴实际偏差为 59.4 cm，已能独立阻塞导入，同理其他两轴仍分别保存。</p>
+<p>碰撞检查还有两层。源凸包名应匹配 SM_Box 的命名契约，夹具却给 UCX_SM_Other_00。导入记录的简单碰撞数又是 0，合同预期 1。前一项能定位源端绑定，后一项说明接收端观察；实际拾取、阻挡与落体还需独立试验。</p>
+</div>
+
+<p><strong>镜像和三角内外。</strong> 在线性部分 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span></span> 反射时有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>det</mi><mo>⁡</mo><mi>A</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\det A&lt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mop">det</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>。对于三角边 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">u</mi><mo separator="true">,</mo><mi mathvariant="bold">v</mi></mrow><annotation encoding="application/x-tex">\mathbf u,\mathbf v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathbf">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf" style="margin-right:0.016em;">v</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="bold">u</mi><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mi>A</mi><mi mathvariant="bold">v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><msup><mi>A</mi><mrow><mo>−</mo><mi>T</mi></mrow></msup><mo stretchy="false">(</mo><mi mathvariant="bold">u</mi><mo>×</mo><mi mathvariant="bold">v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(A\mathbf u)\times(A\mathbf v)=\det(A) A^{-T}(\mathbf u\times\mathbf v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mord mathbf">u</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mord mathbf" style="margin-right:0.016em;">v</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mop">det</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathbf">u</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf" style="margin-right:0.016em;">v</span><span class="mclose">)</span></span></span></span></span>，按同一代数叉积和面顺序对照。</p><p data-ce-break>以 xy 平面的三角形 (0,0)、(1,0)、(0,1) 为例，镜掉 X 后正面从 +Z 转为 −Z。验证实际渲染器采用的 winding、法线/切线变换及镜像切线基符号；靠双面材质掩盖翻面，法线贴图可能仍错。</p><p data-ce-break>轴转换时是否翻索引取决于导入器已经做了哪一步，用一组已知三角形与预期比对，再决定是否翻转。</p>
+<p><strong>颜色和数据纹理。</strong> 8 位 128 归一化为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><mi mathvariant="normal">/</mi><mn>255</mn><mo>≈</mo><mn>0.502</mn></mrow><annotation encoding="application/x-tex">128/255≈0.502</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">128/255</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.502</span></span></span></span></span>。若这是 sRGB 颜色，应用标准转换高段 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>0.502</mn><mo>+</mo><mn>0.055</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>1.055</mn><msup><mo stretchy="false">)</mo><mn>2.4</mn></msup><mo>≈</mo><mn>0.216</mn></mrow><annotation encoding="application/x-tex">((0.502+0.055)/1.055)^{2.4}≈0.216</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">((</span><span class="mord">0.502</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">0.055</span><span class="mclose">)</span><span class="mord">/1.055</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2.4</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.216</span></span></span></span></span>；若定义为数据粗糙度，目标通常是 0.502。</p><p data-ce-break>石拱用项目 ORM 打包约定 R AO、G roughness、B metallic，每分量按数据采样。通道交换可造成台阶般的金属或高光；把 sRGB 解码套给数据也会使粗糙度比预期低。</p><p data-ce-break>用一张三个通道不同的卡和目标材质的线性输出检查两类错误。<a href="https://www.w3.org/TR/css-color-4/#color-conversion-code">W3C CSS Color 的 sRGB 转换</a></p>
+<p><strong>屏幕尺度和细节开销。</strong> 针孔近似下物体世界高度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span>、深度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></span>、焦距 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span> 用像素计，投影高度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≈</mo><mi>f</mi><mi>H</mi><mi mathvariant="normal">/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">h\approx fH/Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">H=2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span> m、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">Z=20</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span></span> m、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">f=900</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">900</span></span></span></span></span> px，约 90 px；到 40 m，约 45 px。</p><p data-ce-break>精简 LOD 应与轮廓、阴影、材质和屏幕误差一起看。减少面数不必然改善凹进石拱后的帧耗，光照、材质、实例、阴影和 I/O 均可能才是瓶颈。</p>
+<h3 id="section-11">4.1 手算一个以为是法线、其实是缩放的反例</h3>
+<p>在厘米空间里，先取一个斜着的平面，切向方向是 ( (1,-1,0) )，法线方向是 ( (1,1,0) )，二者点积为零。</p><p data-ce-break>Actor 在 X 放大 2 倍、Y 不变。切向变成 ( (2,-1,0) )。如果法线也生搬同一个矩阵，得到 ( (2,1,0) )，点积为 3，已经不垂直。</p><p data-ce-break>正确的法线方向用变换的逆转置得到 ( (0.5,1,0) )，点积恢复为 ( 2×0.5-1×1=0 )，最后才归一化。</p><p data-ce-break>这里数值表示方向，归一化后的法线无物理单位。缩放若有零轴，逆不存在，应先拒绝这个变换或另定义处理。</p>
+<p>为什么前面对镜像还多一个符号？逆转置保留切面正交，三角索引顺序决定哪一面向外；镜像反转朝向时，两者必须一起验证。</p><p data-ce-break>关注切线空间贴图时还要看导入生成的切线基及其手性，尤其是镜像 UV、人工硬边和三角化的接头。Blender 和 UE 画面在一块红面上差异，看不出哪条设定错。</p><p data-ce-break>用同一张已知切线方向法线卡，锁三角形顶点次序、UV 与光源，再改一项导入设置，能让差别变成证据。</p>
+<h3 id="section-12">4.2 明确等宽，不等于所有胶囊都能过</h3>
+<p>在简化俯视模型中，用禁区向外膨胀玩家半径把圆形 sweep 转为中心路径检测。若通道宽 120 cm，胶囊直径 80 cm，中心可横向偏移的区间是 ([-20,20]) cm。</p><p data-ce-break>现在给侧壁留 5 cm 扫掠余量，等效半径 45 cm，横向区间缩成 ([-15,15]) cm。玩家中心偏到 18 cm 时，理想几何下不会立刻碰墙，项目余量已经失效。</p><p data-ce-break>实际 sweep 还受非理想凸代理、碰撞接触偏移和竖向约束影响，报告明确 5 cm 是作品阈值示例。</p>
+<p>用三个高度的射线观察凹凸形状，配一条从拱下穿的实际 Pawn 轨迹。若射线都通过而 Pawn 只在拱内一步卡住，优先查 sweep、步高、坡度或胶囊与侧边局部重叠。</p><p data-ce-break>保存第一个失败姿态比记平均速度更有用。机械的选择题“怎么快速修碰撞”可以展开成“谁撞谁、用何种代理、在哪个姿态、改完哪条负控仍要撞”四个观察。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-13">
+<h2 id="section-13">五、编辑器与目标机验证</h2>
+<div class="ce-case"><p>import_contract_lab.py 把 synthetic-imports.json 的预期值和观察值逐条比较。运行报告给 P04 标记 blocked，并保留尺寸、轴向、材质、贴图、LOD 和碰撞的各项发现。命令正常产出 JSON 与资产通过验收是不同状态。</p>
+<p>真实尺寸证据来自补充的 UE 5.8.4 无界面编辑器实验。两份无单位 OBJ 描述的是同一箱体对照，按 X、Y、Z 输入 0.40、0.40、0.60 和 40、40、60 两组数字。导成 Static Mesh 后，测得两组尺寸为 0.40 × 0.40 × 0.60 cm 和 40 × 40 × 60 cm，逐轴相差 100 倍。它在真实接口上复现了 P04 类型的单位误读，箱体的轴排序采用自己的标尺约定。</p>
+<p>这项原生测量限定于 OBJ 的尺寸解释。P04 的 18,000 到 21,000 三角面违反递减合同，证据来自合成元数据。FBX 的轴转换、碰撞、Cook 和目标机回放需要各自的记录。</p>
+</div>
+<section class="ce-evidence" aria-labelledby="lecture39-ue-scale"><h3 id="lecture39-ue-scale">P04 的 Unreal 编辑器尺寸实读</h3><p>两个不带单位标记的 OBJ 使用同一组八点盒子和三角面。输入数字只相差一个统一倍数。UE 5.8.4 的无界面编辑器导入器产生两个 Static Mesh，脚本以包围盒最大角减最小角读出边长，再排序规避轴交换的影响。</p><div class="table-scroll" role="region" aria-label="P04 尺寸读取" tabindex="0"><table><caption>编辑器实测的两组包围盒</caption><thead><tr><th scope="col">输入</th><th scope="col">OBJ 原始数值</th><th scope="col">导入边长（cm）</th></tr></thead><tbody><tr><th scope="row">P04_MeterNumbers.obj</th><td>0.4 × 0.4 × 0.6</td><td>0.4 × 0.4 × 0.6</td></tr><tr><th scope="row">P04_CentimeterNumbers.obj</th><td>40 × 40 × 60</td><td>40 × 40 × 60</td></tr></tbody></table></div><p>两次读数的每轴比值均为 100。这里验证的是编辑器中的网格单位与包围盒。FBX、碰撞、设备性能和打包后的结果各需要对应的证据。</p><p>留档数据由 UE Python Commandlet 使用这份项目和脚本产生。参数中的项目和脚本均为下载后的绝对路径，尺寸报告由脚本写入项目的 Saved/Lecture39Scale 目录。</p><div class="code-frame"><pre><code>UnrealEditor-Cmd.exe "&lt;Lecture39Probe.uproject&gt;" -run=pythonscript -script="&lt;lesson39-ue-import-scale.py&gt;" -unattended -nullrhi -nop4</code></pre></div><p><a href="downloads/examples/lesson39/native-ue/Lecture39Probe.uproject" download>最小 Unreal 项目</a> · <a href="downloads/examples/lesson39/native-ue/lesson39-ue-import-scale.py" download>生成与读回脚本</a> · <a href="downloads/examples/lesson39/native-ue/ue-import-scale-report.json" download>原始测量 JSON</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-python?application_version=5.8">Epic 的命令行说明</a></p></section>
+
+<p>Nanite 是虚拟化几何，按实际视图处理和流送几何细节。Lumen 管全局光照和反射。项目应该单独记两组支持条件和配置，因为开启几何路径并不证明光照路径可用。</p><p data-ce-break>各 UE 版本的材质、变形和平台支持都会变化。夹具中的 R06 条件是合成合同，目标构建必须查该版本官方支持与实际输出。</p><p data-ce-break>尤其要区分 Nanite 内部 fallback mesh 用途与项目维护的传统 LOD 或替代资产。回退路径在目标设备犹如常规路径一样需要打包检查。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">Epic Nanite 支持与工作方式</a></p>
+<h3 id="section-14">5.2 有 UE 5.8 时的复现规程</h3>
+<p>一套干净地图放入 100 cm 标尺、非对称轴标、石拱、角色、碰撞测试 Pawn、可验证的 ORM 卡和固定镜头路径。</p><p data-ce-break>分别复制桌面和移动 Device Profile，输出导入值、碰撞查询、骨与形态快照、Cook 日志和真机截图。</p><p data-ce-break>把工程版本、引擎补丁号、摄像机、GPU、RHI 及配置留下。从同一视角比较传统 LOD 切换与 Nanite 可见输出，用 CPU、GPU、I/O 和内存的具体观测对照帧时间。</p><p data-ce-break>先走过洞再做模拟，再单测 Physics Asset 和移动胶囊。项目没有设备证据的一列填未运行，保留出门禁的区别。</p>
+<p>对照<a href="downloads/archive/lessons/39/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-15">5.3 美术可以自己复现的最小实验地图</h3>
+<p>在有项目许可的测试工程中复制地图到独立测试包，先建名字、导入预设和检查截图固定的空白场景，执行下面的规程。没有目标平台的行记“未运行”，表中项目和产物名可按工程调整。</p>
+<ol>
+<li><strong>准备源。</strong> 建一组 <code>SM_Arch_Test</code>、有前侧箭头的 100 cm 高度参考、两色材质卡和可开颌的小角色。导出前记录应用的变换；分别导出整体凸包错误样本与三部分凸包样本。按使用的 FBX importer 查 UCX 名称，让两个源文件采用相同尺度选项。</li>
+<li><strong>导入并对照。</strong> 先对照源建立资产；双击静态资产，根据实际版本查看 bounds、pivot、UV 通道、材质槽以及简单/复杂碰撞的可视化。用已知颜色盖三个槽，源和 UE 分别拍同一角度。源导入配方有变时，从未用过的路径另做一份 fresh import，给老资产的 reimport 提供对照。</li>
+<li><strong>放入地图。</strong> 单独放置两个拱门测试件，确保无地砖和触发器干扰。用该工程的 Pawn 和相同输入路线穿门，离中心、擦柱和沿柱侧各一次。给 Pawn 摆一个错误通道作为负控，恢复后验证响应，再把结论交给关卡。</li>
+<li><strong>测角色。</strong> 在 Skeletal Mesh 编辑器先验参考姿势与开颌 Morph 单独驱动，再运行关卡动画，核 Anim Blueprint、动画曲线和组件，查看差异是资源、绑定还是运行逻辑。用同一出场姿势测 Physics Asset 与移动胶囊动作，保存两套结果。</li>
+<li><strong>打包。</strong> 按项目文档使用验证用配置打包；记录工程提交、引擎构建、RHI、GPU、画质、分辨率和实际放置的资产身份。第一次加载留日志，第二次重复同一路线，使冷启动和热运行有各自证据。</li>
+<li><strong>复测重导。</strong> 保持项目配置只改一项源内容（例如槽顺序）。重新导入后拍同样一组证据，核被引用的资产和旧关卡实例是否都按预期绑定。更改碰撞或 bounds 后，还要重跑 PCG 和导航消费者的关键测试。</li>
+</ol>
+<p>UE 当次运行可以通过 UE 自带视图和 Unreal Insights 分离功能检查与性能检查。版本差异以实际安装的菜单和记录为准。</p><p data-ce-break>关注 Nanite 可见细节、回退网格的实际用途，以及 Lumen Surface Cache 覆盖，出现视觉故障时分两条路径观察。</p><p data-ce-break>石拱的分块不改导航的说法需要实测，因为更换资源后碰撞代理或 bounds 可能变化。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-collisions-with-static-meshes-in-blueprints-and-python-in-unreal-engine">Epic 碰撞设置</a> · <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-technical-details">Epic Nanite 技术细节</a> · <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine">Epic Lumen 技术细节</a></p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-16">
+<h2 id="section-16">六、门禁、细节级和帧耗</h2>
+<div class="ce-case"><p>P04 留档有九条发现。统计条数时，两个槽绑定错各算一条，而轴、尺寸、ORM、LOD、模拟方式、凸包名和简单形体计数各有独立规则。九条发现表明有多项验收待修，未必代表九个彼此独立的根因。</p>
+<p>工程报告在本例把导入状态写 blocked，把目标运行时状态写 not_run。通过合成规则也不能推出目标机可交。平台验收需要另外填上实际使用的 LOD、材质和碰撞路径，以及测量环境和是否能重放。</p>
+</div>
+<figure class="cv-figure" id="visual-39-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-39-1.svg" data-cv-zoom aria-label="查看大图 · 导入门禁通过后，运行时验证仍待做"><img src="assets/course-visual/visual-39-1.svg" alt="五条合成资产中两条导入通过、三条拦截。五条的目标机运行时证据均标记未测。" loading="lazy" decoding="async" width="760" height="344"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">导入门禁通过后，运行时验证仍待做</strong><p>来自合成导入规则自测。拦截列列出主要发现，运行时列对应报告中的 not_run。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-39-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson39/example-report.json</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-shell">python examples/lesson39/import_contract_lab.py --self-test
+</code></pre>
+</div><p>输出 JSON 写标准输出，可给副本用参数指定输入和输出。<a href="downloads/examples/lesson39/README.md">实验说明</a>列出配方。<a href="downloads/examples/lesson39/example-report.json">实测报告</a>有 7 项自检，2 条 pass、3 条 blocked、17 条发现，所有运行时状态 not_run。</p><p data-ce-break>报告生成成功的退出码是 0，内容可含被阻资产；输入或自检错才为 2。调用方必须读取资产门禁字段。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>合成观察</th>
+<th>下一步到实际项目如何取证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>桌面 Nanite、移动回退与传统 LOD 有声明</td>
+<td>分设备实际 Cook；走过石拱</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>非 Nanite 角色骨、形态、物理、LOD 声明齐全</td>
+<td>运行开颌、核移动和物理</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>尺寸轴、材质交换、ORM、碰撞和 LOD 异常</td>
+<td>用非对称标尺与贴图卡独立抓首因</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Nanite 混合与形态冲突，移动回退缺且请求 Lumen</td>
+<td>按锁定版本、设备验证可用组合</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>缺 Skeleton、Morph 和 Physics Asset 观察</td>
+<td>重新采集数据，再决定是配置还是缺料</td>
+</tr>
+</tbody>
+</table>
+</div><p>P04 的轴向、材质、ORM、碰撞和 LOD 是独立规则，轴向合规后其他问题仍待处理。报告用期望值、观测值和检查阶段指明每项证据属于哪一环。这个检查器只读取合成 JSON。</p>
+<h3 id="section-17">验证三角面方向与单位</h3>
+<p>先约定 xy 三角面的叉积 z 原为 +1。下面把 y 镜像并乘 100，环序叉积 z 应变 −10000 cm²；交换后两点即恢复正号。UE 中仍要读回真实导入器的 winding 和法线，小脚本只有代数证据。</p>
+<figure class="course-motion" id="motion-mirrored-winding" data-motion-anchor="section-17" aria-labelledby="motion-title-mirrored-winding">
+  <figcaption id="motion-title-mirrored-winding">镜像后顶点没丢，为什么正面变背面？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="镜像后顶点没丢，为什么正面变背面？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>读原三角形的绕序</strong> · 从 +Z 看，A→B→C 逆时针。两条边的叉积 Z 分量为 +1 m²，⊙ 表示朝向读者。</li><li><strong>将 Y 镜像并转换单位</strong> · C 从 Y=+1 m 映到 −100 cm，绕序反向。叉积 Z 分量现在是 −10 000 cm²，⊗ 表示背向读者。</li><li><strong>交换索引中的 B 与 C</strong> · 顶点位置保持不动，重排为 A→C→B，叉积符号恢复为正。实际项目还要读回导入器的绕序和法线。</li></ol></noscript>
+</figure>
+
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">source = ((0, 0, 0), (1, 0, 0), (0, 1, 0))
+mapped = tuple((100*x, -100*y, 100*z) for x, y, z in source)
+a, b, c = mapped
+cross_z = (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+print(mapped)
+print(&quot;twice signed area, cm²&quot;, cross_z, -cross_z)
+assert mapped[2] == (0, -100, 0) and cross_z == -10000
+</code></pre>
+</div><h3 id="section-18">用帧时序判断优化是否交付</h3>
+<p>60 Hz 总预算约 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mi mathvariant="normal">/</mi><mn>60</mn><mo>=</mo><mn>16.67</mn></mrow><annotation encoding="application/x-tex">1000/60=16.67</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1000/60</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16.67</span></span></span></span></span> ms。动画线程 2 ms 并不证明整帧达标，也未必能与 GPU 时间简单相加，应按实际关键路径和队列寻找忙点。</p><p data-ce-break>设备预热，固定镜头、实例数、分辨率、画质、RHI；保存平均、中位、p95/p99、峰值、带宽或 I/O、工作集和热点帧截图。</p><p data-ce-break>在编辑器 PIE 观察问题可以帮助定位，Release/Cook 的结论仍在目标设备捕捉。给传统 LOD 实测轮廓、阴影、帧时间和切换。</p><p data-ce-break>给 Nanite 另打实际覆盖、可见性和资源观测。给 Lumen 则记录 GI 与反射配置及回退，使用同一固定测试路线。</p>
+<p>必测接触点要形状化。用该项目胶囊半径 34 cm、高 180 cm，沿门洞固定路线走过，查询用真实游戏通道。</p><p data-ce-break>入口坡度、门内偏心、拱顶和地面台阶分别容易被一条水平短 ray 漏过。保存最先阻挡点、Actor/组件、碰撞体和碰撞复杂度。若阻挡在 Cook 消失，先比实际加载的包和目录中的碰撞策略。</p>
+<h3 id="section-19">6.1 按真正的决策单位做一张测试矩阵</h3>
+<p>素材库有十个资产，桌面和手机各有构建，每个都要过材质、碰撞和加载三条关键门禁。若 20 个“资产×平台”对只有 15 对有运行证据，其中 12 对通过，则按已测通过率为 12/15=80%，覆盖率 15/20=75%，全计划的已证通过比例 12/20=60%。</p><p data-ce-break>后三个数回答不同问题，手机未测部分不要藏在已测通过率里。若一对只跑了材质和加载，仍缺碰撞，按规则放入“证据不齐”，不要把两个成功小项算成整对通过。</p>
+<p>测量本身也要指定参照。尺寸误差 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>−</mo><msub><mi>H</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">e=|H_{\rm mesh}-H_{\rm expected}|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">mesh</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">expected</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span></span> 用 cm，与源合同精度对照。</p><p data-ce-break>动画根运动用参考路径积分以及位移误差，需记录速度和采样区间。渲染预算的 p95 取固定测试路线的帧样本；20 帧的 nearest-rank p95 是排序后的第 19 帧，第 20 帧仍可能是明显卡顿，必须和最大值、超预算帧数一起看。多次运行保存每次，不把一个 P95 平均后当成全帧 P95。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>门禁</th>
+<th>用什么量或证据</th>
+<th>看到什么时继续排查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>几何尺寸</td>
+<td>每轴 bounds 与标尺差 cm，pivot 位置</td>
+<td>摄像机透视、人眼对照片无法定位单位错率</td>
+</tr>
+<tr>
+<td>导入一致性</td>
+<td>材质槽/section、骨层级、物理代理和依赖的差分</td>
+<td>重导入更换内容却对象路径没变</td>
+</tr>
+<tr>
+<td>功能正常</td>
+<td>实体移动轨迹、查询命中、动作与 Morph 时序</td>
+<td>一条中心线通过仍无侧碰负控</td>
+</tr>
+<tr>
+<td>冷载可用</td>
+<td>包内引用及加载路径、首次出现时间和缺失日志</td>
+<td>热加载顺畅，首次走进仍出现高峰或默认材质</td>
+</tr>
+<tr>
+<td>帧预算</td>
+<td>装机配置下分线程帧时间与资源压力</td>
+<td>降面数但开更多材质或更重的阴影，帧时仍恶化</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-20">6.2 LOD 已切到 2，但为什么洞口仍在跳</h3>
+<p>关卡想在移动端让石拱淡入中景。以下数值是教学方案，未实测 Unreal 或目标设备。沿着锁定镜头从相距 8 m 退到 40 m。</p><p data-ce-break>原 LOD 0 有 18,000 个三角面，两个材质 section。LOD 1 有 6,000 面，仍沿石壁和苔藓分成两槽。</p><p data-ce-break>LOD 2 有 1,500 面，把薄拱沿和苔藓层合成一个静态 section。任务是保持洞内有光的边线、轮廓不突跳、碰撞一致，同时控制手机帧时间。</p><p data-ce-break>降低面数只能预测一部分成本，材质、阴影、资源首次加载、渲染实例与 GPU 工作都要实测。</p>
+<p><strong>第一遍读取真正的 LOD。</strong> 在 Static Mesh Editor 的固定视角下逐个强制预览 LOD，记录每档实际三角数和 section、槽和 UV，并把轮廓叠回 LOD 0。</p><p data-ce-break>镜头看到两层石缝时，比较薄拱沿内侧有没有缺失。使用引擎版本所提供的可视化或者测试组件记录 “实际选了几级”。</p><p data-ce-break>开启手动档只有排障作用，正式测试恢复自动切换。若原始 DCC 已送 LOD 2、引擎观察却多出另一套抽稀，应查合并或自动生成的项目配方及平台设置。</p>
+<p><strong>第二遍走近远双向。</strong> 标记三处世界位置：切换前 0.5 m、预期阈值点、切换后 0.5 m。同分辨率、垂直 FOV、目标 profile、RHI 与构建按固定速度来回经过。</p><p data-ce-break>保存同帧画面、自定义 LOD 日志及渲染信息。一台设备变分辨率或动态分辨率时，不要用像素高度一致来假设切级一致；项目档的 screen-size 和缩放也会参与。</p><p data-ce-break>若有 lod fade/dither，把材质和渲染条件记入对照。若平台用 Nanite 和非 Nanite 两条资源路径，测试对象和驻留数据也需分开。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-and-using-lods-in-unreal-engine">Epic 静态网格 LOD</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>教学观察</th>
+<th>首个可反驳假设</th>
+<th>最小对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有更换 LOD 的一帧看见“没有洞”</td>
+<td>低模三角化或代理简化错误</td>
+<td>静止强制两档，用固定线框和背光拍轮廓</td>
+</tr>
+<tr>
+<td>轮廓保持，但苔藓整片消失</td>
+<td>低档 section→槽绑定不同，或合并贴图没带原通道</td>
+<td>强制 LOD 时套已知纯色色卡和 UV 棋盘</td>
+</tr>
+<tr>
+<td>编辑器预览正确，目标只有第一眼卡</td>
+<td>初次流送或缓存准备</td>
+<td>保存冷、热两组相同镜头的加载与帧时间</td>
+</tr>
+<tr>
+<td>三档都能看到洞，移动胶囊始终卡</td>
+<td>碰撞用的代理固定且阻挡</td>
+<td>用实际 build、Pawn 通道做中心与柱边 sweep</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>算一条精度约定。</strong> 针孔近似下 f=800 px，在 Z=20 m 处，若低模把边线向内移 0.10 m，视线上近似平行图像平面，预计轮廓偏约 4 px。</p><p data-ce-break>假设项目明确移动画面该镜位最多 3 px，则这段要重新造低模，或者选择更远才允许切换。改阈值之后，可能让较重网格在常见距离保留更久，要复验成本。</p><p data-ce-break>实际 FOV 一样但相机靠近、偏角产生透视缩短时，别把这份近似当从目标画面量出的值。建议从固定评审镜头成对捕获和标记相同轮廓，说明分辨率和边缘提取容差。</p>
+<p><strong>最后只交四样东西。</strong> 同版日期和候选对象的 LOD 表、远近切换的两条短片、冷暖时序中的首个问题点、两条碰撞复验路径。</p><p data-ce-break>用一句话关单，例如“移动包 LOD 2 轮廓误差重新控制后复验，视觉墨线在指定镜头不再突跳，中心可通过且柱边能阻；性能数据仍待真机补测”。让评审能从报告中的缺口定位下一步。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-21">
+<h2 id="section-21">七、拱门和角色交接</h2>
+<div class="ce-case"><p>修箱体时，先恢复单位和轴，再用原配方在干净目录重导入并重新记录尺寸。材质改动按槽名复审，碰撞改动核对源凸包名、导入简单形体数及实际阻挡、落体。每一次复验绑定新的制品身份。</p>
+<p>真实交付将 P04 的原失败报告、修订版本和每条复验结果连起来。若目标包尚未运行，团队可以宣布导入问题复验完毕，目标机一栏仍待测。这样既保留已完成的证据，又让关卡知道还剩哪个环境需要验证。</p>
+</div>
+
+<p>关卡、角色、渲染三方接收同一个包。给拱门看三维 bounds、穿洞 sweep 与 nav；给角色看参考姿势、指定骨、开颌与运动；给平台看目标 Cook 和渲染路径。</p><p data-ce-break>门洞允许通过最小宽度 120 cm，玩家胶囊直径 80 cm；即使理想水平断面留 40 cm，实测还需考虑拱顶高度、步高、碰撞着陆和两端的代理。指定一条通过与一条擦到柱的路径回归，才能区分碰撞被关闭和代理真正正确。</p>
+<p>进入标题画面后玩家看见完整拱门，第一次转身时角色掉帧。CPU 主线程、GPU 时间和流送分别看，固定摄像机及场景，再临时替换重材质或关闭不同渲染特效做诊断。</p><p data-ce-break>保存混合可读的运行曲线和截图。只有一个目标配置的记录时，其他配置保留待测；切换项目和默认 profile 后回退资源可能完全不同。</p>
+<h3 id="section-22">7.1 一张工作单如何把问题送到正确的人</h3>
+<p>以下是用同一石拱的教学走查，数值用于练习排障。源 DCC 内容高 3.2 m，UE 原始网格高 320 cm，Actor scale 1，重导确认尺寸。</p><p data-ce-break>静态材质卡正确，正常开局被初始关卡加载。长廊冲刺测试时，中线胶囊停在门前 30 cm，简单形状视图显示拱门整圈被一个盒包住。</p><p data-ce-break>Character 同通道扫掠在左右柱也能挡。送给资产制作的内容是一张有首碰名称和查询参数的单，修复三个代理，再要求中线走通并保留擦柱阻挡。把之前的发生条件和测试结果编号固定，团队可以连着核两版。</p><figure class="cv-figure" id="visual-39-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-39-2.svg" data-cv-zoom aria-label="查看大图 · 同一石拱的三份证据派给谁"><img src="assets/course-visual/visual-39-2.svg" alt="石拱出现碰撞或平台渲染问题时，检查导出源、导入设置、目标平台配置这三个不同工件。" loading="lazy" decoding="async" width="760" height="316"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">同一石拱的三份证据派给谁</strong><p>同一个拱门示意链接三份独立证据。保留同一资产修订、导入配方和目标配置再派工。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-39-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-39-unreal-engine-asset-pipeline.md，第七节工作单案例。</span></details></div></figcaption></figure>
+<p>这件石拱修完代理仍会在桌面转场出现一帧重影。换一个轻材质后不复现，说明材质路径是嫌疑，不能直接认定材质就是唯一原因。</p><p data-ce-break>用 UE 追踪对同一镜头做热运行、冷流送的对照，保存渲染、材质准备和 I/O 时间；关闭光照特效只作为隔离实验，验证发布仍用批准配置。</p><p data-ce-break>若目标设备手机出现的是整块不显示，单独查实际替代 asset 是否进包，以及对应材质是否支持。三条现象对应制作、渲染、打包三个分支，后续重测不会把通过的门洞报告当成 GPU 结果。</p>
+<p><strong>把问题迁移到角色。</strong> 同样的工作单把可见嘴巴、静态开颌 Morph、运行时曲线和实际骨骼/角色资产的引用拆成四张快照。</p><p data-ce-break>若静态开颌已变形而过场中没变化，优先读动画驱动和对象绑定；若资产的 Morph 列表就无此项，回到导出和导入。Pose、蒙皮和物理后再验证分支，不把“嘴没动”统一派给动画师。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">八、面试追问</h2>
+<p><strong>为什么拱门能看，玩家过不去？</strong></p><details class="interview-answer" data-interview-question="为什么拱门能看，玩家过不去？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我先在实际关卡里复现，记录角色胶囊的半径、半高、移动方式、碰撞配置和命中组件。渲染网格负责显示，角色的移动扫掠则按碰撞通道、响应矩阵和查询方式命中相应碰撞形状。打开碰撞可视化并用同一个胶囊穿过门洞，定位命中的是填满门洞的整体凸包、其他组件，还是门槛或尺寸问题。</p><p>如果是整体凸包，把碰撞拆成立柱和横梁几个简单凸体，保留门洞净宽和净高。修复后按原路线复测角色扫掠和实际穿越。若 NPC 也走这条路，单独检查 NavMesh、代理尺寸和动态门状态。</p><p class="interview-sources"><a href="https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine" rel="noreferrer">Unreal Engine 简单与复杂碰撞</a></p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>查角色移动胶囊走的是哪个通道和查询，再可视化简单碰撞，逐段射线和扫掠。整体凸包会填满门洞，考虑按立柱、横梁拆凸并实际复测。遮挡体和 nav 不用一种数据就都合格。</p></details></div></details>
+<p><strong>为何粗糙度贴图有 128，画面磨砂变镜面？</strong></p><details class="interview-answer" data-interview-question="为何粗糙度贴图有 128，画面磨砂变镜面？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会沿材质数据路径追踪这个数值。先验证材质槽正确，材质节点读的是约定的 Roughness 通道，例如约定打包贴图的 G，再检查导入设置、采样器、压缩、Mip 和实例参数的覆盖。八位通道的 128 在线性数据中约为 128/255 = 0.502。若被按 sRGB 解码，采样到约 0.216，微表面高光会更窄。</p><p>把这张贴图作为线性数据导入，并固定同一模型、灯光、曝光和相机，对比常量 0.502 与实际采样值。这样能把色彩空间错误和材质接线、照明、后处理等问题分开。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>除材质槽和 G 通道，还要检查是否按数据采样。如果误用了 sRGB，0.502 被解成约 0.216。用固定材质卡渲染、比较图形调试的值。</p></details></div></details>
+<p><strong>如何证明换 Nanite 资源更快？</strong></p><details class="interview-answer" data-interview-question="如何证明换 Nanite 资源更快？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会对相同场景做可重复 A/B。固定引擎构建、关卡、镜头轨迹、硬件与驱动、分辨率、画质档和光照配置，尽量保持输出画质和可见内容一致。冷启动与预热后分别捕捉多次，比较 GPU、游戏线程、渲染线程的帧时间、P95 等尾部指标、流送、显存和磁盘开销。</p><p>用分析器找差异来源，例如几何阶段节省了时间，但材质或阴影阶段仍主导整帧；再核对近远距离细节、碰撞及目标平台的回退网格和实际性能。结论带上测试平台、场景工况和观察范围。</p><p class="interview-sources"><a href="https://dev.epicgames.com/documentation/unreal-engine/nanite-technical-details" rel="noreferrer">Unreal Engine Nanite 技术细节</a></p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>固定硬件、分辨率、镜头、渲染和光照配置，做多次对照捕捉，单独看 CPU、GPU、内存、I/O 和画质，另外检查移动回退运行。只比较源面数推不出实际时间。</p></details></div></details>
+<p><strong>换了同名 Skeleton，为什么跑步看起来像踩在地里？</strong> 先核对象路径和引用，再查骨骼父级、参考姿势、重定向设置、root 运动和地面相交。</p><p data-ce-break>从 Skeletal Mesh 预览同一动画、实际角色用同一动画、最后打包的目标动作逐层比较。追问地面偏移应该先修 Actor 吗？</p><p data-ce-break>记录偏差起点，角色本地根高度、胶囊和参考姿势分别有可验证的指标。只移动实例会掩盖共用动作偏差。</p>
+<p><strong>颜色帧捕获和源数据对不上应怎么查？</strong> 从槽与 section、UV 通道、数据色彩空间、纹理压缩、法线和切线基到最终材质实例依次锁定。</p><p data-ce-break>测试卡必须让各通道数值不同，否则通道互换也会通过。面试再追问材质预览正常而正式 Scene 偏色时，核 Actor override 和后处理、光照以及画质分支。</p>
+<p><strong>为什么每次重导都要刻意保留一张“应该失败”的图？</strong> 通过一条路线，有时候是关闭了检查对象。静态拱门修好后，中轴必须通、柱边仍须挡；换材质后，可区分的两块仍要显示不同颜色；移除 Morph 作为负控，导入检查必须报缺。良好的门禁对故意破坏的环境反应正确，在正常样本通过时才有检测力。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-24">
+<h2 id="section-24">九、小测</h2>
+<h3 id="section-25">客观题</h3>
+<ol>
+<li>UE 默认长度单位为米、厘米、毫米？</li>
+<li>用纯正方体能可靠验正面吗？</li>
+<li>一份整体凸包能留下拱门空洞吗？</li>
+<li>8 位 128 当作 data Roughness 应约 0.216、0.502 或 1？</li>
+<li>材质槽绑定正确后，实例使用颜色还能覆盖吗？</li>
+<li>Physics Asset 自动等于 Character 行走胶囊吗？</li>
+<li>脚本退出码 0 表示门禁所有资产通过吗？</li>
+<li>Lumen 请求可以从 Nanite 布尔值推得吗？</li>
+<li>视觉 LOD 顶点数下降，GPU 时间可直接算出吗？</li>
+<li>编辑器能加载且移动回退 ID 有值，能当移动 Cook 通过吗？</li>
+</ol>
+<p><strong>答案与理由</strong>　1 厘米，标尺长度 100 cm。2 不能，形状对称。3 不能，同一凸包包含空间两侧连线。4 0.502，数据作归一化使用。</p><p data-ce-break>5 可以，组件有自己的实例覆盖。6 不等于，角色移动与刚体各持有配置。7 不可以，退出码表示成功生成报告。</p><p data-ce-break>8 不能，几何和全局光照单独支持。9 不能，还涉及材质、光照、阴影、资源加载。10 要跑实际 Cook 和设备；字符串只声明引用。</p>
+<h3 id="section-26">开放题</h3>
+<p><strong>题一　拱门显示无误，怎么定位阻挡？</strong>　先在 UE 看渲染和简单碰撞分别长什么样，设同一半径的胶囊沿过拱中心走，记录首碰 Actor、component、通道、点和法线。</p><p data-ce-break>再沿柱边和高处走一次。若整体凸包覆盖空口，导入拆分为左柱、右柱、横梁，并锁定对应 UCX 配方；重新跑中心与擦柱两路径，中心通且擦柱仍被挡才符合意图。</p>
+<p><strong>题二　1 cm 模型怎样恢复合同？</strong>　标尺源长 1 m，资产网格 1 cm、Actor 缩放 100。先把导入或源单位设为 100 cm，再把 Actor 恢复 1。</p><p data-ce-break>复验每轴网格尺寸、非对称朝向、动画位移、挂点及碰撞。若校准块只修尺寸却看不出负轴，使用前向箭头和有明确正面的三角片。</p>
+<p><strong>题三　桌面 Nanite 通过，手机为何仍可能阻？</strong>　取真实手机 profile，检查 cook 是否引用批准回退路径，设备日志和截图确认渲染、光照和材质。</p><p data-ce-break>记录拱门传统 LOD 每个档位的画面和帧时间，再实际走一次。无法获得设备时，门禁只标完成导入和合同，运行时仍是未测。</p>
+<h3 id="section-27">9.1 用两张故意破坏的验收单检验你的答案</h3>
+<p><strong>练习 A。</strong> 旧网格的门洞通过胶囊 sweep，新网格的中轴也通过。新版本柱边负控没碰，资产编辑器显示有 convex proxy，碰撞配置中 Pawn 响应变成 Overlap。你能签“洞口修复”吗？先说结论再写最少的两次重测。</p>
+<details>
+<summary>查看练习 A 的推理</summary>
+<p>不能签。中线通和柱边通符合“碰撞对 Pawn 未阻挡”的同一假设。应该在目标组件恢复合同要求的通道响应，复测中心通过和柱边阻挡，还要保存具体对象和碰撞形状。资产编辑器能显示代理恰好提供“有形状”的证据，无法说明实际组件选择了 Blocking。</p>
+</details>
+<p><strong>练习 B。</strong> 桌面拱门和手机拱门沿用同名标签，新移动包的开场地图看起来正常，但射线返回名为代理替身的组件，且 UE 资产属性只检查了桌面那份。你会在哪里追证据？给出最少五个字段。</p>
+<details>
+<summary>查看练习 B 的推理</summary>
+<p>先从手机运行记录查设备和 build、地图、Actor/组件、实际加载对象路径、碰撞查询/命中。把它们与手机 profile 的预期替身以及 Cook 包内容对比。若手机替身身份正确，继续核独立代理、响应和移动。若取错替身，先修映射和打包，随后复跑手机全链。可给答案每项 1 分，补目标中轴与柱边正负对照再给 1 分；只复查桌面源文件不满足这题。</p>
+</details>
+<p>关卡能接收一棵树，也得能接收五千棵树而不堵庭院。下一讲把摆放本身变成可验证的算法。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">把一座石拱从源文件签收到关卡</h2>
+      <p class="depth-lead">石拱导入成功后看起来偏转，角色还可能穿过立柱。沿制作、引擎资产与关卡实例逐层核验。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>制作侧留下标尺</strong>
+        <span>源资产、单位与朝向基准</span></summary><p>固定本次源文件的版本，交接一段已知长度、朝前的标记、枢轴位置和碰撞代理预期。</p></details></li>
+      <li><details><summary><strong>在导入资产上比对</strong>
+        <span>导入设置与资产局部检查截图</span></summary><p>记录引擎版本和导入变换，核对尺度、标记方向、枢轴与碰撞；先在资产编辑器中读，避免关卡实例遮盖错误。</p></details></li>
+      <li><details><summary><strong>在关卡重放交互</strong>
+        <span>Actor 变换、通过路线与碰撞日志</span></summary><p>先用单位变换摆放石拱，再按关卡实际变换测试角色穿门，以碰撞可视化核对可见网格与阻挡区域。</p></details></li>
+      <li><details><summary><strong>按层签收或退回</strong>
+        <span>带源版本和目标设备的验收单</span></summary><p>分别登记源、导入资产和实例证据。只有目标构建和设备上的运行项已执行，才为相应运行项出签收结论。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-39.html#flow-character-to-engine-stage-5">同一个持剑角色，从绑定到引擎验收 · 导出与导入</a></nav>
+    </section>
+    <section class="depth-flow" id="flow-character-to-engine" aria-labelledby="flow-character-to-engine-heading" data-course-flow>
+      <h2 id="flow-character-to-engine-heading">同一个持剑角色，从绑定到引擎验收</h2>
+      <p class="depth-lead">跟踪角色的手腕、武器挂点和挥剑动作，依次在制作工具、导出文件和 Unreal Engine 中观察它们。案例为教学假设。</p>
+      <ol class="depth-flow-steps" aria-label="流程阶段" hidden>
+        <li><button type="button" aria-controls="flow-character-to-engine-stage-1" aria-pressed="true">
+          <span class="depth-step-number">01</span>
+          <strong>骨架与挂点</strong><span>第 34 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-character-to-engine-stage-2" aria-pressed="false">
+          <span class="depth-step-number">02</span>
+          <strong>蒙皮权重</strong><span>第 35 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-character-to-engine-stage-3" aria-pressed="false">
+          <span class="depth-step-number">03</span>
+          <strong>动作回归</strong><span>第 36 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-character-to-engine-stage-4" aria-pressed="false">
+          <span class="depth-step-number">04</span>
+          <strong>表情兼容</strong><span>第 37 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-character-to-engine-stage-5" aria-pressed="false">
+          <span class="depth-step-number">05</span>
+          <strong>导出与导入</strong><span>第 39 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-character-to-engine-stage-6" aria-pressed="false">
+          <span class="depth-step-number">06</span>
+          <strong>生产验收</strong><span>第 42 讲</span>
+        </button></li></ol>
+      <div class="depth-flow-panels" aria-live="polite">
+        <div class="depth-flow-panel" id="flow-character-to-engine-stage-1">
+          <header><h3>让剑跟手腕一起运动</h3><a href="lesson-34.html">回读第 34 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>角色网格、独立剑模型与目标角色骨架规范。</dd></div>
+          <div><dt>处理</dt><dd>建立根骨和手臂关节层级，将剑的挂点约定在右手骨上，记录预期局部位姿和参考姿势。</dd></div>
+          <div><dt>输出</dt><dd>骨架、参考姿势、武器挂点约定与原始网格。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 只旋转右手关节，确认挂点跟随且剑柄对准掌心。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-character-to-engine-stage-2">
+          <header><h3>让肘和手腕随正确的关节变形</h3><a href="lesson-35.html">回读第 35 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>骨架、参考姿势、武器挂点约定与原始网格。</dd></div>
+          <div><dt>处理</dt><dd>检查每顶点的变形骨权重、归一化与目标引擎预算。用屈肘、弯腕和前臂旋转姿势检查极端变形。</dd></div>
+          <div><dt>输出</dt><dd>已蒙皮角色、挂点约定与极端姿势参考。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 冻结剑，只对比手腕网格在三个姿势下的轮廓和被错误骨骼拉动的顶点。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-character-to-engine-stage-3">
+          <header><h3>把关键姿势连成可验证的挥剑动作</h3><a href="lesson-36.html">回读第 36 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>已蒙皮角色、挂点约定与极端姿势参考。</dd></div>
+          <div><dt>处理</dt><dd>制作或重定向挥剑动作，记录关键帧、采样帧率和根位移策略。输出起势、命中和收势的对照帧。</dd></div>
+          <div><dt>输出</dt><dd>挥剑动画、带权重角色和关键帧参考。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 逐帧核对命中时剑尖方向、脚底滑动和旋转幅度。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-character-to-engine-stage-4">
+          <header><h3>让面部表情随动画正确叠加</h3><a href="lesson-37.html">回读第 37 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>挥剑动画、带权重角色和关键帧参考。</dd></div>
+          <div><dt>处理</dt><dd>基于兼容的面部网格制作张嘴或皱眉的 Morph Target，保存命名与测试权重，预览它与挥剑动作同时启用的表现。</dd></div>
+          <div><dt>输出</dt><dd>角色、挥剑动画、面部变形目标和对照帧。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 对比同一帧表情权重为 0 和 1 的轮廓，核对目标名称与顶点对应关系。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-character-to-engine-stage-5">
+          <header><h3>把制作侧坐标、骨架和动画交接给引擎</h3><a href="lesson-39.html">回读第 39 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>角色、挥剑动画、面部变形目标和对照帧。</dd></div>
+          <div><dt>处理</dt><dd>按项目约定导出 FBX、导入 Skeletal Mesh 与动画，核对骨架选择、尺度、Morph Target 和武器挂点设置，记录导入配置。</dd></div>
+          <div><dt>输出</dt><dd>引擎资产、导入配置和运行时对照截图。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 在引擎内重放命中帧，逐项对照制作端的局部挂点姿态、角色高度和表情。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-character-to-engine-stage-6">
+          <header><h3>在关卡和目标设备上的真实条件中重放</h3><a href="lesson-42.html">回读第 42 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>引擎资产、导入配置和运行时对照截图。</dd></div>
+          <div><dt>处理</dt><dd>在目标视角与平台执行动作、挂点、LOD、碰撞和性能检查，给每项缺陷保留帧号、设备与复现步骤。</dd></div>
+          <div><dt>输出</dt><dd>可签收的角色版本或可定位的返工工单。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 从工单出发复现场景，明确问题出现在局部姿势、导入过程还是运行条件。</p>
+        </div></div>
+      <div class="depth-scenario">
+        <h3>剑只在 Unreal 里偏了 90°</h3><p>制作端挥剑姿势正常，Unreal 的手腕也动得正常。先回看哪些中间产物？</p>
+        <details><summary>查看诊断思路</summary><p>核对导出和导入的坐标轴约定，再比较制作端挂点与引擎 Socket 的局部变换、父骨和预期剑模型轴向。先用参考姿势复现，再进动作。若手部轮廓也变形，另查蒙皮权重和骨架映射。</p></details>
+      </div>
+      <p class="depth-sources"><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine" rel="noreferrer">Epic 官方文档｜FBX Skeletal Mesh Pipeline</a> · <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-sockets-in-unreal-engine" rel="noreferrer">Epic 官方文档｜Skeletal Mesh Sockets</a></p>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-38.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 38 讲 · Spring Bone / Physics</strong></a><a href="lesson-40.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 40 讲 · PCG</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":39,"id":"unit-calibration","anchor":"foundation-example","title":"用一米标尺区分导入单位和实例缩放","frames":[{"label":"校准预期","note":"左侧的一米诊断盒是参照。正确导入时静态网格和比例为 1 的实例都对齐 100 cm。","marks":[{"kind":"line","id":"tick-0","geometry":[66,197,566,197],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-0","geometry":[57,202],"tone":"muted","text":"0","align":"end"},{"kind":"line","id":"tick-50","geometry":[66,124,566,124],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-50","geometry":[57,129],"tone":"muted","text":"50","align":"end"},{"kind":"line","id":"tick-100","geometry":[66,51,566,51],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-100","geometry":[57,56],"tone":"muted","text":"100","align":"end"},{"kind":"label","id":"unit","geometry":[46,32],"tone":"muted","text":"cm","align":"middle"},{"kind":"poly","id":"box-side-0","geometry":[173,51,185,45,185,191,173,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-0","geometry":[117,51,56,146],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"height-datum-0","geometry":[180,51,202,51],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"height-0","geometry":[210,56],"tone":"blue","text":"1 m","align":"start"},{"kind":"label","id":"object-0","geometry":[145,230],"tone":"ink","text":"源文件","align":"middle"},{"kind":"poly","id":"box-side-1","geometry":[344,51,356,45,356,191,344,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-1","geometry":[288,51,56,146],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"height-datum-1","geometry":[351,51,373,51],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"height-1","geometry":[381,56],"tone":"blue","text":"100 cm","align":"start"},{"kind":"label","id":"object-1","geometry":[316,230],"tone":"ink","text":"静态网格","align":"middle"},{"kind":"poly","id":"box-side-2","geometry":[514,51,526,45,526,191,514,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-2","geometry":[458,51,56,146],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"height-datum-2","geometry":[521,51,543,51],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"height-2","geometry":[551,56],"tone":"blue","text":"100 cm","align":"start"},{"kind":"label","id":"object-2","geometry":[486,230],"tone":"ink","text":"场景实例","align":"middle"}]},{"label":"检查导入比例","note":"两个红色截面高仅 1 cm。因为静态网格已经变短，先查源单位和导入设置。","marks":[{"kind":"line","id":"tick-0","geometry":[66,197,566,197],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-0","geometry":[57,202],"tone":"muted","text":"0","align":"end"},{"kind":"line","id":"tick-50","geometry":[66,124,566,124],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-50","geometry":[57,129],"tone":"muted","text":"50","align":"end"},{"kind":"line","id":"tick-100","geometry":[66,51,566,51],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-100","geometry":[57,56],"tone":"muted","text":"100","align":"end"},{"kind":"label","id":"unit","geometry":[46,32],"tone":"muted","text":"cm","align":"middle"},{"kind":"poly","id":"box-side-0","geometry":[173,51,185,45,185,191,173,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-0","geometry":[117,51,56,146],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"height-datum-0","geometry":[180,51,202,51],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"height-0","geometry":[210,56],"tone":"blue","text":"1 m","align":"start"},{"kind":"label","id":"object-0","geometry":[145,230],"tone":"ink","text":"源文件","align":"middle"},{"kind":"poly","id":"box-side-1","geometry":[344,195.54,344.15,195.465,344.15,196.925,344,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-1","geometry":[288,195.54,56,1.460000000000008],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"height-datum-1","geometry":[351,195.54,373,195.54],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"height-1","geometry":[381,200.54],"tone":"red","text":"1 cm","align":"start"},{"kind":"label","id":"object-1","geometry":[316,230],"tone":"ink","text":"静态网格","align":"middle"},{"kind":"poly","id":"box-side-2","geometry":[514,195.54,514.15,195.465,514.15,196.925,514,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-2","geometry":[458,195.54,56,1.460000000000008],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"height-datum-2","geometry":[521,195.54,543,195.54],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"height-2","geometry":[551,200.54],"tone":"red","text":"1 cm","align":"start"},{"kind":"label","id":"object-2","geometry":[486,230],"tone":"ink","text":"场景实例","align":"middle"}]},{"label":"检查实例变换","note":"静态网格恢复到 100 cm，只有 Actor 止于 50 cm。差异从实例层出现，应检查实例缩放。","marks":[{"kind":"line","id":"tick-0","geometry":[66,197,566,197],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-0","geometry":[57,202],"tone":"muted","text":"0","align":"end"},{"kind":"line","id":"tick-50","geometry":[66,124,566,124],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-50","geometry":[57,129],"tone":"muted","text":"50","align":"end"},{"kind":"line","id":"tick-100","geometry":[66,51,566,51],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"cm-100","geometry":[57,56],"tone":"muted","text":"100","align":"end"},{"kind":"label","id":"unit","geometry":[46,32],"tone":"muted","text":"cm","align":"middle"},{"kind":"poly","id":"box-side-0","geometry":[173,51,185,45,185,191,173,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-0","geometry":[117,51,56,146],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"height-datum-0","geometry":[180,51,202,51],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"height-0","geometry":[210,56],"tone":"blue","text":"1 m","align":"start"},{"kind":"label","id":"object-0","geometry":[145,230],"tone":"ink","text":"源文件","align":"middle"},{"kind":"poly","id":"box-side-1","geometry":[344,51,356,45,356,191,344,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-1","geometry":[288,51,56,146],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"height-datum-1","geometry":[351,51,373,51],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"height-1","geometry":[381,56],"tone":"blue","text":"100 cm","align":"start"},{"kind":"label","id":"object-1","geometry":[316,230],"tone":"ink","text":"静态网格","align":"middle"},{"kind":"poly","id":"box-side-2","geometry":[514,124,521.5,120.25,521.5,193.25,514,197],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"box-2","geometry":[458,124,56,73],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"height-datum-2","geometry":[521,124,543,124],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"height-2","geometry":[551,129],"tone":"red","text":"50 cm","align":"start"},{"kind":"label","id":"object-2","geometry":[486,230],"tone":"ink","text":"场景实例","align":"middle"}]}]},{"lesson":39,"id":"arch-collision","anchor":"section-3","title":"石拱看得见洞口，角色为什么仍被挡住？","frames":[{"label":"查看可见网格","note":"正面能看见完整洞口。右侧俯视图的圆点是角色的碰撞占位，尚未到达门口。","marks":[{"kind":"label","id":"front-title","geometry":[150,35],"tone":"ink","text":"石拱正视图","align":"middle"},{"kind":"line","id":"ground","geometry":[32,203,273,203],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"arch-side","geometry":[66,193,66,88,92,61,234,61,261,88,261,193,223,193,223,102,104,102,104,193],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"arch","geometry":[54,202,54,97,80,70,222,70,249,97,249,202,211,202,211,111,92,111,92,202],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"stone-0","geometry":[54,97,249,97],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-1","geometry":[54,147,92,147],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-2","geometry":[211,147,249,147],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-3","geometry":[127,70,127,97],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-4","geometry":[177,70,177,97],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"void","geometry":[151,162],"tone":"ink","text":"可见洞口","align":"middle"},{"kind":"label","id":"plan-title","geometry":[455,35],"tone":"ink","text":"行走碰撞俯视图","align":"middle"},{"kind":"line","id":"plan-boundary-l","geometry":[342,53,342,222],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"plan-boundary-r","geometry":[566,53,566,222],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"post-l","geometry":[355,109,39,49],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"post-r","geometry":[516,109,39,49],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"traveler","geometry":[455,218,11],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"unread","geometry":[455,141],"tone":"muted","text":"尚未查询","align":"middle"},{"kind":"label","id":"start","geometry":[455,246],"tone":"ink","text":"入口","align":"middle"}]},{"label":"启用整块凸包","note":"包住整个倒 U 形拱门的凸碰撞体横跨通道。角色的占位圆到达红色凸包边缘后停止。","marks":[{"kind":"label","id":"front-title","geometry":[150,35],"tone":"ink","text":"石拱正视图","align":"middle"},{"kind":"line","id":"ground","geometry":[32,203,273,203],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"arch-side","geometry":[66,193,66,88,92,61,234,61,261,88,261,193,223,193,223,102,104,102,104,193],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"arch","geometry":[54,202,54,97,80,70,222,70,249,97,249,202,211,202,211,111,92,111,92,202],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"stone-0","geometry":[54,97,249,97],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-1","geometry":[54,147,92,147],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-2","geometry":[211,147,249,147],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-3","geometry":[127,70,127,97],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-4","geometry":[177,70,177,97],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"void","geometry":[151,162],"tone":"ink","text":"可见洞口","align":"middle"},{"kind":"label","id":"plan-title","geometry":[455,35],"tone":"ink","text":"行走碰撞俯视图","align":"middle"},{"kind":"line","id":"plan-boundary-l","geometry":[342,53,342,222],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"plan-boundary-r","geometry":[566,53,566,222],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"post-l","geometry":[355,109,39,49],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"post-r","geometry":[516,109,39,49],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"blocked-hull","geometry":[355,109,200,49],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"hull-caption","geometry":[455,139],"tone":"red","text":"单个凸包","align":"middle"},{"kind":"line","id":"hit-a","geometry":[448,153,462,167],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"hit-b","geometry":[448,167,462,153],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"traveler","geometry":[455,179,11],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"start","geometry":[455,246],"tone":"ink","text":"入口","align":"middle"}]},{"label":"拆为三个凸包","note":"角色尺寸小于开口时，两侧柱体和高于角色的横梁可各用一个碰撞体。沿同一路径复测，角色穿过了门。","marks":[{"kind":"label","id":"front-title","geometry":[150,35],"tone":"ink","text":"石拱正视图","align":"middle"},{"kind":"line","id":"ground","geometry":[32,203,273,203],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"arch-side","geometry":[66,193,66,88,92,61,234,61,261,88,261,193,223,193,223,102,104,102,104,193],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"arch","geometry":[54,202,54,97,80,70,222,70,249,97,249,202,211,202,211,111,92,111,92,202],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"stone-0","geometry":[54,97,249,97],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-1","geometry":[54,147,92,147],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-2","geometry":[211,147,249,147],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-3","geometry":[127,70,127,97],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"stone-4","geometry":[177,70,177,97],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"void","geometry":[151,162],"tone":"ink","text":"可见洞口","align":"middle"},{"kind":"label","id":"plan-title","geometry":[455,35],"tone":"ink","text":"行走碰撞俯视图","align":"middle"},{"kind":"line","id":"plan-boundary-l","geometry":[342,53,342,222],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"plan-boundary-r","geometry":[566,53,566,222],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"post-l","geometry":[355,109,39,49],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"post-r","geometry":[516,109,39,49],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"beam-plan","geometry":[394,111,516,111],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"beam-caption","geometry":[455,104],"tone":"muted","text":"头顶横梁","align":"middle"},{"kind":"arrow","id":"route","geometry":[455,215,455,65],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"traveler","geometry":[455,86,11],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"start","geometry":[455,246],"tone":"ink","text":"入口","align":"middle"}]}]},{"lesson":39,"id":"mirrored-winding","anchor":"section-17","title":"镜像后顶点没丢，为什么正面变背面？","frames":[{"label":"读原三角形的绕序","note":"从 +Z 看，A→B→C 逆时针。两条边的叉积 Z 分量为 +1 m²，⊙ 表示朝向读者。","marks":[{"kind":"arrow","id":"axis-x","geometry":[87,127,406,127],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"axis-y","geometry":[173,226,173,26],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"axis-unit-x","geometry":[407,151],"tone":"muted","text":"X / m","align":"middle"},{"kind":"label","id":"axis-unit-y","geometry":[163,30],"tone":"muted","text":"Y / m","align":"end"},{"kind":"poly","id":"triangle","geometry":[173,127,341,127,173,57],"tone":"neutral","text":"","align":"middle"},{"kind":"arrow","id":"edge-0","geometry":[215,127,297.32,127],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"edge-1","geometry":[299,109.5,216.68,75.2],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"edge-2","geometry":[173,74.5,173,108.80000000000001],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"corner-0","geometry":[173,127,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-0","geometry":[160,147],"tone":"ink","text":"A","align":"middle"},{"kind":"circle","id":"corner-1","geometry":[341,127,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-1","geometry":[356,147],"tone":"ink","text":"B","align":"middle"},{"kind":"circle","id":"corner-2","geometry":[173,57,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-2","geometry":[161,63],"tone":"ink","text":"C","align":"middle"},{"kind":"circle","id":"normal","geometry":[510,93,21],"tone":"teal","text":"⊙","align":"middle"},{"kind":"label","id":"sign","geometry":[510,139],"tone":"teal","text":"+1 m²","align":"middle"},{"kind":"label","id":"sign-explanation","geometry":[510,161],"tone":"muted","text":"叉积 Z 分量","align":"middle"}]},{"label":"将 Y 镜像并转换单位","note":"C 从 Y=+1 m 映到 −100 cm，绕序反向。叉积 Z 分量现在是 −10 000 cm²，⊗ 表示背向读者。","marks":[{"kind":"arrow","id":"axis-x","geometry":[87,127,406,127],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"axis-y","geometry":[173,226,173,26],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"axis-unit-x","geometry":[407,151],"tone":"muted","text":"X / cm","align":"middle"},{"kind":"label","id":"axis-unit-y","geometry":[163,30],"tone":"muted","text":"Y / cm","align":"end"},{"kind":"poly","id":"triangle","geometry":[173,127,341,127,173,197],"tone":"neutral","text":"","align":"middle"},{"kind":"arrow","id":"edge-0","geometry":[215,127,297.32,127],"tone":"red","text":"","align":"middle"},{"kind":"arrow","id":"edge-1","geometry":[299,144.5,216.68,178.8],"tone":"red","text":"","align":"middle"},{"kind":"arrow","id":"edge-2","geometry":[173,179.5,173,145.2],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"corner-0","geometry":[173,127,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-0","geometry":[160,147],"tone":"ink","text":"A","align":"middle"},{"kind":"circle","id":"corner-1","geometry":[341,127,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-1","geometry":[356,147],"tone":"ink","text":"B","align":"middle"},{"kind":"circle","id":"corner-2","geometry":[173,197,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-2","geometry":[161,203],"tone":"ink","text":"C","align":"middle"},{"kind":"circle","id":"normal","geometry":[510,93,21],"tone":"red","text":"⊗","align":"middle"},{"kind":"label","id":"sign","geometry":[510,139],"tone":"red","text":"−10 000 cm²","align":"middle"},{"kind":"label","id":"sign-explanation","geometry":[510,161],"tone":"muted","text":"叉积 Z 分量","align":"middle"}]},{"label":"交换索引中的 B 与 C","note":"顶点位置保持不动，重排为 A→C→B，叉积符号恢复为正。实际项目还要读回导入器的绕序和法线。","marks":[{"kind":"arrow","id":"axis-x","geometry":[87,127,406,127],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"axis-y","geometry":[173,226,173,26],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"axis-unit-x","geometry":[407,151],"tone":"muted","text":"X / cm","align":"middle"},{"kind":"label","id":"axis-unit-y","geometry":[163,30],"tone":"muted","text":"Y / cm","align":"end"},{"kind":"poly","id":"triangle","geometry":[173,127,341,127,173,197],"tone":"neutral","text":"","align":"middle"},{"kind":"arrow","id":"edge-0","geometry":[173,144.5,173,178.8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"edge-1","geometry":[215,179.5,297.32,145.2],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"edge-2","geometry":[299,127,216.68,127],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"corner-0","geometry":[173,127,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-0","geometry":[160,147],"tone":"ink","text":"A","align":"middle"},{"kind":"circle","id":"corner-1","geometry":[341,127,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-1","geometry":[356,147],"tone":"ink","text":"B","align":"middle"},{"kind":"circle","id":"corner-2","geometry":[173,197,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"vertex-2","geometry":[161,203],"tone":"ink","text":"C","align":"middle"},{"kind":"circle","id":"normal","geometry":[510,93,21],"tone":"teal","text":"⊙","align":"middle"},{"kind":"label","id":"sign","geometry":[510,139],"tone":"teal","text":"+10 000 cm²","align":"middle"},{"kind":"label","id":"sign-explanation","geometry":[510,161],"tone":"muted","text":"叉积 Z 分量","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第十五讲：Shape Generation（3D 形状生成） · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="15" data-lesson-title="Shape Generation"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html" selected>第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 15 讲 <span aria-hidden="true">/</span> 51</p><h1>第十五讲：Shape Generation（3D 形状生成）</h1><p>Voxel、Point Cloud、Mesh、隐式表示、潜在空间、生成架构与数据需求。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-15-shape-generation.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（8）</summary><ul><li><a href="math-lab.html#sdf-shape">有符号距离，怎么用一个数定义表面？</a></li><li><a href="math-lab.html#sdf-zero-crossing">网格两个角都不在表面，过零点在哪里？</a></li><li><a href="math-lab.html#sdf-march">距离场怎样告诉射线，下一步安全走多远？</a></li><li><a href="math-lab.html#latent-vae">VAE 的编码器为什么给出均值和宽度？</a></li><li><a href="math-lab.html#diffusion-noise">扩散模型怎样加噪，再估回干净信号？</a></li><li><a href="math-lab.html#cross-attention">一处图像特征，怎样从提示词取信息？</a></li><li><a href="math-lab.html#bayes-shape">贝叶斯公式与单图重建歧义</a></li><li><a href="math-lab.html#nearest-neighbor-metrics">点云距离：Chamfer 和 Hausdorff</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 先决定要保存空间里的哪一种事实</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 分辨率加倍，内存为何变成八倍？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 表示转换能否补回证据？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理：五种表示</a></li><li class="depth-3"><a href="#section-3">2.1 Voxel</a></li><li class="depth-3"><a href="#section-4">2.2 Point Cloud</a></li><li class="depth-3"><a href="#section-5">2.3 Mesh</a></li><li class="depth-3"><a href="#section-6">2.4 Implicit Representation</a></li><li class="depth-3"><a href="#section-7">2.5 Latent Shape Representation</a></li><li class="depth-2"><a href="#section-8">3. 生成架构</a></li><li class="depth-3"><a href="#section-9">3.1 Autoencoder</a></li><li class="depth-3"><a href="#section-10">3.2 VAE</a></li><li class="depth-3"><a href="#section-11">3.3 GAN</a></li><li class="depth-3"><a href="#section-12">3.4 Autoregressive</a></li><li class="depth-3"><a href="#section-13">3.5 Diffusion</a></li><li class="depth-2"><a href="#section-14">4. 代表性研究</a></li><li class="depth-2"><a href="#section-15">5. 数据结构与数据治理</a></li><li class="depth-2"><a href="#section-16">6. 算法与工程实践</a></li><li class="depth-3"><a href="#section-17">6.1 Point Cloud Autoencoder 教学实验</a></li><li class="depth-3"><a href="#section-18">6.2 Chamfer Distance 教学实现</a></li><li class="depth-3"><a href="#section-19">6.3 Latent Interpolation</a></li><li class="depth-3"><a href="#section-20">6.4 Completion</a></li><li class="depth-2"><a href="#section-21">7. 评价指标</a></li><li class="depth-2"><a href="#section-22">8. 实际案例：游戏道具生成</a></li><li class="depth-2"><a href="#section-23">9. 面试追问</a></li><li class="depth-2"><a href="#section-24">10. 小测</a></li><li class="depth-2"><a href="#section-25">参考资料</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 先决定要保存空间里的哪一种事实</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 分辨率加倍，内存为何变成八倍？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 表示转换能否补回证据？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理：五种表示</a></li><li class="depth-3"><a href="#section-3">2.1 Voxel</a></li><li class="depth-3"><a href="#section-4">2.2 Point Cloud</a></li><li class="depth-3"><a href="#section-5">2.3 Mesh</a></li><li class="depth-3"><a href="#section-6">2.4 Implicit Representation</a></li><li class="depth-3"><a href="#section-7">2.5 Latent Shape Representation</a></li><li class="depth-2"><a href="#section-8">3. 生成架构</a></li><li class="depth-3"><a href="#section-9">3.1 Autoencoder</a></li><li class="depth-3"><a href="#section-10">3.2 VAE</a></li><li class="depth-3"><a href="#section-11">3.3 GAN</a></li><li class="depth-3"><a href="#section-12">3.4 Autoregressive</a></li><li class="depth-3"><a href="#section-13">3.5 Diffusion</a></li><li class="depth-2"><a href="#section-14">4. 代表性研究</a></li><li class="depth-2"><a href="#section-15">5. 数据结构与数据治理</a></li><li class="depth-2"><a href="#section-16">6. 算法与工程实践</a></li><li class="depth-3"><a href="#section-17">6.1 Point Cloud Autoencoder 教学实验</a></li><li class="depth-3"><a href="#section-18">6.2 Chamfer Distance 教学实现</a></li><li class="depth-3"><a href="#section-19">6.3 Latent Interpolation</a></li><li class="depth-3"><a href="#section-20">6.4 Completion</a></li><li class="depth-2"><a href="#section-21">7. 评价指标</a></li><li class="depth-2"><a href="#section-22">8. 实际案例：游戏道具生成</a></li><li class="depth-2"><a href="#section-23">9. 面试追问</a></li><li class="depth-2"><a href="#section-24">10. 小测</a></li><li class="depth-2"><a href="#section-25">参考资料</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 15 讲导读</b></div><h2 id="foundation-entry">入门导览 · 先决定要保存空间里的哪一种事实</h2>
+<p>三维生成系统的输出可能是体素（Voxel）、点云（Point Cloud）、网格（Mesh）或隐式场（Implicit Field）。一个<strong>体素</strong>给三维格子赋状态或数值。一个<strong>点</strong>给样本位置赋坐标，可能还有颜色与普通属性。<strong>网格</strong>另有用编号连接的边和面。<strong>隐式场</strong>让程序在任意空间位置查询占据或距离。选择表示等于选择可直接检查的事实，例如问“这个位置是否有实体”时，占据比裸点更直接，问“哪三点围成这个面”时，需要网格拓扑。</p>
+<p><strong>编码器</strong>把输入转为内部表示，<strong>解码器</strong>从内部表示变成能查询或交付的数据。**潜变量（latent variable）**是内部的低维表示，坐标未必逐维对应人能解释的性质。生成器可以从样本学到“常见桌子怎样连接桌腿”。此前提只提供合理形体的分布，给定照片背面的实体和单位仍待观测。<a href="lesson-01.html">第 1 讲</a>介绍网格表示，<a href="lesson-13.html#foundation-entry">第 13 讲导览</a>介绍有符号距离。</p>
+<h2 id="foundation-example">跟算示例 · 分辨率加倍，内存为何变成八倍？</h2>
+<p>把 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1\times1\times1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> m 的空间分成每轴 32 格，格边长 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo>=</mo><mn>0.03125</mn></mrow><annotation encoding="application/x-tex">1/32=0.03125</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/32</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.03125</span></span></span></span></span> m，即 31.25 mm。占据网格总数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>32</mn><mn>3</mn></msup><mo>=</mo><mn>32768</mn></mrow><annotation encoding="application/x-tex">32^3=32768</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">3</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">32768</span></span></span></span></span>。使用一字节一格存状态，单个数组需要 32 KiB。每轴升到 64 格，格边缩为 15.625 mm，数目 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>64</mn><mn>3</mn></msup><mo>=</mo><mn>262144</mn></mrow><annotation encoding="application/x-tex">64^3=262144</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">6</span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">262144</span></span></span></span></span>，字节数为 256 KiB，达到八倍。训练还有激活、中间特征和梯度，实测内存一般超出这一数组。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>生成结果</th>
+<th>一根 9 mm 薄杆靠什么表示</th>
+<th>容易出现的错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64³ 中心采样占据</td>
+<td>检查格子中心是否落入细杆</td>
+<td>位置改变一点，整排中心错过细杆</td>
+</tr>
+<tr>
+<td>点云</td>
+<td>从杆表面抽样的点</td>
+<td>抽到几个点，仍不知道杆面是否连通</td>
+</tr>
+<tr>
+<td>隐式场</td>
+<td>在杆旁按坐标查询占据或距离</td>
+<td>查询步长过粗时仍可能漏掉细杆</td>
+</tr>
+<tr>
+<td>网格</td>
+<td>用顶点和三角面显式闭合细杆</td>
+<td>几何虽然存在，拓扑和部件连接错误</td>
+</tr>
+</tbody>
+</table>
+</div><p>若交付要求兼顾大场景与细部，可以在稀疏体素结构保留稀疏区域，把高分辨率查询集中在可能的表面。提取网格时，采样仍决定能检查多薄的零面。选择前先写下最小结构、面积范围、可用内存和交付格式。</p>
+<h2 id="foundation-check">检查点 · 表示转换能否补回证据？</h2>
+<ol>
+<li><strong>每轴从 64 格到 128 格，需要多大状态数组？</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>128</mn><mn>3</mn></msup><mo>=</mo><mn>2097152</mn></mrow><annotation encoding="application/x-tex">128^3=2097152</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">12</span><span class="mord"><span class="mord">8</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2097152</span></span></span></span></span> 字节，等于 2 MiB。再算步长得到 7.8125 mm。步长小于 9 mm，在简单夹具中有利于观察，但杆姿态与采样位置仍会影响结果。</li>
+<li><strong>点云转网格后自动填出背面，补出三角形就可以验证真实背面吗？</strong> 三角面来自重建规则或模型先验。要验证实体应获取背部观测；无法观测时，审查闭合性、三角面质量和生产用途，并保留未知区域标记。</li>
+</ol>
+</section><article class="lesson-body"><blockquote>
+<p>课程 2：3D 生成模型与重建<br>
+状态：教学稿已讲授并归档；学习者尚未完成小测和实践验收。<br>
+本讲目标：理解 Shape Representation、Shape Space、Shape Generation 架构、数据治理、几何评价和生产验收。</p>
+</blockquote>
+<h2 id="section-1">1. 概念</h2>
+<p>Shape Generation 是学习三维形状分布并生成新形状的任务。若 S 表示形状，模型学习 pθ(S)；若有文本/图片/部分几何条件 c，则学习 pθ(S|c)。</p>
+<p>区分：</p>
+<ul>
+<li>Shape Reconstruction：从观测恢复已有物体。</li>
+<li>Shape Generation：从噪声、潜在变量或条件生成新形状。</li>
+<li>Shape Completion：从部分观测推断完整形状；未观测区域是模型推断，不应冒充真实观测。</li>
+<li>Visual Plausibility、Geometric Validity、Production Readiness 是不同层次。</li>
+</ul>
+<p>Shape Space：将形状编码为 z∈R^d，模型可在潜在空间学习形状分布。潜在距离不天然等于人类感知相似度，必须通过任务验证。</p>
+<h2 id="section-2">2. 原理：五种表示</h2>
+<h3 id="section-3">2.1 Voxel</h3>
+<p>V∈R^(Nx×Ny×Nz)，体素可存 Occupancy、Density、RGB、Semantic Label 或 SDF。规则网格便于 3D CNN，但空间内存随分辨率立方增长。256³ 单通道 float32 约 64 MiB，512³ 约 512 MiB（仅原始数值）。</p>
+<h3 id="section-4">2.2 Point Cloud</h3>
+<p>P={p_i}，p_i=(x_i,y_i,z_i)，通常 P∈R^(N×3)。点集无固定顺序，因此网络应满足排列不变性/等变性。PointNet 使用共享 MLP 提取点特征，再通过对称聚合（如 max pooling）形成排列不变的全局特征。点云不直接包含面片拓扑，常需表面重建。</p>
+<h3 id="section-5">2.3 Mesh</h3>
+<p>M=(V,F)，V 为顶点坐标，F 为面片索引。生成 Mesh 不仅要生成顶点位置，还要处理连接关系、顶点数、面数、非流形、自相交和拓扑变化。固定拓扑任务与可变拓扑任务难度不同。</p>
+<h3 id="section-6">2.4 Implicit Representation</h3>
+<p>学习 fθ(x) 这样的连续空间函数。Occupancy 可输出占据概率/值，表面由阈值边界定义；SDF 输出有符号距离，表面由 f(x)=0 定义；NeRF density 是体密度，不等于 SDF。隐式表示不直接存储标准 Mesh 拓扑，提取表面后仍需资产处理。</p>
+<h3 id="section-7">2.5 Latent Shape Representation</h3>
+<p>Encoder 将形状映射为 z，Decoder 从 z 恢复形状。潜在表示可供 VAE、GAN、Autoregressive、Diffusion 等生成模型使用。</p>
+<h2 id="section-8">3. 生成架构</h2>
+<h3 id="section-9">3.1 Autoencoder</h3>
+<p>S → Encoder → z → Decoder → S_hat。训练重建损失。普通 AE 不保证潜在空间服从可直接采样的先验分布。</p>
+<h3 id="section-10">3.2 VAE</h3>
+<p>qφ(z|x)=N(μφ(x), diag(σφ²(x)))。重参数化：
+[
+z=\mu+\sigma\odot\epsilon,\quad\epsilon\sim N(0,I)
+]
+典型目标：
+[
+L=L_{recon}+\beta D_{KL}(q_\phi(z|x)|p(z))
+]
+推理时从先验采样 z，再经 Decoder 生成。注意重建质量与生成质量不同；可能出现过平滑或 Posterior Collapse。</p>
+<h3 id="section-11">3.3 GAN</h3>
+<p>Generator 从 z 生成形状，Discriminator 区分真实与生成样本。经典 min-max 目标：
+[
+\min_G\max_D E_{S\sim p_{data}}[\log D(S)]+E_{z\sim p(z)}[\log(1-D(G(z)))]
+]
+风险包括训练不稳定和 Mode Collapse（只生成少量相似形状）。</p>
+<h3 id="section-12">3.4 Autoregressive</h3>
+<p>将形状编码为 Token 序列：
+[
+p(t_1,\ldots,t_N)=\prod_i p(t_i|t_{&lt;i})
+]
+按序生成 Voxel/Mesh/Shape Tokens。优势是序列建模；局限是顺序采样成本、tokenization 信息损失和序列长度。</p>
+<h3 id="section-13">3.5 Diffusion</h3>
+<p>对所选形状表示 S0 加噪：
+[
+S_t=\sqrt{\bar\alpha_t}S_0+\sqrt{1-\bar\alpha_t}\epsilon
+]
+网络学习反向去噪。可用于 Voxel、Point Cloud、SDF Grid、Latent 等；不同表示仍需专门处理排列、拓扑、距离场等约束。</p>
+<h2 id="section-14">4. 代表性研究</h2>
+<ul>
+<li>ShapeNet：大规模类别化三维模型资源。使用时检查类别分布、重复、来源、许可、尺度、坐标系和数据泄漏。</li>
+<li>PointNet：共享点 MLP + 对称聚合处理无序点集；它主要是点云理解架构，不应误称为通用生成模型。</li>
+<li>Occupancy Networks：将三维表面表示为神经网络分类器的连续决策边界。</li>
+<li>DeepSDF：用形状 Latent Code 和查询点预测连续 SDF；Auto-Decoder 训练联合优化形状潜在码与解码器。</li>
+<li>GET3D：NeurIPS 2022，形状和纹理潜在编码，结合 SDF、DMTet、纹理场和可微渲染，生成显式纹理 Mesh。显式 Mesh 输出更接近 DCC/游戏资产格式，但仍需拓扑、UV、材质、LOD、碰撞和引擎验收。</li>
+<li>DG3D：ICCV 2023，研究扩散增强的三维纹理 Mesh 生成。</li>
+</ul>
+<h2 id="section-15">5. 数据结构与数据治理</h2>
+<p>建议资产记录至少包含：</p>
+<ul>
+<li>asset_id、category、source、license、source_asset_id。</li>
+<li>vertices/faces/normals/materials/textures。</li>
+<li>scale、unit、coordinate_system、up_axis、front_axis、origin convention。</li>
+<li>file_hash、processing_version、annotation_version、dataset_split。</li>
+<li>geometry_quality、topology_quality、validation_evidence。</li>
+</ul>
+<p>质量检查：</p>
+<ul>
+<li>Empty Mesh、NaN/Inf、Degenerate Faces、Duplicate Vertices。</li>
+<li>Non-manifold Edges、Normal Orientation、Self-intersection。</li>
+<li>Connected Components、Watertightness（按用途判断）。</li>
+<li>Texture/Material 引用、UV 完整性。</li>
+</ul>
+<p>去重：</p>
+<ul>
+<li>SHA-256 精确文件去重。</li>
+<li>归一化几何、采样点云、Chamfer/形状描述子用于近重复候选检测。</li>
+<li>几何近似相同不必然是重复资产，需考虑纹理和设计差异。</li>
+</ul>
+<p>标准化：
+[
+x'=x-c,\quad x''=x'/s
+]
+其中 c 是选定中心，s 是尺度因子。必须明确单位、坐标系、朝向、原点和归一化策略，避免破坏真实尺度或语义比例。</p>
+<p>Train/Val/Test 应按原始资产、来源或身份分组，防止同一资产的变体跨集合造成数据泄漏。</p>
+<h2 id="section-16">6. 算法与工程实践</h2>
+<h3 id="section-17">6.1 Point Cloud Autoencoder 教学实验</h3>
+<ul>
+<li>采样点云 P∈R^(N×3)。</li>
+<li>Encoder 使用共享 MLP，沿点维度做 max pooling 得到 latent。</li>
+<li>Decoder 从 latent 输出 N 个三维点。</li>
+<li>使用双向 Chamfer Distance 训练。</li>
+<li>单个球体样本只能验证代码链路，不能证明模型学会了类别级 Shape Generation。</li>
+</ul>
+<h3 id="section-18">6.2 Chamfer Distance 教学实现</h3>
+<p>[
+CD(P,Q)=\frac1{|P|}\sum_{p\in P}\min_{q\in Q}|p-q|^2+
+\frac1{|Q|}\sum_{q\in Q}\min_{p\in P}|q-p|^2
+]
+朴素 torch.cdist 实现计算/显存成本高，大规模任务应使用分块或高效 CUDA 最近邻算子。</p>
+<h3 id="section-19">6.3 Latent Interpolation</h3>
+<p>[
+z(t)=(1-t)z_A+tz_B
+]
+观察形状变化连续性、结构断裂、自相交和异常部件。球面潜在先验有时使用 Slerp。潜在插值连续不保证拓扑合理。</p>
+<h3 id="section-20">6.4 Completion</h3>
+<p>[
+S_{complete}\sim p_\theta(S|S_{partial})
+]
+应区分观测区域和推断区域，记录置信度/来源，不把生成补全冒充真实扫描。</p>
+<h2 id="section-21">7. 评价指标</h2>
+<p>几何：</p>
+<ul>
+<li>Chamfer Distance：双向最近邻距离；受采样密度、坐标、尺度和平方/非平方协议影响。</li>
+<li>F-score：在阈值 τ 下综合 Precision/Recall。</li>
+<li>Normal Consistency：法线方向一致性。</li>
+<li>IoU：适用于统一对齐的占据体素/体积。</li>
+</ul>
+<p>分布和多样性：
+[
+MMD=\frac1{|S_{ref}|}\sum_{S\in S_{ref}}\min_{\hat S\in S_{gen}}D(S,\hat S)
+]
+Coverage/COV 统计真实样本被多少不同生成样本作为最近邻匹配。MMD 越低通常越好，COV 越高通常越好；必须结合几何质量和多样性分析。</p>
+<p>生产：</p>
+<ul>
+<li>Connected Components、Boundary Edges、Non-manifold、Self-intersection、Watertightness（按任务）。</li>
+<li>UV/Material/LOD/Collision/Engine Import Pass Rate。</li>
+<li>Production Pass Rate = 通过规定生产验收的资产数 / 生成资产总数。</li>
+</ul>
+<p>无 Ground Truth 时，不得宣称真实 CD/F-score；使用代理指标时应明确标记为 proxy。</p>
+<h2 id="section-22">8. 实际案例：游戏道具生成</h2>
+<p>输入文本/图像/多视图条件 → Condition Encoder → Shape Generator（Latent Diffusion / Mesh Generator / Implicit Model）→ Geometry Decoder/Surface Extraction → Mesh Cleanup/Retopology → UV/Material/Texture → Automated QA → Unreal Engine Validation。</p>
+<p>质量门禁：</p>
+<ol>
+<li>输入条件解析。</li>
+<li>生成结构和条件一致性。</li>
+<li>几何、尺度和坐标检查。</li>
+<li>拓扑检查。</li>
+<li>UV/材质检查。</li>
+<li>引擎导入、碰撞、性能检查。</li>
+<li>人工审批和回归测试。</li>
+</ol>
+<p>交付应包含源几何、生产 Mesh、贴图、生成配置、条件、模型版本、元数据、验证报告和多视角预览。</p>
+<h2 id="section-23">9. 面试追问</h2>
+<ol>
+<li>Shape Generation 与 Reconstruction 有何区别？</li>
+<li>Voxel、Point Cloud、Mesh、Implicit 各自的取舍？</li>
+<li>PointNet 如何处理排列不变性？</li>
+<li>为什么 Mesh Generation 比点云生成复杂？</li>
+<li>Autoencoder 与 VAE 有何区别？</li>
+<li>GAN Mode Collapse 是什么？</li>
+<li>GET3D 的 SDF、DMTet、Texture Field 如何协作？</li>
+<li>为什么 CD 低仍可能拓扑不合格？</li>
+<li>MMD 和 COV 分别衡量什么？</li>
+<li>如何提高生产通过率？</li>
+</ol>
+<h2 id="section-24">10. 小测</h2>
+<p>基础题：</p>
+<ol>
+<li>Shape Generation 的目标是什么？</li>
+<li>Voxel 与 Point Cloud 的数据结构差异？</li>
+<li>为什么点云需要排列不变性？</li>
+<li>Mesh 生成为什么涉及拓扑？</li>
+<li>VAE 重参数化解决什么问题？</li>
+<li>GAN Mode Collapse 是什么？</li>
+<li>普通 AE 为什么不保证潜在空间可采样？</li>
+<li>GET3D 的核心设计是什么？</li>
+<li>MMD 衡量什么？</li>
+<li>CD 低能否证明拓扑合格？</li>
+</ol>
+<p>开放题：</p>
+<ol>
+<li>比较 Voxel、Point Cloud、Mesh、SDF 四种表示，为椅子、汽车、人物生成选择主表示并论证。</li>
+<li>CD 很低但多样性不足且 Mesh 有非流形边/自相交，设计评测和改进方案。</li>
+<li>参考 GET3D 设计面向游戏资产生产的 Shape Generation 系统，覆盖数据、Shape/Texture、生成、表面提取、质量门禁和交付。</li>
+</ol>
+<p>评分：概念 20%，表示与数据结构 20%，生成算法 20%，评价 20%，工程生产 20%。完成测验和实践后才能标记 mastered。</p>
+<h2 id="section-25">参考资料</h2>
+<ul>
+<li>ShapeNet: An Information-Rich 3D Model Repository. <a href="https://arxiv.org/abs/1512.03012">https://arxiv.org/abs/1512.03012</a></li>
+<li>PointNet. <a href="https://arxiv.org/abs/1612.00593">https://arxiv.org/abs/1612.00593</a></li>
+<li>Occupancy Networks. <a href="https://arxiv.org/abs/1812.03828">https://arxiv.org/abs/1812.03828</a></li>
+<li>DeepSDF. <a href="https://arxiv.org/abs/1901.05103">https://arxiv.org/abs/1901.05103</a></li>
+<li>GET3D. <a href="https://arxiv.org/abs/2209.11163">https://arxiv.org/abs/2209.11163</a></li>
+<li>DG3D. <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Zuo_DG3D_Generating_High_Quality_3D_Textured_Shapes_by_Learning_to_ICCV_2023_paper.pdf">https://openaccess.thecvf.com/content/ICCV2023/papers/Zuo_DG3D_Generating_High_Quality_3D_Textured_Shapes_by_Learning_to_ICCV_2023_paper.pdf</a></li>
+<li>A Survey of Deep Learning-based 3D Shape Generation. <a href="https://link.springer.com/article/10.1007/s41095-022-0321-5">https://link.springer.com/article/10.1007/s41095-022-0321-5</a></li>
+</ul>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-14.html"><span>上一讲</span><strong>第 14 讲 · Diffusion</strong></a><a href="lesson-16.html"><span>下一讲</span><strong>第 16 讲 · Retopology</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-shape-representations" aria-labelledby="motion-title-shape-representations">
+  <figcaption id="motion-title-shape-representations">同一把椅子用三种结构怎样存</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="同一把椅子用三种结构怎样存的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>体素截面</strong> · 把空间切成规则网格，记录哪些格子占据。粗分辨率会把细腿扩大或丢掉。</li><li><strong>点云截面</strong> · 只记录表面样本位置。点之间没有保存面连接，稀疏处需要后续重建判断。</li><li><strong>网格截面</strong> · 网格既保存顶点，也保存面如何引用这些顶点。连接错误会改变拓扑。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-15-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-15-1.svg" data-cv-zoom aria-label="查看大图 · 同一椅子的五种形状表示分别存什么"><img src="assets/course-visual/visual-15-1.svg" alt="同一正视投影展示占据体素、表面采样点、带连接的网格、隐式点查询和潜码解码后的形状。" loading="lazy" decoding="async" width="800" height="531"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">同一椅子的五种形状表示分别存什么</strong><p>使用相同几何、尺度和正交投影。隐式表示示意对查询坐标返回一个场值。潜码只有结合解码器，才有可还原的几何含义。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-15-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-15-shape-generation.md · 五种表示方式；同一自制正交椅夹具</span></details></div></figcaption></figure><figure class="course-motion" id="motion-coverage-matches" aria-labelledby="motion-title-coverage-matches">
+  <figcaption id="motion-title-coverage-matches">最近匹配的方向怎样改变评估结论</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="最近匹配的方向怎样改变评估结论的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>生成扎堆</strong> · 用生成样本 G 寻找最近的真实样本 R。三个 G 都命中 R1，覆盖率为 1/3。横向位置只代表教学用的形状距离。</li><li><strong>覆盖展开</strong> · 三个 G 分别命中三个 R，覆盖率为 3/3。本讲前面的 COV 公式按 R 找 G，对照表按 G 覆盖 R。本图采用对照表的方向。</li><li><strong>反向求 MMD</strong> · 从每个真实样本出发，找最近生成样本并平均距离。覆盖率相同时，各匹配的距离仍可以不同。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-15-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-15-2.svg" data-cv-zoom aria-label="查看大图 · 整体点距离能掩盖一根结构件的缺失"><img src="assets/course-visual/visual-15-2.svg" alt="左图椅子的橙色点在低横梁上，右图大部分点保持原处，整根横梁却缺失。虚线是应有支撑件的位置。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">整体点距离能掩盖一根结构件的缺失</strong><p>同一自制椅和同一正投影。两图用同一方式在保留部件采点，右图只去掉横梁。横梁占整体表面较少时，平均最近距离可能变化有限，具体数值取决于采样和归一化。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-15-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-15-shape-generation.md · 点云距离局限与结构约束评价；原创缺梁椅</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

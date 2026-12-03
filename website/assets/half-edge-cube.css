@@ -1,0 +1,135 @@
+.half-edge-demo {
+  margin-block: 1.2rem;
+  padding: clamp(.75rem, 3vw, 1.3rem);
+  border: 1px solid #cbdaf0;
+  border-radius: .7rem;
+  background: #f5f8fe;
+}
+
+.half-edge-demo h4,
+.half-edge-details h4,
+.half-edge-operations h4 {
+  margin: 0;
+  color: #1b3b78;
+  font-size: clamp(1.03rem, 3vw, 1.3rem);
+  line-height: 1.4;
+}
+
+.half-edge-demo > p { margin: .4rem 0 .8rem; }
+
+.half-edge-demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: .8rem 1.1rem;
+  align-items: start;
+}
+
+.half-edge-demo [hidden] { display: none; }
+.half-edge-map { overflow: hidden; border: 1px solid #afc3e1; border-radius: .55rem; text-align: center; }
+.half-edge-map-top, .half-edge-map-front {
+  position: relative; display: grid; justify-items: center; gap: .35rem; padding: .7rem 2.4rem;
+  background: #edf4ff; color: #1a3d75;
+}
+.half-edge-map-front { background: #fff2e8; color: #743b22; }
+.half-edge-map-seam { display: flex; justify-content: space-between; padding: .15rem .6rem; background: #263b67; color: white; font-size: .82rem; }
+.half-edge-map :is(.half-edge-map-start, .half-edge-map-next, .half-edge-map-twin) {
+  padding: .12rem .45rem; border-radius: .3rem; font: 700 1rem/1.4 system-ui, sans-serif;
+}
+.half-edge-map-next { position: absolute; right: .3rem; bottom: .28rem; }
+[data-half-current="0"] .half-edge-map-start,
+[data-half-current="1"] .half-edge-map-next { background: #254e9d; color: white; }
+[data-half-current="2"] .half-edge-map-twin { background: #a7451e; color: white; }
+.half-edge-demo .half-edge-record-now { margin: .6rem 0 0; font-weight: 750; color: #1b3b78; }
+.half-edge-spatial { grid-column: 1 / -1; }
+.half-edge-spatial summary { cursor: pointer; color: #1b3b78; font-weight: 650; }
+.half-edge-spatial figure { max-width: 34rem; margin: .45rem auto 0; }
+.half-edge-view { margin: 0; min-width: 0; }
+
+.half-edge-canvas {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.38;
+  border: 1px solid #c9d8ee;
+  border-radius: .55rem;
+  background: radial-gradient(circle, #cdd9ed 1px, transparent 1.2px) 0 0 / 1rem 1rem, #f9fbff;
+  cursor: grab;
+  touch-action: none;
+}
+
+.half-edge-view-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .55rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: .35rem 0 0;
+  color: #3d5076;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.half-edge-step-options {
+  display: grid;
+  gap: .42rem;
+}
+
+.half-edge-demo button {
+  min-height: 2.75rem;
+  padding: .3rem .65rem;
+  border: 1px solid #aebfe0;
+  border-radius: .4rem;
+  background: #fff;
+  color: #213d77;
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+}
+
+.half-edge-demo button:hover { background: #e7efff; }
+.half-edge-demo button[aria-pressed="true"] { border-color: #254d99; background: #254d99; color: #fff; }
+.half-edge-demo .half-edge-reset { min-height: 2.25rem; padding: .25rem .55rem; font-size: .82rem; }
+.half-edge-demo :is(button, canvas):focus-visible { outline: 2px solid #295bb6; outline-offset: 2px; }
+
+.half-edge-demo .half-edge-readout {
+  margin: .62rem 0 0;
+  padding: .6rem .7rem;
+  border-radius: .4rem;
+  background: #e7eefb;
+  color: #24416f;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.half-edge-static dl { margin: 0; }
+.half-edge-static dt { color: #214680; font-weight: 700; }
+.half-edge-static dd { margin: .18rem 0 .65rem; }
+.half-edge-static dd:last-child { margin-bottom: 0; }
+
+.half-edge-details,
+.half-edge-operations {
+  margin-block: 1.3rem;
+  padding: .85rem 0 .2rem;
+  border-top: 1px solid #dce4f2;
+}
+
+.half-edge-details > p,
+.half-edge-operations > p { margin: .55rem 0; }
+.half-edge-details :is(th, td) code { white-space: nowrap; }
+.half-edge-operation { padding: .42rem 0; }
+.half-edge-operation + .half-edge-operation { border-top: 1px solid #e2e9f4; }
+.half-edge-operation h5 { margin: .24rem 0; color: #213f78; font-size: 1rem; line-height: 1.5; }
+.half-edge-operation p { margin: .28rem 0 .5rem; }
+
+@media (max-width: 57rem) {
+  .half-edge-demo-layout { grid-template-columns: minmax(0, 1fr); }
+  .half-edge-step-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 24rem) {
+  .half-edge-demo button { padding-inline: .45rem; }
+}

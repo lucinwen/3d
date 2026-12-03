@@ -1,0 +1,68 @@
+{
+  "scope": "synthetic ratings and opaque tile IDs; no captured human data",
+  "seed": 3017,
+  "schedule_sha256": "b2fdf031cd23cdff905346ad55ef7b33d69c13a168fcdb7d44a1d67970994674",
+  "calibration_anchor_absolute_point_error": {
+    "r01": 0,
+    "r02": 1,
+    "r03": 1,
+    "r04": 1,
+    "r05": 6
+  },
+  "eligible_raters": [
+    "r01",
+    "r02",
+    "r03",
+    "r04"
+  ],
+  "primary_planned": 16,
+  "primary_counts": {
+    "candidate": 7,
+    "baseline": 4,
+    "tie": 3,
+    "not_judgeable": 1,
+    "timeout": 1
+  },
+  "valid_rate": 0.875,
+  "candidate_win_all_valid": 0.5,
+  "candidate_win_decisive": 0.636364,
+  "candidate_tie_split_score": 0.607143,
+  "left_choice_decisive": 0.545455,
+  "by_stratum": {
+    "character": {
+      "baseline": 2,
+      "candidate": 5,
+      "tie": 1
+    },
+    "prop": {
+      "baseline": 2,
+      "candidate": 2,
+      "not_judgeable": 1,
+      "tie": 2,
+      "timeout": 1
+    }
+  },
+  "placement_by_asset": {
+    "character-01": {
+      "left": 2,
+      "right": 2
+    },
+    "character-02": {
+      "left": 2,
+      "right": 2
+    },
+    "prop-01": {
+      "left": 2,
+      "right": 2
+    },
+    "prop-02": {
+      "left": 2,
+      "right": 2
+    }
+  },
+  "reversed_probe_counts": {
+    "scheduled": 4,
+    "comparable": 4,
+    "same_decoded_vote": 3
+  }
+}

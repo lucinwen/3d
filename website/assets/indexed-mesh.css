@@ -1,0 +1,94 @@
+.indexed-mesh {
+  --mesh-rule: #cfdaec;
+  --mesh-ink: #243c60;
+  --mesh-brand: #244aa7;
+  margin: 1.15rem 0;
+  padding: clamp(.8rem, 2.7vw, 1.4rem);
+  border: 1px solid var(--mesh-rule);
+  border-radius: .7rem;
+  background: #f8faff;
+  color: var(--mesh-ink);
+  scroll-margin-top: 1rem;
+}
+
+.indexed-mesh h4 { margin: 0; color: #213c76; font-size: clamp(1.06rem, 2.5vw, 1.28rem); }
+.indexed-mesh > p { margin: .45rem 0 .85rem; line-height: 1.65; }
+.indexed-mesh-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: .75rem; align-items: start; }
+.indexed-mesh-arrays { display: grid; gap: .55rem; }
+.indexed-mesh-array { min-width: 0; padding: .5rem; border: 1px solid var(--mesh-rule); border-radius: .5rem; background: white; }
+.indexed-mesh-array h5 { display: flex; align-items: baseline; flex-wrap: wrap; gap: .05rem .45rem; margin: 0 0 .25rem; line-height: 1.5; }
+.indexed-mesh-array h5 span { color: #465d7c; font-size: .77rem; font-weight: 600; }
+.indexed-mesh-array ul { display: grid; gap: .19rem; list-style: none; padding: 0; margin: 0; }
+
+.indexed-mesh-array button, .indexed-mesh-tools button {
+  border: 1px solid #c6d4ed;
+  border-radius: .35rem;
+  background: #f8faff;
+  color: #244375;
+  font-family: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  line-height: 1.35;
+  min-height: 2.25rem;
+  padding: .28rem .5rem;
+  cursor: pointer;
+}
+
+.indexed-mesh-array button {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  align-items: center;
+  text-align: start;
+  width: 100%;
+}
+
+.indexed-mesh-array button code { padding: 0; background: transparent; color: inherit; }
+.indexed-mesh-key { color: #3e5275; }
+.indexed-mesh-array button:disabled { cursor: default; }
+.indexed-mesh button.is-linked { border-color: #8ba7df; background: #e5eeff; color: #17386e; }
+.indexed-mesh button.is-active { border-color: var(--mesh-brand); background: var(--mesh-brand); color: white; }
+.indexed-mesh button.is-active .indexed-mesh-key { color: inherit; }
+.indexed-mesh .is-reference { color: #813708; background: #ffe6bf; box-shadow: 0 0 0 1px #ffe6bf; border-radius: .12rem; }
+.indexed-mesh button:focus-visible, .indexed-mesh-canvas:focus-visible { outline: 2px solid #396ad0; outline-offset: 2px; }
+
+.indexed-mesh-figure { min-width: 0; margin: 0; }
+.indexed-mesh-viewport { border: 1px solid var(--mesh-rule); border-radius: .55rem; background: #eff5ff; }
+.indexed-mesh-canvas, .indexed-mesh-static { display: block; width: 100%; aspect-ratio: 1.33; border-radius: inherit; }
+.indexed-mesh-canvas { cursor: grab; touch-action: none; }
+.indexed-mesh-canvas:active { cursor: grabbing; }
+.indexed-mesh-static { display: grid; place-items: center; }
+.indexed-mesh-square {
+  position: relative;
+  width: min(51%, 10rem);
+  aspect-ratio: 1;
+  border: 2px solid #416585;
+  background: linear-gradient(to bottom right, #caebdf 49.4%, #416585 49.4% 50.6%, #d7e6ff 50.6%);
+  color: #25415f;
+  font: 650 .85rem/1.4 system-ui, sans-serif;
+}
+.indexed-mesh-square :is(span, b) { position: absolute; }
+.indexed-mesh-square span:nth-child(1) { left: -.9rem; bottom: -.9rem; }
+.indexed-mesh-square span:nth-child(2) { right: -.9rem; bottom: -.9rem; }
+.indexed-mesh-square span:nth-child(3) { right: -.9rem; top: -.9rem; }
+.indexed-mesh-square span:nth-child(4) { left: -.9rem; top: -.9rem; }
+.indexed-mesh-square b:nth-of-type(1) { right: 11%; bottom: 20%; }
+.indexed-mesh-square b:nth-of-type(2) { left: 11%; top: 20%; }
+
+.indexed-mesh-caption { display: grid; gap: .45rem; margin-top: .45rem; }
+.indexed-mesh-caption p { margin: 0; min-height: 3em; line-height: 1.55; font-size: .91rem; }
+.indexed-mesh-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .4rem; }
+.indexed-mesh-tools span { margin-inline-start: .1rem; color: #455b77; font-size: .82rem; }
+.indexed-mesh .indexed-mesh-help { margin: .65rem 0 0; color: #455b77; font-size: .83rem; }
+.indexed-mesh [hidden] { display: none; }
+
+@media (max-width: 46rem) {
+  .indexed-mesh-layout { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .indexed-mesh-arrays { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .38rem; align-items: start; }
+  .indexed-mesh-array { padding: .35rem; }
+  .indexed-mesh-array button { padding-inline: .3rem; }
+  .indexed-mesh-array button code { font-size: .79rem; }
+}
+
+@media (pointer: coarse) {
+  .indexed-mesh button { min-height: 2.5rem; }
+}

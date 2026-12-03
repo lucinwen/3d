@@ -1,0 +1,99 @@
+{
+  "blender_version": "4.4.3",
+  "units": "m",
+  "bone_pivot_xy": [
+    0,
+    1
+  ],
+  "probe_vertex_indices": [
+    8,
+    9
+  ],
+  "samples": [
+    {
+      "frame": 1,
+      "elbow_deg": 0,
+      "LBS": {
+        "vertex_8_m": [
+          0.25,
+          1.0,
+          0.1
+        ],
+        "elbow_edge_width_m": 0.5
+      },
+      "PreserveVolume": {
+        "vertex_8_m": [
+          0.25,
+          1.0,
+          0.6
+        ],
+        "elbow_edge_width_m": 0.5
+      },
+      "HardSplit": {
+        "vertex_8_m": [
+          0.25,
+          1.0,
+          -0.4
+        ],
+        "elbow_edge_width_m": 0.5
+      }
+    },
+    {
+      "frame": 25,
+      "elbow_deg": 90,
+      "LBS": {
+        "vertex_8_m": [
+          0.125,
+          1.125,
+          0.1
+        ],
+        "elbow_edge_width_m": 0.353553
+      },
+      "PreserveVolume": {
+        "vertex_8_m": [
+          0.176777,
+          1.176777,
+          0.6
+        ],
+        "elbow_edge_width_m": 0.5
+      },
+      "HardSplit": {
+        "vertex_8_m": [
+          0.25,
+          1.0,
+          -0.4
+        ],
+        "elbow_edge_width_m": 0.5
+      }
+    },
+    {
+      "frame": 49,
+      "elbow_deg": 150,
+      "LBS": {
+        "vertex_8_m": [
+          0.016747,
+          1.0625,
+          0.1
+        ],
+        "elbow_edge_width_m": 0.12941
+      },
+      "PreserveVolume": {
+        "vertex_8_m": [
+          0.064705,
+          1.241482,
+          0.6
+        ],
+        "elbow_edge_width_m": 0.5
+      },
+      "HardSplit": {
+        "vertex_8_m": [
+          0.25,
+          1.0,
+          -0.4
+        ],
+        "elbow_edge_width_m": 0.5
+      }
+    }
+  ],
+  "interpretation": "Hinge cross-section only. Hard split can still kink between rings."
+}

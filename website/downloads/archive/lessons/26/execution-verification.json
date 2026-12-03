@@ -1,0 +1,36 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 26,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson26/benchmark_lab.py --self-test",
+  "checks": [
+    "two repeated runs produced the retained UTF-8 JSON content, comparing decoded text",
+    "planned, eligible, measured and known-passing counts match fixture expectations",
+    "missing run, evaluator error and no-ground-truth states remain explicit",
+    "paired family aggregation matches the expected fixture delta",
+    "canonical protocol digest is independent of case declaration order and changes when membership changes",
+    "rejects cross-split family, duplicate run, inappropriate geometry score, nonfinite score, and unplanned seed",
+    "all nine teaching sections, ten objective questions and three open questions are present",
+    "standalone Mermaid source matches the inline source",
+    "missing ground-truth-eligible run stays run_unknown, distinct from a known invalid output"
+  ],
+  "fixture": {
+    "planned_attempts_per_method": 10,
+    "eligible_geometry_per_method": 8,
+    "measured_geometry": {
+      "baseline": 7,
+      "candidate": 6
+    }
+  },
+  "protocol_sha256": "2b54afc6f170bcfec2e0bee55c6a3a7d1429c1f7ecc7ddfb77549faece775a30",
+  "report_sha256": "ddf3c5df2083eec29171b3155a178fcbcecb35a07c6c20f81b6c9841cff66ec4",
+  "limitations": [
+    "Synthetic inputs and distances; no real geometry, rendering, inference, timing, generalization, or production evaluation.",
+    "No confidence interval or inferential conclusion is supported by the small fixture."
+  ]
+}

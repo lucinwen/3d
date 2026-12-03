@@ -1,0 +1,159 @@
+.lesson-tools .motion-jump {
+  background: var(--tint);
+  border-radius: .35rem;
+  color: var(--accent);
+  font-size: .875rem;
+  padding: .18rem .5rem;
+}
+
+.course-motion {
+  --motion-ink: #222c34;
+  --motion-muted: #536068;
+  --motion-rule: #d9dedf;
+  --motion-paper: #f8f9f5;
+  --motion-action: #136256;
+  border-block: 1px solid var(--motion-rule);
+  margin: 1.65rem 0 2rem;
+  max-width: 100%;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+
+.course-motion > figcaption {
+  color: var(--motion-ink);
+  font-size: clamp(1rem, 2vw, 1.16rem);
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+  padding: .85rem 0 .7rem;
+  text-align: left;
+}
+
+.motion-stage {
+  background: var(--motion-paper);
+  border: 1px solid #e6eae5;
+  border-radius: .4rem;
+  line-height: 0;
+}
+
+.motion-stage > svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  max-width: 680px;
+  width: 100%;
+}
+
+.motion-mark { --mark-stroke: #60717a; --mark-fill: #e7ebe9; --mark-text: #283a42; }
+.motion-mark[data-tone="muted"] { --mark-stroke: #9ca9a9; --mark-fill: #eef0ed; --mark-text: #4f6066; }
+.motion-mark[data-tone="ink"] { --mark-stroke: #334653; --mark-fill: #dee5e8; --mark-text: #222f36; }
+.motion-mark[data-tone="blue"] { --mark-stroke: #31719a; --mark-fill: #dbeaf3; --mark-text: #244e6d; }
+.motion-mark[data-tone="teal"] { --mark-stroke: #197664; --mark-fill: #d8ede5; --mark-text: #145b50; }
+.motion-mark[data-tone="orange"] { --mark-stroke: #aa5b20; --mark-fill: #f6e5d0; --mark-text: #804518; }
+.motion-mark[data-tone="red"] { --mark-stroke: #ae4b53; --mark-fill: #f5e0e1; --mark-text: #852d37; }
+.motion-mark[data-tone="purple"] { --mark-stroke: #796195; --mark-fill: #ebe4f2; --mark-text: #61477d; }
+.motion-mark[data-tone="green"] { --mark-stroke: #547a49; --mark-fill: #e5eedf; --mark-text: #396036; }
+
+.motion-stage :is(rect, circle, path, polygon, polyline, line) {
+  fill: var(--mark-fill);
+  stroke: var(--mark-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.45;
+  vector-effect: non-scaling-stroke;
+}
+
+.motion-stage :is(path, polyline, line) { fill: none; }
+.motion-stage circle[r="3"], .motion-stage circle[r="4"], .motion-stage circle[r="5"] { fill: var(--mark-stroke); }
+.motion-mark[data-style="dash"] > :is(path, polyline, line, circle, polygon, rect) { stroke-dasharray: 4 4; }
+.motion-mark[data-style="outline"] > :is(circle, polygon, rect) { fill: none; }
+.motion-mark[data-style="solid"] > :is(circle, polygon, rect) { fill: var(--mark-stroke); stroke: none; }
+.motion-mark[data-style="surface"] > :is(circle, polygon, rect) { fill: var(--mark-fill); stroke: none; }
+.motion-stage text {
+  fill: var(--mark-text);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 575;
+  user-select: none;
+}
+.motion-mark[data-style="mono"] text { font-family: ui-monospace, Consolas, 'Microsoft YaHei UI', monospace; }
+
+.motion-rect text, .motion-circle text { dominant-baseline: central; }
+.motion-circle text { font-size: 15px; }
+
+.motion-meta {
+  display: grid;
+  gap: .65rem;
+  padding: .65rem 0 .85rem;
+}
+
+.motion-step-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+.course-motion .motion-step-name { color: var(--motion-action); font-size: .91rem; font-weight: 700; }
+.motion-position { color: var(--motion-muted); font-size: .83rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.course-motion .motion-description {
+  color: var(--ink);
+  font-size: .94rem;
+  line-height: 1.55;
+  margin: .2rem 0 0;
+  min-height: 2.9em;
+}
+.course-motion noscript { display: block; padding: 0 1rem .75rem; }
+.course-motion noscript ol { font-size: .94rem; }
+.motion-pan-hint { color: var(--motion-muted); font-size: .8rem; padding-top: .2rem; }
+
+.motion-controls {
+  align-items: center;
+  display: grid;
+  gap: .6rem;
+  grid-template-columns: auto minmax(3rem, 1fr);
+}
+
+.motion-actions { display: flex; gap: .35rem; }
+.motion-actions button {
+  background: var(--paper);
+  border: 1px solid #cdd8d4;
+  border-radius: .4rem;
+  color: var(--motion-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  line-height: 1.3;
+  min-height: 2.35rem;
+  padding: .35rem .6rem;
+  white-space: nowrap;
+}
+.motion-actions button:hover:not(:disabled) { background: #eff4ef; }
+.motion-actions button:disabled { color: #536068; cursor: default; opacity: .65; }
+.motion-actions button[data-move="play"] { background: var(--motion-action); border-color: var(--motion-action); color: white; min-width: 3.6rem; }
+.motion-actions button[data-move="play"]:hover { background: #164c44; }
+.motion-actions button[data-playing="true"] { background: #29453f; }
+.motion-actions button[data-move="zoom"] { display: none; }
+.motion-controls input { accent-color: var(--motion-action); cursor: pointer; margin: 0; min-width: 0; width: 100%; }
+
+.motion-directory { margin: 1.5rem 0 2rem; }
+.motion-directory h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: .35rem; }
+.motion-directory p { color: var(--muted); line-height: 1.55; margin-top: .25rem; }
+.motion-examples { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin: .65rem 0 1.15rem; }
+.motion-examples a { font-weight: 650; }
+.motion-directory .motion-course { background: var(--paper); border: 1px solid var(--line); border-radius: .55rem; margin-top: .65rem; }
+.motion-course summary { color: var(--ink); cursor: pointer; font-weight: 700; padding: .85rem 1rem; }
+.motion-course :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.motion-course > ol > li { border-top: 1px solid var(--line); display: grid; gap: .55rem 1rem; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); padding: .65rem 1rem; }
+.motion-course ul { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; }
+.motion-course a { overflow-wrap: anywhere; }
+
+@media (max-width: 37rem) {
+  .motion-controls { gap: .3rem; grid-template-columns: 1fr; }
+  .motion-controls input { min-height: 1.5rem; }
+  .motion-actions button[data-move="zoom"] { display: inline-block; }
+  .motion-actions button[aria-pressed="true"] { background: #dceee5; border-color: #80aa9a; }
+  .motion-stage.motion-zoomed { overflow-x: auto; }
+  .motion-stage.motion-zoomed > svg { margin-inline: 0; width: var(--motion-zoom-width, 620px); }
+  .motion-stage:focus-visible { outline-offset: -3px; }
+  .motion-course > ol > li { grid-template-columns: 1fr; }
+}
+
+@media (pointer: coarse) {
+  .motion-actions button { min-height: 44px; }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "animation-lab/1",
+  "data_scope": "deterministic_synthetic_fixtures",
+  "convention": {
+    "basis": "right-handed; +X forward, +Y left, +Z up",
+    "quaternion_order": "xyzw",
+    "root_delta_frame": "root frame at the previous sample",
+    "contact_frame": "fixed level world, XZ sagittal plane",
+    "time_unit": "s",
+    "length_unit": "m",
+    "sample_rate_hz": 8,
+    "duration_s": 1.0,
+    "endpoint_sample_included_for_regression": true,
+    "sample_times_s": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ]
+  },
+  "interpolation": {
+    "step_at_0_25_s": 0.0,
+    "step_at_key_0_5_s": 1.0,
+    "clamped_before_first_key": 0.0,
+    "slerp_yaw_angle_at_0_25_s_deg": 45.0,
+    "antipodal_midpoint_error_deg": 0.0
+  },
+  "root_motion": {
+    "first_cycle_end_position_m": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "second_segment_local_translation_m": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "after_two_cycles_position_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "after_two_cycles_rotation_error_to_start_deg": 0.0,
+    "wrapped_step_translation_error_m": 0.0,
+    "wrapped_step_rotation_error_deg": 0.0
+  },
+  "regression": {
+    "reference": "synthetic approved turning clip, sampled on the same timeline",
+    "path_max_position_error_m": 0.1,
+    "path_end_position_error_m": 0.0,
+    "reference_root_removed_joint_seam_deg": 0.0,
+    "candidate_root_removed_joint_seam_deg": 12.0
+  },
+  "retargeting": {
+    "contact_window_s": [
+      0.0,
+      0.5
+    ],
+    "ground_anchor_xz_m": [
+      0.2,
+      0.0
+    ],
+    "source_lengths_m": [
+      0.5,
+      0.5
+    ],
+    "target_lengths_m": [
+      0.35,
+      0.35
+    ],
+    "basis_conversion_error_deg": 0.0,
+    "contact": {
+      "source": {
+        "stance_samples": 5,
+        "stance_intervals": 4,
+        "rms_slide_mps": 0.0,
+        "max_goal_error_m": 0.0
+      },
+      "local_angle_copy": {
+        "stance_samples": 5,
+        "stance_intervals": 4,
+        "rms_slide_mps": 0.24,
+        "max_goal_error_m": 0.06
+      },
+      "stance_ik": {
+        "stance_samples": 5,
+        "stance_intervals": 4,
+        "rms_slide_mps": 0.0,
+        "max_goal_error_m": 0.0
+      }
+    },
+    "unreachable_goal_detected": true
+  },
+  "self_test": {
+    "status": "passed",
+    "checks": [
+      "duplicate_key_times_rejected",
+      "step_boundary_and_clamp",
+      "slerp_uses_shortest_orientation_path",
+      "root_delta_uses_previous_root_basis",
+      "turning_cycle_composes_rigid_transforms",
+      "cross_cycle_delta_matches_split",
+      "endpoint_equal_but_path_and_pose_regress",
+      "rotation_change_of_basis",
+      "fk_exposes_slide_and_ik_restores_stance",
+      "unreachable_goal_detected",
+      "empty_contact_reports_missing"
+    ]
+  }
+}

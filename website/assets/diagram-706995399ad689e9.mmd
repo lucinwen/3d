@@ -1,0 +1,10 @@
+flowchart TB
+  A["同一资产和授权对象"] --> B["Legacy: initialize 协商"]
+  A --> C["Modern: 选真实支持的协议修订"]
+  B --> D["initialized 通知"]
+  C --> E["可选 server/discover"]
+  C --> F["业务请求附逐请求版本和能力"]
+  E --> F
+  D --> G["在选定旧运输发送业务请求"]
+  F --> H["匹配响应、工具执行与质量"]
+  G --> H

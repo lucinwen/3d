@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 12 讲：3D Gaussian Splatting（3DGS） · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="12" data-lesson-title="3D Gaussian Splatting"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html" selected>第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 12 讲 <span aria-hidden="true">/</span> 51</p><h1>第 12 讲：3D Gaussian Splatting（3DGS）</h1><p>高斯参数、协方差、投影、Splatting、光栅化、优化、实时渲染和局限。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-12-3d-gaussian-splatting.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（7）</summary><ul><li><a href="math-lab.html#pinhole-projection">针孔投影与深度反投影</a></li><li><a href="math-lab.html#ray-opacity">一条光线怎样从前到后分颜色？</a></li><li><a href="math-lab.html#gaussian-splat">高斯斑点为什么会变成椭圆？</a></li><li><a href="math-lab.html#gradient-step">损失函数怎样告诉模型往哪走？</a></li><li><a href="math-lab.html#pixel-mse-psnr">MSE 与 PSNR：逐像素量一遍</a></li><li><a href="math-lab.html#image-ssim">SSIM：亮度、对比度和结构</a></li><li><a href="math-lab.html#learned-feature-metrics">CLIP 与 LPIPS：在特征里比较</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 3D 高斯是有中心、宽度和方向的一个斑点</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 同一个斑点离相机加远一倍时怎么缩小？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 屏幕好看足够交网格吗？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-3"><a href="#section-3">2.1 三维高斯</a></li><li class="depth-3"><a href="#section-4">2.2 协方差参数化</a></li><li class="depth-3"><a href="#section-5">2.3 外观与球谐函数</a></li><li class="depth-3"><a href="#section-6">2.4 投影到屏幕空间</a></li><li class="depth-3"><a href="#section-7">2.5 Splatting 与 Alpha Compositing</a></li><li class="depth-3"><a href="#section-8">2.6 Tile-based Rasterization</a></li><li class="depth-2"><a href="#section-9">3. 数据结构</a></li><li class="depth-2"><a href="#section-10">4. 算法</a></li><li class="depth-3"><a href="#section-11">4.1 初始化</a></li><li class="depth-3"><a href="#section-12">4.2 优化流程</a></li><li class="depth-3"><a href="#section-13">4.3 Adaptive Density Control</a></li><li class="depth-2"><a href="#section-14">5. 工程实现</a></li><li class="depth-2"><a href="#section-15">6. 评价指标</a></li><li class="depth-2"><a href="#section-16">7. 实际案例</a></li><li class="depth-2"><a href="#section-17">8. 面试追问</a></li><li class="depth-2"><a href="#section-18">9. 小测</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 3D 高斯是有中心、宽度和方向的一个斑点</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 同一个斑点离相机加远一倍时怎么缩小？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 屏幕好看足够交网格吗？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-3"><a href="#section-3">2.1 三维高斯</a></li><li class="depth-3"><a href="#section-4">2.2 协方差参数化</a></li><li class="depth-3"><a href="#section-5">2.3 外观与球谐函数</a></li><li class="depth-3"><a href="#section-6">2.4 投影到屏幕空间</a></li><li class="depth-3"><a href="#section-7">2.5 Splatting 与 Alpha Compositing</a></li><li class="depth-3"><a href="#section-8">2.6 Tile-based Rasterization</a></li><li class="depth-2"><a href="#section-9">3. 数据结构</a></li><li class="depth-2"><a href="#section-10">4. 算法</a></li><li class="depth-3"><a href="#section-11">4.1 初始化</a></li><li class="depth-3"><a href="#section-12">4.2 优化流程</a></li><li class="depth-3"><a href="#section-13">4.3 Adaptive Density Control</a></li><li class="depth-2"><a href="#section-14">5. 工程实现</a></li><li class="depth-2"><a href="#section-15">6. 评价指标</a></li><li class="depth-2"><a href="#section-16">7. 实际案例</a></li><li class="depth-2"><a href="#section-17">8. 面试追问</a></li><li class="depth-2"><a href="#section-18">9. 小测</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 12 讲导读</b></div><h2 id="foundation-entry">入门导览 · 3D 高斯是有中心、宽度和方向的一个斑点</h2>
+<p>点云的一个点只有坐标及可选属性。3D Gaussian Splatting（3DGS）用一批空间上的柔和斑点表达场景。每个斑点有中心、各方向的尺度与旋转、不透明度参数，以及颜色参数。<strong>协方差</strong>用一个矩阵表示斑点在不同方向散开多少；主方向的标准差是长度，方差是长度的平方。把斑点投向屏幕就出现二维椭圆，对附近像素分配不同权重。屏幕像素的采样位置越靠近椭圆中心，该基元的响应通常越强。投影沿用<a href="lesson-06.html">第 6 讲</a>的相机约定。</p>
+<p><strong>Splatting</strong>是把这些椭圆的覆盖贡献洒到图像上。某像素可同时落到多个椭圆。近的斑点先覆盖一部分份额，远斑点用其余份额继续贡献。这一合成与<a href="lesson-11.html">第 11 讲</a>逐段比较相通。NeRF 先沿射线从函数采样，3DGS 的基元可直接投影成屏幕上的片。深度排序与各基元的局部形状仍会影响输出。</p>
+<h2 id="foundation-example">跟算示例 · 同一个斑点离相机加远一倍时怎么缩小？</h2>
+<p>先假设斑点中心在相机光轴、尺度远小于深度、焦距在两方向均 500 px，忽略透视高阶项和屏幕滤波。中心深度 2 m，空间左右方向标准差 0.02 m，上下方向 0.01 m。由 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>f</mi><mi>X</mi><mi mathvariant="normal">/</mi><mi>Z</mi><mo>+</mo><msub><mi>c</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">u=fX/Z+c_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 可知在这点微小横向变化每米换成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi mathvariant="normal">/</mi><mi>Z</mi><mo>=</mo><mn>250</mn></mrow><annotation encoding="application/x-tex">f/Z=250</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">250</span></span></span></span></span> px。则屏幕标准差约 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>250</mn><mo>×</mo><mo stretchy="false">(</mo><mn>0.02</mn><mo separator="true">,</mo><mn>0.01</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>2.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">250\times(0.02,0.01)=(5,2.5)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">250</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.02</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.01</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2.5</span><span class="mclose">)</span></span></span></span></span> px，屏幕方差主值是 25、6.25 px²。斑点中心退到 4 m，标准差变成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mo separator="true">,</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">2.5,1.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2.5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1.25</span></span></span></span></span> px，方差变成原来的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/4</span></span></span></span></span>。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>改动</th>
+<th>屏幕中心</th>
+<th>椭圆主轴尺度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相机参数不变，沿光轴加远一倍</td>
+<td>仍在主点</td>
+<td>标准差约减半</td>
+</tr>
+<tr>
+<td>中心不移，将斑点绕光轴旋转 90°</td>
+<td>仍在主点</td>
+<td>水平与垂直尺度互换</td>
+</tr>
+<tr>
+<td>只把不透明度参数变小</td>
+<td>中心仍在原处</td>
+<td>椭圆几何尺度不动，像素响应降低</td>
+</tr>
+</tbody>
+</table>
+</div><p>这一换算是完整协方差投影的简化直觉。位置在画面边缘或斑点长轴沿视深时，要用雅可比——局部每种空间小变化对每种屏幕小变化的比例——一起处理，并考虑滤波下限。两个椭圆叠在一个像素上，近处有效不透明度 0.6、远处 0.5 时，近处权重 0.6、远处权重 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">0.4\times0.5=0.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span></span>，背景剩 0.2。单看几何影子不能预测最终颜色。</p>
+<h2 id="foundation-check">检查点 · 屏幕好看足够交网格吗？</h2>
+<ol>
+<li><strong>用屏幕方差 25 px² 当作斑点宽度 25 px 错在哪里？</strong> 方差是平方单位，标准差是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>25</mn></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\sqrt{25}=5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">25</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span> px。本例以标准差写椭圆尺度。若报告全宽，需另外指定画哪条等值线。</li>
+<li><strong>某资产转台清楚但引擎要求可绑定的闭合网格，该交付什么？</strong> 转台可作为视觉证据。闭合拓扑、UV、变形与碰撞要从生成或提取后的网格单独验收。密度或椭圆覆盖不能直接证明面连通性。</li>
+</ol>
+</section><article class="lesson-body"><blockquote>
+<p>课程 2：3D 生成模型与重建。教学稿已归档；学习者尚未完成测验和实践验收。
+原始论文：Kerbl et al., 3D Gaussian Splatting for Real-Time Radiance Field Rendering, SIGGRAPH 2023 / ACM TOG 42(4), DOI: 10.1145/3592433.
+论文：<a href="https://arxiv.org/abs/2308.04079">https://arxiv.org/abs/2308.04079</a>
+官方项目：<a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/</a>
+参考实现：<a href="https://github.com/graphdeco-inria/gaussian-splatting">https://github.com/graphdeco-inria/gaussian-splatting</a></p>
+</blockquote>
+<h2 id="section-1">1. 概念</h2>
+<p>3DGS 使用大量显式、各向异性的三维高斯基元表示静态场景，并通过投影、屏幕空间 Splatting、可见性排序和 Alpha Compositing 实现新视角合成。其目标是高质量且高效率的 Novel View Synthesis，不等于生成标准、可编辑、可绑定的游戏 Mesh。</p>
+<p>与 NeRF 的区别：</p>
+<ul>
+<li>NeRF：连续神经场，沿相机射线采样，查询网络预测密度和颜色，再做体渲染。</li>
+<li>3DGS：显式高斯基元，投影到屏幕空间后进行 Splatting 和 Alpha 混合。</li>
+<li>两者都可由多视图图像和相机位姿监督优化。</li>
+<li>图像渲染质量不等于几何真实性或生产资产质量。</li>
+</ul>
+<h2 id="section-2">2. 原理</h2>
+<h3 id="section-3">2.1 三维高斯</h3>
+<p>未归一化空间响应：
+[
+G(x)=\exp\left(-\frac12(x-\mu)^T\Sigma^{-1}(x-\mu)\right)
+]
+其中 μ 是三维中心，Σ 是 3×3 对称半正定协方差矩阵。它描述基元的空间尺度、形状和主轴方向。</p>
+<p>各向同性高斯各方向尺度相同；各向异性高斯允许不同主轴具有不同尺度，更适合表达墙面、桌面和细长结构。</p>
+<h3 id="section-4">2.2 协方差参数化</h3>
+<p>原始 3DGS 使用尺度矩阵 S 和旋转矩阵 R：
+[
+\Sigma=RSS^TR^T
+]
+S 为对角尺度矩阵，R 由归一化四元数表示。该分解便于优化尺度和旋转，并保持协方差合法结构。</p>
+<h3 id="section-5">2.3 外观与球谐函数</h3>
+<p>颜色随观察方向变化，可使用球谐函数表示：
+[
+c(d)=\sum_{l=0}^{L}\sum_{m=-l}^{l}a_{lm}Y_{lm}(d)
+]
+Y 为球谐基函数，a 为可学习系数。原始实现常用最高阶数 3，即每个颜色通道 16 个系数，RGB 合计 48 个 SH 系数。实际存储布局以代码版本为准。</p>
+<h3 id="section-6">2.4 投影到屏幕空间</h3>
+<p>将世界坐标协方差变换到相机坐标，再用透视投影在高斯中心处的 Jacobian J 做局部线性化。若 W 表示世界到相机的线性变换部分：
+[
+\Sigma_{2D}=JW\Sigma W^TJ^T
+]
+这是一种局部近似，不是有限大小椭球透视投影的精确全局结果。二维协方差定义屏幕上的椭圆足迹。实现中通常加入小的低通滤波项，避免退化的亚像素 Splat。</p>
+<h3 id="section-7">2.5 Splatting 与 Alpha Compositing</h3>
+<p>二维高斯在像素 p 的响应可简化写成：
+[
+\alpha_i(p)=\alpha_{0,i}G_i(p)
+]
+前到后混合：
+[
+C=\sum_i T_i\alpha_iC_i+T_{N+1}C_{bg}
+]
+[
+T_i=\prod_{j&lt;i}(1-\alpha_j)
+]
+顺序会影响结果。高斯是空间延展且半透明的基元，实际排序是高效可见性近似，不是对所有相交体积的精确全局可见性求解。</p>
+<h3 id="section-8">2.6 Tile-based Rasterization</h3>
+<p>屏幕划分为 Tiles。将每个投影高斯分配到它覆盖的 Tiles，按 Tile 和深度组织关联项，再由 GPU 并行处理各 Tile 中相关的 Splat，避免每个高斯遍历整张屏幕。</p>
+<h2 id="section-9">3. 数据结构</h2>
+<p>一个 Gaussian Primitive 通常包含：</p>
+<ul>
+<li>Position：3 个数。</li>
+<li>Scale：3 个数。</li>
+<li>Rotation：归一化四元数，4 个数。</li>
+<li>Opacity：通常由未激活参数经 Sigmoid 映射。</li>
+<li>SH Coefficients：视角相关颜色系数。</li>
+</ul>
+<p>还需要相机内外参、训练图像、优化器状态、渲染缓冲区和训练配置。</p>
+<p>内存估算示例：若 degree-3 SH 使用 48 个 float32 系数，加上 Position 3、Scale 3、Rotation 4、Opacity 1，共 59 个 float32，即每个高斯这些属性约 236 Bytes。100 万个高斯约 236 MB；这不包括梯度、优化器状态、对齐、渲染缓冲区和其他元数据。</p>
+<h2 id="section-10">4. 算法</h2>
+<h3 id="section-11">4.1 初始化</h3>
+<ol>
+<li>采集同一静态场景的多视图图片。</li>
+<li>使用 COLMAP/SfM 估计相机位姿和稀疏点云。</li>
+<li>用稀疏点初始化 Gaussian Means。</li>
+<li>初始化尺度、旋转、不透明度和 SH。</li>
+<li>通过可微渲染优化场景。</li>
+</ol>
+<h3 id="section-12">4.2 优化流程</h3>
+<ol>
+<li>选择训练相机。</li>
+<li>将高斯投影到屏幕。</li>
+<li>计算二维协方差和屏幕足迹。</li>
+<li>将高斯分配到 Tiles。</li>
+<li>按深度组织和排序。</li>
+<li>光栅化并进行 Alpha Compositing。</li>
+<li>将预测图像与真实图像比较。</li>
+<li>反向传播更新 Gaussian 参数。</li>
+<li>按训练计划执行 Density Control。</li>
+</ol>
+<h3 id="section-13">4.3 Adaptive Density Control</h3>
+<ul>
+<li>Clone：在需要更多表示能力的局部增加相似基元。</li>
+<li>Split：把较大的基元拆成多个较小基元。</li>
+<li>Prune：删除低不透明度或满足其他低贡献条件的基元。</li>
+</ul>
+<p>高斯数量并非越多越好；密度控制需要平衡视觉质量、模型规模和渲染成本。</p>
+<h2 id="section-14">5. 工程实现</h2>
+<p>官方参考实现：<a href="https://github.com/graphdeco-inria/gaussian-splatting">https://github.com/graphdeco-inria/gaussian-splatting</a></p>
+<p>建议阅读顺序：</p>
+<ol>
+<li>Gaussian model：参数存储、激活、初始化、优化和密度控制。</li>
+<li>Training loop：相机采样、损失和优化调度。</li>
+<li>Renderer：相机和张量如何传给渲染器。</li>
+<li>CUDA Rasterizer：投影、排序、Tile 光栅化和反向传播。</li>
+<li>Dataset reader：COLMAP 数据读取。</li>
+</ol>
+<p>文件路径可能随版本变化。先运行小型静态场景，再研究和修改 CUDA。二维 Gaussian 绘图或 Alpha 混合示例只是教学练习，不是完整 3DGS 实现。</p>
+<p>排障顺序：检查图片静态性与覆盖、COLMAP 注册和位姿、坐标约定、初始化点云、渲染与排序、损失和优化、密度控制。不要在相机位姿错误时盲目增加高斯数量。</p>
+<h2 id="section-15">6. 评价指标</h2>
+<p>图像质量：</p>
+<ul>
+<li>PSNR：像素误差的对数指标，通常越高越好。</li>
+<li>SSIM：结构相似性，通常越高越好。</li>
+<li>LPIPS：深度特征感知距离，通常越低越好。</li>
+</ul>
+<p>性能与资源：</p>
+<ul>
+<li>FPS、Frame Time（平均/P95/P99）。</li>
+<li>训练时间、渲染延迟。</li>
+<li>GPU 显存、Gaussian Count、模型文件大小。</li>
+</ul>
+<p>几何与生产：</p>
+<ul>
+<li>有有效 GT 几何时，提取并对齐表面后可测 Chamfer Distance、F-score、Normal Consistency、Accuracy、Completeness。</li>
+<li>无 GT 几何时，不得声称得到真实 CD/F-score；可用多视图深度一致性、漂浮基元检查、语义关系和专家复核等代理检查，并明确其性质。</li>
+<li>高 PSNR 不证明几何真实、拓扑合格或可进入游戏生产。</li>
+</ul>
+<p>FPS 比较必须注明 GPU、分辨率、高斯数量、SH 阶数、渲染器版本和计时协议。</p>
+<h2 id="section-16">7. 实际案例</h2>
+<p>静态校园建筑重建：</p>
+<ol>
+<li>采集重叠多视图图片。</li>
+<li>COLMAP 得到相机和稀疏点云。</li>
+<li>初始化 Gaussian 集合。</li>
+<li>训练并进行密度控制。</li>
+<li>使用留出视角测试。</li>
+<li>记录 PSNR/SSIM/LPIPS、FPS、帧时间、显存、高斯数量和文件大小。</li>
+<li>若要进入游戏生产，另行进行表面提取、Mesh 清理、Retopology、UV、碰撞和引擎验收。</li>
+</ol>
+<h2 id="section-17">8. 面试追问</h2>
+<ol>
+<li>3DGS 是什么，解决什么问题？</li>
+<li>为什么使用各向异性高斯？</li>
+<li>协方差矩阵编码什么？</li>
+<li>为什么用 Scale + Rotation 参数化协方差？</li>
+<li>为什么用四元数？</li>
+<li>SH 系数有什么作用？</li>
+<li>推导三维协方差投影到二维的公式。</li>
+<li>什么是 Splatting 和 Alpha Compositing？</li>
+<li>为什么 Tile-based Rasterization 高效？</li>
+<li>Clone、Split、Prune 有什么区别？</li>
+<li>NeRF 与 3DGS 有什么区别？</li>
+<li>为什么高质量新视角不代表游戏 Mesh 合格？</li>
+<li>怎样联合评价视觉质量、延迟、显存和生产可用性？</li>
+</ol>
+<h2 id="section-18">9. 小测</h2>
+<p>基础题：</p>
+<ol>
+<li>Gaussian Primitive 包含哪些参数？</li>
+<li>Covariance 控制什么？</li>
+<li>为什么用 Scale + Rotation？</li>
+<li>SH 表示什么？</li>
+<li>Jacobian 在投影中做什么？</li>
+<li>什么是屏幕空间 Splat？</li>
+<li>为什么需要排序和 Alpha 混合？</li>
+<li>为什么使用 Tile Rasterization？</li>
+<li>Clone 与 Split 的区别？</li>
+<li>为什么 PSNR 不是几何指标？</li>
+</ol>
+<p>开放题：</p>
+<ol>
+<li>推导各向异性三维高斯到二维屏幕椭圆的协方差投影，并解释 Jacobian。</li>
+<li>一个场景渲染良好但有 500 万个高斯、显存超预算，提出优化方案和回归 Benchmark。</li>
+<li>设计从多视图采集、SfM 初始化、3DGS 训练、质量评测到可能的游戏资产转换流程，并定义质量门禁。</li>
+</ol>
+<p>评分：概念 20%，数学推导 25%，算法流程 20%，工程诊断 20%，评价与生产边界 15%。完成测验和实践后才能标记 mastered。</p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-11.html"><span>上一讲</span><strong>第 11 讲 · NeRF</strong></a><a href="lesson-13.html"><span>下一讲</span><strong>第 13 讲 · SDF</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-gaussian-splat" aria-labelledby="motion-title-gaussian-splat">
+  <figcaption id="motion-title-gaussian-splat">三维高斯投影到屏幕会发生什么</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="三维高斯投影到屏幕会发生什么的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>三维椭球</strong> · 用几个等值轮廓示意一个有中心、尺度和方向的三维高斯。</li><li><strong>转换到像平面</strong> · 先转换到相机空间，局部使用投影的雅可比，将协方差映射为二维椭圆。</li><li><strong>将同一高斯移远</strong> · 相机和姿态固定时，更远处的高斯在屏幕上通常更小。图中轮廓只示意尺度和朝向。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-splat-compositing" aria-labelledby="motion-title-splat-compositing">
+  <figcaption id="motion-title-splat-compositing">两个投影椭圆重叠时像素怎样混色</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="两个投影椭圆重叠时像素怎样混色的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>同一个屏幕区域</strong> · 每个 splat 的贡献会随像素到椭圆中心的距离变化。用两个局部不透明度举例。</li><li><strong>有前后顺序</strong> · 示例按同一像素的深度从近到远处理，近层不透明度 .60，远层 .50。</li><li><strong>把剩余透射传给远层</strong> · 近层权重 .60，远层权重 (1−.60)×.50=.20，剩余的 .20 可以给背景。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-splat-split-prune" aria-labelledby="motion-title-splat-split-prune">
+  <figcaption id="motion-title-splat-split-prune">什么时候把一个高斯拆成两个</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="什么时候把一个高斯拆成两个的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>观察覆盖不足的局部</strong> · 灰线示意待拟合表面。橙色大高斯只用一个中心覆盖拐弯处，红色代表一个低贡献高斯。</li><li><strong>分裂并重新优化</strong> · 将一个高斯分裂为两个较小的高斯，再让训练分别调整它们的位置与尺度。</li><li><strong>剪掉低贡献点</strong> · 当红色点达到实现所选的剪枝条件时移除它。图示把分裂与剪枝画在同一视图中比较。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-12-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-12-1.svg" data-cv-zoom aria-label="查看大图 · 两个高斯如何给同一像素贡献颜色"><img src="assets/course-visual/visual-12-1.svg" alt="近处 A 和远处 B 的屏幕椭圆覆盖同一点。A 权重 0.20，B 权重 0.40，白底透射 0.40，线性 RGB 为 0.60、0.80、0.40。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">两个高斯如何给同一像素贡献颜色</strong><p>取讲义 RGB 混合例中的前两个高斯，白背景。给定该像素的有效透明度 A 为 0.20、B 为 0.50。按近到远，B 的权重是 (1−0.20)×0.50，余下 0.40 乘背景。椭球与椭圆的位置为投影示意。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-12-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>数学跟练版/lesson-12.html · 12.51 的 A、B 颜色与透明度；本图按公式复算两高斯变式</span></details></div></figcaption></figure><figure class="cv-figure" id="visual-12-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-12-2.svg" data-cv-zoom aria-label="查看大图 · 正视未分离的浮游高斯，在侧视会离开参考表面"><img src="assets/course-visual/visual-12-2.svg" alt="正视时浮游基元投影与支撑物重叠，侧视可见悬空椭圆，参考剖面用虚线测出基元到表面的间隙。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">正视未分离的浮游高斯，在侧视会离开参考表面</strong><p>同一组教学高斯与同一参考几何。正交机位切换约 90°，橙色椭圆代表同一个浮游基元。剖面仅说明间隙，不代表模型重建实测。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-12-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>数学跟练版/lesson-12.html · 12.66 的浮游基元；原创正交投影示意</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

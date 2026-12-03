@@ -1,0 +1,580 @@
+{
+  "schema": "lesson45-agent-loop-report/1",
+  "scope": "synthetic manifest triage",
+  "scenarios": {
+    "primary_pass": {
+      "task": {
+        "run_id": "primary_pass",
+        "project": "demo",
+        "primary": {
+          "asset_id": "crate-primary",
+          "revision": "r3"
+        },
+        "fallbacks": [
+          {
+            "asset_id": "crate-fallback",
+            "revision": "r2"
+          }
+        ],
+        "triangle_limit": 1000,
+        "policy_revision": "desktop-demo-1",
+        "max_decisions": 5
+      },
+      "memory_revision": "preferences-2",
+      "status": "accepted",
+      "current_asset": {
+        "asset_id": "crate-primary",
+        "revision": "r3"
+      },
+      "decisions": 3,
+      "trace": [
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 1,
+            "source": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "described",
+            "triangles": 1000,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 2,
+            "source": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "within_budget",
+            "triangles": 1000,
+            "triangle_limit": 1000,
+            "policy_revision": "desktop-demo-1",
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "finish",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 3,
+            "source": "executor",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "accepted",
+            "triangles": null,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        }
+      ]
+    },
+    "fallback_pass": {
+      "task": {
+        "run_id": "fallback_pass",
+        "project": "demo",
+        "primary": {
+          "asset_id": "crate-primary",
+          "revision": "r3"
+        },
+        "fallbacks": [
+          {
+            "asset_id": "crate-fallback",
+            "revision": "r2"
+          }
+        ],
+        "triangle_limit": 1000,
+        "policy_revision": "desktop-demo-1",
+        "max_decisions": 5
+      },
+      "memory_revision": "preferences-2",
+      "status": "accepted",
+      "current_asset": {
+        "asset_id": "crate-fallback",
+        "revision": "r2"
+      },
+      "decisions": 5,
+      "trace": [
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 1,
+            "source": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "described",
+            "triangles": 1280,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 2,
+            "source": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "over_budget",
+            "triangles": 1280,
+            "triangle_limit": 1000,
+            "policy_revision": "desktop-demo-1",
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            }
+          },
+          "observation": {
+            "decision": 3,
+            "source": "describe",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            },
+            "execution": "ok",
+            "code": "described",
+            "triangles": 800,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "check_budget",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            }
+          },
+          "observation": {
+            "decision": 4,
+            "source": "check_budget",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            },
+            "execution": "ok",
+            "code": "within_budget",
+            "triangles": 800,
+            "triangle_limit": 1000,
+            "policy_revision": "desktop-demo-1",
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "finish",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            }
+          },
+          "observation": {
+            "decision": 5,
+            "source": "executor",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            },
+            "execution": "ok",
+            "code": "accepted",
+            "triangles": null,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        }
+      ]
+    },
+    "no_candidate": {
+      "task": {
+        "run_id": "no_candidate",
+        "project": "demo",
+        "primary": {
+          "asset_id": "crate-primary",
+          "revision": "r3"
+        },
+        "fallbacks": [
+          {
+            "asset_id": "crate-fallback",
+            "revision": "r2"
+          }
+        ],
+        "triangle_limit": 1000,
+        "policy_revision": "desktop-demo-1",
+        "max_decisions": 5
+      },
+      "memory_revision": "preferences-2",
+      "status": "no_candidate",
+      "current_asset": {
+        "asset_id": "crate-fallback",
+        "revision": "r2"
+      },
+      "decisions": 5,
+      "trace": [
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 1,
+            "source": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "described",
+            "triangles": 1280,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 2,
+            "source": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "over_budget",
+            "triangles": 1280,
+            "triangle_limit": 1000,
+            "policy_revision": "desktop-demo-1",
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            }
+          },
+          "observation": {
+            "decision": 3,
+            "source": "describe",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            },
+            "execution": "ok",
+            "code": "described",
+            "triangles": 1100,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "check_budget",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            }
+          },
+          "observation": {
+            "decision": 4,
+            "source": "check_budget",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            },
+            "execution": "ok",
+            "code": "over_budget",
+            "triangles": 1100,
+            "triangle_limit": 1000,
+            "policy_revision": "desktop-demo-1",
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "stop",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            }
+          },
+          "observation": {
+            "decision": 5,
+            "source": "executor",
+            "asset": {
+              "asset_id": "crate-fallback",
+              "revision": "r2"
+            },
+            "execution": "ok",
+            "code": "no_candidate",
+            "triangles": null,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        }
+      ]
+    },
+    "budget_exhausted": {
+      "task": {
+        "run_id": "budget_exhausted",
+        "project": "demo",
+        "primary": {
+          "asset_id": "crate-primary",
+          "revision": "r3"
+        },
+        "fallbacks": [
+          {
+            "asset_id": "crate-fallback",
+            "revision": "r2"
+          }
+        ],
+        "triangle_limit": 1000,
+        "policy_revision": "desktop-demo-1",
+        "max_decisions": 2
+      },
+      "memory_revision": "preferences-2",
+      "status": "budget_exhausted",
+      "current_asset": {
+        "asset_id": "crate-primary",
+        "revision": "r3"
+      },
+      "decisions": 2,
+      "trace": [
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 1,
+            "source": "describe",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "described",
+            "triangles": 1280,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": null
+          }
+        },
+        {
+          "action": {
+            "kind": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 2,
+            "source": "check_budget",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "ok",
+            "code": "over_budget",
+            "triangles": 1280,
+            "triangle_limit": 1000,
+            "policy_revision": "desktop-demo-1",
+            "reason": null
+          }
+        }
+      ]
+    },
+    "premature_finish": {
+      "task": {
+        "run_id": "premature_finish",
+        "project": "demo",
+        "primary": {
+          "asset_id": "crate-primary",
+          "revision": "r3"
+        },
+        "fallbacks": [
+          {
+            "asset_id": "crate-fallback",
+            "revision": "r2"
+          }
+        ],
+        "triangle_limit": 1000,
+        "policy_revision": "desktop-demo-1",
+        "max_decisions": 5
+      },
+      "memory_revision": "preferences-2",
+      "status": "blocked",
+      "current_asset": {
+        "asset_id": "crate-primary",
+        "revision": "r3"
+      },
+      "decisions": 1,
+      "trace": [
+        {
+          "action": {
+            "kind": "finish",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            }
+          },
+          "observation": {
+            "decision": 1,
+            "source": "executor",
+            "asset": {
+              "asset_id": "crate-primary",
+              "revision": "r3"
+            },
+            "execution": "rejected",
+            "code": "rejected",
+            "triangles": null,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": "passing_budget_evidence_required"
+          }
+        }
+      ]
+    },
+    "out_of_scope": {
+      "task": {
+        "run_id": "out_of_scope",
+        "project": "demo",
+        "primary": {
+          "asset_id": "crate-primary",
+          "revision": "r3"
+        },
+        "fallbacks": [
+          {
+            "asset_id": "crate-fallback",
+            "revision": "r2"
+          }
+        ],
+        "triangle_limit": 1000,
+        "policy_revision": "desktop-demo-1",
+        "max_decisions": 5
+      },
+      "memory_revision": "preferences-2",
+      "status": "blocked",
+      "current_asset": {
+        "asset_id": "crate-primary",
+        "revision": "r3"
+      },
+      "decisions": 1,
+      "trace": [
+        {
+          "action": {
+            "kind": "describe",
+            "asset": {
+              "asset_id": "crate-unapproved",
+              "revision": "r1"
+            }
+          },
+          "observation": {
+            "decision": 1,
+            "source": "executor",
+            "asset": {
+              "asset_id": "crate-unapproved",
+              "revision": "r1"
+            },
+            "execution": "rejected",
+            "code": "rejected",
+            "triangles": null,
+            "triangle_limit": null,
+            "policy_revision": null,
+            "reason": "asset_not_authorized"
+          }
+        }
+      ]
+    }
+  },
+  "self_test": {
+    "passed": 10,
+    "checks": [
+      "boundary_count_passes",
+      "over_budget_branches_to_verified_fallback",
+      "business_rejection_is_successful_execution",
+      "all_candidates_fail",
+      "decision_cap_is_enforced",
+      "premature_finish_rejected",
+      "out_of_scope_read_rejected",
+      "fallback_evidence_binds_identity_and_policy",
+      "raw_note_excluded_from_report",
+      "repeat_report_matches"
+    ]
+  }
+}

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 14 讲：Diffusion（扩散模型） · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="14" data-lesson-title="Diffusion"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html" selected>第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 14 讲 <span aria-hidden="true">/</span> 51</p><h1>第 14 讲：Diffusion（扩散模型）</h1><p>前向加噪、反向去噪、噪声预测、条件控制、CFG、潜在扩散与 3D 扩散。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-14-diffusion.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（8）</summary><ul><li><a href="math-lab.html#powers-logs">平方、开根、指数与对数</a></li><li><a href="math-lab.html#latent-vae">VAE 的编码器为什么给出均值和宽度？</a></li><li><a href="math-lab.html#gradient-step">损失函数怎样告诉模型往哪走？</a></li><li><a href="math-lab.html#diffusion-noise">扩散模型怎样加噪，再估回干净信号？</a></li><li><a href="math-lab.html#diffusion-cfg">提示词引导为什么能推到预测之外？</a></li><li><a href="math-lab.html#class-probability">模型猜错类别时，交叉熵怎么算？</a></li><li><a href="math-lab.html#cross-attention">一处图像特征，怎样从提示词取信息？</a></li><li><a href="math-lab.html#normal-consistency">法线一致性：面有没有朝向同一边</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 扩散训练先知道噪声从哪加进去</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 一个数怎样混入噪声，又怎样回推出候选？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 推理参数的变化应该留下什么证据？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-3"><a href="#section-3">2.1 高斯噪声与时间步</a></li><li class="depth-3"><a href="#section-4">2.2 前向过程</a></li><li class="depth-3"><a href="#section-5">2.3 Noise Schedule</a></li><li class="depth-3"><a href="#section-6">2.4 DDPM 噪声预测训练</a></li><li class="depth-3"><a href="#section-7">2.5 DDPM 反向过程</a></li><li class="depth-3"><a href="#section-8">2.6 Score Matching</a></li><li class="depth-3"><a href="#section-9">2.7 SDE</a></li><li class="depth-2"><a href="#section-10">3. 数据结构</a></li><li class="depth-2"><a href="#section-11">4. 算法</a></li><li class="depth-3"><a href="#section-12">4.1 DDPM</a></li><li class="depth-3"><a href="#section-13">4.2 DDIM</a></li><li class="depth-3"><a href="#section-14">4.3 CFG</a></li><li class="depth-3"><a href="#section-15">4.4 网络架构</a></li><li class="depth-3"><a href="#section-16">4.5 Latent Diffusion</a></li><li class="depth-3"><a href="#section-17">4.6 3D Diffusion 表示路线</a></li><li class="depth-2"><a href="#section-18">5. 工程实现</a></li><li class="depth-3"><a href="#section-19">5.1 最小前向加噪代码</a></li><li class="depth-3"><a href="#section-20">5.2 训练闭环</a></li><li class="depth-3"><a href="#section-21">5.3 推理闭环</a></li><li class="depth-3"><a href="#section-22">5.4 排障</a></li><li class="depth-2"><a href="#section-23">6. 评价指标</a></li><li class="depth-2"><a href="#section-24">7. 实际案例</a></li><li class="depth-2"><a href="#section-25">8. 面试追问</a></li><li class="depth-2"><a href="#section-26">9. 小测</a></li><li class="depth-2"><a href="#section-27">参考论文</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 扩散训练先知道噪声从哪加进去</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 一个数怎样混入噪声，又怎样回推出候选？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 推理参数的变化应该留下什么证据？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-3"><a href="#section-3">2.1 高斯噪声与时间步</a></li><li class="depth-3"><a href="#section-4">2.2 前向过程</a></li><li class="depth-3"><a href="#section-5">2.3 Noise Schedule</a></li><li class="depth-3"><a href="#section-6">2.4 DDPM 噪声预测训练</a></li><li class="depth-3"><a href="#section-7">2.5 DDPM 反向过程</a></li><li class="depth-3"><a href="#section-8">2.6 Score Matching</a></li><li class="depth-3"><a href="#section-9">2.7 SDE</a></li><li class="depth-2"><a href="#section-10">3. 数据结构</a></li><li class="depth-2"><a href="#section-11">4. 算法</a></li><li class="depth-3"><a href="#section-12">4.1 DDPM</a></li><li class="depth-3"><a href="#section-13">4.2 DDIM</a></li><li class="depth-3"><a href="#section-14">4.3 CFG</a></li><li class="depth-3"><a href="#section-15">4.4 网络架构</a></li><li class="depth-3"><a href="#section-16">4.5 Latent Diffusion</a></li><li class="depth-3"><a href="#section-17">4.6 3D Diffusion 表示路线</a></li><li class="depth-2"><a href="#section-18">5. 工程实现</a></li><li class="depth-3"><a href="#section-19">5.1 最小前向加噪代码</a></li><li class="depth-3"><a href="#section-20">5.2 训练闭环</a></li><li class="depth-3"><a href="#section-21">5.3 推理闭环</a></li><li class="depth-3"><a href="#section-22">5.4 排障</a></li><li class="depth-2"><a href="#section-23">6. 评价指标</a></li><li class="depth-2"><a href="#section-24">7. 实际案例</a></li><li class="depth-2"><a href="#section-25">8. 面试追问</a></li><li class="depth-2"><a href="#section-26">9. 小测</a></li><li class="depth-2"><a href="#section-27">参考论文</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 14 讲导读</b></div><h2 id="foundation-entry">入门导览 · 扩散训练先知道噪声从哪加进去</h2>
+<p>先把图像想成一长串像素数，或把三维资产编码成一串<strong>潜变量</strong>。训练先从干净记录 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 出发，按指定强度加入随机噪声。<strong>前向过程</strong>负责这一可控破坏。<strong>反向过程</strong>学习依据被破坏的数据、当前噪声级和条件，逐步推回更清晰的样本。训练时噪声由程序抽取，因此有可用的训练目标。推理起点通常由随机噪声开始，模型反复预测并由<strong>采样器</strong>决定下一步怎样更新。高斯噪声是按正态分布抽取的扰动，随机种子则影响这串抽样的复现。</p>
+<p>图像条件和文字条件会影响可接受解的范围。**Classifier-Free Guidance（CFG）**常比较带条件和不带条件的预测方向，再按指导强度放大条件的影响。尺度加大通常让条件作用更强，质量和多样性要实测，不能当线性旋钮。三维中被去噪的可以是点、体格、隐式形体的潜变量或多视角表示。只对独立图像去噪，仍需额外机制约束跨视角一致性。<a href="lesson-08.html">第 8 讲</a>介绍了扩散信号也可以服务三维参数优化。</p>
+<h2 id="foundation-example">跟算示例 · 一个数怎样混入噪声，又怎样回推出候选？</h2>
+<p>用一维教学夹具，干净值 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">x_0=0.8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.8</span></span></span></span></span>，抽得噪声 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\epsilon=-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ϵ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></span>。选该时间点的累计保留系数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>α</mi><mo>ˉ</mo></mover><mo>=</mo><mn>0.64</mn></mrow><annotation encoding="application/x-tex">\bar\alpha=0.64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5678em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.64</span></span></span></span></span>。两项的系数分别是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>0.64</mn></msqrt><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.64}=0.8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1328em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">0.64</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.8</span></span></span></span></span> 和 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>1</mn><mo>−</mo><mn>0.64</mn></mrow></msqrt><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">\sqrt{1-0.64}=0.6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1744em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8656em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">0.64</span></span></span><span style="top:-2.8256em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1744em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span></span></span></span></span>。于是
+<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><mn>0.8</mn><mo stretchy="false">(</mo><mn>0.8</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.6</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">x_t=0.8(0.8)+0.6(-1)=0.04</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.8</span><span class="mopen">(</span><span class="mord">0.8</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.6</span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.04</span></span></span></span></span>。
+平方根的作用是按方差配比而非直接按幅度配比。若干净量和噪声各有单位方差且独立，两项方差相加仍为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.64</mn><mo>+</mo><mn>0.36</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0.64+0.36=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.64</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.36</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型的噪声预测</th>
+<th style="text-align:right">从 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">x_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 还原的一次干净值估计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>精确 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">-1.0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1.0</span></span></span></span></span></td>
+<td style="text-align:right"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.04</mn><mo>−</mo><mn>0.6</mn><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>0.8</mn><mo>=</mo><mn>0.80</mn></mrow><annotation encoding="application/x-tex">(0.04-0.6(-1))/0.8=0.80</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.04</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.6</span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">))</span><span class="mord">/0.8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.80</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>偏弱 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">-0.8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.8</span></span></span></span></span></td>
+<td style="text-align:right"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.04</mn><mo>−</mo><mn>0.6</mn><mo stretchy="false">(</mo><mo>−</mo><mn>0.8</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>0.8</mn><mo>=</mo><mn>0.65</mn></mrow><annotation encoding="application/x-tex">(0.04-0.6(-0.8))/0.8=0.65</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.04</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.6</span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.8</span><span class="mclose">))</span><span class="mord">/0.8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.65</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>错符号 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">+1.0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1.0</span></span></span></span></span></td>
+<td style="text-align:right"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.04</mn><mo>−</mo><mn>0.6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>0.8</mn><mo>=</mo><mo>−</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">(0.04-0.6)/0.8=-0.70</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.04</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.6</span><span class="mclose">)</span><span class="mord">/0.8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.70</span></span></span></span></span></td>
+</tr>
+</tbody>
+</table>
+</div><p>这里直接倒式只说明由噪声预测得到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 估计，完整反向链会用采样器与噪声日程逐步求解。不同实现可能预测噪声、干净样本或者速度参数，代入前先核对模型训练的输出语义。</p>
+<h2 id="foundation-check">检查点 · 推理参数的变化应该留下什么证据？</h2>
+<ol>
+<li><strong>用精确噪声，但把 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mover accent="true"><mi>α</mi><mo>ˉ</mo></mover></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\bar\alpha}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.04em;vertical-align:-0.1711em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8689em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span><span style="top:-2.8289em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1711em;"><span></span></span></span></span></span></span></span></span></span> 错写为 0.64，结果多少？</strong> 分子仍 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.64</mn></mrow><annotation encoding="application/x-tex">0.64</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.64</span></span></span></span></span>，除以误写的 0.64 得 1.00。记录应保留噪声日程、训练和推理使用的参数化，不能只留最终图。</li>
+<li><strong>随机种子固定且 CFG 相同，两张工具截图一致，能说三维资产相同吗？</strong> 截图只证明该渲染观察。先查模型、采样器、参数、后处理和文件摘要，再看多视图与几何证据。共享种子无法补全这些记录。</li>
+</ol>
+</section><article class="lesson-body"><blockquote>
+<p>课程 2：3D 生成模型与重建<br>
+状态：教学稿已归档；学习者尚未完成测验与实践验收。<br>
+本讲采用 DDPM 作为数学主线，再连接 DDIM、Score Matching、CFG、Latent Diffusion 与 3D Diffusion。</p>
+</blockquote>
+<h2 id="section-1">1. 概念</h2>
+<p>生成模型学习数据分布并生成新样本。Diffusion Model 先定义一个逐步加噪的前向过程，再训练神经网络学习反向去噪过程。生成时从简单先验（通常为标准高斯噪声）出发，逐步恢复样本。</p>
+<p>必须区分：</p>
+<ul>
+<li>Forward Diffusion：人为设计的加噪过程。</li>
+<li>Reverse Diffusion：学习得到的反向生成过程。</li>
+<li>Training：训练网络预测噪声或其他参数化目标。</li>
+<li>Sampling：使用训练好的网络从噪声逐步生成数据。</li>
+</ul>
+<h2 id="section-2">2. 原理</h2>
+<h3 id="section-3">2.1 高斯噪声与时间步</h3>
+<p><code>epsilon ~ N(0,I)</code>。离散时间步 <code>t=0,...,T</code>，其中 x0 是干净数据，xT 通常接近标准高斯噪声。</p>
+<h3 id="section-4">2.2 前向过程</h3>
+<p>定义：
+[
+\alpha_t=1-\beta_t,\qquad
+\bar\alpha_t=\prod_{s=1}^{t}\alpha_s
+]
+单步加噪：
+[
+q(x_t|x_{t-1})=N(\sqrt{\alpha_t}x_{t-1},\beta_t I)
+]
+等价采样：
+[
+x_t=\sqrt{\alpha_t}x_{t-1}+\sqrt{\beta_t}\epsilon
+]
+利用高斯线性组合，可以直接从 x0 采样任意 t：
+[
+q(x_t|x_0)=N(\sqrt{\bar\alpha_t}x_0,(1-\bar\alpha_t)I)
+]
+[
+\boxed{x_t=\sqrt{\bar\alpha_t}x_0+\sqrt{1-\bar\alpha_t}\epsilon}
+]
+因此训练时不需要逐步执行所有前向时间步。</p>
+<h3 id="section-5">2.3 Noise Schedule</h3>
+<p>Beta Schedule 决定每一步加噪强度。常见有 Linear、Cosine 等设计。Beta Schedule 是前向噪声设计；推理时选择哪些时间步、如何求解反向轨迹，是 Sampling Schedule/Solver 的问题，二者不可混淆。</p>
+<h3 id="section-6">2.4 DDPM 噪声预测训练</h3>
+<p>训练时采样 x0、随机时间步 t 和噪声 epsilon，构造 xt，然后让网络预测 epsilon：
+[
+\hat\epsilon=\epsilon_\theta(x_t,t)
+]
+经典简化损失：
+[
+\boxed{L_{simple}=E_{x_0,t,\epsilon}[|\epsilon-\epsilon_\theta(x_t,t)|<em>2^2]}
+]
+从噪声预测可恢复干净样本估计：
+[
+\hat x_0=\frac{x_t-\sqrt{1-\bar\alpha_t}\epsilon</em>\theta(x_t,t)}{\sqrt{\bar\alpha_t}}
+]</p>
+<h3 id="section-7">2.5 DDPM 反向过程</h3>
+<p>[
+p_\theta(x_{t-1}|x_t)=N(\mu_\theta(x_t,t),\Sigma_\theta(x_t,t))
+]
+常见固定方差 DDPM 反向均值：
+[
+\mu_\theta=\frac1{\sqrt{\alpha_t}}
+\left(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\right)
+]
+再按选定方差添加随机项。不同 DDPM 实现可以采用不同方差参数化，不能把单一实现当成所有扩散模型的统一形式。</p>
+<h3 id="section-8">2.6 Score Matching</h3>
+<p>Score Function：
+[
+s(x)=\nabla_x\log p(x)
+]
+在高斯扰动条件下，噪声预测与 Score 估计有关系：
+[
+s_\theta(x_t,t)\approx-\frac{\epsilon_\theta(x_t,t)}{\sqrt{1-\bar\alpha_t}}
+]
+Score 指向对数概率密度增长最快的方向。Score-based 方法可使用反向 SDE 或 Probability Flow ODE 等连续时间形式进行生成。</p>
+<h3 id="section-9">2.7 SDE</h3>
+<p>一般随机微分方程：
+[
+dx=f(x,t)dt+g(t)dw
+]
+f 是 drift，g 是 diffusion coefficient，w 是 Brownian motion。连续时间 Score-based Generative Modeling 将不同噪声尺度下的生成过程统一到 SDE 框架中。</p>
+<h2 id="section-10">3. 数据结构</h2>
+<p>训练批次通常包含：</p>
+<ul>
+<li>clean sample x0；</li>
+<li>timestep t；</li>
+<li>sampled noise epsilon；</li>
+<li>noisy sample xt；</li>
+<li>optional condition c（文本、图像、类别、深度、姿态等）；</li>
+<li>prediction target（epsilon、x0 或 v）。</li>
+</ul>
+<p>三种常见参数化：</p>
+<ul>
+<li>epsilon-prediction：预测噪声。</li>
+<li>x0-prediction：预测干净样本。</li>
+<li>v-prediction：预测信号与噪声的组合变量。</li>
+</ul>
+<p>常见 v 定义：
+[
+v_t=\sqrt{\bar\alpha_t}\epsilon-\sqrt{1-\bar\alpha_t}x_0
+]
+可反解：
+[
+x_0=\sqrt{\bar\alpha_t}x_t-\sqrt{1-\bar\alpha_t}v_t
+]
+[
+\epsilon=\sqrt{1-\bar\alpha_t}x_t+\sqrt{\bar\alpha_t}v_t
+]</p>
+<h2 id="section-11">4. 算法</h2>
+<h3 id="section-12">4.1 DDPM</h3>
+<p>经典训练：随机抽取 x0、t、epsilon，构造 xt，网络预测噪声，使用 MSE 等目标更新网络。采样：从 xT~N(0,I) 开始，按反向时间步迭代。</p>
+<h3 id="section-13">4.2 DDIM</h3>
+<p>DDIM 可在复用 DDPM 训练目标的基础上构造非马尔可夫采样轨迹，减少采样步数。常见更新形式：
+[
+x_s=\sqrt{\bar\alpha_s}\hat x_0+
+\sqrt{1-\bar\alpha_s-\sigma_t^2}\hat\epsilon+
+\sigma_t z
+]
+其中 s&lt;t，sigma 控制随机性。sigma=0 时可得到确定性采样轨迹。采样步数减少可能影响质量，必须实验验证。</p>
+<h3 id="section-14">4.3 CFG</h3>
+<p>Classifier-Free Guidance 在训练中以一定概率丢弃条件，使网络学会有条件和无条件预测。推理时：
+[
+\epsilon_{guided}=\epsilon_{uncond}+w(\epsilon_{cond}-\epsilon_{uncond})
+]
+w 控制条件引导强度。过高可能导致多样性下降、过饱和或结构失真。CFG 不等于简单提高文本权重。</p>
+<h3 id="section-15">4.4 网络架构</h3>
+<p>经典图像扩散常使用 U-Net：Encoder、Bottleneck、Decoder 和 Skip Connections。Timestep Embedding 让网络知道当前噪声阶段。Cross-Attention 常用于把文本条件注入图像特征：
+[
+Attention(Q,K,V)=Softmax(QK^T/\sqrt d)V
+]
+Self-Attention 的 Q/K/V 来自同一特征序列；Cross-Attention 的 Q 来自当前特征，K/V 来自条件特征。也存在 DiT 等 Transformer 架构，并非所有扩散模型都必须使用 U-Net。</p>
+<h3 id="section-16">4.5 Latent Diffusion</h3>
+<p>VAE Encoder 将图片 x 压缩为 latent z；扩散在 latent 空间中进行；最终由 VAE Decoder 解码回图像。经典 VAE 可用：
+[
+q_\phi(z|x)=N(\mu_\phi(x),diag(\sigma_\phi^2(x)))
+]
+重参数化：
+[
+z=\mu+\sigma\odot\epsilon
+]
+潜在扩散减少空间计算规模，但压缩可能损失细节；VAE 的训练目标和实现依模型而异。</p>
+<h3 id="section-17">4.6 3D Diffusion 表示路线</h3>
+<ul>
+<li>Voxel Diffusion：规则体素网格；易用 3D CNN，但高分辨率内存昂贵。</li>
+<li>Point Cloud Diffusion：对点坐标/特征去噪；必须考虑点集排列不变性、密度和表面重建。</li>
+<li>Mesh Diffusion：生成顶点/面片或 Mesh latent；需要处理拓扑、顶点数和连接关系。</li>
+<li>SDF Diffusion：生成距离场，再用零水平集和 Marching Cubes 提取表面；需要检查符号、距离性质和提取质量。</li>
+<li>Latent 3D Diffusion：先压缩三维表示，再在潜在空间扩散。</li>
+</ul>
+<h2 id="section-18">5. 工程实现</h2>
+<h3 id="section-19">5.1 最小前向加噪代码</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import torch
+
+def q_sample(x0, t, alpha_bars):
+    noise = torch.randn_like(x0)
+    a_bar = alpha_bars[t].view(
+        -1, *([1] * (x0.ndim - 1))
+    )
+    xt = a_bar.sqrt() * x0 + (1 - a_bar).sqrt() * noise
+    return xt, noise
+</code></pre>
+</div><p>前提：t 是 batch 内每个样本的离散时间步索引；alpha_bars 已移动到相同 device；x0 的数值范围与模型训练约定一致。</p>
+<h3 id="section-20">5.2 训练闭环</h3>
+<ol>
+<li>读取干净样本 x0。</li>
+<li>随机采样 t。</li>
+<li>采样 epsilon。</li>
+<li>构造 xt。</li>
+<li>将 xt、t 和可选条件 c 输入去噪网络。</li>
+<li>预测 epsilon（或其他明确的 prediction type）。</li>
+<li>与对应 target 计算损失。</li>
+<li>反向传播并更新参数。</li>
+</ol>
+<h3 id="section-21">5.3 推理闭环</h3>
+<ol>
+<li>从先验噪声初始化。</li>
+<li>根据 scheduler 选择时间步。</li>
+<li>调用网络预测。</li>
+<li>根据 prediction type 转换为所需量。</li>
+<li>使用 sampler 更新状态。</li>
+<li>重复直到最终样本。</li>
+<li>若为 Latent Diffusion，最后使用 Decoder 解码。</li>
+</ol>
+<h3 id="section-22">5.4 排障</h3>
+<ul>
+<li>训练不收敛：检查数据归一化、噪声 schedule、时间步索引、预测目标和学习率。</li>
+<li>生成全噪声：检查训练/推理 prediction type、scheduler 配置、权重和归一化。</li>
+<li>条件不遵循：检查文本编码、条件丢弃训练、Cross-Attention、CFG scale。</li>
+<li>结构错误：检查数据质量、训练集覆盖、模型容量和条件信息。</li>
+<li>3D 结果差：检查表示、坐标系、几何约束、采样与表面提取，不能只看图像指标。</li>
+</ul>
+<h2 id="section-23">6. 评价指标</h2>
+<p>图像生成：</p>
+<ul>
+<li>FID：真实与生成图像特征分布距离，通常越低越好；依赖 Inception 特征和样本协议。</li>
+<li>IS：类别可辨识性和多样性代理指标；有局限。</li>
+<li>CLIP Score：文本与图像语义相似度；不证明细粒度空间关系正确。</li>
+<li>LPIPS：深度特征感知距离，通常越低越好。</li>
+</ul>
+<p>3D 生成：</p>
+<ul>
+<li>Chamfer Distance、F-score、Normal Consistency、IoU（按表示和 GT 选择）。</li>
+<li>几何完整性、部件/语义关系、跨视角一致性。</li>
+<li>多样性与 Coverage。</li>
+<li>Mesh/Topology/UV/Engine Pass Rate。</li>
+</ul>
+<p>效率：</p>
+<ul>
+<li>Sampling Steps、Latency、Throughput、GPU Memory、Model Size。</li>
+</ul>
+<p>必须按任务定义指标；FID 不能证明 3D 几何正确，CLIP 不能证明拓扑正确。无 GT 几何时不得声称获得真实几何误差。</p>
+<h2 id="section-24">7. 实际案例</h2>
+<p>图像条件角色生成：</p>
+<ol>
+<li>输入角色参考图和文本描述。</li>
+<li>图像/文本编码器产生条件特征。</li>
+<li>选择 Point Cloud、SDF、Mesh Latent 等 3D 表示。</li>
+<li>条件扩散生成三维表示。</li>
+<li>进行几何提取、表面修复和多视角渲染。</li>
+<li>评价条件遵循、几何准确性、跨视角一致性和生产通过率。</li>
+<li>通过 Retopology、UV、材质、Rig、Skinning 和 UE 验收。</li>
+</ol>
+<p>多视角生成图片看起来一致，不代表几何一定一致；必须使用跨视角几何和生产测试验证。</p>
+<h2 id="section-25">8. 面试追问</h2>
+<ol>
+<li>Diffusion 的前向和反向过程是什么？</li>
+<li>为什么训练时预测噪声？</li>
+<li>Beta、Alpha、Alpha Bar 有什么区别？</li>
+<li>DDPM 和 DDIM 有什么区别？</li>
+<li>Score Function 与噪声预测有什么关系？</li>
+<li>CFG 的公式和 Guidance Scale 有什么作用？</li>
+<li>为什么使用 Latent Diffusion？</li>
+<li>Cross-Attention 如何注入文本条件？</li>
+<li>3D Diffusion 为什么比 2D 更复杂？</li>
+<li>怎样评价一个 3D Diffusion 模型的生产可用性？</li>
+</ol>
+<p>回答应包含任务目标、数据表示、公式、训练/采样过程、条件融合、评价协议和失败边界。</p>
+<h2 id="section-26">9. 小测</h2>
+<p>基础题：</p>
+<ol>
+<li>Forward Diffusion 的作用是什么？</li>
+<li>Beta、Alpha、Alpha Bar 分别是什么？</li>
+<li>如何直接构造任意时间步的 xt？</li>
+<li>DDPM 的简化训练损失是什么？</li>
+<li>DDIM 如何减少采样步数？</li>
+<li>Score Function 是什么？</li>
+<li>CFG 如何组合有条件和无条件预测？</li>
+<li>Latent Diffusion 为什么节省计算？</li>
+<li>Point Cloud Diffusion 为什么需要排列不变性？</li>
+<li>为什么 FID 不能证明 Mesh 拓扑正确？</li>
+</ol>
+<p>开放题：</p>
+<ol>
+<li>推导累计加噪公式，并说明如何从噪声预测恢复 x0。</li>
+<li>一个 Text-to-3D 角色背面缺失且 Mesh 自相交，设计条件扩散改进方案和 Benchmark。</li>
+<li>设计从 3D 数据采集、清洗、标注、训练、评测、困难样本挖掘到自动验收的 AI Data Pipeline。</li>
+</ol>
+<p>评分：概念 20%，数学 25%，算法 20%，工程 20%，评测边界 15%。完成测验和实践后才能标记 mastered。</p>
+<h2 id="section-27">参考论文</h2>
+<ul>
+<li>Ho, Jain, Abbeel. Denoising Diffusion Probabilistic Models. NeurIPS 2020. <a href="https://arxiv.org/abs/2006.11239">https://arxiv.org/abs/2006.11239</a></li>
+<li>Song, Meng, Ermon. Denoising Diffusion Implicit Models. <a href="https://arxiv.org/abs/2010.02502">https://arxiv.org/abs/2010.02502</a></li>
+<li>Ho, Salimans. Classifier-Free Diffusion Guidance. <a href="https://arxiv.org/abs/2207.12598">https://arxiv.org/abs/2207.12598</a></li>
+<li>Rombach et al. High-Resolution Image Synthesis with Latent Diffusion Models. <a href="https://arxiv.org/abs/2112.10752">https://arxiv.org/abs/2112.10752</a></li>
+<li>Song et al. Score-Based Generative Modeling through Stochastic Differential Equations. <a href="https://arxiv.org/abs/2011.13456">https://arxiv.org/abs/2011.13456</a></li>
+<li>Luo, Hu. Diffusion Probabilistic Models for 3D Point Cloud Generation. CVPR 2021. <a href="https://arxiv.org/abs/2103.01458">https://arxiv.org/abs/2103.01458</a></li>
+</ul>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-13.html"><span>上一讲</span><strong>第 13 讲 · SDF</strong></a><a href="lesson-15.html"><span>下一讲</span><strong>第 15 讲 · Shape Generation</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="cv-figure" id="visual-14-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-14-1.svg" data-cv-zoom aria-label="查看大图 · 用固定输入和噪声对照两种加噪调度"><img src="assets/course-visual/visual-14-1.svg" alt="同一灰度形状在零步完全一样。第三步时缓降日程信噪比约 1.38，快速降信号约 0.22，后者已较难分辨形状。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">用固定输入和噪声对照两种加噪调度</strong><p>原创七乘七形状，两种教学日程共用原图与固定种子 20261130 的同一标准高斯噪声场，以公式直接计算各 t 的边缘样本。SNR 是累计信号系数除以其与 1 的差值大小。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-14-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-14-diffusion.md · Beta Schedule 与 xₜ；按累计 α 的自制日程演算</span></details></div></figcaption></figure><figure class="course-motion" id="motion-forward-noise" aria-labelledby="motion-title-forward-noise">
+  <figcaption id="motion-title-forward-noise">同一幅图怎样逐渐被噪声盖住</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="5" value="1" aria-label="加入噪声的系数">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>噪声系数 0.00</strong> · 拖动时保持同一份高斯噪声样本，因此轮廓与噪声的变化来自系数。信号系数和噪声系数的平方之和为 1。</li><li><strong>噪声系数 0.25</strong> · 拖动时保持同一份高斯噪声样本，因此轮廓与噪声的变化来自系数。信号系数和噪声系数的平方之和为 1。</li><li><strong>噪声系数 0.50</strong> · 拖动时保持同一份高斯噪声样本，因此轮廓与噪声的变化来自系数。信号系数和噪声系数的平方之和为 1。</li><li><strong>噪声系数 0.75</strong> · 拖动时保持同一份高斯噪声样本，因此轮廓与噪声的变化来自系数。信号系数和噪声系数的平方之和为 1。</li><li><strong>噪声系数 1.00</strong> · 拖动时保持同一份高斯噪声样本，因此轮廓与噪声的变化来自系数。信号系数和噪声系数的平方之和为 1。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-14-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-14-2.svg" data-cv-zoom aria-label="查看大图 · 从相同起点计算 DDPM 与确定性 DDIM 的步进"><img src="assets/course-visual/visual-14-2.svg" alt="两条二维状态路径起点和终点相同。DDPM 后验采样路径因逐步噪声弯折，确定性 DDIM 按固定估计平滑推进。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">从相同起点计算 DDPM 与确定性 DDIM 的步进</strong><p>使用同一七步累计系数和同一二维起点，两者都由理想估计器提供固定 x₀。DDPM 后验方差使用固定噪声种子，DDIM 取 η=0。相同终点来自这个理想估计条件，不代表实际网络结果。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-14-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-14-diffusion.md · DDPM 与 DDIM；固定二维初始条件及理想 x₀ 的计算示意</span></details></div></figcaption></figure><figure class="course-motion" id="motion-cross-attention-probes" aria-labelledby="motion-title-cross-attention-probes">
+  <figcaption id="motion-title-cross-attention-probes">车身和车轮位置，为什么会关注不同词？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="车身和车轮位置，为什么会关注不同词？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>查询车身位置</strong> · 车身位置的特征生成查询，与文本键计算权重。示例车身词权重最大，三项权重加起来为 1。</li><li><strong>换到车窗</strong> · 同一组词键不变，更换图像位置后查询变了。权重由相似度经 softmax 得到。</li><li><strong>换到车轮</strong> · 每个位置按自己的权重混合文本值向量。数值用于示意，实际注意力会跨多个头和层。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-guidance-vector" aria-labelledby="motion-title-guidance-vector">
+  <figcaption id="motion-title-guidance-vector">CFG 把同一步的两种预测沿哪个方向拉开</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="7" value="1" aria-label="CFG 引导系数 w">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>w = 0</strong> · 输出无条件预测。橙色点沿着两种预测的差移动。</li><li><strong>w = 0.5</strong> · 橙色点在无条件预测和有条件预测之间插值。</li><li><strong>w = 1</strong> · 加一次两种预测的差，输出有条件预测。图中是高维预测空间的二维示意。</li><li><strong>w = 1.5</strong> · 橙色点越过有条件预测并继续外推。引导变强也可能放大饱和或结构伪影。</li><li><strong>w = 2</strong> · 橙色点越过有条件预测并继续外推。引导变强也可能放大饱和或结构伪影。</li><li><strong>w = 2.5</strong> · 橙色点越过有条件预测并继续外推。引导变强也可能放大饱和或结构伪影。</li><li><strong>w = 3</strong> · 橙色点越过有条件预测并继续外推。引导变强也可能放大饱和或结构伪影。</li></ol></noscript>
+</figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

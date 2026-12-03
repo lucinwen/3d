@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 2 讲：UV 与纹理映射 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="2" data-lesson-title="UV 与纹理映射"><header class="lesson-hero" data-course="1"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-1">图形学与资产</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html" selected>第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 2 讲 <span aria-hidden="true">/</span> 51</p><h1>第 2 讲：UV 与纹理映射</h1><p>UV 坐标、Face Corner、Seam、Island、展开、拉伸、Texel Density、Packing、UDIM。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-02-uv-texturing.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（4）</summary><ul><li><a href="math-lab.html#uv-texel-density">UV 拉伸与纹素密度</a></li><li><a href="math-lab.html#uv-weights">三角形里的点，怎样找到贴图坐标？</a></li><li><a href="math-lab.html#normal-map">法线贴图怎样把颜色变成一支箭头？</a></li><li><a href="math-lab.html#bilinear-texels">采样落在四个纹素之间，应该取哪种颜色？</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 把一张有图案的纸贴到盒子外面</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 同一个盒角需要两张贴图地址</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 读地址，再算覆盖</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-2"><a href="#section-3">3. 数据结构</a></li><li class="depth-2"><a href="#section-4">4. 算法</a></li><li class="depth-2"><a href="#section-5">5. 工程实现</a></li><li class="depth-2"><a href="#section-6">6. 评价指标</a></li><li class="depth-2"><a href="#section-7">7. 实际案例</a></li><li class="depth-2"><a href="#section-8">8. 面试追问</a></li><li class="depth-2"><a href="#section-9">9. 小测</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 把一张有图案的纸贴到盒子外面</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 同一个盒角需要两张贴图地址</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 读地址，再算覆盖</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-2"><a href="#section-3">3. 数据结构</a></li><li class="depth-2"><a href="#section-4">4. 算法</a></li><li class="depth-2"><a href="#section-5">5. 工程实现</a></li><li class="depth-2"><a href="#section-6">6. 评价指标</a></li><li class="depth-2"><a href="#section-7">7. 实际案例</a></li><li class="depth-2"><a href="#section-8">8. 面试追问</a></li><li class="depth-2"><a href="#section-9">9. 小测</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 2 讲导读</b></div><h2 id="foundation-entry">入门导览 · 把一张有图案的纸贴到盒子外面</h2>
+<p>盒子上的木纹来自一张平面图像。网格顶点的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y,z)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span></span></span></span></span> 给出墙板或盒面摆在哪，纹理坐标 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span></span> 给出某个面角去图的哪里取色。想象在贴纸上写「从左到右是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span></span>，从下到上是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span>」。这是本例的约定，读取实际格式时要确认原点、上下方向和越界采样规则。归一化坐标表示按比例走过图的宽高，因此常用 0 到 1。纹素（Texel）是纹理图里的采样单元。</p>
+<p>先准备第 1 讲的顶点和面索引直觉。**面角（Face Corner）**是「某张面上的某个角」，例如网格顶点 A 可以同时是盒顶的一个角和盒侧的一个角，于是 A 可持有两个纹理地址。**接缝（Seam）**标出展开时在哪断开纹理的连续性。切开的每一片称为 UV 岛（UV Island）。盒子本体可以仍然闭合，贴图却需要剪纸式地平摊。Blender 的网格循环索引（Loop Index）能定位面角。<a href="https://docs.blender.org/api/4.5/bpy.types.Mesh.html">Blender 4.5 MeshLoops</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>看到的现象</th>
+<th>先问哪个问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>木板的颜色整体跑到了旁边</td>
+<td>面角采样的 UV 是不是落入另一个图块</td>
+</tr>
+<tr>
+<td>棋盘格变成长方形</td>
+<td>这张面在两条方向上各分到多少纹素</td>
+</tr>
+<tr>
+<td>接缝远看有细线</td>
+<td>两侧边界是否对色，间隔是否能承受纹理缩小采样</td>
+</tr>
+</tbody>
+</table>
+</div><p>读原回复的 <strong>2.1–2.6</strong> 时，先在每个坐标旁写上「空间」或「贴图」。看 Blender 数据结构之前，想清为什么共享同一个位置的两个角可以贴到不同的地方。</p>
+<h2 id="foundation-example">跟算示例 · 同一个盒角需要两张贴图地址</h2>
+<p>教学盒子有一个顶面和一个侧面共享边 AB，边长 1 米。展开时把它们置于一张 1024×1024 的图。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span></span> 向右，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span> 向上。这里用归一化坐标跨度乘整张图的边长来算覆盖宽度，用于比较纹素密度；访问离散像素格的精确中心时，还需处理边界、像素中心及过滤约定。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>网格位置</th>
+<th>顶面把这个角放在图的哪儿</th>
+<th>侧面把这个角放在图的哪儿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 顶点</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.125</mn><mo separator="true">,</mo><mn>0.125</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.125,0.125)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.125</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.125</span><span class="mclose">)</span></span></span></span></span></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.625</mn><mo separator="true">,</mo><mn>0.125</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.625,0.125)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.625</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.125</span><span class="mclose">)</span></span></span></span></span></td>
+</tr>
+<tr>
+<td>B 顶点</td>
+<td><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.375</mn><mo separator="true">,</mo><mn>0.125</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.375,0.125)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.375</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.125</span><span class="mclose">)</span></span></span></span></span></td>
+<td><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.875</mn><mo separator="true">,</mo><mn>0.125</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.875,0.125)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.875</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.125</span><span class="mclose">)</span></span></span></span></span></td>
+</tr>
+</tbody>
+</table>
+</div><ol>
+<li>算顶面 AB 的横向跨度。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.375</mn><mo>−</mo><mn>0.125</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.375-0.125=0.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.375</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.125</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span></span></span></span></span>，用图宽 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>256</mn></mrow><annotation encoding="application/x-tex">1024\times0.25=256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">256</span></span></span></span></span> 个纹素。侧面跨度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.875</mn><mo>−</mo><mn>0.625</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.875-0.625=0.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.875</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.625</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span></span></span></span></span>，同样得到 256。两面沿 AB 都是 256 纹素/米。</li>
+<li>想象你只给 A、B 全局存一套 UV，留下顶面的两个地址。侧面也会读上表的顶面地址，无法落到给侧面准备的图块。此时空间连接和坐标都对，错误在纹理数据建模。用面角记录才可同时选择两个合法 UV。</li>
+<li>把侧面一米高的 UV 纵向幅度从 0.25 改成 0.125。它沿高度只能用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1024</mn><mo>×</mo><mn>0.125</mn><mo>=</mo><mn>128</mn></mrow><annotation encoding="application/x-tex">1024\times0.125=128</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.125</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">128</span></span></span></span></span> 纹素/米，沿 AB 仍有 256。若贴图上棋盘格的像素边长相同，贴到模型后，高度方向每格对应的实际距离会变成横向的两倍。一个格子如果占 32 个像素，横向表现成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi mathvariant="normal">/</mi><mn>256</mn><mo>=</mo><mn>0.125</mn></mrow><annotation encoding="application/x-tex">32/256=0.125</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">32/256</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.125</span></span></span></span></span> 米，纵向表现成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi mathvariant="normal">/</mi><mn>128</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">32/128=0.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">32/128</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span></span></span></span></span> 米。</li>
+</ol>
+<p><strong>负向对照。</strong> 旋转或平移岛到别处，保持大小和形状，纹素密度本身不改变。统一缩小岛的两条轴会同时降低两个方向的分辨率，格子不一定显得拉长。实际制作要分开查密度、形变和版面空间。若把两个岛边刚好贴在一起，即便满分辨率捕获没串色，较小 mip（预滤波的低分辨率层）和线性过滤也可能采到邻岛像素。处理方法取决于贴图、过滤、缩小级别和烘焙设置，不能把「相邻坐标合法」等同为「任意距离完全不串色」。<a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#filtering">glTF 2.0 的纹理过滤</a></p>
+<h2 id="foundation-check">检查点 · 读地址，再算覆盖</h2>
+<ol>
+<li><strong>基础题。</strong> 原例中一个空间位置 A 有两个 UV，是否自动意味着三维盒子在 A 处破了？  <strong>解答。</strong> 先查两个面角是否仍引用同一三维顶点。若共享顶点，分开的是纹理地址。管线导出时可能为不同属性组合复制渲染顶点，生产检查需回到导出格式及意图才能判缝。</li>
+<li><strong>迁移题。</strong> 同一张图改成 2048×2048，UV 平面形状完全不变。侧面沿 AB 用多少纹素？  <strong>解答。</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2048</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">2048\times0.25=512</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2048</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">512</span></span></span></span></span>，一米边长得到 512 纹素/米。空间位置、UV 和 UV 岛形状保持，纹理采样密度翻倍。素材图没有对应高频信息时，单纯放大原图也不能凭空产生新细节。</li>
+<li><strong>实作题。</strong> 只准改 UV 时，如何修复第 3 步的棋盘格形变，又能让岛都在大图内？  <strong>解答。</strong> 纵向扩大到 0.25 幅度，让纵横恢复相同 256 纹素/米；再检查该岛是否挤出允许区域或碰到另一个岛。如果没有版面，可能需要重排所有岛或协调一同缩放。证据可用一张等格棋盘贴图与两条方向的密度计算分别证明。</li>
+</ol>
+</section><article class="lesson-body"><h2 id="section-1">1. 概念</h2>
+<p>UV Mapping 将三维表面映射到二维纹理坐标空间。U、V 是纹理平面坐标，不是世界坐标的 X、Y。UV 决定纹理如何贴到 Mesh 表面。</p>
+<h2 id="section-2">2. 原理</h2>
+<p>三维表面无法在不产生切缝、拉伸或重叠的条件下普遍无失真地展开到二维平面。需要选择 Seam，将表面切分为 UV Islands，再进行展开和 Packing。</p>
+<p>UV 质量主要受：</p>
+<ul>
+<li>Stretching：面积或角度畸变。</li>
+<li>Overlap：非预期重叠。</li>
+<li>Texel Density：单位表面积对应的纹素密度。</li>
+<li>Padding：Island 间距，避免 Mipmap/过滤时串色。</li>
+<li>Resolution：纹理分辨率。
+影响。</li>
+</ul>
+<h2 id="section-3">3. 数据结构</h2>
+<p>UV 通常是面角（Face Corner / Loop）属性，而不一定是每个几何顶点唯一一个 UV。一个几何顶点在 UV Seam 两侧可以对应不同 UV 坐标。</p>
+<p>常见数据：</p>
+<ul>
+<li>UV Layer。</li>
+<li>UV Island。</li>
+<li>Face/Loop UV。</li>
+<li>Texture Image。</li>
+<li>UDIM Tile。</li>
+<li>Material Texture Binding。</li>
+</ul>
+<h2 id="section-4">4. 算法</h2>
+<p>典型流程：</p>
+<ol>
+<li>根据硬边、曲率、材质区或人工指定位置选择 Seam。</li>
+<li>展开 UV。</li>
+<li>计算角度/面积畸变。</li>
+<li>将 Islands 排布进 0–1 UV 空间或 UDIM。</li>
+<li>设置 Padding。</li>
+<li>检查重叠、拉伸和 Texel Density。</li>
+<li>烘焙纹理并检查接缝。</li>
+</ol>
+<p>常见展开方法包括 Angle Based、Conformal 等；不同算法适合不同形状和目标。</p>
+<h2 id="section-5">5. 工程实现</h2>
+<p>Blender Python 可读取 UV：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import bpy
+obj = bpy.context.active_object
+mesh = obj.data
+if mesh.uv_layers:
+    uv_layer = mesh.uv_layers.active
+    print("UV layer:", uv_layer.name)
+    for loop_uv in uv_layer.data:
+        print(tuple(loop_uv.uv))
+else:
+    print("Missing UV")
+</code></pre>
+</div><p>注意 UV 数据按 loop 存储。重叠检测需要对 UV 三角形进行二维相交检测；拉伸检测需比较 3D 面与 UV 面的面积/角度关系。</p>
+<h2 id="section-6">6. 评价指标</h2>
+<ul>
+<li>UV Coverage：UV 空间利用率。</li>
+<li>Stretch Metric：角度或面积畸变。</li>
+<li>Overlap Ratio：非预期重叠比例。</li>
+<li>Texel Density Variance：不同区域纹素密度差异。</li>
+<li>Padding：像素间距。
+指标需区分允许重叠（镜像/重复部件）与错误重叠。</li>
+</ul>
+<h2 id="section-7">7. 实际案例</h2>
+<p>角色手臂与躯干 UV 密度差异过大，导致贴图细节不均；衣服接缝处出现串色，可能是 Padding 不足或 Mipmap 处理问题。不能仅凭 UV 岛数量判断质量。</p>
+<h2 id="section-8">8. 面试追问</h2>
+<ul>
+<li>为什么 UV 通常是 Loop/Face Corner 属性？</li>
+<li>UV Seam 与几何边界有什么区别？</li>
+<li>如何检测 UV 拉伸？</li>
+<li>UV 重叠什么时候允许？</li>
+<li>Texel Density 为什么重要？</li>
+</ul>
+<h2 id="section-9">9. 小测</h2>
+<p>解释 UV Island、Seam、Padding、UDIM；设计批量 UV 检查报告，说明如何处理镜像重叠和多个材质集。</p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-01.html"><span>上一讲</span><strong>第 1 讲 · Mesh、Geometry、Topology</strong></a><a href="lesson-03.html"><span>下一讲</span><strong>第 3 讲 · Material 与 PBR</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-cube-seam" aria-labelledby="motion-title-cube-seam">
+  <figcaption id="motion-title-cube-seam">沿接缝把盒子的两面摊平</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="沿接缝把盒子的两面摊平的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>共享一个三维角点</strong> · 红点是两张面的公共 3D 角点，橙线是选中的切缝。</li><li><strong>分别转动面片</strong> · 沿切缝解除 UV 邻接约束，两张面可在纹理空间中独立展开。</li><li><strong>留下两个 UV 地址</strong> · 两颗红点在 UV 图集上有不同坐标，仍各自对应同一个 3D 顶点的面角。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-unwrap" aria-labelledby="motion-title-uv-unwrap">
+  <figcaption id="motion-title-uv-unwrap">Unwrap · 从指定接缝摊开</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Unwrap · 从指定接缝摊开的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 一圈四个侧面</strong> · 四块方形面围成一段没有盖子的方形管。紫色的 C 面和绿色的 D 面在正面共用一条竖边。</li><li><strong>操作 · 指定从哪条边打开</strong> · 在 C 与 D 的共享竖边标记接缝。Unwrap 求 UV 时，两个面的这条边可以分别放在平面上的不同位置。</li><li><strong>输出 · 从接缝的一侧排到另一侧</strong> · 在这个理想方形管例子里，D、A、B、C 可以摊成一条连续的 UV 岛。两条红边对应同一条三维接缝。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-smart-project" aria-labelledby="motion-title-uv-smart-project">
+  <figcaption id="motion-title-uv-smart-project">Smart UV Project · 按角度切分再投影</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Smart UV Project · 按角度切分再投影的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 有折角的面板</strong> · A、B 位于同一平面。C 沿 B 的右边折起 90°。同一张网格里，面片可以指向不同方向。</li><li><strong>处理 · 按面法线的夹角分组</strong> · 以角度上限 45° 为例。A、B 的面法线同向，放在一起。B、C 的夹角超过上限，在折角处分到两组。</li><li><strong>输出 · 各组投影成一个 UV 岛</strong> · 每组沿着自己面片的平均朝向投影。蓝色 A、B 一起投影，橙色 C 单独投影，再把两个岛排开。切分更细时，可能得到更多小岛。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-cube-projection" aria-labelledby="motion-title-uv-cube-projection">
+  <figcaption id="motion-title-uv-cube-projection">Cube Projection · 立方体投影</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Cube Projection · 立方体投影的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 观察面的朝向</strong> · 这个立方体有六个面。先看可见的正面、侧面和顶面，三种颜色用来追踪它们的 UV。</li><li><strong>投影 · 按法线选方向</strong> · 每个面按自己的法线选择最贴近的坐标轴方向，再沿该方向投到对应的二维平面。</li><li><strong>输出 · 排开各面</strong> · 这里把立方体六个面的投影排开，方便分别上色。实际投影的面可能会重叠，需要时再排布 UV 岛。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-cylinder-projection" aria-labelledby="motion-title-uv-cylinder-projection">
+  <figcaption id="motion-title-uv-cylinder-projection">Cylinder Projection · 圆柱投影</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Cylinder Projection · 圆柱投影的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 找到圆柱轴</strong> · 这一例只取圆柱侧面。可以想象把一张标签纸包在罐身上，再沿一条竖线打开。</li><li><strong>投影 · 记角度和高度</strong> · 把橙色竖线设为起点。沿圆柱转过的角度给出 U，沿轴的高度给出 V。点 P 从切口起转过四分之一圈，位于一半高度。</li><li><strong>输出 · 把侧面摊成一条带</strong> · 同一条切口在 UV 上分别落在 U=0 和 U=1 两侧。点 P 的 UV 是 (0.25, 0.5)。如果模型还有顶盖和底盖，可以给它们单独做平面投影。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-sphere-projection" aria-labelledby="motion-title-uv-sphere-projection">
+  <figcaption id="motion-title-uv-sphere-projection">Sphere Projection · 球面投影</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Sphere Projection · 球面投影的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 观察球面的经纬线</strong> · 像在地球仪上定位一样，球面上的点可以用经度和纬度来找。</li><li><strong>投影 · 用经纬度给出 UV</strong> · 经度决定 U，纬度决定 V。图中赤道附近和北极附近的色块占用同样的经度、纬度跨度，球面上的实际面积已经不同。</li><li><strong>输出 · 越靠近极点越易拉伸</strong> · 展开后，两块同样经纬跨度的区域占同样大的 UV 矩形。北极附近的球面区域更窄，因此被分到的 UV 宽度相对更大。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-project-from-view" aria-labelledby="motion-title-uv-project-from-view">
+  <figcaption id="motion-title-uv-project-from-view">Project from View · 把当前视图投到 UV 平面</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Project from View · 把当前视图投到 UV 平面的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 从正交视角看两个平行面</strong> · 蓝色 A 在前，橙色 B 在后。两个面大小和朝向相同，沿当前视线重合。图里从斜侧画出它们的前后距离。</li><li><strong>处理 · 沿同一方向压到视图平面</strong> · 在这个正交例子里，投影保留画面上的两个坐标。A、B 相应的角沿同一条视线落到同一个位置。</li><li><strong>输出 · 深度不同的面也可能重叠</strong> · 两个面仍各有一组 UV。在这个摆法里，两组坐标重合，所以两张面会从贴图的同一个区域取色。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-follow-active-quads" aria-labelledby="motion-title-uv-follow-active-quads">
+  <figcaption id="motion-title-uv-follow-active-quads">Follow Active Quads · 从参考四边面向外排</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Follow Active Quads · 从参考四边面向外排的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 先摆好活动面 B</strong> · 把 B 作为活动四边面，并先在 UV 图里把它摆成一个矩形。A、C、D 通过共享边与它相连。</li><li><strong>处理 · 沿共享边向两侧传递</strong> · 从 B 向外找到相邻的 A、C。它们沿 B 的两侧接上，以 B 的边方向为参考。这里演示均匀间距。</li><li><strong>输出 · 延伸成一条规则 UV 带</strong> · 从 C 再沿共享边排到 D。示例的活动面是矩形，使用均匀间距，所以四张 UV 面排成规则长带。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-angle-based" aria-labelledby="motion-title-uv-angle-based">
+  <figcaption id="motion-title-uv-angle-based">Angle Based · 先找角度，再重建 UV</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Angle Based · 先找角度，再重建 UV的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 读出三维三角形的角</strong> · 示例是一顶三角锥形小帐篷。三片等边三角形在尖顶 P 相遇，原来三个 60° 合计只有 180°。</li><li><strong>过程 · 求一组能铺平的角</strong> · 铺平后，内部顶点 P 周围要合计 360°，每片三角形内角也要合计 180°。ABF 在这些约束下让角度尽量接近原角度。这里展示对称示意。</li><li><strong>输出 · 从角度重建二维坐标</strong> · 这组对称示意角每片是 30°、30°、120°。根据符合约束的角度重建二维位置，三个三角形在 UV 里拼成一个岛。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-conformal" aria-labelledby="motion-title-uv-conformal">
+  <figcaption id="motion-title-uv-conformal">Conformal Mapping · 保角可以改变面积</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="Conformal Mapping · 保角可以改变面积的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 观察三角形的三个角</strong> · 原三角形是 45°、45°、90°。先用它作为参照，观察不同缩放对角度和面积的影响。</li><li><strong>输出 A · 两个方向都放大 2 倍</strong> · 两条直角边同时放大 2 倍，三个角度完全相同，面积变为 4 倍。这种局部相似变换满足保角。</li><li><strong>输出 B · 只拉宽，角度就变了</strong> · 横向放大 2 倍，纵向保持 1 倍。直角仍是 90°，两个锐角却变化了。保角类方法关心的是角度是否保持。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-uv-lscm" aria-labelledby="motion-title-uv-lscm">
+  <figcaption id="motion-title-uv-lscm">LSCM · 用最小二乘一起求 UV 坐标</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="LSCM · 用最小二乘一起求 UV 坐标的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>输入 · 固定两个 UV 位置</strong> · 选两片相连的三角形。先把 A、D 指定到两个不同的 UV 位置，给整个岛定下参考位置、方向和尺度。</li><li><strong>过程 · 为每片建立局部二维坐标</strong> · 在各自的三角形平面内选 x、y 轴，保留原三角形的长度和角度。紫色的 BC 是两片三角形共用的边。</li><li><strong>过程 · 把所有三角形放进同一个求解</strong> · 每片写出柯西–黎曼方程的两项偏差。B、C 在两片上各用同一对未知 UV，求解让全部偏差的加权平方和最小。</li><li><strong>输出 · 两片三角形共用二维边 BC</strong> · 这两片折面在示意中可铺成一个正方形。真实曲面通常只能近似保角。Blender 的 Conformal 展开使用 LSCM。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-02-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-02-1.svg" data-cv-zoom aria-label="查看大图 · 共用网格边、UV 接缝与棋盘拉伸"><img src="assets/course-visual/visual-02-1.svg" alt="同一盒的几何共边在 UV 图中成为两条岛边。左面跨四个棋盘格，右面因 U 范围较长而跨八个格，回贴后右面条纹更窄。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">共用网格边、UV 接缝与棋盘拉伸</strong><p>两面在几何上同宽。固定原始棋盘纹理和观察位置，右面 UV 的 U 跨度是左面的两倍，同一宽度取到更多棋盘格。UV 轴按 glTF 约定，红虚线标同一接缝的对应边。网格和棋盘为自制。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-02-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/TextureCoordinateTest" rel="noreferrer"><svg class="cv-icon" data-cv-icon="external-link" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"></path> <path d="M10 14 21 3"></path> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>来源链接</a></details></div></figcaption></figure><figure class="course-motion" id="motion-uv-stretch-jacobian" aria-labelledby="motion-title-uv-stretch-jacobian">
+  <figcaption id="motion-title-uv-stretch-jacobian">面积相等的 UV 展开也会拉扁图案</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="6" value="1" aria-label="U 方向拉伸倍数">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>U 拉伸 1.0 倍</strong> · 示例令两个主方向分别缩放 1.0 和 1.00。乘积是 1，圆却逐渐变成椭圆。</li><li><strong>U 拉伸 1.2 倍</strong> · 示例令两个主方向分别缩放 1.2 和 0.83。乘积是 1，圆却逐渐变成椭圆。</li><li><strong>U 拉伸 1.4 倍</strong> · 示例令两个主方向分别缩放 1.4 和 0.71。乘积是 1，圆却逐渐变成椭圆。</li><li><strong>U 拉伸 1.6 倍</strong> · 示例令两个主方向分别缩放 1.6 和 0.63。乘积是 1，圆却逐渐变成椭圆。</li><li><strong>U 拉伸 1.8 倍</strong> · 示例令两个主方向分别缩放 1.8 和 0.56。乘积是 1，圆却逐渐变成椭圆。</li><li><strong>U 拉伸 2.0 倍</strong> · 示例令两个主方向分别缩放 2.0 和 0.50。乘积是 1，圆却逐渐变成椭圆。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-texel-density" aria-labelledby="motion-title-texel-density">
+  <figcaption id="motion-title-texel-density">同一平方米分到多少纹素</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="同一平方米分到多少纹素的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>分到 2 × 2</strong> · 示例面是边长 1 m 的正方形，局部 UV 方格覆盖 2 × 2 个纹素，线密度为 2 texel/m。</li><li><strong>岛边长翻倍</strong> · 固定整张贴图尺寸，把 UV 岛等比放大两倍，覆盖 4 × 4 个纹素，线密度翻倍。</li><li><strong>看线密度与面积</strong> · 若岛边长是最初的 1.5 倍，覆盖 3 × 3 个纹素。线密度是 1.5 倍，面积覆盖是 2.25 倍。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-02-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-02-2.svg" data-cv-zoom aria-label="查看大图 · 低 Mip 级如何把相邻 UV 岛的颜色混在一起"><img src="assets/course-visual/visual-02-2.svg" alt="固定四个源纹素等权平均，留边不足时蓝、蓝、红、红被平均成紫色，扩边充足时四个蓝纹素仍平均为蓝色。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">低 Mip 级如何把相邻 UV 岛的颜色混在一起</strong><p>同一目标 UV 岛、同一采样窗口。这里用四个源纹素的一维等权平均说明低 Mip 级的覆盖范围。实测应按实际纹理尺寸、过滤方式和各级 Mip 检查。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-02-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-02-uv-texturing.md · Padding、Mip 与纹理扩边；原创等权平均模型</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

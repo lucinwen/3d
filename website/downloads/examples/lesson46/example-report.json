@@ -1,0 +1,195 @@
+{
+  "fixture_kind": "synthetic asset metadata",
+  "report_schema": "lesson46-state-lab/1",
+  "self_test_checks": [
+    "migration_preserves_input_and_advances_version",
+    "unknown_schema_stays_unchanged",
+    "premature_qa_is_rejected",
+    "stale_writer_is_rejected",
+    "interrupted_update_rolls_back",
+    "fresh_connection_applies_previously_uncommitted_key",
+    "qa_for_another_output_is_rejected",
+    "valid_evidence_delivers_exactly_one_version",
+    "late_duplicate_returns_historical_receipt",
+    "changed_payload_cannot_reuse_key",
+    "terminal_state_cannot_restart",
+    "quality_failure_routes_to_review_with_task_scoped_keys"
+  ],
+  "trace": {
+    "checkpoint_after_reopen": {
+      "data": {
+        "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f"
+      },
+      "phase": "RUNNING",
+      "row_version": 2,
+      "schema_version": 2,
+      "task_id": "lantern"
+    },
+    "delivery": {
+      "receipt": {
+        "checkpoint": {
+          "data": {
+            "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f",
+            "output_ref": "sha256:2c9115a6c3f9745535f6179dbd73af8dffc7b9d788632a0ccf5e750ce1712873",
+            "qa_ref": "sha256:e83bdfc8090e68a3d726fbb3a702f8d54748e0e7b360a849c8ddb324c75fa171"
+          },
+          "phase": "DELIVERED",
+          "row_version": 4,
+          "schema_version": 2,
+          "task_id": "lantern"
+        },
+        "event": "QA_PASSED",
+        "from_phase": "VALIDATING"
+      },
+      "status": "applied"
+    },
+    "different_payload_same_key": {
+      "reason": "operation_payload_mismatch",
+      "status": "rejected"
+    },
+    "final_checkpoint": {
+      "data": {
+        "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f",
+        "output_ref": "sha256:2c9115a6c3f9745535f6179dbd73af8dffc7b9d788632a0ccf5e750ce1712873",
+        "qa_ref": "sha256:e83bdfc8090e68a3d726fbb3a702f8d54748e0e7b360a849c8ddb324c75fa171"
+      },
+      "phase": "DELIVERED",
+      "row_version": 4,
+      "schema_version": 2,
+      "task_id": "lantern"
+    },
+    "future_checkpoint": {
+      "data": {
+        "input_ref": "sha256:428ef617596f70850125c84851a075b44db310405e4ac90a4d9f00fb165593eb"
+      },
+      "phase": "RECEIVED",
+      "row_version": 0,
+      "schema_version": 99,
+      "task_id": "future"
+    },
+    "interrupted_write": {
+      "reason": "after_update_before_receipt",
+      "status": "interrupted"
+    },
+    "invalid_transition": {
+      "reason": "invalid_transition",
+      "status": "rejected"
+    },
+    "legacy_checkpoint": {
+      "data": {
+        "asset": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f"
+      },
+      "phase": "RECEIVED",
+      "row_version": 0,
+      "schema_version": 1,
+      "task_id": "lantern"
+    },
+    "migration": {
+      "receipt": {
+        "checkpoint": {
+          "data": {
+            "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f"
+          },
+          "phase": "RECEIVED",
+          "row_version": 1,
+          "schema_version": 2,
+          "task_id": "lantern"
+        },
+        "event": "UPGRADE",
+        "from_phase": "RECEIVED"
+      },
+      "status": "applied"
+    },
+    "output_retry": {
+      "receipt": {
+        "checkpoint": {
+          "data": {
+            "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f",
+            "output_ref": "sha256:2c9115a6c3f9745535f6179dbd73af8dffc7b9d788632a0ccf5e750ce1712873"
+          },
+          "phase": "VALIDATING",
+          "row_version": 3,
+          "schema_version": 2,
+          "task_id": "lantern"
+        },
+        "event": "OUTPUT_RECORDED",
+        "from_phase": "RUNNING"
+      },
+      "status": "applied"
+    },
+    "receipt_count_by_task": {
+      "chair": 3,
+      "lantern": 4
+    },
+    "replayed_start": {
+      "receipt": {
+        "checkpoint": {
+          "data": {
+            "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f"
+          },
+          "phase": "RUNNING",
+          "row_version": 2,
+          "schema_version": 2,
+          "task_id": "lantern"
+        },
+        "event": "START",
+        "from_phase": "RECEIVED"
+      },
+      "status": "replayed"
+    },
+    "review_route": {
+      "receipt": {
+        "checkpoint": {
+          "data": {
+            "input_ref": "sha256:8223a31fd61eee7119f4243d064aa49be1b0da587e22c174ed53d5053e870e34",
+            "output_ref": "sha256:611acf0d765a50901c40e99f723a58bb2718caf2aa43150b65ca9aa853b4d2ea",
+            "qa_ref": "sha256:ff26bbc423126d3028903ffbb27d0601e4691f3632bd3d61f55e26d462508a5e"
+          },
+          "phase": "NEEDS_REVIEW",
+          "row_version": 3,
+          "schema_version": 2,
+          "task_id": "chair"
+        },
+        "event": "QA_REJECTED",
+        "from_phase": "VALIDATING"
+      },
+      "status": "applied"
+    },
+    "stale_writer": {
+      "reason": "version_conflict",
+      "status": "rejected"
+    },
+    "start": {
+      "receipt": {
+        "checkpoint": {
+          "data": {
+            "input_ref": "sha256:4e6c77a240767f2352b57c181e238ae599c43dbed50c24184734465e677d344f"
+          },
+          "phase": "RUNNING",
+          "row_version": 2,
+          "schema_version": 2,
+          "task_id": "lantern"
+        },
+        "event": "START",
+        "from_phase": "RECEIVED"
+      },
+      "status": "applied"
+    },
+    "terminal_guard": {
+      "reason": "invalid_transition",
+      "status": "rejected"
+    },
+    "unsupported_schema": {
+      "reason": "unsupported_schema",
+      "status": "rejected"
+    },
+    "worker_versions_before": [
+      1,
+      1
+    ],
+    "wrong_asset_qa": {
+      "reason": "qa_output_mismatch",
+      "status": "rejected"
+    }
+  }
+}

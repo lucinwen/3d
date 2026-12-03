@@ -1,0 +1,39 @@
+{
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "scope": "headless editor OBJ import and StaticMesh bounding box; no runtime, FBX, collision, or performance check",
+  "assets": [
+    {
+      "source": "P04_MeterNumbers.obj",
+      "asset": "/Game/Teaching/Lesson39/P04_MeterNumbers.P04_MeterNumbers",
+      "source_numeric_extents": [
+        0.4,
+        0.4,
+        0.6
+      ],
+      "imported_extents_cm": [
+        0.4,
+        0.4,
+        0.6
+      ]
+    },
+    {
+      "source": "P04_CentimeterNumbers.obj",
+      "asset": "/Game/Teaching/Lesson39/P04_CentimeterNumbers.P04_CentimeterNumbers",
+      "source_numeric_extents": [
+        40.0,
+        40.0,
+        60.0
+      ],
+      "imported_extents_cm": [
+        40.0,
+        40.0,
+        60.0
+      ]
+    }
+  ],
+  "corrected_scale_ratio": [
+    100.0,
+    100.0,
+    100.0
+  ]
+}

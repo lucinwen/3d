@@ -1,0 +1,150 @@
+{
+  "lab": "lesson28-visual-semantic-metrics",
+  "scope": "synthetic_gray_images_and_manual_stub_predictions",
+  "fixture": {
+    "height": 16,
+    "width": 16,
+    "channels": 1,
+    "sample_range": [
+      0,
+      1
+    ]
+  },
+  "ssim_protocol": "3x3 valid uniform windows; population moments; L=1",
+  "images": {
+    "aligned": {
+      "psnr_full": {
+        "status": "exact_match",
+        "mse": 0.0,
+        "db": null,
+        "samples": 256
+      },
+      "psnr_reference_roi": {
+        "status": "exact_match",
+        "mse": 0.0,
+        "db": null,
+        "samples": 33
+      },
+      "ssim_uniform": {
+        "status": "ok",
+        "mean": 1.0,
+        "windows": 196
+      }
+    },
+    "shift_right_1px": {
+      "psnr_full": {
+        "status": "ok",
+        "mse": 0.011962890625,
+        "db": 19.22163867939261,
+        "samples": 256
+      },
+      "psnr_reference_roi": {
+        "status": "ok",
+        "mse": 0.04498106060606061,
+        "db": 13.469703085729268,
+        "samples": 33
+      },
+      "ssim_uniform": {
+        "status": "ok",
+        "mean": 0.6674053671814382,
+        "windows": 196
+      }
+    },
+    "same_error_flat": {
+      "psnr_full": {
+        "status": "ok",
+        "mse": 0.000244140625,
+        "db": 36.12359947967774,
+        "samples": 256
+      },
+      "psnr_reference_roi": {
+        "status": "exact_match",
+        "mse": 0.0,
+        "db": null,
+        "samples": 33
+      },
+      "ssim_uniform": {
+        "status": "ok",
+        "mean": 0.96866055633362,
+        "windows": 196
+      }
+    },
+    "same_error_feature": {
+      "psnr_full": {
+        "status": "ok",
+        "mse": 0.000244140625,
+        "db": 36.12359947967774,
+        "samples": 256
+      },
+      "psnr_reference_roi": {
+        "status": "ok",
+        "mse": 0.001893939393939394,
+        "db": 27.226339225338123,
+        "samples": 33
+      },
+      "ssim_uniform": {
+        "status": "ok",
+        "mean": 0.9980539923442004,
+        "windows": 196
+      }
+    }
+  },
+  "missing_reference_psnr": {
+    "status": "missing_reference",
+    "mse": null,
+    "db": null,
+    "samples": 0
+  },
+  "cosine_toy_vectors": {
+    "source": "manually set vectors; no CLIP inference",
+    "target_vs_aligned": 0.8,
+    "target_vs_orthogonal": 0.0
+  },
+  "semantic_stub": {
+    "source": "hand-authored outcomes; no VLM inference",
+    "answers": [
+      {
+        "question_id": "seat_visible",
+        "view_id": "front",
+        "expected": "yes",
+        "observed": "yes",
+        "critical": true
+      },
+      {
+        "question_id": "contains_text",
+        "view_id": "front",
+        "expected": "no",
+        "observed": "no",
+        "critical": false
+      },
+      {
+        "question_id": "back_support_connected",
+        "view_id": "rear",
+        "expected": "yes",
+        "observed": "unknown",
+        "critical": true
+      },
+      {
+        "question_id": "four_legs_visible",
+        "view_id": "rear",
+        "expected": "yes",
+        "observed": "error",
+        "critical": false
+      }
+    ],
+    "summary": {
+      "decision": "review",
+      "total": 4,
+      "determinate": 2,
+      "correct": 2,
+      "conditional_pass_rate": 1.0,
+      "determinate_coverage": 0.5,
+      "unknown": 1,
+      "error": 1,
+      "critical_failures": [],
+      "critical_unresolved": [
+        "rear/back_support_connected"
+      ]
+    }
+  }
+}

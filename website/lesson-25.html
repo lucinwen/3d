@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第二十五讲：3D Data Pipeline &amp; Automated QA · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-depth.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="25" data-lesson-title="3D Data Pipeline &amp; Automated QA"><header class="lesson-hero" data-course="3"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-3">数据生产与 QA</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html" selected>第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 25 讲 <span aria-hidden="true">/</span> 51</p><h1>第二十五讲：3D Data Pipeline &amp; Automated QA</h1><p>接入、解析、规范化、检测、标注、评分、编排、版本、发布、监控与恢复</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/examples/lesson25/README.md">工程实验</a><a href="downloads/lessons/lesson-25-3d-data-pipeline-automated-qa.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（13）</summary><ul><li><a href="math-lab.html#read-symbols">分数、百分比、平均与权重</a></li><li><a href="math-lab.html#mesh-euler">网格边邻接与欧拉示性数</a></li><li><a href="math-lab.html#cross-normal">叉积、三角面面积与法线</a></li><li><a href="math-lab.html#matrix-transform">矩阵复合与逆转置法线</a></li><li><a href="math-lab.html#camera-extrinsics">外参与相机自己的尺子</a></li><li><a href="math-lab.html#uv-texel-density">UV 拉伸与纹素密度</a></li><li><a href="math-lab.html#quality-score">归一化、加权质量分与硬门禁</a></li><li><a href="math-lab.html#weighted-aggregation">加权平均：总体由哪些样本组成</a></li><li><a href="math-lab.html#production-delivery-metrics">生产指标：交付率、单位成本和尾延迟</a></li><li><a href="math-lab.html#critical-path">关键路径与资源容量下界</a></li><li><a href="math-lab.html#logic-gates">布尔条件、审批与三态验收</a></li><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li><li><a href="math-lab.html#retry-backoff">指数退避、抖动与截止时间</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 把从源文件到发布变成可查的步骤</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 排队两次能交付两份相互覆盖的版本吗？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 让验收结果能安全复盘</a></li><li class="depth-2"><a href="#section-1">三维数据生产管线与自动化质量验收：从原始数据接入到训练数据集发布</a></li><li class="depth-2"><a href="#section-2">一、概念：什么是 3D Data Pipeline？</a></li><li class="depth-3"><a href="#section-3">1.1 定义</a></li><li class="depth-3"><a href="#section-4">1.2 Pipeline、Workflow、DAG、Orchestration</a></li><li class="depth-3"><a href="#section-5">1.3 Batch 与 Streaming</a></li><li class="depth-3"><a href="#section-6">1.4 为什么 3D Pipeline 特别复杂？</a></li><li class="depth-3"><a href="#section-7">1.5 本讲八个阶段</a></li><li class="depth-2"><a href="#section-8">二、原理：如何让管线可靠运行？</a></li><li class="depth-3"><a href="#section-9">2.1 数据阶段的计算契约</a></li><li class="depth-3"><a href="#section-10">2.2 三种成功必须分开</a></li><li class="depth-3"><a href="#section-11">2.3 Idempotency：幂等执行</a></li><li class="depth-3"><a href="#section-12">2.4 Retry：重试不是所有错误的解法</a></li><li class="depth-3"><a href="#section-13">2.5 Canonicalization：规范化不是“随便改成统一格式”</a></li><li class="depth-3"><a href="#section-14">2.6 自动化质量检查分层</a></li><li class="depth-3"><a href="#section-15">2.7 Human-in-the-loop：人工不是失败后的补丁</a></li><li class="depth-2"><a href="#section-16">三、数据结构：怎样描述每一条管线任务？</a></li><li class="depth-3"><a href="#section-17">3.1 Asset Record</a></li><li class="depth-3"><a href="#section-18">3.2 Stage Run Record</a></li><li class="depth-3"><a href="#section-19">3.3 Dataset Release Manifest</a></li><li class="depth-3"><a href="#section-20">3.4 状态机</a></li><li class="depth-2"><a href="#section-21">四、算法：端到端数据生产与发布</a></li><li class="depth-3"><a href="#section-22">4.1 Ingestion：接入</a></li><li class="depth-3"><a href="#section-23">4.2 Parsing：解析</a></li><li class="depth-3"><a href="#section-24">4.3 Canonicalization：规范化</a></li><li class="depth-3"><a href="#section-25">4.4 Validation &amp; Cleaning：检查与清洗</a></li><li class="depth-3"><a href="#section-26">4.5 Annotation &amp; Enrichment：标注与补充</a></li><li class="depth-3"><a href="#section-27">4.6 Quality Scoring &amp; Routing：评分和分流</a></li><li class="depth-3"><a href="#section-28">4.7 Dataset Assembly：构建集合</a></li><li class="depth-3"><a href="#section-29">4.8 Release：候选发布与原子切换</a></li><li class="depth-3"><a href="#section-30">4.9 DAG 并行与资源调度</a></li><li class="depth-2"><a href="#section-31">五、工程实现：运行一个最小端到端 Pipeline Lab</a></li><li class="depth-3"><a href="#section-32">5.1 实验目标</a></li><li class="depth-3"><a href="#section-33">5.2 运行命令</a></li><li class="depth-3"><a href="#section-34">5.3 规范化示例</a></li><li class="depth-3"><a href="#section-35">5.4 实际运行结果</a></li><li class="depth-3"><a href="#section-36">5.5 实验边界</a></li><li class="depth-3"><a href="#section-37">5.6 从 Lab 到生产工具选型</a></li><li class="depth-2"><a href="#section-38">六、评价指标：如何验收整个管线？</a></li><li class="depth-3"><a href="#section-39">6.1 Ingestion Success Rate</a></li><li class="depth-3"><a href="#section-40">6.2 Parse Success Rate</a></li><li class="depth-3"><a href="#section-41">6.3 Validation Pass Rate</a></li><li class="depth-3"><a href="#section-42">6.4 First-pass Yield</a></li><li class="depth-3"><a href="#section-43">6.5 Pipeline Throughput 与 Latency</a></li><li class="depth-3"><a href="#section-44">6.6 Cost per Accepted Asset</a></li><li class="depth-3"><a href="#section-45">6.7 Reliability 与恢复</a></li><li class="depth-3"><a href="#section-46">6.8 下游业务指标</a></li><li class="depth-2"><a href="#section-47">七、实际案例：腾讯混元 3D 训练数据生产管线设计</a></li><li class="depth-3"><a href="#section-48">7.1 业务目标</a></li><li class="depth-3"><a href="#section-49">7.2 服务拆分</a></li><li class="depth-3"><a href="#section-50">7.3 失败分流</a></li><li class="depth-3"><a href="#section-51">7.4 与第 18–24 讲连接</a></li><li class="depth-3"><a href="#section-52">7.5 一个重要的系统设计判断</a></li><li class="depth-2"><a href="#section-53">八、面试追问：如何设计真正可用的 3D Data Pipeline？</a></li><li class="depth-3"><a href="#section-54">Q1：如果让你从零设计一个 3D 数据生产管线，你会怎么做？</a></li><li class="depth-3"><a href="#section-55">Q2：如何保证管线重复执行不会产生重复数据？</a></li><li class="depth-3"><a href="#section-56">Q3：一个 FBX 能打开，但角色动作异常，管线应该如何定位？</a></li><li class="depth-3"><a href="#section-57">Q4：如何处理纹理缺失？</a></li><li class="depth-3"><a href="#section-58">Q5：怎样提高大规模管线吞吐量？</a></li><li class="depth-3"><a href="#section-59">Q6：解析器更新后，是否需要重新处理全部数据？</a></li><li class="depth-3"><a href="#section-60">Q7：如果自动 QA 误拒了大量优质数据怎么办？</a></li><li class="depth-3"><a href="#section-61">Q8：如何防止数据质量越来越好，但模型泛化反而下降？</a></li><li class="depth-3"><a href="#section-62">Q9：为什么 Pipeline 需要人工审核？</a></li><li class="depth-3"><a href="#section-63">Q10：你如何证明 Pipeline 已经达到生产可用？</a></li><li class="depth-2"><a href="#section-64">九、小测：端到端数据管线设计</a></li><li class="depth-3"><a href="#section-65">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-66">9.2 三道开放题</a></li><li class="depth-3"><a href="#section-67">9.3 工程实践作业</a></li><li class="depth-3"><a href="#section-68">9.4 验收标准</a></li><li class="depth-2"><a href="#section-69">术语表</a></li><li class="depth-2"><a href="#section-70">参考资料</a></li><li class="depth-2"><a href="#section-71">本讲结论</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 把从源文件到发布变成可查的步骤</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 排队两次能交付两份相互覆盖的版本吗？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 让验收结果能安全复盘</a></li><li class="depth-2"><a href="#section-1">三维数据生产管线与自动化质量验收：从原始数据接入到训练数据集发布</a></li><li class="depth-2"><a href="#section-2">一、概念：什么是 3D Data Pipeline？</a></li><li class="depth-3"><a href="#section-3">1.1 定义</a></li><li class="depth-3"><a href="#section-4">1.2 Pipeline、Workflow、DAG、Orchestration</a></li><li class="depth-3"><a href="#section-5">1.3 Batch 与 Streaming</a></li><li class="depth-3"><a href="#section-6">1.4 为什么 3D Pipeline 特别复杂？</a></li><li class="depth-3"><a href="#section-7">1.5 本讲八个阶段</a></li><li class="depth-2"><a href="#section-8">二、原理：如何让管线可靠运行？</a></li><li class="depth-3"><a href="#section-9">2.1 数据阶段的计算契约</a></li><li class="depth-3"><a href="#section-10">2.2 三种成功必须分开</a></li><li class="depth-3"><a href="#section-11">2.3 Idempotency：幂等执行</a></li><li class="depth-3"><a href="#section-12">2.4 Retry：重试不是所有错误的解法</a></li><li class="depth-3"><a href="#section-13">2.5 Canonicalization：规范化不是“随便改成统一格式”</a></li><li class="depth-3"><a href="#section-14">2.6 自动化质量检查分层</a></li><li class="depth-3"><a href="#section-15">2.7 Human-in-the-loop：人工不是失败后的补丁</a></li><li class="depth-2"><a href="#section-16">三、数据结构：怎样描述每一条管线任务？</a></li><li class="depth-3"><a href="#section-17">3.1 Asset Record</a></li><li class="depth-3"><a href="#section-18">3.2 Stage Run Record</a></li><li class="depth-3"><a href="#section-19">3.3 Dataset Release Manifest</a></li><li class="depth-3"><a href="#section-20">3.4 状态机</a></li><li class="depth-2"><a href="#section-21">四、算法：端到端数据生产与发布</a></li><li class="depth-3"><a href="#section-22">4.1 Ingestion：接入</a></li><li class="depth-3"><a href="#section-23">4.2 Parsing：解析</a></li><li class="depth-3"><a href="#section-24">4.3 Canonicalization：规范化</a></li><li class="depth-3"><a href="#section-25">4.4 Validation &amp; Cleaning：检查与清洗</a></li><li class="depth-3"><a href="#section-26">4.5 Annotation &amp; Enrichment：标注与补充</a></li><li class="depth-3"><a href="#section-27">4.6 Quality Scoring &amp; Routing：评分和分流</a></li><li class="depth-3"><a href="#section-28">4.7 Dataset Assembly：构建集合</a></li><li class="depth-3"><a href="#section-29">4.8 Release：候选发布与原子切换</a></li><li class="depth-3"><a href="#section-30">4.9 DAG 并行与资源调度</a></li><li class="depth-2"><a href="#section-31">五、工程实现：运行一个最小端到端 Pipeline Lab</a></li><li class="depth-3"><a href="#section-32">5.1 实验目标</a></li><li class="depth-3"><a href="#section-33">5.2 运行命令</a></li><li class="depth-3"><a href="#section-34">5.3 规范化示例</a></li><li class="depth-3"><a href="#section-35">5.4 实际运行结果</a></li><li class="depth-3"><a href="#section-36">5.5 实验边界</a></li><li class="depth-3"><a href="#section-37">5.6 从 Lab 到生产工具选型</a></li><li class="depth-2"><a href="#section-38">六、评价指标：如何验收整个管线？</a></li><li class="depth-3"><a href="#section-39">6.1 Ingestion Success Rate</a></li><li class="depth-3"><a href="#section-40">6.2 Parse Success Rate</a></li><li class="depth-3"><a href="#section-41">6.3 Validation Pass Rate</a></li><li class="depth-3"><a href="#section-42">6.4 First-pass Yield</a></li><li class="depth-3"><a href="#section-43">6.5 Pipeline Throughput 与 Latency</a></li><li class="depth-3"><a href="#section-44">6.6 Cost per Accepted Asset</a></li><li class="depth-3"><a href="#section-45">6.7 Reliability 与恢复</a></li><li class="depth-3"><a href="#section-46">6.8 下游业务指标</a></li><li class="depth-2"><a href="#section-47">七、实际案例：腾讯混元 3D 训练数据生产管线设计</a></li><li class="depth-3"><a href="#section-48">7.1 业务目标</a></li><li class="depth-3"><a href="#section-49">7.2 服务拆分</a></li><li class="depth-3"><a href="#section-50">7.3 失败分流</a></li><li class="depth-3"><a href="#section-51">7.4 与第 18–24 讲连接</a></li><li class="depth-3"><a href="#section-52">7.5 一个重要的系统设计判断</a></li><li class="depth-2"><a href="#section-53">八、面试追问：如何设计真正可用的 3D Data Pipeline？</a></li><li class="depth-3"><a href="#section-54">Q1：如果让你从零设计一个 3D 数据生产管线，你会怎么做？</a></li><li class="depth-3"><a href="#section-55">Q2：如何保证管线重复执行不会产生重复数据？</a></li><li class="depth-3"><a href="#section-56">Q3：一个 FBX 能打开，但角色动作异常，管线应该如何定位？</a></li><li class="depth-3"><a href="#section-57">Q4：如何处理纹理缺失？</a></li><li class="depth-3"><a href="#section-58">Q5：怎样提高大规模管线吞吐量？</a></li><li class="depth-3"><a href="#section-59">Q6：解析器更新后，是否需要重新处理全部数据？</a></li><li class="depth-3"><a href="#section-60">Q7：如果自动 QA 误拒了大量优质数据怎么办？</a></li><li class="depth-3"><a href="#section-61">Q8：如何防止数据质量越来越好，但模型泛化反而下降？</a></li><li class="depth-3"><a href="#section-62">Q9：为什么 Pipeline 需要人工审核？</a></li><li class="depth-3"><a href="#section-63">Q10：你如何证明 Pipeline 已经达到生产可用？</a></li><li class="depth-2"><a href="#section-64">九、小测：端到端数据管线设计</a></li><li class="depth-3"><a href="#section-65">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-66">9.2 三道开放题</a></li><li class="depth-3"><a href="#section-67">9.3 工程实践作业</a></li><li class="depth-3"><a href="#section-68">9.4 验收标准</a></li><li class="depth-2"><a href="#section-69">术语表</a></li><li class="depth-2"><a href="#section-70">参考资料</a></li><li class="depth-2"><a href="#section-71">本讲结论</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 25 讲导读</b></div><h2 id="foundation-entry">入门导览 · 把从源文件到发布变成可查的步骤</h2>
+<p>数据管线（data pipeline）是一串有明确输入、输出和门禁的步骤。先读文件格式与来源，再统一坐标、检查并产生派生制品，最后发布一份确定版本。每一步都要写能追到输入和输出的记录。自动质量保证（Automated QA）负责测写下来的合同。遇到「适用但没有执行的检查」，状态是未检查，不能按已通过处理。</p>
+<p>三类身份要分开：<code>asset_id</code> 是同一资产，<code>artifact</code> 摘要指确定内容，<code>run_id</code> 是一次运行。幂等键（idempotency key）用于多次提交回到同一项逻辑操作。它要绑定输入版本、处理参数及规则版本，避免用户重试时重复发布或把旧结果错贴上去。</p>
+<h2 id="foundation-example">跟算示例 · 排队两次能交付两份相互覆盖的版本吗？</h2>
+<p>教学管线在一次构建中接收 10 个对象。2 个来源许可待确认，按合同不能继续，另外 8 个规范化后进入检查。接着 1 个输出的单位换算缺少标尺证据，另外 7 个通过。发布分子为 7 对总接入 10，端到端产出是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>70</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/10=70\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">70%</span></span></span></span></span>；仅在进入检查的 8 个里，静态通过率为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>87.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/8=87.5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">87.5%</span></span></span></span></span>。报七个通过时还应附排除原因，让后来者知道两个资格问题和一个证据问题各在哪里。</p>
+<p>针对其中一个合格模型，发布服务已将审批摘要、输出摘要与版本 12 一起写入，完成回执却没有送到客户端。客户端看见超时。若再次运行整条发布并把版本 13 指向刚生成的文件，就可能发布不同字节，还绕过原审批。正确回放先用相同幂等键查询权威发布账本，再验证返回的版本 12 及摘要。如果该键确实不存在，按条件写入策略继续；若发现同键指向不同内容，转冲突处理。超时只是客户端观察，不能说明服务是否完成。</p>
+<h2 id="foundation-check">检查点 · 让验收结果能安全复盘</h2>
+<ol>
+<li>解析器说 10 个文件都能打开。两份许可不明是否能计入可发布？</li>
+<li>同一模型继续用同名路径，改了单位规则并得到新网格。复用旧验收记录是否正确？</li>
+</ol>
+<p><strong>解 1。</strong> 不能。解析成功只是数据可读的技术证据，许可是另一项硬门禁。保留单独状态和先后条件。</p>
+<p><strong>解 2。</strong> 应更新输入或输出摘要及规则版本，再以同一合同做目标检查。外观、文件名相似不证明尺寸和源记录仍匹配；已审批对象不能被新版本静默替换。</p>
+</section><article class="lesson-body"><details class="extra-diagram"><summary>课程流程图</summary><figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-59f507214ebb139a.svg" alt="本讲工程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-59f507214ebb139a.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-59f507214ebb139a.mmd">查看图示源文件</a></figcaption></figure></details><h2 id="section-1">三维数据生产管线与自动化质量验收：从原始数据接入到训练数据集发布</h2>
+<p>本讲是课程 3 的集成课。前面各讲分别处理采集、清洗、标注、评分、版本、训练集构建、困难样本挖掘与合成数据。本讲把它们组织成一套可执行、可监控、可恢复、可验收的数据生产系统。</p>
+<p>核心目标：给定一批来源各异的 3D 文件，系统能够识别、解析、规范化、检测、标注、评分、分流、组织数据集、保存血缘，并在所有发布条件满足后产生不可变 Dataset Release。</p>
+<p>本讲严格区分通用工程知识与具体工具实现、教学 fixture 与真实生产数据、自动检查通过与资产适用于目标任务、任务执行成功与数据质量成功、单机演示与分布式生产能力。坐标示例采用右手 Z-up、长度单位米；真实项目必须以目标 DCC、引擎、格式和模型协议为准。</p>
+<hr>
+<h2 id="section-2">一、概念：什么是 3D Data Pipeline？</h2>
+<h3 id="section-3">1.1 定义</h3>
+<p>Data Pipeline（数据管线）是把数据接入、解析、转换、检测、标注、组织和发布等步骤，按明确依赖关系组成可重复执行的处理系统。</p>
+<p>它不只是“自动运行一串脚本”。生产级管线还必须具备：</p>
+<ul>
+<li>输入与输出契约；</li>
+<li>数据身份与版本；</li>
+<li>阶段依赖和执行状态；</li>
+<li>自动检查与失败分类；</li>
+<li>重试、幂等和断点恢复；</li>
+<li>人工审核与审批；</li>
+<li>监控、告警和成本记录；</li>
+<li>不可变发布与回滚。</li>
+</ul>
+<h3 id="section-4">1.2 Pipeline、Workflow、DAG、Orchestration</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>解决的问题</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipeline</td>
+<td>数据怎样从输入变成可用输出</td>
+<td>OBJ → 规范化 Mesh → QA 报告</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>一项任务有哪些步骤与分支</td>
+<td>解析失败进入隔离队列</td>
+</tr>
+<tr>
+<td>DAG</td>
+<td>步骤之间的依赖关系</td>
+<td>几何检查和材质检查并行</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>谁调度、并发、重试和监控</td>
+<td>Airflow、Prefect、Dagster 等</td>
+</tr>
+</tbody>
+</table>
+</div><p>DAG 是 Directed Acyclic Graph（有向无环图）。它让独立阶段并行执行，但只有在上游依赖完成后才启动下游。</p>
+<h3 id="section-5">1.3 Batch 与 Streaming</h3>
+<p>Batch Processing（批处理）按批次执行，例如每晚处理当天上传的 10,000 个资产。适合全量统计、批量去重和快照发布，但反馈延迟较高。</p>
+<p>Streaming / Event-driven Processing（流式/事件驱动）在数据到达或上传完成后触发轻量任务。反馈快，但要处理并发、重复事件、依赖文件尚未上传完成等问题。</p>
+<p>实际系统常采用混合架构：上传时执行格式、授权、摘要等轻量检查；批处理执行昂贵的几何、相似性、模型预标注和人工抽检。</p>
+<h3 id="section-6">1.4 为什么 3D Pipeline 特别复杂？</h3>
+<p>3D 资产并非一个孤立文件。一个角色可能包含 Mesh、Vertex、Edge、Face、Normal、Tangent、UV、Material、Texture、Skeleton、Joint、Skin Weight、BlendShape、Animation、Scene Node 和 Transform。</p>
+<p>这些数据之间存在索引和语义绑定。重排顶点却不更新蒙皮权重，文件可能仍能打开，但角色变形会错；重排面却不更新面级标签，数组长度可能相同，监督却已错位。</p>
+<h3 id="section-7">1.5 本讲八个阶段</h3>
+<ol>
+<li>Data Ingestion：接入、来源、授权、登记。</li>
+<li>Parsing：识别格式、解析结构与依赖。</li>
+<li>Canonicalization：格式、坐标系、单位和属性规范化。</li>
+<li>Validation &amp; Cleaning：几何、拓扑、材质、纹理和元数据检查。</li>
+<li>Annotation &amp; Enrichment：语义、实例、部件、属性与预标注。</li>
+<li>Quality Scoring &amp; Routing：硬门禁、软评分、接受/审核/隔离/拒收。</li>
+<li>Dataset Assembly &amp; Versioning：去重、分组、划分、清单和血缘。</li>
+<li>Release &amp; Monitoring：发布验收、下游消费、监控、回滚。</li>
+</ol>
+<hr>
+<h2 id="section-8">二、原理：如何让管线可靠运行？</h2>
+<h3 id="section-9">2.1 数据阶段的计算契约</h3>
+<p>一个阶段可抽象为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+y=f(x,c,e)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mclose">)</span></span></span></span></span></div><p>x 是输入对象或上游产物，c 是显式配置与参数，e 是执行环境（代码版本、工具版本和必要依赖），y 是输出对象及报告。若影响结果的输入没有记录，结果就可能无法解释或复现。</p>
+<p>阶段返回结构化状态，而不是只输出成功/失败：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUCCEEDED</td>
+<td>阶段按契约完成</td>
+</tr>
+<tr>
+<td>FAILED</td>
+<td>执行或验证失败</td>
+</tr>
+<tr>
+<td>BLOCKED</td>
+<td>上游依赖未满足</td>
+</tr>
+<tr>
+<td>NEEDS_REVIEW</td>
+<td>需要人工判断</td>
+</tr>
+<tr>
+<td>SKIPPED</td>
+<td>按显式策略不适用</td>
+</tr>
+<tr>
+<td>RETRYABLE</td>
+<td>暂时性故障，可重试</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-10">2.2 三种成功必须分开</h3>
+<ol>
+<li>Execution Success：程序正常结束。</li>
+<li>Validation Success：输出通过当前阶段规则。</li>
+<li>Task Suitability：输出适合目标训练或生产任务。</li>
+</ol>
+<p>例如 Blender 导出命令返回 exit code 0，只说明命令正常结束；它不证明网格无自交、材质完整或可用于角色动画。</p>
+<h3 id="section-11">2.3 Idempotency：幂等执行</h3>
+<p>幂等是指同一逻辑请求重复执行，不会造成额外的非预期副作用。</p>
+<p>阶段幂等键可以写为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mi>t</mi><mi>a</mi><mi>g</mi><mi>e</mi><mo separator="true">,</mo><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi><mtext> </mtext><mi>r</mi><mi>e</mi><mi>f</mi><mi>s</mi><mo separator="true">,</mo><mi>c</mi><mi>o</mi><mi>n</mi><mi>f</mi><mi>i</mi><mi>g</mi><mo separator="true">,</mo><mi>c</mi><mi>o</mi><mi>d</mi><mi>e</mi><mtext> </mtext><mi>v</mi><mi>e</mi><mi>r</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+K=H(stage,input\ refs,config,code\ version)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">in</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">co</span><span class="mord mathnormal">n</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">co</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mord mathnormal" style="margin-right:0.0278em;">er</span><span class="mord mathnormal">s</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></div><p>H 是内容哈希。输入引用必须包含确切版本，配置必须确定性序列化。相同 K 可以复用已验证产物，但前提是缓存对象仍可取得且摘要正确。</p>
+<p>run_id 标识一次执行事件，每次执行都可以不同；不要把 run_id 当作幂等键。</p>
+<p>典型副作用包括重复写入资产、重复创建标注任务、重复扣费和重复发布。生产中可使用唯一约束、事务性 outbox、幂等消费者和条件更新。</p>
+<h3 id="section-12">2.4 Retry：重试不是所有错误的解法</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>错误类型</th>
+<th>推荐策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络超时、对象存储暂时不可用</td>
+<td>有上限的指数退避重试</td>
+</tr>
+<tr>
+<td>GPU worker 意外退出</td>
+<td>检查点恢复或重新调度</td>
+</tr>
+<tr>
+<td>文件损坏、非法索引</td>
+<td>不重试同一输入，隔离并记录</td>
+</tr>
+<tr>
+<td>缺少必需纹理</td>
+<td>等待依赖补齐或人工处理</td>
+</tr>
+<tr>
+<td>授权未知</td>
+<td>阻断发布，不因重试自动放行</td>
+</tr>
+<tr>
+<td>标签歧义</td>
+<td>人工审核</td>
+</tr>
+<tr>
+<td>版本冲突</td>
+<td>重新读取当前状态并重新构建候选</td>
+</tr>
+</tbody>
+</table>
+</div><p>指数退避：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>t</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo separator="true">,</mo><msub><mi>t</mi><mn>0</mn></msub><mo>⋅</mo><msup><mn>2</mn><mi>n</mi></msup><mo stretchy="false">)</mo><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">
+t_n=\min(t_{max},t_0\cdot 2^n)+j
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7144em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span></div><p>t0 是初始等待时间，tmax 是最大等待时间，n 是重试次数，j 是随机抖动；时间单位为秒。必须另设最大次数、总超时和死信/人工处理路径。</p>
+<h3 id="section-13">2.5 Canonicalization：规范化不是“随便改成统一格式”</h3>
+<p>规范化要明确：</p>
+<ul>
+<li>源格式与目标格式；</li>
+<li>右手/左手坐标系；</li>
+<li>Up axis 与 Forward axis；</li>
+<li>长度单位；</li>
+<li>世界/局部坐标；</li>
+<li>顶点、面、UV、法线和骨骼索引约定；</li>
+<li>纹理色彩空间；</li>
+<li>深度与法线空间；</li>
+<li>动画时间单位与帧率；</li>
+<li>外部依赖如何打包。</li>
+</ul>
+<p>坐标变换：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">
+p'=Ap+t
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span></div><p>p、p'、t 是位置向量，A 是线性变换矩阵。若源长度单位为厘米、目标为米，尺度因子为 0.01。轴向转换还可能包含旋转或反射。若 det(A)&lt;0，必须检查手性、三角面绕序、法线、骨骼和相机约定。</p>
+<h3 id="section-14">2.6 自动化质量检查分层</h3>
+<ul>
+<li>L0：文件存在、可读取、授权与依赖；</li>
+<li>L1：格式结构、坐标、单位、非法数值；</li>
+<li>L2：几何/拓扑、UV、法线、材质、标签绑定；</li>
+<li>L3：任务适配，如 Rig、Skin、动画、引擎导入；</li>
+<li>L4：模型/人工评测和生产抽检。</li>
+</ul>
+<p>越往后成本通常越高。先执行低成本检查，失败则阻断后续昂贵步骤；但不得因为便宜检查通过，就宣称高层质量已经通过。</p>
+<h3 id="section-15">2.7 Human-in-the-loop：人工不是失败后的补丁</h3>
+<p>人工审核应成为正式状态和工作队列，记录触发原因、审核证据、任务优先级、审核人和时间、结论与置信度、复核或仲裁记录，以及后续修复和版本关联。</p>
+<p>例如自动部件分割对“扶手/椅背”边界置信度低时，应该把局部几何、渲染图、预测 Mask、本体定义和模型版本一起交给审核人员，而不是只发一个“请检查”。</p>
+<hr>
+<h2 id="section-16">三、数据结构：怎样描述每一条管线任务？</h2>
+<h3 id="section-17">3.1 Asset Record</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "asset_id": "chair-001",
+  "asset_family_id": "chair-family-001",
+  "source_id": "vendor-A-batch-07",
+  "source_artifact_sha256": "&lt;sha256&gt;",
+  "format": "glb",
+  "source_unit": "cm",
+  "source_up_axis": "Y",
+  "canonical_unit": "m",
+  "canonical_up_axis": "Z",
+  "geometry_revision": "mesh-r2",
+  "annotation_revision": "parts-r4",
+  "ontology_ref": "&lt;ontology digest&gt;",
+  "license_status": "approved",
+  "dependencies": [
+    {"role": "base_color_texture", "artifact_ref": "&lt;digest&gt;"}
+  ],
+  "pipeline_status": "VALIDATED",
+  "dataset_release_ref": null
+}
+</code></pre>
+</div><p>这是字段示例，摘要为占位符。逻辑资产身份、文件摘要、几何修订和标注修订不能混为一个 ID。</p>
+<h3 id="section-18">3.2 Stage Run Record</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "run_id": "run-2026-001",
+  "asset_id": "chair-001",
+  "stage": "geometry_qa",
+  "stage_version": "2.1.0",
+  "input_refs": ["&lt;canonical mesh digest&gt;"],
+  "config_ref": "&lt;config digest&gt;",
+  "code_commit": "&lt;commit sha&gt;",
+  "tool_versions": {"blender": "pinned-version"},
+  "status": "SUCCEEDED",
+  "output_refs": ["&lt;report digest&gt;"],
+  "started_at": "&lt;timestamp&gt;",
+  "finished_at": "&lt;timestamp&gt;",
+  "metrics": {"vertex_count": 12000, "face_count": 23000},
+  "error": null
+}
+</code></pre>
+</div><p>指标示例中的顶点数和面数是整数计数。生产记录还应保存日志位置、worker、资源消耗、重试次数、人工审批和错误分类。</p>
+<h3 id="section-19">3.3 Dataset Release Manifest</h3>
+<p>发布清单至少包含 release_id 与 schema_version、实际成员及确切内容引用、任务配置与标签本体、质量策略与阈值版本、分组注册表与 split manifest、预处理和增强配方、上游来源及依赖闭包、发布验收结果、创建者、审批者与时间。</p>
+<p>不要只保存“筛选 SQL”。必须保存实际成员，避免源表变化后同一查询产生不同集合。</p>
+<h3 id="section-20">3.4 状态机</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">RECEIVED
+  -&gt; REGISTERED
+  -&gt; PARSED
+  -&gt; CANONICALIZED
+  -&gt; VALIDATED
+  -&gt; ANNOTATED
+  -&gt; SCORED
+  -&gt; ROUTED
+       -&gt; ACCEPTED
+       -&gt; NEEDS_REVIEW
+       -&gt; QUARANTINED
+       -&gt; REJECTED
+  -&gt; DATASET_ASSEMBLED
+  -&gt; RELEASE_CANDIDATE
+  -&gt; RELEASED
+
+失败状态：
+BLOCKED / RETRYABLE / FAILED / CANCELLED
+</code></pre>
+</div><p>状态变更必须有事件记录。不要仅在一个数据库字段中覆盖当前状态而丢失历史。</p>
+<hr>
+<h2 id="section-21">四、算法：端到端数据生产与发布</h2>
+<h3 id="section-22">4.1 Ingestion：接入</h3>
+<ol>
+<li>检查上传完成事件，而非只看文件是否出现；</li>
+<li>为文件计算摘要并登记对象；</li>
+<li>记录来源、授权、提交人和批次；</li>
+<li>检查压缩包路径穿越、恶意文件、大小和资源限制；</li>
+<li>等待必需的外部依赖；</li>
+<li>生成不可变输入快照。</li>
+</ol>
+<h3 id="section-23">4.2 Parsing：解析</h3>
+<ol>
+<li>根据文件签名、扩展名和格式探测识别格式；</li>
+<li>选择对应解析器；</li>
+<li>解析场景层级、Mesh、材质、纹理、动画和外部引用；</li>
+<li>记录解析器版本和警告；</li>
+<li>对未知或不支持的结构进入隔离队列。</li>
+</ol>
+<p>扩展名不能作为唯一判断依据。解析器应运行在受资源限制的隔离环境中，因为不可信文件可能触发内存、CPU 或安全问题。</p>
+<h3 id="section-24">4.3 Canonicalization：规范化</h3>
+<ol>
+<li>确定源坐标和单位；</li>
+<li>应用明确的坐标转换；</li>
+<li>统一目标表示和属性；</li>
+<li>转换法线、切线、骨骼和相机；</li>
+<li>打包或登记纹理依赖；</li>
+<li>保存源对象与规范对象的映射。</li>
+</ol>
+<p>规范化应尽量非破坏：保留原始输入，输出新的派生对象，并记录参数。</p>
+<h3 id="section-25">4.4 Validation &amp; Cleaning：检查与清洗</h3>
+<p>按任务执行：文件解析和依赖、NaN/Inf、空几何和索引越界、退化面和重复面、孤立点、非流形和边界、法线方向与面绕序、UV 越界/重叠/拉伸、材质槽与纹理引用、骨骼权重和动画结构、尺度和包围盒、任务相关碰撞与可达性。</p>
+<p>不是所有开放边界、多组件或非标准结构都错误。规则必须由资产类别与目标任务配置决定。</p>
+<h3 id="section-26">4.5 Annotation &amp; Enrichment：标注与补充</h3>
+<p>可按成本从低到高：</p>
+<ol>
+<li>文件元数据和场景节点名称；</li>
+<li>已有材质/部件命名；</li>
+<li>几何启发式；</li>
+<li>预训练模型预测；</li>
+<li>多视角视觉模型；</li>
+<li>人工审核和专家仲裁。</li>
+</ol>
+<p>自动结果应标为 candidate annotation，保留来源、模型版本、置信度和几何绑定；人工批准后才改变审核状态。点级/面级标签必须绑定确切几何修订和索引顺序。</p>
+<h3 id="section-27">4.6 Quality Scoring &amp; Routing：评分和分流</h3>
+<p>先执行硬门禁：来源授权允许目标用途、必需文件可解析、必需依赖齐全、几何与标签绑定有效、任务必需结构存在。</p>
+<p>再执行任务 Profile 的软评分。输出：</p>
+<ul>
+<li>ACCEPT：可进入候选数据集；</li>
+<li>NEEDS_REVIEW：证据缺失、维度冲突或不确定；</li>
+<li>QUARANTINE：暂时隔离，等待依赖/来源/修复；</li>
+<li>REJECT：确认不符合任务或不可修复。</li>
+</ul>
+<p>隔离不等于删除；拒收应保存理由。</p>
+<h3 id="section-28">4.7 Dataset Assembly：构建集合</h3>
+<ol>
+<li>按逻辑资产和近重复关系分组；</li>
+<li>检查同源/派生家族；</li>
+<li>按任务定义分配 Train/Validation/Test；</li>
+<li>冻结实际成员清单；</li>
+<li>记录类别、来源、质量和长尾分布；</li>
+<li>检查预处理拟合范围；</li>
+<li>确认增强样本继承合法父样本和 split。</li>
+</ol>
+<h3 id="section-29">4.8 Release：候选发布与原子切换</h3>
+<p>发布前验证所有成员对象存在且摘要正确、标签与几何/本体版本匹配、质量门禁通过、组级划分无已知冲突、清单与依赖闭包完整、Schema 和消费者契约兼容、必需人工审批完成。</p>
+<p>全部通过后，才更新当前发布引用。失败候选不得覆盖上一份可用发布。多写者环境需使用事务或 compare-and-set，而不是仅靠本地文件重命名。</p>
+<h3 id="section-30">4.9 DAG 并行与资源调度</h3>
+<p>可并行的阶段包括独立资产的解析、几何检查、材质检查和部分预标注。共享 GPU、内存密集型解析器和人工审核队列需要单独资源池与限流。</p>
+<p>调度时考虑 CPU/GPU/内存需求、单任务耗时、数据大小、优先级、重试预算、任务依赖、取消与超时、人工等待状态。</p>
+<hr>
+<h2 id="section-31">五、工程实现：运行一个最小端到端 Pipeline Lab</h2>
+<h3 id="section-32">5.1 实验目标</h3>
+<p>配套脚本使用 Python 3.10+ 标准库，不需要 Blender、NumPy、PyTorch、数据库或 GPU。</p>
+<p>合成 fixture 包含 3 个玩具 Mesh 元数据记录：</p>
+<ul>
+<li>一个授权、几何与结构检查通过的样本；</li>
+<li>一个授权状态未知的样本；</li>
+<li>一个含非法坐标/面索引的样本。</li>
+</ul>
+<p>脚本演示 Schema 校验、单位与轴向规范化、顶点有限值和面索引检查、授权硬门禁、依赖检查故障注入、发布清单摘要，以及仅在验证后写入当前发布指针。</p>
+<p><strong>这不是 OBJ/FBX/GLB/USD 解析器，也不是生产级 Mesh QA。</strong></p>
+<h3 id="section-33">5.2 运行命令</h3>
+<p>在仓库根目录：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson25/pipeline_lab.py --output examples/lesson25/example-report.json
+</code></pre>
+</div><h3 id="section-34">5.3 规范化示例</h3>
+<p>实验将右手 Y-up、厘米输入转换到右手 Z-up、米输出。教学映射明确规定：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><msub><mo stretchy="false">)</mo><mrow><mi>Y</mi><mo>−</mo><mi>u</mi><mi>p</mi></mrow></msub><mo>→</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mo>−</mo><mi>z</mi><mo separator="true">,</mo><mi>y</mi><msub><mo stretchy="false">)</mo><mrow><mi>Z</mi><mo>−</mo><mi>u</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+(x,y,z)_{Y-up}\rightarrow(x,-z,y)_{Z-up}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.2222em;">Y</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">Z</span><span class="mbin mtight">−</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">p</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div><p>然后长度乘以 0.01。真实格式转换必须依据该格式和源软件的坐标约定，不能把这条教学映射当作所有 Y-up 文件的通用规则。</p>
+<h3 id="section-35">5.4 实际运行结果</h3>
+<p>本次本地执行环境：Python 3.13.5，退出码 0。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入记录</td>
+<td>3</td>
+</tr>
+<tr>
+<td>接受资产</td>
+<td>1</td>
+</tr>
+<tr>
+<td>隔离/拒绝</td>
+<td>2</td>
+</tr>
+<tr>
+<td>未知授权</td>
+<td>隔离</td>
+</tr>
+<tr>
+<td>非法顶点坐标</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>非法面索引故障注入</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>缺失纹理依赖故障注入</td>
+<td>隔离</td>
+</tr>
+<tr>
+<td>发布成员</td>
+<td>仅接受资产</td>
+</tr>
+<tr>
+<td>发布指针</td>
+<td>完成验证后写入</td>
+</tr>
+</tbody>
+</table>
+</div><p>示例发布清单 SHA-256：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">a002ac5684a4a206ef89f0c907da5b10760421735311ef6440894e1732faa4d1
+</code></pre>
+</div><p>脚本的九项断言全部通过，输出报告已保存。</p>
+<h3 id="section-36">5.5 实验边界</h3>
+<p>本实验没有真实 3D 格式解析、完整拓扑/UV/材质/纹理/动画验证、真实语义模型和人工审核、分布式调度与并发发布、持久化对象存储、真实数据集统计或神经网络训练。</p>
+<p>它验证的是一小段管线契约和故障分流逻辑，不代表生产系统已经完成。</p>
+<h3 id="section-37">5.6 从 Lab 到生产工具选型</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>可研究工具</th>
+<th>选型关注点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D 解析与处理</td>
+<td>Blender Python API、Open3D、trimesh、Assimp</td>
+<td>格式覆盖、拓扑/属性保真</td>
+</tr>
+<tr>
+<td>数据验证</td>
+<td>自研规则、JSON Schema、Great Expectations 等</td>
+<td>规则版本、证据、可扩展性</td>
+</tr>
+<tr>
+<td>工作流编排</td>
+<td>Airflow、Prefect、Dagster</td>
+<td>DAG、重试、可观测性、资源调度</td>
+</tr>
+<tr>
+<td>大文件存储</td>
+<td>S3 兼容对象存储</td>
+<td>内容摘要、版本、生命周期</td>
+</tr>
+<tr>
+<td>数据版本</td>
+<td>DVC、lakeFS</td>
+<td>快照、依赖、分支/提交语义</td>
+</tr>
+<tr>
+<td>实验追踪</td>
+<td>MLflow</td>
+<td>训练输入、参数、模型和指标关联</td>
+</tr>
+<tr>
+<td>消息队列</td>
+<td>Kafka、RabbitMQ 等</td>
+<td>至少一次投递、幂等消费、死信队列</td>
+</tr>
+</tbody>
+</table>
+</div><p>工具只是实现手段。不能因为安装了 Airflow 就自动拥有正确的 3D 数据 QA，也不能因为使用 DVC 就自动完成资产身份和标签绑定验证。</p>
+<hr>
+<h2 id="section-38">六、评价指标：如何验收整个管线？</h2>
+<h3 id="section-39">6.1 Ingestion Success Rate</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi><mi>g</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>r</mi><mi>e</mi><mi>g</mi><mi>i</mi><mi>s</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>e</mi><mi>d</mi></mrow></msub><msub><mi>N</mi><mrow><mi>r</mi><mi>e</mi><mi>c</mi><mi>e</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>d</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+R_{ingest}=\frac{N_{registered}}{N_{received}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">in</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">es</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">ece</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>报告分母、重复提交、授权拒绝和不支持格式。重复事件不应造成重复逻辑资产，但仍需记录接收事件。</p>
+<h3 id="section-40">6.2 Parse Success Rate</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>s</mi><mi>e</mi><mi>d</mi></mrow></msub><msub><mi>N</mi><mrow><mi>e</mi><mi>l</mi><mi>i</mi><mi>g</mi><mi>i</mi><mi>b</mi><mi>l</mi><mi>e</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+R_{parse}=\frac{N_{parsed}}{N_{eligible}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">se</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">ib</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">se</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>eligible 是符合预先定义格式和资源范围的输入。不能把所有不支持格式都从分母中静默删除；应另报不支持率和解析失败原因。</p>
+<h3 id="section-41">6.3 Validation Pass Rate</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>p</mi><mi>a</mi><mi>s</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>p</mi><mi>a</mi><mi>s</mi><mi>s</mi><mi>e</mi><mi>d</mi></mrow></msub><msub><mi>N</mi><mrow><mi>c</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>k</mi><mi>e</mi><mi>d</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+R_{pass}=\frac{N_{passed}}{N_{checked}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">ss</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">ec</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">sse</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>按检查层级和资产类型分别报告。几何通过率不能代替 UV、Rig 或任务适配通过率。</p>
+<h3 id="section-42">6.4 First-pass Yield</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mi>P</mi><mi>Y</mi><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>p</mi><mi>a</mi><mi>s</mi><mi>s</mi><mi>e</mi><mi>d</mi><mtext> </mtext><mi>w</mi><mi>i</mi><mi>t</mi><mi>h</mi><mi>o</mi><mi>u</mi><mi>t</mi><mtext> </mtext><mi>r</mi><mi>e</mi><mi>w</mi><mi>o</mi><mi>r</mi><mi>k</mi></mrow></msub><msub><mi>N</mi><mrow><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>e</mi><mi>d</mi><mtext> </mtext><mi>s</mi><mi>t</mi><mi>a</mi><mi>g</mi><mi>e</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+FPY=\frac{N_{passed\ without\ rework}}{N_{entered\ stage}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight">s</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">sse</span><span class="mord mathnormal mtight">d</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">t</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0269em;">w</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">or</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>用于观察首次处理成功比例。还应报告返工后通过率和最终拒收率，否则可能把大量返工隐藏在最终通过率中。</p>
+<h3 id="section-43">6.5 Pipeline Throughput 与 Latency</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mi>h</mi><mi>r</mi><mi>o</mi><mi>u</mi><mi>g</mi><mi>h</mi><mi>p</mi><mi>u</mi><mi>t</mi><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>c</mi><mi>o</mi><mi>m</mi><mi>p</mi><mi>l</mi><mi>e</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+Throughput=\frac{N_{completed}}{\Delta t}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal">h</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal">h</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">t</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">co</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">pl</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>单位可为资产/小时或 GB/小时，必须声明计数口径。</p>
+<p>延迟应报告 P50、P90、P95 等分位数，并区分排队时间、实际处理时间、人工等待时间和端到端时间。平均延迟可能掩盖少量极慢任务。</p>
+<h3 id="section-44">6.6 Cost per Accepted Asset</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>p</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>C</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><msub><mi>N</mi><mrow><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>p</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+C_{accepted}=\frac{C_{total}}{N_{accepted}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">cce</span><span class="mord mathnormal mtight">pt</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">cce</span><span class="mord mathnormal mtight">pt</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>C_total 可包含 CPU/GPU、存储、网络、人工审核和返工成本。若没有纳入人工成本，应明确写成机器成本而不是全成本。</p>
+<h3 id="section-45">6.7 Reliability 与恢复</h3>
+<p>可监测重试率、永久失败率、断点恢复成功率、重复副作用次数、发布失败率、旧版本回滚时间、对象完整率、运行记录与实际输入的一致率。</p>
+<h3 id="section-46">6.8 下游业务指标</h3>
+<p>最终还要连接可训练资产通过率、训练数据有效覆盖、长尾类别保留率、训练吞吐与数据读取失败、模型质量变化、生产导入通过率和人工返工时间。</p>
+<p>Pipeline 的目标不是追求每个阶段 100% 通过。对真实输入，合理拒收、隔离和人工升级也是健康系统的一部分。</p>
+<hr>
+<h2 id="section-47">七、实际案例：腾讯混元 3D 训练数据生产管线设计</h2>
+<p>以下是面向 3D AI Data 岗位的系统设计案例，不代表腾讯内部真实架构。</p>
+<h3 id="section-48">7.1 业务目标</h3>
+<p>假设团队每天接收大量用于 3D 生成模型训练的资产，希望输出可解析的标准化 3D 资产、可追溯的几何和语义标签、可解释的质量分与拒收原因、经过家族隔离的数据集版本，以及可供训练系统稳定读取的发布快照。</p>
+<h3 id="section-49">7.2 服务拆分</h3>
+<ol>
+<li>Ingestion Service：接入、摘要、来源、授权；</li>
+<li>Parser Workers：格式解析与依赖发现；</li>
+<li>Canonicalization Workers：坐标、单位、格式转换；</li>
+<li>QA Workers：几何、拓扑、材质和任务检查；</li>
+<li>Annotation Service：预标注、人工审核和本体；</li>
+<li>Scoring &amp; Routing Service：硬门禁、评分与分流；</li>
+<li>Dataset Builder：去重、分组、划分和清单；</li>
+<li>Release Manager：依赖验证、审批、发布与回滚；</li>
+<li>Observability Layer：日志、指标、追踪、告警和成本。</li>
+</ol>
+<p>每个服务只负责清晰的契约，不应让某个脚本偷偷修改其他服务管理的状态。</p>
+<h3 id="section-50">7.3 失败分流</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>系统动作</th>
+<th>是否自动重试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上传不完整</td>
+<td>等待上传完成</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>格式不支持</td>
+<td>隔离并标记</td>
+<td>不应反复重试</td>
+</tr>
+<tr>
+<td>纹理依赖缺失</td>
+<td>等待依赖或审核</td>
+<td>有条件</td>
+</tr>
+<tr>
+<td>坐标约定未知</td>
+<td>人工确认</td>
+<td>不应猜测</td>
+</tr>
+<tr>
+<td>非法几何索引</td>
+<td>拒绝或修复队列</td>
+<td>不应重复相同操作</td>
+</tr>
+<tr>
+<td>标注歧义</td>
+<td>专家审核</td>
+<td>否</td>
+</tr>
+<tr>
+<td>评分证据缺失</td>
+<td>Review</td>
+<td>取决于缺失原因</td>
+</tr>
+<tr>
+<td>发布 CAS 冲突</td>
+<td>重建候选</td>
+<td>重新校验后重试</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-51">7.4 与第 18–24 讲连接</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>上游知识</th>
+<th>在 Pipeline 中承担的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 Cleaning &amp; Deduplication</td>
+<td>规范化前后清洗与重复检查</td>
+</tr>
+<tr>
+<td>19 Semantic Annotation</td>
+<td>生成和审核语义标签</td>
+</tr>
+<tr>
+<td>20 Quality Scoring</td>
+<td>评分与质量分流</td>
+</tr>
+<tr>
+<td>21 Versioning &amp; Lineage</td>
+<td>记录输入、输出和派生关系</td>
+</tr>
+<tr>
+<td>22 Dataset Construction</td>
+<td>数据分组和划分</td>
+</tr>
+<tr>
+<td>23 Hard Sample Mining</td>
+<td>下一轮数据补充与失败反馈</td>
+</tr>
+<tr>
+<td>24 Synthetic Data</td>
+<td>受控生成和增强数据接入</td>
+</tr>
+<tr>
+<td>25 Automated QA</td>
+<td>将所有步骤编排为完整系统</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-52">7.5 一个重要的系统设计判断</h3>
+<p>假设每天有 100,000 个资产进入管线。不应该让所有资产一上来就跑昂贵的模型预标注。</p>
+<p>更合理的方式是：先做格式、摘要和授权检查；再做低成本结构检测；只对符合条件的资产运行昂贵检查；低置信度样本进入人工审核；通过验收后才组装数据集；发布失败时保留上一版本。</p>
+<p>这是成本、质量和可靠性之间的工程权衡。</p>
+<hr>
+<h2 id="section-53">八、面试追问：如何设计真正可用的 3D Data Pipeline？</h2>
+<h3 id="section-54">Q1：如果让你从零设计一个 3D 数据生产管线，你会怎么做？</h3>
+<p><strong>参考回答：</strong></p>
+<p>我会先定义数据输入、输出和任务契约，然后把系统拆分为接入、解析、规范化、质量检查、标注、评分、数据集构建和发布几个阶段。</p>
+<p>每个阶段都需要固定输入输出 Schema、版本、执行状态和质量断言。对独立资产执行并行处理，对共享资源设置限流；失败样本根据错误类型进入重试、隔离或人工审核。</p>
+<p>最终只有通过全部发布门禁的候选数据才能进入不可变 Dataset Release。</p>
+<p><strong>追问：为什么不直接用一个 Agent 完成所有事情？</strong></p>
+<p>因为 Agent 的决策能力不等于确定性数据处理。对于摘要、坐标变换、索引检查和发布门禁，应使用明确的程序化规则；Agent 更适合任务规划、工具协调、异常解释和低置信度升级。最终结果必须由可验证的断言决定。</p>
+<h3 id="section-55">Q2：如何保证管线重复执行不会产生重复数据？</h3>
+<p><strong>参考回答：</strong></p>
+<p>通过逻辑资产 ID、内容摘要和阶段幂等键区分身份。执行前检查是否已经有同一输入、配置和代码版本对应的已验证产物。写入使用唯一约束和条件操作；外部副作用也需要幂等处理。</p>
+<p><strong>追问：为什么不能直接用文件路径作为 ID？</strong></p>
+<p>因为路径可能变化，同一路径的内容也可能被覆盖。</p>
+<h3 id="section-56">Q3：一个 FBX 能打开，但角色动作异常，管线应该如何定位？</h3>
+<p><strong>参考回答：</strong></p>
+<p>先区分解析成功与任务质量通过。随后检查骨架层级、Joint 命名、Bind Pose、Skin Weight 与顶点索引、动画通道映射和坐标约定，再执行标准动作集验收。</p>
+<p><strong>追问：Skin Weight 数组长度一致就代表正确吗？</strong></p>
+<p>不代表，还要检查每个权重对应的 Vertex 与 Joint 索引、权重归一化和实际变形效果。</p>
+<h3 id="section-57">Q4：如何处理纹理缺失？</h3>
+<p><strong>参考回答：</strong></p>
+<p>先检查材质引用和相对路径，再查找上传包或声明的外部依赖。若依赖确实缺失，资产进入隔离或审核状态，不能默认用白色材质替代并标记完整。若允许重建或降级，应记录明确的修复操作和输出版本。</p>
+<h3 id="section-58">Q5：怎样提高大规模管线吞吐量？</h3>
+<p><strong>参考回答：</strong></p>
+<p>先按阶段测量 CPU、GPU、内存、I/O 和人工等待，识别瓶颈。独立资产并行处理，按资源需求分配 worker；昂贵检查分层触发；中间结果缓存；大文件流式读取；对热点阶段设置限流和队列。</p>
+<p><strong>追问：增加 Worker 就一定能提高吞吐量吗？</strong></p>
+<p>不一定。可能受到 GPU、存储、网络或下游服务限制，还可能造成资源争抢和排队增加。</p>
+<h3 id="section-59">Q6：解析器更新后，是否需要重新处理全部数据？</h3>
+<p><strong>参考回答：</strong></p>
+<p>不一定。应检查解析器版本影响的输出字段和下游依赖，依据第 21 讲的血缘图确定受影响对象。对兼容且不受影响的结果可以复用；涉及几何、索引、材质或标签语义的变更，需要重新执行相应验证。</p>
+<h3 id="section-60">Q7：如果自动 QA 误拒了大量优质数据怎么办？</h3>
+<p><strong>参考回答：</strong></p>
+<p>首先查看按格式、类别、来源和任务 Profile 分层的 False Reject Rate。抽检被拒样本，判断是规则阈值过严、输入分布变化还是检查器缺陷。调整策略需要版本化，并在独立审核数据上验证；不能直接放宽所有门禁。</p>
+<h3 id="section-61">Q8：如何防止数据质量越来越好，但模型泛化反而下降？</h3>
+<p><strong>参考回答：</strong></p>
+<p>质量提升和数据代表性是不同目标。需要检查质量筛选是否过度排除了长尾、困难和真实生产中的噪声条件。发布前比较类别、来源、几何和困难切片覆盖，并在符合目标分布的独立评估集上验证。</p>
+<h3 id="section-62">Q9：为什么 Pipeline 需要人工审核？</h3>
+<p><strong>参考回答：</strong></p>
+<p>因为某些判断依赖语义、任务上下文和专家经验，例如部件边界、复杂拓扑是否合理、生成结构是否符合生产需求。自动检测应承担确定性检查和预筛选，人工负责歧义、风险和低置信度情况。审核结果也要成为正式数据记录。</p>
+<h3 id="section-63">Q10：你如何证明 Pipeline 已经达到生产可用？</h3>
+<p><strong>参考回答：</strong></p>
+<p>我会设计故障注入和端到端验收：重复提交不重复写入，非法索引能被拦截，缺失纹理进入隔离，任务失败可以恢复，错误候选不会覆盖有效发布，回滚后下游能读取旧快照。同时报告吞吐、P95 延迟、首轮通过率、拒收原因、人工成本和下游模型指标。</p>
+<hr>
+<h2 id="section-64">九、小测：端到端数据管线设计</h2>
+<h3 id="section-65">9.1 十道客观题</h3>
+<p>每题 4 分，共 40 分。</p>
+<ol>
+<li>Pipeline 与 Workflow 是否完全相同？</li>
+<li>一个文件成功解析，是否代表质量验收通过？</li>
+<li>阶段幂等键是否应该包含影响结果的输入版本和配置？</li>
+<li>授权未知的资产能否因为几何质量很高而发布？</li>
+<li>缺少纹理依赖是否应该一律通过重试解决？</li>
+<li>解析器更新是否意味着所有历史结果都必须重新计算？</li>
+<li>多个独立 QA 阶段能否并行执行？</li>
+<li>人工审核是否应保留审核人、理由和版本记录？</li>
+<li>Dataset Release 是否应保存实际成员清单？</li>
+<li>自动化测试全部通过，是否意味着真实模型泛化能力已经得到证明？</li>
+</ol>
+<p><strong>答案：</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>否</td>
+<td>Pipeline 强调数据处理链，Workflow 强调任务步骤与分支，二者有重叠</td>
+</tr>
+<tr>
+<td>2</td>
+<td>否</td>
+<td>解析成功不等于几何、语义和任务质量通过</td>
+</tr>
+<tr>
+<td>3</td>
+<td>是</td>
+<td>否则可能错误复用旧产物</td>
+</tr>
+<tr>
+<td>4</td>
+<td>否</td>
+<td>授权是独立硬门禁</td>
+</tr>
+<tr>
+<td>5</td>
+<td>否</td>
+<td>需要区分暂时缺失与永久缺失</td>
+</tr>
+<tr>
+<td>6</td>
+<td>不一定</td>
+<td>根据版本影响和血缘依赖确定</td>
+</tr>
+<tr>
+<td>7</td>
+<td>是</td>
+<td>前提是没有未满足的依赖</td>
+</tr>
+<tr>
+<td>8</td>
+<td>是</td>
+<td>审核是正式的数据处理活动</td>
+</tr>
+<tr>
+<td>9</td>
+<td>是</td>
+<td>不能只保存动态查询</td>
+</tr>
+<tr>
+<td>10</td>
+<td>否</td>
+<td>自动化检查不等于真实模型效果</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-66">9.2 三道开放题</h3>
+<p>每题 20 分，共 60 分。</p>
+<p><strong>题一：设计一个支持 OBJ、FBX、GLB 的 3D 数据接入与 QA 系统。</strong></p>
+<p>参考答案至少包括格式识别和解析器路由、外部依赖收集、来源授权、坐标系与单位规范化、几何/材质/纹理/动画检查、统一 Asset Record、质量分流、失败隔离与恢复、Dataset Release 与证据保存。</p>
+<p>评分：输入设计 4 分；解析与规范化 5 分；QA 5 分；发布与恢复 6 分。</p>
+<p><strong>题二：一个 3D 数据处理任务失败了三次，怎样决定是否重试？</strong></p>
+<p>参考答案：检查错误类型与是否可恢复；区分暂时性基础设施故障和确定性数据错误；检查输入、配置与工具版本；设计重试次数、退避、超时和死信队列；确保任务幂等；保存每次 run 与错误证据；必要时转人工处理。</p>
+<p>评分：错误分类 6 分；重试策略 5 分；幂等 5 分；日志与人工升级 4 分。</p>
+<p><strong>题三：一个候选数据集有 100,000 个资产，其中 90,000 个通过自动 QA，但发布后训练读取失败率达到 8%。你如何排查？</strong></p>
+<p>参考答案：</p>
+<ol>
+<li>区分发布阶段通过与训练消费者实际读取成功；</li>
+<li>按格式、对象存储、纹理依赖、文件大小和数据分片分析；</li>
+<li>检查清单引用、路径、摘要、权限和生命周期；</li>
+<li>复现训练 DataLoader 的读取与解码；</li>
+<li>评估是否存在解析器与消费者版本不兼容；</li>
+<li>将问题记录回管线质量规则；</li>
+<li>修复后创建新版本并做端到端读取验收；</li>
+<li>保留旧版本，避免直接覆盖。</li>
+</ol>
+<p>评分：问题定位 6 分；跨系统契约分析 5 分；修复与回归 5 分；版本与发布安全 4 分。</p>
+<h3 id="section-67">9.3 工程实践作业</h3>
+<p>运行本讲脚本，完成：</p>
+<ol>
+<li>为一个新输入增加必需纹理依赖，故意缺失并验证隔离。</li>
+<li>修改坐标单位，验证规范化后的坐标值。</li>
+<li>修改一个面索引使其越界，观察拒绝原因。</li>
+<li>增加一个授权状态未知的资产，验证它不能进入发布清单。</li>
+<li>给每个阶段增加 run_id、输入摘要和错误类型。</li>
+<li>设计一份可被其他 Agent 读取的 Stage Contract。</li>
+<li>写出至少五项发布前自动验收断言。</li>
+</ol>
+<h3 id="section-68">9.4 验收标准</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>验收要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>概念理解</td>
+<td>能解释 Pipeline、Workflow、DAG 和 Orchestration</td>
+</tr>
+<tr>
+<td>数据设计</td>
+<td>能设计 Asset Record、Stage Run 和 Release Manifest</td>
+</tr>
+<tr>
+<td>工程实现</td>
+<td>能运行实验并解释每个失败分支</td>
+</tr>
+<tr>
+<td>可靠性</td>
+<td>理解幂等、重试、断点恢复和发布保护</td>
+</tr>
+<tr>
+<td>质量验收</td>
+<td>区分执行成功、检查通过和任务适用</td>
+</tr>
+<tr>
+<td>系统设计</td>
+<td>能完整画出一套 3D Data Pipeline</td>
+</tr>
+<tr>
+<td>面试表达</td>
+<td>能解释成本、吞吐、质量和长尾之间的权衡</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="section-69">术语表</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Pipeline</td>
+<td>数据管线</td>
+</tr>
+<tr>
+<td>Workflow</td>
+<td>工作流</td>
+</tr>
+<tr>
+<td>DAG</td>
+<td>有向无环图</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>工作流编排</td>
+</tr>
+<tr>
+<td>Data Ingestion</td>
+<td>数据接入</td>
+</tr>
+<tr>
+<td>Parsing</td>
+<td>数据解析</td>
+</tr>
+<tr>
+<td>Canonicalization</td>
+<td>数据规范化</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>数据验证</td>
+</tr>
+<tr>
+<td>Automated QA</td>
+<td>自动化质量验收</td>
+</tr>
+<tr>
+<td>Idempotency</td>
+<td>幂等性</td>
+</tr>
+<tr>
+<td>Retry</td>
+<td>重试</td>
+</tr>
+<tr>
+<td>Exponential Backoff</td>
+<td>指数退避</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>检查点</td>
+</tr>
+<tr>
+<td>Dead Letter Queue</td>
+<td>死信队列</td>
+</tr>
+<tr>
+<td>Human-in-the-loop</td>
+<td>人工参与闭环</td>
+</tr>
+<tr>
+<td>Stage Contract</td>
+<td>阶段契约</td>
+</tr>
+<tr>
+<td>Release Manifest</td>
+<td>发布清单</td>
+</tr>
+<tr>
+<td>First-pass Yield</td>
+<td>首轮通过率</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>吞吐量</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>延迟</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>可观测性</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="section-70">参考资料</h2>
+<ol>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/">Apache Airflow Documentation</a>：DAG、任务依赖、调度、重试和监控。</li>
+<li><a href="https://docs.prefect.io/">Prefect Documentation</a>：Python 工作流、状态、重试和编排。</li>
+<li><a href="https://docs.dagster.io/">Dagster Documentation</a>：数据资产、依赖与可观测性。</li>
+<li><a href="https://docs.blender.org/api/current/">Blender Python API</a>：自动化 3D 资产处理。</li>
+<li><a href="https://www.open3d.org/docs/release/">Open3D Documentation</a>：点云、网格和几何处理。</li>
+<li><a href="https://trimesh.org/">trimesh Documentation</a>：Mesh 加载、几何操作和检查。</li>
+<li><a href="https://dvc.org/doc/user-guide">DVC User Guide</a>：数据与机器学习流水线版本。</li>
+<li><a href="https://docs.lakefs.io/">lakeFS Documentation</a>：对象数据版本、提交和分支。</li>
+<li><a href="https://mlflow.org/docs/latest/">MLflow Documentation</a>：训练运行、数据与模型追踪。</li>
+<li><a href="https://docs.greatexpectations.io/">Great Expectations Documentation</a>：数据质量断言与验证。</li>
+</ol>
+<p>工具选型要以实际格式支持、运行环境、并发规模、许可和团队维护成本为准。工具文档中的通用能力不等于本课程实验已实现这些能力。</p>
+<h2 id="section-71">本讲结论</h2>
+<p>真正可靠的 3D Data Pipeline 不是一条“文件转换流水线”，而是一个有明确数据契约、质量证据、状态管理、版本血缘、人工审批和发布保障的数据生产系统。</p>
+<p>它必须回答四个问题：</p>
+<ol>
+<li>输入是什么？——身份、格式、来源、授权和依赖。</li>
+<li>处理发生了什么？——工具、参数、版本、状态和产物。</li>
+<li>为什么可以接受？——硬门禁、质量评分、标签证据和人工审核。</li>
+<li>下游能否可靠使用？——实际清单、依赖完整、读取验收和回滚能力。</li>
+</ol>
+<p>课程 3 的九个讲次到这里形成完整知识闭环。教学覆盖不代表学习者已掌握；个人测验和工程实践仍待验收。</p>
+<p>下一讲按六课程总规划进入 <strong>课程 4 · 第二十六讲：Benchmark Design——如何设计可信、可复现、能指导模型迭代的 3D Benchmark。</strong></p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-24.html"><span>上一讲</span><strong>第 24 讲 · Synthetic Data &amp; Data Augmentation</strong></a><a href="lesson-26.html"><span>下一讲</span><strong>第 26 讲 · Benchmark 设计</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-idempotent-commit" aria-labelledby="motion-title-idempotent-commit">
+  <figcaption id="motion-title-idempotent-commit">已经提交但回执丢了，重试会多发布一份吗？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="已经提交但回执丢了，重试会多发布一份吗？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>第一次提交</strong> · 阶段输入、配置和工具版本生成同一任务键 K1。成功后以该键记录已提交产物 R1。</li><li><strong>回执丢失</strong> · 写入已经成功，调用方却遇到超时。这里的已提交产物仍为一份。</li><li><strong>重试复用</strong> · 用同一个键重试，读取并核验已有结果 R1。真实并发实现还需唯一键和原子提交。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-parallel-qa" aria-labelledby="motion-title-parallel-qa">
+  <figcaption id="motion-title-parallel-qa">几何先通过，纹理没过，发布端该等什么？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="几何先通过，纹理没过，发布端该等什么？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>并行检查</strong> · 几何和纹理检查从同一候选资产并行发起。发布门禁要等待两个分支的证据。</li><li><strong>其中一个失败</strong> · 几何通过，纹理依赖失败。发布门禁停止，失败原因被保留用于修复。</li><li><strong>修复后交汇</strong> · 补齐纹理并复核，确认两条检查记录都适用于当前候选版本后才发布。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-25-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-25-1.svg" data-cv-zoom aria-label="查看大图 · 三个样本的流水线证据分别落到哪里"><img src="assets/course-visual/visual-25-1.svg" alt="三行记录，chair 001通过检测并作为唯一成员发布；chair 002检测通过但因许可隔离；chair 003无效坐标导致失败。" loading="lazy" decoding="async" width="780" height="417"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">三个样本的流水线证据分别落到哪里</strong><p>本讲实验的输入为三个合成资产。chair-002 已通过几何 QA，不过许可门禁仍会隔离。chair-003 因无效顶点坐标失败。有效发布清单只含 chair-001。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-25-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson25/example-report.json · stage_events、records、failed_parse_or_geometry、release_member_count</span></details></div></figcaption></figure><figure class="course-motion" id="motion-first-pass-yield" aria-labelledby="motion-title-first-pass-yield">
+  <figcaption id="motion-title-first-pass-yield">返工修好的资产，会改变首轮通过率吗？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="返工修好的资产，会改变首轮通过率吗？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>批次开始</strong> · 示例有 10 件资产进入同一道质量检查。后续首轮与最终指标用这批资产作共同分母。</li><li><strong>首轮结束</strong> · 6 件直接通过，4 件返工，首轮通过率为 60%。检查员记录各自失败原因。</li><li><strong>返工结束</strong> · 返工的 4 件中有 3 件修好，最终通过率为 90%。它们曾经返工，所以首轮通过率仍为 60%。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-25-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-25-2.svg" data-cv-zoom aria-label="查看大图 · 发布的证据链还要核验清单与指针"><img src="assets/course-visual/visual-25-2.svg" alt="三张相连的证据卡从样本chair 001通过几何和许可，经唯一成员和摘要校验，最后在验证后写入发布指针。" loading="lazy" decoding="async" width="780" height="389"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">发布的证据链还要核验清单与指针</strong><p>本讲脚本的实验输出。几何与许可、清单生成、通过校验后再切换指针，分别用检测、清单摘要和回读核验说明。摘要前缀用于识别，完整值见报告。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-25-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson25/example-report.json · records、release_sha256、release_member_count、checks</span></details></div></figcaption></figure><section class="depth-flow" id="flow-dataset-release" aria-labelledby="flow-dataset-release-heading" data-course-flow>
+      <h2 id="flow-dataset-release-heading">同一件资产，从原始采集到可追溯数据集</h2>
+      <p class="depth-lead">跟踪一把椅子的扫描、清洗版和渲染变体，观察它们怎样共享身份、传递部件标签，并一起进入同一数据划分。案例为教学假设。</p>
+      <ol class="depth-flow-steps" aria-label="流程阶段" hidden>
+        <li><button type="button" aria-controls="flow-dataset-release-stage-1" aria-pressed="true">
+          <span class="depth-step-number">01</span>
+          <strong>采集入库</strong><span>第 17 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-dataset-release-stage-2" aria-pressed="false">
+          <span class="depth-step-number">02</span>
+          <strong>规范化与去重</strong><span>第 18 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-dataset-release-stage-3" aria-pressed="false">
+          <span class="depth-step-number">03</span>
+          <strong>标注部件</strong><span>第 19 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-dataset-release-stage-4" aria-pressed="false">
+          <span class="depth-step-number">04</span>
+          <strong>记录血缘</strong><span>第 21 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-dataset-release-stage-5" aria-pressed="false">
+          <span class="depth-step-number">05</span>
+          <strong>分组划分</strong><span>第 22 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-dataset-release-stage-6" aria-pressed="false">
+          <span class="depth-step-number">06</span>
+          <strong>质检发布</strong><span>第 25 讲</span>
+        </button></li></ol>
+      <div class="depth-flow-panels" aria-live="polite">
+        <div class="depth-flow-panel" id="flow-dataset-release-stage-1">
+          <header><h3>建立物件身份并锁定原始文件</h3><a href="lesson-17.html">回读第 17 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>椅子扫描、原始照片、授权凭据和采集元数据。</dd></div>
+          <div><dt>处理</dt><dd>分配稳定的物件 ID chair-042，记录文件哈希、来源、许可、单位和原始坐标约定，保存原件。</dd></div>
+          <div><dt>输出</dt><dd>原件快照、物件 ID、来源与许可清单。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 任选一张图或一个模型，用哈希回查采集批次和许可条目。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-dataset-release-stage-2">
+          <header><h3>生成可比对的副本，建立近重复组</h3><a href="lesson-18.html">回读第 18 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>原件快照、物件 ID、来源与许可清单。</dd></div>
+          <div><dt>处理</dt><dd>将工作副本转换到统一单位和坐标约定。用哈希识别字节重复，用几何候选和人工抽查确认同物变体，保留原件与修复日志。</dd></div>
+          <div><dt>输出</dt><dd>规范化网格、物件分组、修复日志。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 抽查一对同形但文件哈希不同的样本，确认两者能被归入同一组。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-dataset-release-stage-3">
+          <header><h3>让标签跟紧所标注的网格版本</h3><a href="lesson-19.html">回读第 19 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>规范化网格、物件分组、修复日志。</dd></div>
+          <div><dt>处理</dt><dd>给椅背、座面、椅脚、横梁标记面级部件，保存本体版本、目标网格哈希和人工复核结果。</dd></div>
+          <div><dt>输出</dt><dd>带网格版本绑定的部件标签、物件分组与复核记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 随机高亮横梁标签，检查它覆盖了正确的面，边界处没有跳到椅脚。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-dataset-release-stage-4">
+          <header><h3>让每个变体能回到父样本与处理步骤</h3><a href="lesson-21.html">回读第 21 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>带网格版本绑定的部件标签、物件分组与复核记录。</dd></div>
+          <div><dt>处理</dt><dd>记录网格、标签和已有渲染变体的派生边。保存配方、工具版本、参数和运行 ID，将新网格的标签转移或重新标注指向明确的版本。</dd></div>
+          <div><dt>输出</dt><dd>样本血缘图、固定网格与标签版本的清单。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 任选一张派生渲染图，追到父网格、对应标签与原始物件 ID。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-dataset-release-stage-5">
+          <header><h3>按物件组分割训练、验证和测试集</h3><a href="lesson-22.html">回读第 22 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>样本血缘图、固定网格与标签版本的清单。</dd></div>
+          <div><dt>处理</dt><dd>以物件或已确认的近重复组为分配单位，让相同父组的变体进同一侧。冻结划分清单，后续训练增强只从训练组派生。</dd></div>
+          <div><dt>输出</dt><dd>固定的划分清单、跨集合重复审计和来源分布。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 把 train、validation、test 的 group ID 两两求交，交集应为空。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-dataset-release-stage-6">
+          <header><h3>用同一发布清单检查、封存和回滚</h3><a href="lesson-25.html">回读第 25 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>固定的划分清单、跨集合重复审计和来源分布。</dd></div>
+          <div><dt>处理</dt><dd>执行可读性、标签引用一致性与划分隔离等硬门禁，记录质量分与长尾覆盖供复核。发布清单绑定检查结果和可回退的上一版本。</dd></div>
+          <div><dt>输出</dt><dd>可复现的数据集快照、质检证据和版本差异。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 从发布清单抽查 chair-042，重建它的文件、标签、划分和质检记录。</p>
+        </div></div>
+      <div class="depth-scenario">
+        <h3>训练集和测试集的哈希都不同，仍然泄漏了吗？</h3><p>测试集里一张椅背带划痕的图，训练集里有一道同样划痕，但它们角度不同。如何核验与修复？</p>
+        <details><summary>查看诊断思路</summary><p>按渲染记录回查父网格，核对物件 ID 和近重复组。确认同物后把整组重新分配，冻结新划分，重跑受影响的评测。若该测试集已用于模型选择，应为独立评估留出新的物件组。</p></details>
+      </div>
+      <p class="depth-sources"><a href="https://www.w3.org/TR/prov-dm/" rel="noreferrer">W3C PROV-DM｜来源、活动与派生</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html" rel="noreferrer">scikit-learn 分组划分文档｜以组为分配单位</a></p>
+    </section></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

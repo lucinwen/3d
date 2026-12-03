@@ -1,0 +1,59 @@
+{
+  "bbox_diagonal_D": 0.1148013453293217,
+  "units": "unknown source object local",
+  "sampling": {
+    "rule": "triangle-area proportional, sqrt barycentric uniform",
+    "samples_per_direction": 16000,
+    "seed": 1729
+  },
+  "results": {
+    "baseline": {
+      "source_to_reconstruction": {
+        "mean": 0.0072047299069123195,
+        "p95": 0.011202765954658389,
+        "max": 0.011702571995556355,
+        "mean_over_D": 0.0627582358572948,
+        "p95_over_D": 0.09758392571552088
+      },
+      "reconstruction_to_source": {
+        "mean": 0.007056226321200039,
+        "p95": 0.01255968972109258,
+        "max": 0.016788151115179062,
+        "mean_over_D": 0.06146466577511258,
+        "p95_over_D": 0.10940368063687385
+      },
+      "bidirectional": {
+        "mean": 0.007130478114056179,
+        "p95": 0.011378575768321752,
+        "max": 0.016788151115179062,
+        "mean_over_D": 0.06211145081620369,
+        "p95_over_D": 0.09911535213878302
+      }
+    },
+    "fitted": {
+      "source_to_reconstruction": {
+        "mean": 0.00021986233852399207,
+        "p95": 0.0006062797154299912,
+        "max": 0.001887297024950385,
+        "mean_over_D": 0.0019151547213431173,
+        "p95_over_D": 0.005281120301254343
+      },
+      "reconstruction_to_source": {
+        "mean": 0.00022421847597246369,
+        "p95": 0.0006193332228576763,
+        "max": 0.0018941815942525864,
+        "mean_over_D": 0.0019530997248269658,
+        "p95_over_D": 0.005394825479449246
+      },
+      "bidirectional": {
+        "mean": 0.00022204040724822788,
+        "p95": 0.0006123243307229132,
+        "max": 0.0018941815942525864,
+        "mean_over_D": 0.0019341272230850417,
+        "p95_over_D": 0.005333773127539455
+      }
+    }
+  },
+  "mean_improved": true,
+  "p95_improved": true
+}

@@ -1,0 +1,651 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 43 讲 · 工具调用 Tool Calling · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="43" data-lesson-title="Tool Calling" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="6"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-6">Agent 工程</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html" selected>第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 43 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>工具调用 Tool Calling</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>工具 schema、参数校验、返回值、权限和副作用。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-reliable-agent-workflow"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从工具调用到可恢复的资产验收流程</a><a class="motion-jump" href="#motion-one-intent-two-counters"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>传输超时，业务作业可能已经登记</a><a class="motion-jump" href="#motion-schema-to-artifact"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>字段通过类型检查，图像仍需验证身份和字节</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson43/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson43.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-43-tool-calling.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（3）</summary><ul><li><a href="math-lab.html#logic-gates">布尔条件、审批与三态验收</a></li><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li><li><a href="math-lab.html#retry-backoff">指数退避、抖动与截止时间</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、模型、宿主和工具职责</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">先给美术一句诚实的状态更新</a></li><li><a href="#section-2">1.1 从一条用户委托读出模型和宿主各负责什么</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、提交、回执和重试</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：同一次超时的两条后台时间线</a></li><li><a href="#section-4">2.1 用时间线推导什么时候能安全重试</a></li><li><a href="#section-5">2.2 受理正确还不够，谁能为交付状态作证</a></li></ol></details></li><li><a href="#section-6" data-ce-chapter="section-6">三、参数、身份和不变量</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-7">3.1 业务不变量比“所有字段都有值”更深一层</a></li><li><a href="#section-8">3.2 同一 JSON 结构为什么有三道独立检查</a></li></ol></details></li><li><a href="#section-9" data-ce-chapter="section-9">四、失败判定与并发恢复</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-10">4.1 四种“GPU 没给我图”的现象要分开</a></li><li><a href="#section-11">4.2 两个 Worker 同时看到空行，为什么不能先查再写</a></li><li><a href="#section-13">4.3 多个工具结果为什么不能按到达顺序装回去</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">五、日志、计数器和待确认结果</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">5.1 用两对日志判断有没有产生第二份作业</a></li><li><a href="#section-16">5.2 在本机练一次解析边界，再对照正式合同</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、阶段可靠性与交付指标</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">6.1 边界样本少的时候，先公布实际计数</a></li><li><a href="#section-19">6.2 用一批 80 项作业区分可靠性、成本和可交付</a></li></ol></details></li><li><a href="#section-20" data-ce-chapter="section-20">七、渲染预览交接案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-21">7.1 用一次升级验服务客户端的假设</a></li><li><a href="#section-22">7.2 让同一张图贯穿五个工件，不靠口头传进度</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">八、面试追问</a></li><li><a href="#section-24" data-ce-chapter="section-24">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">情境选择题 11–12</a></li><li><a href="#section-26">9.1 用一条并发时间线和两条权限证据练手</a></li><li><a href="#foundation-check">写好一份别人接班能用的工具报告</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、模型、宿主和工具职责</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">先给美术一句诚实的状态更新</a></li><li><a href="#section-2">1.1 从一条用户委托读出模型和宿主各负责什么</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、提交、回执和重试</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：同一次超时的两条后台时间线</a></li><li><a href="#section-4">2.1 用时间线推导什么时候能安全重试</a></li><li><a href="#section-5">2.2 受理正确还不够，谁能为交付状态作证</a></li></ol></details></li><li><a href="#section-6" data-ce-chapter="section-6">三、参数、身份和不变量</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-7">3.1 业务不变量比“所有字段都有值”更深一层</a></li><li><a href="#section-8">3.2 同一 JSON 结构为什么有三道独立检查</a></li></ol></details></li><li><a href="#section-9" data-ce-chapter="section-9">四、失败判定与并发恢复</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-10">4.1 四种“GPU 没给我图”的现象要分开</a></li><li><a href="#section-11">4.2 两个 Worker 同时看到空行，为什么不能先查再写</a></li><li><a href="#section-13">4.3 多个工具结果为什么不能按到达顺序装回去</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">五、日志、计数器和待确认结果</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">5.1 用两对日志判断有没有产生第二份作业</a></li><li><a href="#section-16">5.2 在本机练一次解析边界，再对照正式合同</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、阶段可靠性与交付指标</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">6.1 边界样本少的时候，先公布实际计数</a></li><li><a href="#section-19">6.2 用一批 80 项作业区分可靠性、成本和可交付</a></li></ol></details></li><li><a href="#section-20" data-ce-chapter="section-20">七、渲染预览交接案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-21">7.1 用一次升级验服务客户端的假设</a></li><li><a href="#section-22">7.2 让同一张图贯穿五个工件，不靠口头传进度</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">八、面试追问</a></li><li><a href="#section-24" data-ce-chapter="section-24">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">情境选择题 11–12</a></li><li><a href="#section-26">9.1 用一条并发时间线和两条权限证据练手</a></li><li><a href="#foundation-check">写好一份别人接班能用的工具报告</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>收到一个工具回包，可能只说明参数被读懂，也可能意味着作业已经提交。一次超时可以发生在提交前，也可以发生在提交之后。要知道是否需要重试，必须找到业务操作在权威记录里的状态。</p>
+<p>本讲沿一个普通渲染预览请求讲清这些边界。预览面向 studio-a 的 robot-mesh v7，尺寸为 1024 × 1024 px。留档故意让业务操作 intent-b 丢失应答，作业 job-002 仍然存在，并能通过对账取回。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、模型、宿主和工具职责</h2>
+<div class="ce-case"><p>同一资产可以被读取边界信息，也可以进入预览队列。只读检查返回 v7 有 12,400 个三角面，不会新增作业。排队则产生可计数的副作用，需要调用方身份、资产权限和独立业务操作身份。</p>
+<p>模型表达请求，宿主负责权限约束和结果验证，队列的持久状态提供是否提交的证据。客户端看到能构造 JSON，也不能据此宣布动作完成。给用户的状态应逐级区分已提交作业、已生成图和已经可交付的图。</p>
+</div>
+
+<h3 id="foundation-entry">先给美术一句诚实的状态更新</h3>
+<figure class="depth-intro-preview" data-motion-preview="one-intent-two-counters">
+  <div class="motion-stage" hidden></div>
+  <figcaption>传输超时，业务作业可能已经登记 <a href="#motion-one-intent-two-counters">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>下班前五分钟你会收到三样东西：模型给出的预览提议、队列给的受理回执、以及最后可读的图片。模型的提议是“我想调用哪个能力，传哪几个参数”，还没有把东西写进队列。</p><p data-ce-break>回执是服务方给的收据，证明接受了一个逻辑作业，仍要等渲染。真实图片才有可解码的像素、正确的尺寸和可查的输入资产。</p><p data-ce-break>写给美术的状态应随证据更新：拟提交、已受理待渲染、预览已核对。三个词各有事实支撑。</p>
+<p><strong>工具接口（tool interface）</strong>是固定形状的输入与输出约定。函数叫“预览”不够，参数表还要规定输入资产、具体修订、尺寸与可操作范围。</p><p data-ce-break><strong>宿主（host）</strong>是实际接入对话与工具的运行程序。它验证模型的提议，带着已认证的主体身份调用工具，然后独立检查返回。</p><p data-ce-break>一个叫「我有权」的参数没有授予权限。权限由可信会话和对象策略判定。了解前置课程：资产的可测条件见<a href="lesson-42.html">第 42 讲</a>。</p>
+<p>一开始用两项工具就够。检查清单只读元数据，生成预览登记一项异步渲染作业。登记本身就是<strong>副作用（side effect）</strong>，因为会改变队列并占用预算。</p><p data-ce-break>即使随后渲染失败，登记也可能已经发生。想知道是否多做了一次，得观察真实作业数或权威账本。调用记录的行数与作业数不该相等。</p>
+<h3 id="section-2">1.1 从一条用户委托读出模型和宿主各负责什么</h3>
+<p>需求写“给我石门 r7 侧面的一张 1024 像素预览”。可以让模型从语言提议用 <code>get_asset</code> 取证、用 <code>enqueue_preview</code> 排队。</p><p data-ce-break>只有宿主知道当前是谁、在什么项目、是否允许使用这个资源和花多少算力。工具实现负责具体读写，排队服务负责持久状态，模型在可靠结果回来后说明进度。</p><p data-ce-break>若规定预览必须从任务提交界面获得批准，模型可给建议及参数，不能从一行素材描述推出批准。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>能提供什么</th>
+<th>留给下一层的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型</td>
+<td>候选工具名、参数、计划与解释</td>
+<td>提议、语言中的不确定项</td>
+</tr>
+<tr>
+<td>宿主</td>
+<td>解析、规则限制、选择执行和关联结果</td>
+<td>主体、范围、合同版本、call_id</td>
+</tr>
+<tr>
+<td>工具服务</td>
+<td>只读查询、队列受理、数据变更</td>
+<td>作业或事务回执、权威阶段</td>
+</tr>
+<tr>
+<td>工件验收</td>
+<td>核内容、版本、尺寸与交付许可</td>
+<td>实际文件、证据和可交付状态</td>
+</tr>
+</tbody>
+</table>
+</div><p>工程上可以把只读清单、费用预估、作业创建和发布设计为四个工具。这样一个新同学看目录便能理解读取和提交边界，不会误把“一键处理”当无副作用预览。</p><p data-ce-break>参数更好验证，权限也可以按用户和用途收窄。另一方面，过度拆分会增加往返和协调；UI 可以让相邻只读信息在同一响应返回，工具的写入契约仍由真实事务决定。</p><p data-ce-break>给工具起名字要说作用，如 <code>read_asset_manifest</code>，在文档中标出现行版、输出与异常。好的工具让人看到的下一步始终和实际已知状态一致。</p>
+<p><strong>先试看一个问答。</strong> 同事问“现在好了么”，只收到 J19 和 <code>queued</code>。你能回“已受理，正在排队，工件未验证”，不能把已接单解释成任务达成。即使模型回复“生成完成”，后面的系统也应由证据驱动，不从回复文字搬一个 finished 标志。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、提交、回执和重试</h2>
+<div class="ce-case"><p>传输 call_id 标识一次消息尝试，业务操作键标识授权范围内一次预览意图。原请求丢了应答时，可以用不同消息尝试对账，但应保持 intent-b 作为同一个动作的关联依据。</p>
+<p>把 1024 改成 2048 会改变已固定的参数。两种分辨率对应不同意图，沿用旧业务键会让程序无法区分重复提交和范围变化。即使候选键相同，权限范围或来源修订改变也要重新验证。</p>
+</div>
+
+<h3 id="foundation-example">算例：同一次超时的两条后台时间线</h3>
+<p>课堂小案：资产 robot 的 r7 修订已冻结。用户明确委托 1024×1024 的预览一次，业务编号 OP84。第一次传输 t1 已发出，十秒还没收到收据。此时权威队列尚未读回。以下三种处理依赖的前提不同，其中只有对账能说明原委托是否已受理。</p>
+<figure class="course-motion" id="motion-one-intent-two-counters" data-motion-anchor="foundation-example" aria-labelledby="motion-title-one-intent-two-counters">
+  <figcaption id="motion-title-one-intent-two-counters">传输超时，业务作业可能已经登记</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="传输超时，业务作业可能已经登记的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>发出同一个委托</strong> · robot r7 的一次 1024×1024 预览用 OP84 标识业务意图；t1 是本次传输号。</li><li><strong>客户端超时</strong> · 本例队列里已有 OP84→J19，但客户端尚无权威证据。超时画面也可能出现在请求从未到达时。</li><li><strong>按业务键查回</strong> · 按 OP84 查询得到 J19，继续查该作业即可。换一个新业务号会把本例的一次委托变成两次。</li><li><strong>读取并核验图</strong> · J19 完成后，核对实际媒体、尺寸、内容摘要和输入修订。只有这些证据吻合才能交图。</li></ol></noscript>
+</figure>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>做法</th>
+<th>它想解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. 换一个新业务编号立刻补发</td>
+<td>想让后台至少出现一个任务</td>
+</tr>
+<tr>
+<td>B. 读权威队列按 OP84 查回执，再按允许的规则处理</td>
+<td>想先知道这一次有没有真的受理</td>
+</tr>
+<tr>
+<td>C. 把页面标成已提交并等图出现</td>
+<td>想尽快让同事拿到一个状态</td>
+</tr>
+</tbody>
+</table>
+</div><div class="ce-solution"><p class="ce-conclusion"><strong>超时只说明回执未到，后台是否受理要另查</strong></p>
+<p>第一条时间线里，t1 根本没有交到队列。第二条里，服务已登记 J19，只是回执没到。在第二条里，A 会把一次委托扩成两次；C 可能把第一条时间线误报为受理，等多久也不会出图。</p><p data-ce-break>B 能找回 J19 时不要再登记。查不到且证据不足时保留 UNKNOWN。如果契约确认故障在受理前，或后端对同一作用域、同一参数的同编号提供可靠原子去重，才可在预算内以原编号受控重传。换尺寸意味着已经换意图，要重新确认而非借旧回执。</p>
+</div>
+<p>一次传输的编号变了，委托仍可以是同一项；同一个编号也不能挪去代表别的尺寸。两类编号分开以后，错误处理才说得出「这次没收到回包，但上次业务结果找到了」。把 t1、重查及后续生成阶段列在一条时间线上。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>发生的可观察事实</th>
+<th>当前能告诉美术什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t0</td>
+<td>申请把尺寸传成字符串“1024”，合同要求整数</td>
+<td>形状检验拒绝，未发往队列</td>
+</tr>
+<tr>
+<td>t1</td>
+<td>正常申请，服务登记 OP84 → J19，应答丢失</td>
+<td>暂不能确认；前台知道自己超时</td>
+</tr>
+<tr>
+<td>t2</td>
+<td>权威查回 OP84 → J19</td>
+<td>已受理；查询作业，不创建第二个</td>
+</tr>
+<tr>
+<td>t3</td>
+<td>同编号改为 2048，账本拒绝参数冲突</td>
+<td>仍只有 J19；新尺寸需要新意图</td>
+</tr>
+<tr>
+<td>t4</td>
+<td>取得 J19 的有效输出，确认源修订与 1024×1024</td>
+<td>可交付该图，保留原图引用</td>
+</tr>
+</tbody>
+</table>
+</div><p>桌上已经能手推两个数字：一次 1024 预览含 1,048,576 个输出像素；误开两个作业计划处理的输出像素增加到 2,097,152 个。</p><p data-ce-break>像素数是工作量线索，不是 GPU 时间。若新图回包写的是 robot r8，尺寸对得上也不能交。图片和输入身份必须绑定。输入、权限、效果与输出的判定顺序由这里决定。</p>
+<p><strong>派发门。</strong> 设 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 是解码后的参数，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span></span> 是由宿主确认的主体与项目，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 是目标对象的可检查状态，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 是工具名。每项谓词为真或假，无物理单位。注册表、参数形状、访问权限与对象当前状态全部满足才派发：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>x</mi><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>∧</mo><msub><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>∧</mo><msub><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>x</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mo>∧</mo><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">y</mi></mrow><mi>n</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>s</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{dispatch}(n,x,u,s)
+ =\mathrm{registered}(n)\land\mathrm{shape}_n(x)
+ \land\mathrm{allowed}_n(u,x,s)\land\mathrm{ready}_n(x,s).
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">dispatch</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">registered</span></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">shape</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">allowed</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord"><span class="mord mathrm" style="margin-right:0.0139em;">ready</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0573em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div><p><strong>受理门。</strong> 设作用域内首个逻辑请求的键 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></span> 由项目、主体、工具与意图标识组成，账本记 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>=</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L[k]=(b,j)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)</span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></span> 是服务认定的规范化业务参数，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span> 是作业 ID。</p><p data-ce-break>命中同参复用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span>，命中异参给冲突，未命中才能纳入首次受理。保护应落在与真实效应同一个提交边界，否则某次只写账本或只写队列仍会遗失证据。</p><p data-ce-break>跨服务时另设计可复查协议。HTTP 的幂等语义描述多次请求对目标的预期效果；应用用 POST 创建作业是否具备上述保证，由业务契约决定。 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 §9.2.2</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS · Making retries safe with idempotent APIs</a></p>
+<h3 id="section-4">2.1 用时间线推导什么时候能安全重试</h3>
+<p>假设一次渲染写入调用经历受理前、提交、回执到达和读取制品四个时刻。客户端在第 300 ms 超时，只说明它在截止前没拿到响应。</p><p data-ce-break>同样的超时可以来自受理前网络或提交 200 ms 后回执没送达。设两次传输 <code>c1</code>、<code>c2</code> 使用同一个稳定键 <code>o7</code>，服务端第一次在 200 ms 已记录 J19，第二次拿回同一个 J19。</p><p data-ce-break>合计尝试 2 次、登记 1 条、可交付件数当前可能仍为 0。在另一个世界第一次还没到服务，确证后用相同键再次提交也得到 1 项。</p><p data-ce-break>客户端只靠错误字串无法区分这两个世界。 <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2">RFC 9110 的幂等语义</a> · <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS 幂等 API 工程经验</a></p>
+<p>稳定逻辑键反映用户的意图，客户端不应只按参数哈希来代替它。美术连续点击“同角度产两张独立试样”，两个经过授权的业务意图参数可以相同，按纯参数哈希会吃掉一次。</p><p data-ce-break>重试同一试样，参数如果只是字段顺序改变，应使用合同约定的规范内容匹配。它如果把 r7 改 r8，就是不同工作，仍用旧键应返回冲突。记录作业创建效果，不能把不同写语义下所有 HTTP 请求都视为幂等。</p>
+<h3 id="section-5">2.2 受理正确还不够，谁能为交付状态作证</h3>
+<p>验收可以用三条谓词。回执匹配本逻辑意图，服务权威状态表明生成结束，可解码工件的身份和属性符合合同。</p><p data-ce-break>缺任一条就报告已知阶段。例如 <code>job_id=J19</code>、状态 ready，实际存储返回截断文件。前两条满足，只能说明服务上完成了声明，交付不能过。若同尺寸图片属于 J18，解码工作也不会补身份。</p>
+<p>在本课的队列模型中，已提交作业与渲染动作不同：队列接收后可能运行失败，或因重调度在多个 Worker 被执行。</p><p data-ce-break>业务的“不重复”可以要求同一稳定意图只发布一份最终作品，即使处理尝试超过一次。真正能承诺的是具体边界，如一个受理记录和一个绑定的交付对象，不随手对所有下游使用“恰好一次”。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-6">
+<h2 id="section-6">三、参数、身份和不变量</h2>
+<div class="ce-case"><p>一条预览请求需要能定位项目、资产、修订、分辨率和提交动作。传输回包另有 call_id、状态、代码和可选 data。unknown 对应业务状态仍不可证明，不能把空 data 翻译为未产生作业。</p>
+<p>对账结果须返回作业 ID 与原参数供核对。本例取回 job-002，记录仍是 robot-mesh、v7、1024。若以后队列的结果写入文件，文件也应连同源修订和作业身份留档，便于确认这张图确实来自同一委托。</p>
+</div>
+
+<p>先把记录设计到可以在另一天使用。若从终端拿到一条「检查成功」，需要找到项目、版本、计数定义和输出状态。三角面数是计数，像素尺寸写明长宽；没有坐标或网格数据时别作几何质量结论。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>要保存的键</th>
+<th>用来避免的误会</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool contract</td>
+<td>名称与版本、输入/输出模式、是否有写入、错误边界</td>
+<td>相同名称在不同部署执行不同事</td>
+</tr>
+<tr>
+<td>Invocation</td>
+<td>call_id、业务操作标识、作用域、时间与合同版本</td>
+<td>把两个尝试看作两个业务</td>
+</tr>
+<tr>
+<td>AssetRef</td>
+<td>项目、资产 ID、不可变修订、需要时内容摘要</td>
+<td>把昨天的“最新”当今天相同</td>
+</tr>
+<tr>
+<td>Tool result</td>
+<td>受理 ID、执行阶段、类型化数据、未知原因</td>
+<td>受理就报道为完成</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>作业、资产修订、尺寸、可解码内容参考</td>
+<td>误交相同大小的另一张图</td>
+</tr>
+<tr>
+<td>Ledger</td>
+<td>业务键、匹配参数指纹、首条回执、保留期</td>
+<td>日志过期后把未查到说成未发生</td>
+</tr>
+</tbody>
+</table>
+</div><p>下面是教学模式摘录，不直接执行。固定 JSON Schema 方言，在真正采用的校验器中运行。输入模式的额外字段规则收窄允许的形状。</p><p data-ce-break>重复键与非有限数是解码器要解决的歧义，不能等解析覆盖前值以后再由模式补救。应限制尺寸、消息长度和实际资源成本。 <a href="https://json-schema.org/draft/2020-12/json-schema-validation.html">JSON Schema 2020-12</a></p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [&quot;asset_id&quot;, &quot;revision&quot;, &quot;resolution_px&quot;],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;asset_id&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1},
+    &quot;revision&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;minLength&quot;: 1},
+    &quot;resolution_px&quot;: {&quot;type&quot;: &quot;integer&quot;, &quot;enum&quot;: [512, 1024, 2048]}
+  }
+}
+</code></pre>
+</div><p>像素尺寸枚举对应仓库夹具的三个允许档位，资产名称和修订的具体字符约束由脚本补充。本例摘录仅供理解字段，不是完整工具契约。</p><p data-ce-break>像素字段必须是整数，且布尔值不能在语言实现里被误作整数。请求中不让模型指定可信主体。外部资源 URI 通过受控目录解释，文字字段供显示或分类，不授予服务级操作。工具输出的模式同样要校验，并且独立核对资产身份、当前修订及来源。</p>
+<h3 id="section-7">3.1 业务不变量比“所有字段都有值”更深一层</h3>
+<p>设美术要求 <code>asset_id=ruin-door</code>、<code>revision=v3</code>、<code>resolution_px=1024</code>。工具回一个字符串作业号、整数尺寸和非空修订，三个字段都符合类型。若版本是 v2，仍须拒绝作为本批证据。若它给出匹配的资源 URI，却指向 GIF 或 PNG 只写了一半，应在产物读取阶段解码并验证实际尺寸、媒体类型和内容摘要。能收回这件工件，还要证明它来自对应作业，而不是相同尺寸的任意图片。</p>
+<figure class="course-motion" id="motion-schema-to-artifact" data-motion-anchor="section-7" aria-labelledby="motion-title-schema-to-artifact">
+  <figcaption id="motion-title-schema-to-artifact">字段通过类型检查，图像仍需验证身份和字节</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="字段通过类型检查，图像仍需验证身份和字节的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>核对资产修订</strong> · 此回包每个字段的类型正确，版本却是旧的 v2。这个工件不构成本次 v3 的证据。</li><li><strong>解码实际文件</strong> · 回包已经指向 v3，但下载到的 PNG 不完整。需要读真实字节，校验格式、尺寸和摘要。</li><li><strong>串起委托和工件</strong> · 可解码的图像还要能被追溯到对应作业、资产修订和渲染设置，这样同尺寸的其他图也不能串用。</li></ol></noscript>
+</figure>
+
+<p>同尺寸的不同渲染设置也会不同。把相机/预设、网格修订、背景、色彩空间和渲染工具版本作为可追溯输入。</p><p data-ce-break>JSON 中若出现两个 <code>revision</code>，某些解码器会保留最后一个，模式验证看不见被覆盖的值。明确解码严格性并限制体量，之后才按模式检查参数值。</p><p data-ce-break>用了不同解析器时再验证字符串、布尔值和整数边界。调用文本不能提供它本身的可信主体：从已验证的宿主会话获取主体、权限和项目，再用参数中的对象键限定操作范围。</p>
+<h3 id="section-8">3.2 同一 JSON 结构为什么有三道独立检查</h3>
+<p>解码要先检查编码、合法 JSON 和体量。RFC 8259 建议对象成员名唯一，常见解析器遇重名的行为不同；本课的严格工具可以在解码时拒绝重名，避免把被覆盖的字段当从没出现。</p><p data-ce-break>模式校验检查字段形状、必填、可用取值和约束。业务再查身份、当前资产、配额和真正可接受的运行范围。</p><p data-ce-break>让用户自己写“principal=artist”只会增加一个普通数据字段，授权身份来自宿主已验证的环境。 <a href="https://www.rfc-editor.org/rfc/rfc8259.html">RFC 8259</a> · <a href="https://json-schema.org/draft/2020-12/json-schema-validation.html">JSON Schema 验证说明</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>模拟输入</th>
+<th>先卡在哪里</th>
+<th>修正或观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON 文本缺一个右括号</td>
+<td>解码</td>
+<td>完整回传并保持原日志 ID</td>
+</tr>
+<tr>
+<td>两个 <code>revision</code> 同名键</td>
+<td>工具严格解码</td>
+<td>拒绝歧义，用唯一输入重建</td>
+</tr>
+<tr>
+<td><code>resolution_px: &quot;1024&quot;</code></td>
+<td>模式</td>
+<td>以明确整数档传入，避免静默转换</td>
+</tr>
+<tr>
+<td>完整的 <code>asset_id</code> 和过期修订</td>
+<td>业务</td>
+<td>查精确版本权限和锁定情况</td>
+</tr>
+<tr>
+<td>可访问 r7，但费用账户未被允许</td>
+<td>成本或授权</td>
+<td>让用户用有权的项目范围确认</td>
+</tr>
+<tr>
+<td>作业回包合法却指另一份 PNG</td>
+<td>后置验证</td>
+<td>核对作业来源、资产修订和内容</td>
+</tr>
+</tbody>
+</table>
+</div><p>以下是调用记录而非工具的参数模式。保存可核 ID 与摘要，日志不需要包含用户素材或调试凭据。服务能够恢复时，用同一操作 ID 找回初次回执。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  &quot;scope&quot;: {&quot;project_id&quot;: &quot;ruin&quot;, &quot;principal_ref&quot;: &quot;subject-42&quot;},
+  &quot;call_id&quot;: &quot;c2&quot;,
+  &quot;operation_id&quot;: &quot;o7&quot;,
+  &quot;contract&quot;: &quot;enqueue_preview/v3&quot;,
+  &quot;intent&quot;: {&quot;asset&quot;: &quot;ruin-door&quot;, &quot;revision&quot;: &quot;r7&quot;, &quot;size_px&quot;: 1024},
+  &quot;job_id&quot;: &quot;J19&quot;,
+  &quot;stage&quot;: &quot;accepted&quot;,
+  &quot;artifact&quot;: null
+}
+</code></pre>
+</div><p>错误分类也属合同。用稳定的机器码，例如 <code>INVALID_INPUT</code>、<code>VERSION_CONFLICT</code>、<code>ACCEPTANCE_UNKNOWN</code>，在本地 UI 附用户能理解的解释。</p><p data-ce-break>保留哪些可重试、同键是否有保护及回包未知时查询哪个权威接口。字符串中可能包含外部工具或用户原文，只保留诊断必要字段。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-9">
+<h2 id="section-9">四、失败判定与并发恢复</h2>
+<div class="ce-case"><p>开始时校验 JSON 形状、重复字段、参数类型；随后检查工具允许列表、项目授权、资产修订、动作身份和固定参数。即使参数语法合法，也可能超出授权范围或与已经提交的操作参数冲突。</p>
+<p>出现超时时，判断步骤转到权威队列和操作记录。对 intent-b 能读回 job-002 后，继续沿该作业查询即可。查询不到可信证据时保持未知。只有提交前故障已有可靠证明，或服务保证同键与同参数原子写入时，才有按原意图安全重试的依据。</p>
+</div>
+
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-6649f81c7b29bb46.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-6649f81c7b29bb46.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-6649f81c7b29bb46.mmd">查看图示源文件</a></figcaption></figure><p>解码和模式检验时保存安全错误分类：无法解释、形状不对、工具不存在。随后用受信身份审对象与版本，只在合同允许时真正发起写入。</p><p data-ce-break>记录允许/拒绝原因可重查，但不要在错误文本中暴露不必要的路径或数据。有状态变化的动作必须在实际提交边界重核相关条件，早先读过兼容不意味着现在仍成立。</p>
+<p>处理返回分三路。确定没有提交且可重试，按同意图、最大次数和总预算重试；明确提交则用回执继续读作业，逐一检查出件；接收方可能提交但当前无法核验则写 UNKNOWN，先按稳定键对账。</p><p data-ce-break>对只读检查，输出形状坏表明无法使用这次观察，通常无新增作业问题；对写调用，回包坏还要查此前是否已经发生副作用。异常分类是后续工作流路由的输入，不能把所有失败拼成一个布尔值。</p>
+<p>模型适合用证据解释下一步，但宿主保留决定“可以执行哪些工具”的控制权。参数里出现陌生需求或工具回传富文本，只作为外部输入。</p><p data-ce-break>将通知、取消和提交分开记，并且只承诺取消机制实际能保证的边界。实施前可设计三组负控：权限拒绝仍无提交、已提交回包损坏仍只一项，以及同形状输出对应错误资产时被识别。每组给出可机器核对的预计提交数。</p>
+<h3 id="section-10">4.1 四种“GPU 没给我图”的现象要分开</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>当时看见的事实</th>
+<th>可以尝试下一步</th>
+<th>得到新证据前的最强结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求体未解码、模式拒绝</td>
+<td>根据合同重建参数并重新提案</td>
+<td>这次没有受理。</td>
+</tr>
+<tr>
+<td>请求端传输超时，没有作业号</td>
+<td>用原逻辑键查账本，或按合同用同键重试</td>
+<td>受理情况不明。</td>
+</tr>
+<tr>
+<td>有原作业号，队列仍运行</td>
+<td>查作业状态，遵守截止时间和等待策略</td>
+<td>已受理，还未交付。</td>
+</tr>
+<tr>
+<td>有产物声明，无法解码对应图</td>
+<td>报交付对象问题，查原作业、存储和可读性</td>
+<td>当前还无法确认可交付。</td>
+</tr>
+</tbody>
+</table>
+</div><p>工具的只读预查能降低无效任务，真实排队前仍要核对定稿和配额。账本与队列同一个事务边界时可以一次落下业务状态；边界分离时用持久待投递表和稳定事件 ID，让发送器恢复后允许重投，消费者按逻辑身份消除重复生成。</p><p data-ce-break>考虑三处故障：本地事务提交前、提交后发送前、远端效果完成后确认前。每一处设计最小负例：已知原键、调用尝试次数、预期作业数和最终文件数。</p><p data-ce-break>把查不到图等同于“没受理”会在第二和第四行都提出一个新键，浪费整段 GPU 时间。</p>
+<h3 id="section-11">4.2 两个 Worker 同时看到空行，为什么不能先查再写</h3>
+<p>考虑同键 <code>o7</code>，两个请求在并发时同时读“无已有作业”。如果每个线程都先查后分开提交，它们可能分别创建 J19、J20。</p><p data-ce-break>教室里的单线程字典没法说明这一点。正式设计需要把同作用域和稳定键的唯一性与创建作业的写入绑定在原子边界内，再对同参返回原回执、异参拒绝。</p><p data-ce-break>可用支持唯一约束的持久数据库与事务，把参数指纹、作业身份和回执信息一同落库。如果去调另一个外部服务且不共享事务，先持久化待发送意图，再用稳定事件身份和可对账消费端工作，不能把“发送成功”当外部效果完成。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>注入的位置</th>
+<th>最先能看到什么</th>
+<th>应专门核对哪项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地事务提交前故障</td>
+<td>客户端失败，权威账本确认为未提交</td>
+<td>保持同键重试后仅一个登记</td>
+</tr>
+<tr>
+<td>提交后发送任务前进程退出</td>
+<td>账本或待发送事件存在</td>
+<td>重启扫描未派发并恢复原作业</td>
+</tr>
+<tr>
+<td>下游已完成，回执未返回</td>
+<td>可见请求超时，效果一度未知</td>
+<td>以原操作 ID 查真实结果</td>
+</tr>
+<tr>
+<td>两个工作器并发</td>
+<td>可能收到不同调用 ID</td>
+<td>数据库与输出对象仍遵守最终唯一性</td>
+</tr>
+</tbody>
+</table>
+</div><p>对于本地只有一个数据库的练习，上述约束有容易复验的顺序。部署后须明确主节点、只读副本、回执保留期与跨服务时序。</p><p data-ce-break>一个滞后副本三秒没有查到记录，并不足以允许新业务键。若稳定键保护只保留 24 小时，超期后收到重复请求能否包括旧成果由合同说明，客户端可以需要重新授权或人工对账。不要把数据库唯一索引的有效范围扩张到供应商的每一个内部处理尝试。</p>
+<h4 id="section-12">两次调用都在追同一份作业</h4>
+<p>序列图把模型提出的意图、宿主尝试、服务接单和真正交付分开。示例里相同逻辑键的受理已经发生，客户端先用可靠查询取回 J19；是否有预览，要等作业状态和工件匹配另查。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-6ecbb2e190985538.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-6ecbb2e190985538.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-6ecbb2e190985538.mmd">查看图示源文件</a></figcaption></figure><p>表和图需要一起看。如果响应恰在渲染结束后被丢，账本证明的是受理，通过工件读取再证明交付；如果已接单但服务缺最终日志，保持已知的受理、未知的完成。</p><p data-ce-break>回包发给模型的信息也要遵循这个边界，避免显示“任务失败，是否重新提交”后诱发额外 GPU 执行。</p>
+<h3 id="section-13">4.3 多个工具结果为什么不能按到达顺序装回去</h3>
+<p>宿主同一轮可以分别读网格摘要与渲染配额。两个逻辑读没有数据依赖时可以并发，但渲染提交依赖二者核出授权资产及允许的费用，因此应等证据和提交态复查。</p><p data-ce-break>乱序回包须按 call_id 还给原工具，通过输出对象的类型和身份防串线。对同一个资产版本连续两次读取结果，应清楚是同一快照还是会因权限、配额变更不同。并发读过了，并不能保证后续写时条件仍成立。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-14">
+<h2 id="section-14">五、日志、计数器和待确认结果</h2>
+<div class="ce-case"><p>tool_contract_lab.py 的 lost-ack 行在账本实际登记后模拟应答丢失，客户端输出 ACKNOWLEDGMENT_LOST。此时总提交计数从 1 变为 2。reconcile-ack 找回 job-002，计数仍为 2。这一对行能区分恢复已提交结果与创建一个新作业。</p>
+<p>相邻的提交前故障是单独操作的负对照，第一次失败时账本计数为 0，再按同一操作身份重试变为 1。本实验使用本地单进程内存夹具验证规则与关联，真实服务还要验证并发提交、账本持久性和队列回执的边界。</p>
+</div>
+
+<p>仓库脚本需要 Python 3.10+ 与标准库。优先运行下面命令，它把合成报告输出到屏幕，不修改留存 JSON。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson43/tool_contract_lab.py --self-test
+</code></pre>
+</div><p>在报告内按顺序比较 <code>committed_jobs</code>。按课堂预测，「回包丢了」对应计数增加，但「恢复它的回执」不再新增。实际留存如下。 <a href="downloads/examples/lesson43/README.md">实验说明</a> · <a href="downloads/examples/lesson43/example-report.json">留存报告</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报告事件</th>
+<th>实际状态 / 代码</th>
+<th style="text-align:right">已提交计数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>before-commit</td>
+<td>retryable / NO_COMMIT_TRANSIENT</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>retry-commit</td>
+<td>ok / JOB_ENQUEUED</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>same-operation</td>
+<td>ok / EXISTING_JOB</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>lost-ack</td>
+<td>unknown / ACKNOWLEDGMENT_LOST</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>reconcile-ack</td>
+<td>ok / JOB_RECONCILED</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>invalid-write</td>
+<td>unknown / INVALID_TOOL_OUTPUT</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>reconcile-output</td>
+<td>ok / JOB_RECONCILED</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>absent-ledger</td>
+<td>unknown / NO_COMMIT_EVIDENCE</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table>
+</div><p>自检覆盖 21 个场景，另含未知工具、JSON 重键、非有限数、额外字段、错误范围、陈旧修订和非法尺寸。</p><p data-ce-break>照报告独立重算时，读取的是合成作业 ID 和累计提交数。脚本没有调用模型、网络、身份服务、真实文件网格或渲染工具，也没有验证进程重启与多写者事务。</p><p data-ce-break>课堂上的两次传输与两个作业，只共享概念，案例中的 J19 不是留存报告中的同一个对象。</p>
+<p>把练习再推进一步：根据记录区分只读返回无效的 <code>invalid-read</code> 和写入后返回无效的 <code>invalid-write</code>。</p><p data-ce-break>前者无新增作业；后者可以查回已登记作业。若想扩展实验，先写授权撤销后的对账预期，再在副本中调试。保留作业计数，别把工具输出文字当测试断言的唯一输入。</p>
+<h3 id="section-15">5.1 用两对日志判断有没有产生第二份作业</h3>
+<p>留存报告覆盖提交前失败与提交后丢回包。作业数反映副作用是否发生，业务意图键与作业号的对应关系反映恢复有没有另建作业。</p><figure class="cv-figure" id="visual-43-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-43-1.svg" data-cv-zoom aria-label="查看大图 · 不同调用可以指向同一份作业"><img src="assets/course-visual/visual-43-1.svg" alt="同一逻辑操作先超时，再登记作业001，重放返回同一作业并保持一次提交。另一操作丢失响应时，客户端看不到作业 ID。" loading="lazy" decoding="async" width="760" height="313"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">不同调用可以指向同一份作业</strong><p>合成的工具合同运行报告。累计提交数由实验观察器提供。调用方应根据回读判断业务结果。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-43-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson43/example-report.json</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import json
+from pathlib import Path
+
+report = json.loads(Path(&quot;examples/lesson43/example-report.json&quot;).read_bytes())
+cases = {item[&quot;case&quot;]: item for item in report[&quot;cases&quot;]}
+for original, repeated in ((&quot;retry-commit&quot;, &quot;same-operation&quot;),
+                           (&quot;lost-ack&quot;, &quot;reconcile-ack&quot;)):
+    first, repeat = cases[original], cases[repeated]
+    assert first[&quot;committed_jobs&quot;] == repeat[&quot;committed_jobs&quot;]
+    print(original, repeated, repeat[&quot;committed_jobs&quot;],
+          repeat[&quot;result&quot;][&quot;data&quot;][&quot;job_id&quot;])
+assert cases[&quot;before-commit&quot;][&quot;committed_jobs&quot;] == 0
+assert cases[&quot;reconcile-ack&quot;][&quot;committed_jobs&quot;] == 2
+assert cases[&quot;absent-ledger&quot;][&quot;result&quot;][&quot;status&quot;] == &quot;unknown&quot;
+</code></pre>
+</div><p>第二对的累计计数比较重要。若脚本打印 2，说明恢复后整套夹具累计仍有两件作业，并不说明这一个逻辑请求创建过两份。另核对两次写使用目的是什么、什么时候有可核实的制品。没有回执不代表一定没有发生成本。</p>
+<p>对照<a href="downloads/archive/lessons/43/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-16">5.2 在本机练一次解析边界，再对照正式合同</h3>
+<p>以下 Python 3.10+ 标准库代码可以从空目录复制运行，不接网络、不创建作业。运行前预测：有重复键、NaN 和布尔整数三种情况在哪一层失败。这个探针只教解码与最小尺寸判定，正式工程仍要使用完整模式与授权。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import json
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f&quot;duplicate key: {key}&quot;)
+        result[key] = value
+    return result
+
+def reject_constant(value):
+    raise ValueError(f&quot;non-JSON constant: {value}&quot;)
+
+def parse_resolution(text):
+    args = json.loads(
+        text,
+        object_pairs_hook=unique_object,
+        parse_constant=reject_constant,
+    )
+    if not isinstance(args, dict):
+        raise ValueError(&quot;expected object&quot;)
+    value = args.get(&quot;resolution_px&quot;)
+    if type(value) is not int or value not in {512, 1024, 2048}:
+        raise ValueError(&quot;unsupported resolution&quot;)
+    return value
+
+assert parse_resolution('{&quot;resolution_px&quot;:1024}') == 1024
+for example in (
+    '{&quot;revision&quot;:&quot;r7&quot;,&quot;revision&quot;:&quot;r8&quot;,&quot;resolution_px&quot;:1024}',
+    '{&quot;resolution_px&quot;:NaN}',
+    '{&quot;resolution_px&quot;:true}',
+    '{&quot;resolution_px&quot;:&quot;1024&quot;}',
+):
+    try:
+        parse_resolution(example)
+    except ValueError as error:
+        print(error)
+    else:
+        raise AssertionError(f&quot;accepted unexpected input: {example}&quot;)
+</code></pre>
+</div><p>代码示意 Python 内部类型策略，JSON Schema 2020-12 的 <code>integer</code> 按数值是否有小数部分描述，和某些语言解码后的具体类型不必相同。</p><p data-ce-break>如果接口决定接受或拒绝 <code>1024.0</code>，把它加入契约测试，并让所有语言版本一致。对于较大载荷，还要在 parse 前做字节、深度和资源约束；教学代码未实现全部限制。 <a href="https://json-schema.org/draft/2020-12/json-schema-validation.html">JSON Schema 验证规范</a></p>
+<p><strong>接上合成作业实验。</strong> 对照已有 fixture，把一条非法参数送到工具层，权威作业计数应无变化；让写成功后产生坏回包，计数增加一次；同键对账不应再增。</p><p data-ce-break>要测试持久和多客户端，另在本地受控的数据库环境重复“并发两个同键”和“提交后断进程”步骤，以数据库记录和文件身份验证，不能只用 CLI 的 21 个单进程场景来声称上线保证。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-17">
+<h2 id="section-17">六、阶段可靠性与交付指标</h2>
+<div class="ce-case"><p>统计丢应答时，传输层记录一次未知，业务层记最终确认的作业身份。若对账后计数增加，应检查是否发生重复入队；本例计数未增加，恢复取得的是已有作业。用户能下载的渲染结果还要从产物读取和验收记录统计。</p>
+<p>生产监控至少分开看请求拒绝、状态未知并恢复、重复提交、按时产出和最终可交付。某一条调用从 unknown 变成 ok，可能体现的是证据恢复，而不是渲染器异步补做了一次。</p>
+</div>
+
+<p>若一批 100 次调用有 90 次成功解析，80 次得到可接受回包，权威登记 76 项，65 项拿到正确文件，你需要四个分母不同的指标。</p><p data-ce-break>不能把 90% 解析成功报成 90% 新图交付。先画单位：一次传输、一项业务意图、一份可核文件。它们可一对多或多对一。</p><p data-ce-break>供人员排障的报表应并列报解码拒绝、非法用途、未知结果与有证据的后置失败。</p>
+<p>重试评估还应按逻辑操作计重复效果。例如应产生 40 项意图，登记计数 42，逐键核对应核明重复在哪些意图，不能假定每个差额都来自某个短时间窗。</p><p data-ce-break>对账覆盖应报哪些 UNKNOWN 后来被确定，而不是删掉未知记录提高表观成功。排队时延与渲染时延分开，输出版本错配以同版证据为参考。</p><p data-ce-break>报告缩短均值时也要看尾部与保留期限。不同版本契约混合统计，不能直接解释质量变化。</p>
+<h3 id="section-18">6.1 边界样本少的时候，先公布实际计数</h3>
+<p>团队一天接受了 120 次调用尝试，折叠为 90 个逻辑操作。70 个在窗口内收到受理或匹配回执，65 个已完成报告，60 个有身份和有效解码的图。</p><p data-ce-break>分别报告受理覆盖 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mi mathvariant="normal">/</mi><mn>90</mn></mrow><annotation encoding="application/x-tex">70/90</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">70/90</span></span></span></span></span>，窗口内已验交付 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi mathvariant="normal">/</mi><mn>90</mn></mrow><annotation encoding="application/x-tex">60/90</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">60/90</span></span></span></span></span>，以及已报完成的产物通过 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi mathvariant="normal">/</mi><mn>65</mn></mrow><annotation encoding="application/x-tex">60/65</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">60/65</span></span></span></span></span>。剩余情况要按已知未受理、处理中和状态未知展开。</p><p data-ce-break>对时间推断按 p50、p95 和超时数列出样本边界：窗口边上尚未完成的任务不能因缺耗时从图表里消失。</p><p data-ce-break>对状态不明的请求再单列按键重复后是否确认了同一工件，检验恢复行为。此处是教学数据，不是保留实验的线上测量。</p>
+<h3 id="section-19">6.2 用一批 80 项作业区分可靠性、成本和可交付</h3>
+<p>教学批次计划 80 个意图，产生 112 次调用尝试。假设权威回执确认 74 个意图受理，其中 69 个到达终态，66 个拿到能验身份、尺寸的图。</p><p data-ce-break>三个比例是受理覆盖 74/80=92.5%，可证产物率 66/80=82.5%，已完成作业的产物通过按实际业务结果另核。</p><p data-ce-break>若 69 的“到达终态”包括 2 个取消，无取消而有完成声明的分母应按日志实际是 67，产物通过 66/67，绝对不能将 66/69 的分母解释成完成声明。其余情况分别贴取消、明确失败、未完成或状态未知。</p>
+<p>把 112/80=1.4 次尝试/意图作为恢复成本，在同版本和同一失败分布下比较。还可报识别重复提交的意图比例、p95 对账时间、首次可验证成果耗时和账本已覆盖的未知结果。</p><p data-ce-break>没有权威对照时不能声称“重复产物为零”，能准确报告的是在覆盖范围内没有检测到。轮询太快能挤压队列接口，过慢拖后交付；总时间和次数预算要和业务截止时间明确连接。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-20">
+<h2 id="section-20">七、渲染预览交接案例</h2>
+<div class="ce-case"><p>值班交接沿 intent-b 留下固定参数、首次尝试、故障证据、对账后的 job-002 和当前队列状态。若修订已经不是 v7，交付目标又发生变化，应先确认哪个作业仍被授权使用，避免拿旧任务替新的交付。</p>
+<p>取回作业身份以后，再从目标存储读取预览文件，复核来源版本、分辨率和可访问状态，才可填写用户交付。这个例子到队列即已证实复用，实际渲染和目标发布仍由后续记录证明。</p>
+</div>
+
+<p>你已找到正确的受理回执，渲染告知“已完成”。资源存储却还未能读到图，另一同事认为可以先发参照的一张同尺寸旧图。</p><p data-ce-break>现在可以做三个动作：说明已受理且当前文件核验尚缺，等待或有限重查；重发新委托；先发送旧图但标新结果。</p><p data-ce-break>旧图可能帮助讨论，但标为旧参考、是否可共享另有授权，不应冒充本次产物。盲重发会把正常的存储延迟变成重复排队。</p><p data-ce-break>最少的可靠处理是保留回执、重读状态与受控制品，按已有约定向同事更新。若后来读取成功，核对资产、作业与输出摘要再交付。</p>
+<p>再给生产多放一条反例：资产主分支已推进到 r8，r7 的旧请求终于跑完。若合同仍允许交 r7，可报告其确切身份；若工作要求已更新，主线程需重新确认 r8 的新委托，同时不要把 r7 的迟到回执删掉。</p><p data-ce-break>图档散列可定位内容，操作标识指向原委托，两者各有用处。向评审写一行「J19，机器人 r7，1024²，已核对并附可读来源」比一句“done”更有用。</p>
+<h3 id="section-21">7.1 用一次升级验服务客户端的假设</h3>
+<p>第一版 <code>enqueue_preview</code> 使用固定像素档，某旧客户端在收到作业号后立刻显示“完成”。准备升级前复制一份只读样本，明确老回包到新适配层的映射：旧版的作业号信息只用于已受理，新版状态有 <code>queued</code>、<code>running</code>、<code>ready</code>。</p><p data-ce-break>对报告声明 <code>ready</code> 的成功例仍需检查实际图。先在兼容环境中试相同资产和同一逻辑键的请求，拿错误结果和成功结果都测试。</p><p data-ce-break>记录新旧契约的有效期和账本保留期限，旧未完成任务仍用能查询它的会话或兼容路径。举例改回包后，乐观前端显示若误报，会使美术在真图未生成时去请求再次创建；因果链要和版本回归一起说明。</p>
+<h3 id="section-22">7.2 让同一张图贯穿五个工件，不靠口头传进度</h3>
+<p>假设预览工作如期结束。给交付者先发一条机器可核索引：项目 ruin、资产 r7、初始意图 o7、当次有效合同 enqueue_preview/v3、权威作业 J19、目标视图 side-v2、图像解码 1024²、已纳入许可的可读引用。</p><p data-ce-break>若请求过长需要脱敏，只去掉不参与匹配的内容。另设参考图区，明确其修订和拍摄设置，用户可决定是否暂用，后台不会把它当核心交付。</p><p data-ce-break>次日主分支升级到 r8，旧图仍绑定 r7，新的批准创建另一条逻辑任务，不能覆写旧产物让日志失真。</p><figure class="cv-figure" id="visual-43-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-43-2.svg" data-cv-zoom aria-label="查看大图 · 五个工件共同证明哪张图可交付"><img src="assets/course-visual/visual-43-2.svg" alt="委托、工具合同、服务日志、资产工件和验收记录共同指向r7的侧视预览作业J19。" loading="lazy" decoding="async" width="760" height="240"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">五个工件共同证明哪张图可交付</strong><p>以本讲侧视预览工单示意追踪关联字段。下一版资产需要新的批准和逻辑任务。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-43-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-43-tool-calling.md，第七节五工件案例。</span></details></div></figcaption></figure>
+<p>练习加入一条“编辑器读到的新资产”通知，要求侧面预览更换内容。宿主先读合同核它是否来自已授权的用户操作，再把新 revision 绑定新的意图后派发。</p><p data-ce-break>旧作业的成本可能已发生，取消只传递请求，最终以权威状态和已保存文件来更新。故障复盘关注正确的一次交付以及总 GPU 占用、已知重复和丢失时段。取消的业务反馈要说实际是否停止，不把控制台发送取消确认误成取消生效。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">八、面试追问</h2>
+<p><strong>模型给了函数调用，你的程序能直接做吗？</strong></p><details class="interview-answer" data-interview-question="模型给了函数调用，你的程序能直接做吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>模型给的是请求建议。宿主确认工具在本任务的允许列表内，验证输入 Schema、取值和对象归属，再用当前身份核对作用域、预算和副作用，必要时安排人工审批。发布时由具备权威的服务在提交边界重核授权和目标世代，并原子更新。</p><p>这样能挡住参数合法但访问另一项目、读取后版本已变或批准已撤回的调用。回包和最终效果继续分别验证，例如「作业受理」之后要按该操作查作业产物。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>宿主先确认调用者及项目，核对工具注册、参数类型、对象状态与授权。即使解析通过仍可能行版本陈旧。说明在哪个提交边界重核，而不是只说“用了工具模式”。</p></details></div></details>
+<p><strong>为什么不能用 call_id 做业务去重？</strong></p><details class="interview-answer" data-interview-question="为什么不能用 call_id 做业务去重？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>调用 ID 解决一次通信中的关联，网络重试或平台转换可以生成新的调用 ID。业务去重需用跨重试稳定的操作键，并绑定租户、动作、目标和规范化参数指纹。三次提交同一预览意图，服务端应只建一个作业，并给出原回执。</p><p>同一键带不同参数应拒绝并记录冲突。一个新的合法意图应使用新键。唯一约束、业务写入和账本记录应落在可证明的原子边界，且承诺受回执保留期和服务范围限制。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>每次发送都可能生成新 ID。传输 ID 关联回包，稳定意图键关联效果。举同一受理 3 次联系仍只该有 1 个作业的例子，并说明同键异参如何拒绝。</p></details></div></details>
+<p><strong>收到错误，但后台实际写成功怎么办？</strong></p><details class="interview-answer" data-interview-question="收到错误，但后台实际写成功怎么办？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先把状态记为不确定并保留本次作用域、客户端操作键和参数摘要。查询实际拥有写入状态的账本或供应商：匹配回执后返回原结果，并核对对象；若仍在途则等待或查状态。</p><p>没有记录时要看服务的可见性、事务保证和保留期。只有契约明确允许时才用原键重放。若仍无法确定，应保留未知并升级处理，避免直接用新键发起第二次有副作用的操作。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>区分执行响应与效果。按稳定键查权威回执，确认同一作用域和逻辑请求。没有可靠证据则保留未知。指出自己能保证的提交与保留边界。</p></details></div></details>
+<p><strong>直接改一个新版本的尺寸，可沿用原批准吗？</strong></p><details class="interview-answer" data-interview-question="直接改一个新版本的尺寸，可沿用原批准吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>批准至少绑定资产修订、参数范围、动作和目标作用域，也可能绑定成本与时效。尺寸变化会影响资源消耗和产物，若原批准只覆盖精确尺寸，或新参数超出批准范围，就重新审批。可复用批准的前提是该变化事先明确被同一合同授权。</p><p>将新参数作为新意图登记，提交时重查权限和当前版本。原幂等键的请求指纹已经固定，收到同键异参应拒绝，避免把第二个意图当成重试。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>原委托描述了确切资产与尺寸，更改可能影响 CPU/GPU 与数据范围；重新确认用途与参数。后端用旧键收到新参应拒绝。</p></details></div></details>
+<p><strong>如何把工具测试做成发布信号？</strong></p><details class="interview-answer" data-interview-question="如何把工具测试做成发布信号？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>按协议、业务和真实效果建立分层回归。在固定测试对象上测有效输入、参数边界、拒绝跨项目、陈旧版本、同键同参和同键异参。同时注入「已提交但丢失响应」及重复交付，查权威回执、真实作业数和最终产物。</p><p>发布门可明确每种场景期望状态和证据，再在授权的测试环境验证真实认证、持久账本、并发和升级兼容。成功得到一次工具回包只覆盖接口层。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>让正常用例、权限负控、未知回包和错版本输出可复现。技术上能调用某函数与业务交付通过分别验证。跑生产集成时再加真实认证、持久账本和并发测试。</p></details></div></details>
+<p><strong>问：超时后可以直接切另一家服务吗？</strong></p><details class="interview-answer" data-interview-question="问：超时后可以直接切另一家服务吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>原服务超时可能是已创建但响应丢失。先用原操作键查询原供应商和本地账本，辨别已完成、在途、明确未受理和未知。如果已经请求取消，等待能证明取消终态的回执或查询，单有取消受理也可能仍在计费。</p><p>只有在策略允许并且责任人接受可能重复成本与产物时，才另发一个有独立键的替代意图。跟踪双方状态，把重复计费和未采用产物纳入对账。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>跨供应商往往不能共用作业账本，也无法靠第二家确认第一家的状态。先按原钥对账；若必须赶窗口，明确记录可能重复的 GPU 费和产物，按正式权限决定是否再创建。取消同样是有身份的操作。提交取消申请后尚要查远程状态，只有权威结果才说明已经停止，并记录已计成本与结果文件如何处理。</p></details></div></details>
+<p><strong>什么时候不需要队列和复杂恢复？</strong> 如果工具只做无副作用的小计算、输入便宜且立即返回，可以由宿主调用并核验类型，用简单的时限与少量重试。若会占大型 GPU 或写发布索引，提交和核对必须可持久复查。说明你根据副作用、成本、并发与可逆性来选设计。</p>
+<p><strong>回包里的 URL 需要再验吗？</strong> 先确认引用的来源、允许范围和作业关系，再从获准的只读接口取对应工件、验证解码和摘要。</p><p data-ce-break>工具给任意文本链接不授予访问身份，URL 形状合规也不会证明图片来自该作业。追问预签名 URL 过期，使用原作业身份从受控入口获取新可读引用，不在模型侧重建权限。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-24">
+<h2 id="section-24">九、小测</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>新情况</th>
+<th>判断与反馈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 尺寸为字符串“1024”，合法 JSON，能派发吗？</td>
+<td>不能。能解析与模式允许是两道门。</td>
+</tr>
+<tr>
+<td>2. 读清单成功，作业数应增加吗？</td>
+<td>读合同没有作业副作用；增加表明实现边界不一致。</td>
+</tr>
+<tr>
+<td>3. 先确认未提交，是否必须用新编号重发？</td>
+<td>不需要。若同一意图可重试，用旧操作键以便对账。</td>
+</tr>
+<tr>
+<td>4. 只收到 200，能说图片可下载吗？</td>
+<td>不能。还要查真实输出、解码和身份。</td>
+</tr>
+<tr>
+<td>5. 同键同参返回之前 J19，作业总数应增加吗？</td>
+<td>在本课去重合同下不增加。</td>
+</tr>
+<tr>
+<td>6. 同键改至 2048 后还能得到旧回执并报告已渲染 2048 吗？</td>
+<td>不行。参数冲突，旧回执只描述原参数。</td>
+</tr>
+<tr>
+<td>7. 两文件同尺寸，r7 与 r8 能互换吗？</td>
+<td>仅尺寸吻合不足。须匹配所委托修订与工具证据。</td>
+</tr>
+<tr>
+<td>8. 失败对账只查过滞后索引，能说从未写入吗？</td>
+<td>无法证明。需要读权威记录或契约允许的去重。</td>
+</tr>
+<tr>
+<td>9. 希望做多次独立渲染，能一直用一个相同业务键吗？</td>
+<td>新业务意图需新标识；否则后端可能复用旧作业。</td>
+</tr>
+<tr>
+<td>10. 候选图丢失和模型输出坏 JSON 用哪一套告警？</td>
+<td>应拆为交付对象缺失与解码拒绝，责任和措施不同。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-25">情境选择题 11–12</h3>
+<ol start="11">
+<li>一次排队请求超时，没有看见作业号。哪个动作更有机会在无新增作业下确认结果？ A. 换一个新业务键重新创建 B. 先用原键查受理，按合同允许时同参同键重发 C. 从资产目录中找第一张同尺寸图 D. 告知用户一定未创建。</li>
+<li>回包格式完整，状态显示完成，关联的图像解码失败。最有依据的输出是？ A. 交付已验证 B. 工具一定没受理 C. 先把图片换成示意图 D. 已有完成声明，图像仍待恢复或核验。</li>
+</ol>
+<details>
+<summary>展开选项反馈</summary>
+<p>11 选 B。查账本可确认既有意图。同键重发具备怎样的保护要查合同。A 可能制造第二次写入，C 找到的工件未绑定原作业，D 把客户端缺信息当服务未执行。</p>
+<p>12 选 D。当前结果在工件层有缺口。A 把声明等同于可读工件，B 无法由解码失败推断受理阶段，C 提供了与任务没有可验证绑定的另一个文件。</p>
+</details>
+<h3 id="section-26">9.1 用一条并发时间线和两条权限证据练手</h3>
+<p><strong>练习 A。</strong> 收到三次请求。前两个 call_id 不同，作用域、operation_id、参数全同；第三个同 operation_id 却用更高分辨率。原作业先写成功，回包丢了。服务若遵守本课合同，应有几项提交？分别回复哪项信息？</p>
+<details>
+<summary>查看练习 A 的推理</summary>
+<p>应只有一个受理。第一次调用未知可对账；第二次返回同一权威回执；第三次同键异参必须冲突。直到匹配的工件可读且验证合格才报告交付。若第二次说新建了一项，检查原子性、唯一键范围及保留期。评分至少给 1 分用于说明三种 ID 各司其职。</p>
+</details>
+<p><strong>练习 B。</strong> 工具回一个正确格式、正确作业 ID 与合规尺寸的结果，关联图像属于别的项目。把下一步写成一条给美术的状态和一条给服务负责人查的证据。</p>
+<details>
+<summary>查看练习 B 的推理</summary>
+<p>给美术说作业已回传，当前图未通过归属验证，暂不可交。给服务负责人看原作用域、权威作业与存储映射、资源身份、生成输入摘要和复验结果。应使用原作业对账，而不是从异项目读取替代素材或重新提交。答题核权限、身份绑定、交付状态三项。</p>
+</details>
+<h3 id="foundation-check">写好一份别人接班能用的工具报告</h3>
+<p><strong>开放题 1：队列坏回包，设计重查。</strong> 写请求主体、项目、资产修订、尺寸、逻辑键和本次传输 ID。画“已登记与未登记”两图并解释同一个超时。</p><p data-ce-break>给权威查询结果匹配找回一项，滞后读无结果保留 UNKNOWN，确认未提交且可重试时按原意图受控重送。在每条分支给出预期作业计数。</p>
+<p><strong>开放题 2：输出报告里两张图都 1024，哪一张有资格发送？</strong> 构建验证单：匹配作业 ID、资产摘要和规则版本，确认输出尺寸及解码，独立只读查询内容地址。如果仅有旧图，把它明确作为旧参考并确认可分享范围。评分看证据绑定、权限与交付结论。</p>
+<p><strong>开放题 3：如何用 100 次调用评审下次改版？</strong> 分开传输次数、业务意图数和验证过的制品数。为前置拒绝、写入后未知、后置错绑各保留行。</p><p data-ce-break>对比旧新版的业务成功、重复效果、对账覆盖与端到端时延。说明所选工作量、版本和场景，不能从当日夹具值推断整个生产环境。</p>
+<p>本节设计一条接口的责任；下一讲把它接到不同宿主，让消息形状与资产质量仍有各自可查的证据。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">追查预览任务超时后到底生成了几份作业</h2>
+      <p class="depth-lead">发起一次网格预览后没收到结果，沿契约、服务受理和文件证据三段确认能否交付。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>写清一次业务请求</strong>
+        <span>资产修订、渲染参数和操作键</span></summary><p>按工具输入契约校验资产与参数，为同一业务操作保留操作键，并给每一次网络调用单独分配请求 ID。</p></details></li>
+      <li><details><summary><strong>记录受理和超时</strong>
+        <span>尝试日志与最后可确认状态</span></summary><p>关联请求 ID、操作键和已看到的服务端回执。超时后登记结果未知，再用操作键查询作业账本。</p></details></li>
+      <li><details><summary><strong>按账本结果恢复</strong>
+        <span>同一操作对应的作业 ID 与提交计数</span></summary><p>找到已受理的作业就跟踪原作业；在支持幂等重放且参数一致时复用原键。比较计数确认是否新增了任务。</p></details></li>
+      <li><details><summary><strong>核实预览产物</strong>
+        <span>绑定修订与作业的预览文件回执</span></summary><p>回读图像的路径与哈希，核对来源资产修订和渲染作业。向接收方明确可交文件或当前仍缺的证据。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-51.html#flow-agent-to-delivery-stage-1">同一份 3D 道具请求，从执行到可重试交付 · 工具契约</a></nav>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-42.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 42 讲 · TA 质量与生产验收</strong></a><a href="lesson-44.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 44 讲 · MCP</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":43,"id":"one-intent-two-counters","anchor":"foundation-example","title":"传输超时，业务作业可能已经登记","frames":[{"label":"发出同一个委托","note":"robot r7 的一次 1024×1024 预览用 OP84 标识业务意图；t1 是本次传输号。","marks":[{"kind":"label","id":"client-title","geometry":[123,33],"tone":"ink","text":"预览客户端","align":"middle"},{"kind":"label","id":"queue-title","geometry":[505,33],"tone":"ink","text":"权威队列","align":"middle"},{"kind":"line","id":"lifeline-0","geometry":[123,43,123,226],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"lifeline-1","geometry":[505,43,505,226],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"send","geometry":[136,79,492,79],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"send-label","geometry":[314,69],"tone":"blue","text":"t1 · 委托 OP84","align":"middle"}]},{"label":"客户端超时","note":"本例队列里已有 OP84→J19，但客户端尚无权威证据。超时画面也可能出现在请求从未到达时。","marks":[{"kind":"label","id":"client-title","geometry":[123,33],"tone":"ink","text":"预览客户端","align":"middle"},{"kind":"label","id":"queue-title","geometry":[505,33],"tone":"ink","text":"权威队列","align":"middle"},{"kind":"line","id":"lifeline-0","geometry":[123,43,123,226],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"lifeline-1","geometry":[505,43,505,226],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"send","geometry":[136,79,492,79],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"send-label","geometry":[314,69],"tone":"blue","text":"t1 · 委托 OP84","align":"middle"},{"kind":"rect","id":"queue-row","geometry":[437,83,137,77],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"queue-rule","geometry":[437,111,574,111],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"queue-cell","geometry":[506,83,506,160],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"operation-title","geometry":[470,105],"tone":"ink","text":"委托键","align":"middle"},{"kind":"label","id":"job-title","geometry":[538,105],"tone":"ink","text":"作业","align":"middle"},{"kind":"label","id":"operation","geometry":[470,141],"tone":"blue","text":"OP84","align":"middle"},{"kind":"label","id":"job","geometry":[538,141],"tone":"teal","text":"J19","align":"middle"},{"kind":"line","id":"dead-ack","geometry":[425,121,286,121],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"lost-a","geometry":[270,114,284,128],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"lost-b","geometry":[270,128,284,114],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"timeout","geometry":[202,128],"tone":"orange","text":"应答中断","align":"middle"}]},{"label":"按业务键查回","note":"按 OP84 查询得到 J19，继续查该作业即可。换一个新业务号会把本例的一次委托变成两次。","marks":[{"kind":"label","id":"client-title","geometry":[123,33],"tone":"ink","text":"预览客户端","align":"middle"},{"kind":"label","id":"queue-title","geometry":[505,33],"tone":"ink","text":"权威队列","align":"middle"},{"kind":"line","id":"lifeline-0","geometry":[123,43,123,226],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"lifeline-1","geometry":[505,43,505,226],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"send","geometry":[136,79,492,79],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"send-label","geometry":[314,69],"tone":"blue","text":"t1 · 委托 OP84","align":"middle"},{"kind":"rect","id":"queue-row","geometry":[437,83,137,77],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"queue-rule","geometry":[437,111,574,111],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"queue-cell","geometry":[506,83,506,160],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"operation-title","geometry":[470,105],"tone":"ink","text":"委托键","align":"middle"},{"kind":"label","id":"job-title","geometry":[538,105],"tone":"ink","text":"作业","align":"middle"},{"kind":"label","id":"operation","geometry":[470,141],"tone":"blue","text":"OP84","align":"middle"},{"kind":"label","id":"job","geometry":[538,141],"tone":"teal","text":"J19","align":"middle"},{"kind":"line","id":"dead-ack","geometry":[425,121,286,121],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"lost-a","geometry":[270,114,284,128],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"lost-b","geometry":[270,128,284,114],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"timeout","geometry":[202,128],"tone":"orange","text":"应答中断","align":"middle"},{"kind":"arrow","id":"lookup","geometry":[136,159,422,159],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"query-caption","geometry":[280,150],"tone":"blue","text":"按 OP84 查","align":"middle"},{"kind":"arrow","id":"response","geometry":[433,207,136,207],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"result","geometry":[290,197],"tone":"teal","text":"同一作业 J19","align":"middle"}]},{"label":"读取并核验图","note":"J19 完成后，核对实际媒体、尺寸、内容摘要和输入修订。只有这些证据吻合才能交图。","marks":[{"kind":"label","id":"client-title","geometry":[123,33],"tone":"ink","text":"预览客户端","align":"middle"},{"kind":"label","id":"queue-title","geometry":[505,33],"tone":"ink","text":"权威队列","align":"middle"},{"kind":"line","id":"lifeline-0","geometry":[123,43,123,226],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"lifeline-1","geometry":[505,43,505,226],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"send","geometry":[136,79,492,79],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"send-label","geometry":[314,69],"tone":"blue","text":"t1 · 委托 OP84","align":"middle"},{"kind":"rect","id":"queue-row","geometry":[437,83,137,77],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"queue-rule","geometry":[437,111,574,111],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"queue-cell","geometry":[506,83,506,160],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"operation-title","geometry":[470,105],"tone":"ink","text":"委托键","align":"middle"},{"kind":"label","id":"job-title","geometry":[538,105],"tone":"ink","text":"作业","align":"middle"},{"kind":"label","id":"operation","geometry":[470,141],"tone":"blue","text":"OP84","align":"middle"},{"kind":"label","id":"job","geometry":[538,141],"tone":"teal","text":"J19","align":"middle"},{"kind":"line","id":"dead-ack","geometry":[425,121,286,121],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"lost-a","geometry":[270,114,284,128],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"lost-b","geometry":[270,128,284,114],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"timeout","geometry":[202,128],"tone":"orange","text":"应答中断","align":"middle"},{"kind":"arrow","id":"lookup","geometry":[136,159,422,159],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"query-caption","geometry":[280,150],"tone":"blue","text":"按 OP84 查","align":"middle"},{"kind":"arrow","id":"response","geometry":[433,207,136,207],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"result","geometry":[290,197],"tone":"teal","text":"同一作业 J19","align":"middle"},{"kind":"rect","id":"preview","geometry":[465,177,81,55],"tone":"teal","text":"","align":"middle"},{"kind":"poly","id":"preview-mesh","geometry":[475,219,494,191,517,205,535,219],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"asset-caption","geometry":[413,236],"tone":"teal","text":"r7 · 1024 px","align":"middle"}]}]},{"lesson":43,"id":"schema-to-artifact","anchor":"section-7","title":"字段通过类型检查，图像仍需验证身份和字节","frames":[{"label":"核对资产修订","note":"此回包每个字段的类型正确，版本却是旧的 v2。这个工件不构成本次 v3 的证据。","marks":[{"kind":"label","id":"codec-title","geometry":[496,42],"tone":"ink","text":"实际 PNG","align":"middle"},{"kind":"rect","id":"table","geometry":[38,57,293,151],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"request-title","geometry":[184,85],"tone":"ink","text":"委托","align":"middle"},{"kind":"label","id":"returned-title","geometry":[279,85],"tone":"ink","text":"回包","align":"middle"},{"kind":"line","id":"field-column-0","geometry":[126,58,126,208],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"field-column-1","geometry":[228,58,228,208],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"field-row-0","geometry":[38,96,331,96],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-0","geometry":[82,122],"tone":"ink","text":"资产","align":"middle"},{"kind":"label","id":"expected-0","geometry":[180,122],"tone":"ink","text":"门","align":"middle"},{"kind":"label","id":"actual-0","geometry":[280,122],"tone":"ink","text":"门","align":"middle"},{"kind":"line","id":"field-row-1","geometry":[38,135,331,135],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-1","geometry":[82,161],"tone":"ink","text":"修订","align":"middle"},{"kind":"label","id":"expected-1","geometry":[180,161],"tone":"ink","text":"v3","align":"middle"},{"kind":"label","id":"actual-1","geometry":[280,161],"tone":"red","text":"v2","align":"middle"},{"kind":"line","id":"field-row-2","geometry":[38,174,331,174],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-2","geometry":[82,200],"tone":"ink","text":"边长","align":"middle"},{"kind":"label","id":"expected-2","geometry":[180,200],"tone":"ink","text":"1024 px","align":"middle"},{"kind":"label","id":"actual-2","geometry":[280,200],"tone":"ink","text":"1024 px","align":"middle"},{"kind":"line","id":"revision-stop-a","geometry":[351,149,365,163],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"revision-stop-b","geometry":[351,163,365,149],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"pending","geometry":[499,137],"tone":"muted","text":"未读取字节","align":"middle"},{"kind":"label","id":"verdict","geometry":[310,238],"tone":"ink","text":"v2 ≠ v3","align":"middle"}]},{"label":"解码实际文件","note":"回包已经指向 v3，但下载到的 PNG 不完整。需要读真实字节，校验格式、尺寸和摘要。","marks":[{"kind":"label","id":"codec-title","geometry":[496,42],"tone":"ink","text":"实际 PNG","align":"middle"},{"kind":"rect","id":"table","geometry":[38,57,293,151],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"request-title","geometry":[184,85],"tone":"ink","text":"委托","align":"middle"},{"kind":"label","id":"returned-title","geometry":[279,85],"tone":"ink","text":"回包","align":"middle"},{"kind":"line","id":"field-column-0","geometry":[126,58,126,208],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"field-column-1","geometry":[228,58,228,208],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"field-row-0","geometry":[38,96,331,96],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-0","geometry":[82,122],"tone":"ink","text":"资产","align":"middle"},{"kind":"label","id":"expected-0","geometry":[180,122],"tone":"ink","text":"门","align":"middle"},{"kind":"label","id":"actual-0","geometry":[280,122],"tone":"ink","text":"门","align":"middle"},{"kind":"line","id":"field-row-1","geometry":[38,135,331,135],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-1","geometry":[82,161],"tone":"ink","text":"修订","align":"middle"},{"kind":"label","id":"expected-1","geometry":[180,161],"tone":"ink","text":"v3","align":"middle"},{"kind":"label","id":"actual-1","geometry":[280,161],"tone":"ink","text":"v3","align":"middle"},{"kind":"line","id":"field-row-2","geometry":[38,174,331,174],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-2","geometry":[82,200],"tone":"ink","text":"边长","align":"middle"},{"kind":"label","id":"expected-2","geometry":[180,200],"tone":"ink","text":"1024 px","align":"middle"},{"kind":"label","id":"actual-2","geometry":[280,200],"tone":"ink","text":"1024 px","align":"middle"},{"kind":"arrow","id":"read","geometry":[341,130,409,130],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"file","geometry":[424,69,151,108],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-0","geometry":[438,82,26,18],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"byte-1","geometry":[470,82,26,18],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"byte-2","geometry":[502,82,26,18],"tone":"red","text":"","align":"middle"},{"kind":"rect","id":"byte-3","geometry":[534,82,26,18],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"decode-stop-a","geometry":[488,125,514,151],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"decode-stop-b","geometry":[488,151,514,125],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"decode","geometry":[499,203],"tone":"red","text":"数据截断","align":"middle"},{"kind":"label","id":"verdict","geometry":[310,238],"tone":"ink","text":"版本正确，解码失败","align":"middle"}]},{"label":"串起委托和工件","note":"可解码的图像还要能被追溯到对应作业、资产修订和渲染设置，这样同尺寸的其他图也不能串用。","marks":[{"kind":"label","id":"codec-title","geometry":[496,42],"tone":"ink","text":"实际 PNG","align":"middle"},{"kind":"rect","id":"table","geometry":[38,57,293,151],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"request-title","geometry":[184,85],"tone":"ink","text":"委托","align":"middle"},{"kind":"label","id":"returned-title","geometry":[279,85],"tone":"ink","text":"回包","align":"middle"},{"kind":"line","id":"field-column-0","geometry":[126,58,126,208],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"field-column-1","geometry":[228,58,228,208],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"field-row-0","geometry":[38,96,331,96],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-0","geometry":[82,122],"tone":"ink","text":"资产","align":"middle"},{"kind":"label","id":"expected-0","geometry":[180,122],"tone":"ink","text":"门","align":"middle"},{"kind":"label","id":"actual-0","geometry":[280,122],"tone":"ink","text":"门","align":"middle"},{"kind":"line","id":"field-row-1","geometry":[38,135,331,135],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-1","geometry":[82,161],"tone":"ink","text":"修订","align":"middle"},{"kind":"label","id":"expected-1","geometry":[180,161],"tone":"ink","text":"v3","align":"middle"},{"kind":"label","id":"actual-1","geometry":[280,161],"tone":"ink","text":"v3","align":"middle"},{"kind":"line","id":"field-row-2","geometry":[38,174,331,174],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"field-2","geometry":[82,200],"tone":"ink","text":"边长","align":"middle"},{"kind":"label","id":"expected-2","geometry":[180,200],"tone":"ink","text":"1024 px","align":"middle"},{"kind":"label","id":"actual-2","geometry":[280,200],"tone":"ink","text":"1024 px","align":"middle"},{"kind":"arrow","id":"read","geometry":[341,130,409,130],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"file","geometry":[424,69,151,108],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-0","geometry":[438,82,26,18],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"byte-1","geometry":[470,82,26,18],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"byte-2","geometry":[502,82,26,18],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"byte-3","geometry":[534,82,26,18],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"decoded-image","geometry":[440,155,473,119,503,143,538,111,559,155],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"decode","geometry":[499,203],"tone":"teal","text":"1024 × 1024","align":"middle"},{"kind":"label","id":"verdict","geometry":[310,238],"tone":"ink","text":"版本、解码与委托匹配","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

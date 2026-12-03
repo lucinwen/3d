@@ -1,0 +1,23 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 42,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson42/acceptance_lab.py --self-test --output examples/lesson42/example-report.json",
+  "checks": [
+    "repeat report bytes match",
+    "hard failure blocks independently of missing evidence",
+    "incompatible runtime scope and stale asset evidence do not count as measurement",
+    "warning does not override hard contract",
+    "non-finite values become unmeasured"
+  ],
+  "report_sha256": "bd25def8993490cd8929a0b4c732d54ef22eae5c07aa663db231aad7fc2df104",
+  "limitations": [
+    "invented QA observations and threshold examples",
+    "no game asset, Unreal project, runtime sampling, hardware measurement, or learner result"
+  ]
+}

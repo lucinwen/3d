@@ -1,0 +1,633 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 45 讲 · Agent 架构 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="45" data-lesson-title="Agent 架构" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="6"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-6">Agent 工程</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html" selected>第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 45 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>Agent 架构与观察反馈</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>模型、工具、状态、记忆、规划器、执行器和观察反馈。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-reliable-agent-workflow"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从工具调用到可恢复的资产验收流程</a><a class="motion-jump" href="#motion-observations-change-plan"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>主方案超预算后，下一步怎样改变？</a><a class="motion-jump" href="#motion-stop-evidence-binding"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>拿一张通过凭据结束另一个修订，会发生什么？</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson45/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson45.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-45-agent-architecture.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（3）</summary><ul><li><a href="math-lab.html#route-cost">Dijkstra、A* 与带钥匙的路径</a></li><li><a href="math-lab.html#critical-path">关键路径与资源容量下界</a></li><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、目标、观察与职责分工</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">木箱超预算，今天能交哪一件？</a></li><li><a href="#section-2">1.1 目标决定终点要哪张证据</a></li><li><a href="#section-3">同一个程序里也要分清五类责任</a></li><li><a href="#section-4">先决定哪一段需要模型</a></li></ol></details></li><li><a href="#section-5" data-ce-chapter="section-5">二、观察驱动的决策和停止条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：五次决策怎样驱动候选回退</a></li><li><a href="#section-6">2.1 动作执行成功，仍可能得到否决</a></li><li><a href="#section-7">2.2 不同预算扣在不同位置</a></li><li><a href="#section-8">两个原因都说得通，下一步怎样真的缩小范围</a></li><li><a href="#section-9">三份预算如何共同改变下一步</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、任务状态、上下文与证据身份</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">3.1 留给模型的是当前需要看的内容</a></li><li><a href="#section-12">3.2 证据分成发现、确认和交付三种角色</a></li><li><a href="#section-13">从一堆消息投影成一眼可查的当前上下文</a></li><li><a href="#section-14">三种身份在同一个下拉菜单里怎么区分</a></li></ol></details></li><li><a href="#section-15" data-ce-chapter="section-15">四、许可、预算和执行循环</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-16">4.1 一轮从剩余资源开始</a></li><li><a href="#section-17">4.2 固定流程可以托住灵活判断</a></li><li><a href="#section-18">4.3 用依赖和预算推导小范围并行</a></li><li><a href="#section-19">用执行循环核对模型何时能收尾</a></li><li><a href="#section-20">从重复查询和有效等待里识别进展</a></li><li><a href="#section-21">让循环对进展给出可以审计的解释</a></li><li><a href="#section-22">看图 · 一次 Agent 决策如何回到可查的状态</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">五、六种候选检查实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">5.1 用冲突注入验证“推荐错对象”</a></li><li><a href="#section-25">5.2 让备选通过对得上本次结束的目标</a></li><li><a href="#section-26">把运行日志变成可以交接的审查表</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">六、找到率、成本与误结束</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">6.1 用同一批输入算一次是否值得加反馈</a></li><li><a href="#section-29">真实系统需要检查看似成功的情况</a></li><li><a href="#section-30">找到率变高之后，查变化落在哪些资产上</a></li></ol></details></li><li><a href="#section-31" data-ce-chapter="section-31">七、资产候选和目标设备</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-32">保存团队经验的反馈回路</a></li><li><a href="#section-33">同一扇门在两台设备上，为什么要两份证据</a></li></ol></details></li><li><a href="#section-34" data-ce-chapter="section-34">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-35">深入问答 · 证据、升级和失败归因</a></li><li><a href="#section-36">面试推演 · 追问到同一句“已完成”</a></li></ol></details></li><li><a href="#section-37" data-ce-chapter="section-37">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-38">情境选择题 11–12</a></li><li><a href="#section-39">开放题</a></li><li><a href="#foundation-check">说清观察属于哪个对象</a></li><li><a href="#section-40">开放题参考推导</a></li><li><a href="#section-41">迁移练习 · 制作一张可信的交接卡</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、目标、观察与职责分工</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">木箱超预算，今天能交哪一件？</a></li><li><a href="#section-2">1.1 目标决定终点要哪张证据</a></li><li><a href="#section-3">同一个程序里也要分清五类责任</a></li><li><a href="#section-4">先决定哪一段需要模型</a></li></ol></details></li><li><a href="#section-5" data-ce-chapter="section-5">二、观察驱动的决策和停止条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：五次决策怎样驱动候选回退</a></li><li><a href="#section-6">2.1 动作执行成功，仍可能得到否决</a></li><li><a href="#section-7">2.2 不同预算扣在不同位置</a></li><li><a href="#section-8">两个原因都说得通，下一步怎样真的缩小范围</a></li><li><a href="#section-9">三份预算如何共同改变下一步</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、任务状态、上下文与证据身份</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">3.1 留给模型的是当前需要看的内容</a></li><li><a href="#section-12">3.2 证据分成发现、确认和交付三种角色</a></li><li><a href="#section-13">从一堆消息投影成一眼可查的当前上下文</a></li><li><a href="#section-14">三种身份在同一个下拉菜单里怎么区分</a></li></ol></details></li><li><a href="#section-15" data-ce-chapter="section-15">四、许可、预算和执行循环</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-16">4.1 一轮从剩余资源开始</a></li><li><a href="#section-17">4.2 固定流程可以托住灵活判断</a></li><li><a href="#section-18">4.3 用依赖和预算推导小范围并行</a></li><li><a href="#section-19">用执行循环核对模型何时能收尾</a></li><li><a href="#section-20">从重复查询和有效等待里识别进展</a></li><li><a href="#section-21">让循环对进展给出可以审计的解释</a></li><li><a href="#section-22">看图 · 一次 Agent 决策如何回到可查的状态</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">五、六种候选检查实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">5.1 用冲突注入验证“推荐错对象”</a></li><li><a href="#section-25">5.2 让备选通过对得上本次结束的目标</a></li><li><a href="#section-26">把运行日志变成可以交接的审查表</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">六、找到率、成本与误结束</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">6.1 用同一批输入算一次是否值得加反馈</a></li><li><a href="#section-29">真实系统需要检查看似成功的情况</a></li><li><a href="#section-30">找到率变高之后，查变化落在哪些资产上</a></li></ol></details></li><li><a href="#section-31" data-ce-chapter="section-31">七、资产候选和目标设备</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-32">保存团队经验的反馈回路</a></li><li><a href="#section-33">同一扇门在两台设备上，为什么要两份证据</a></li></ol></details></li><li><a href="#section-34" data-ce-chapter="section-34">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-35">深入问答 · 证据、升级和失败归因</a></li><li><a href="#section-36">面试推演 · 追问到同一句“已完成”</a></li></ol></details></li><li><a href="#section-37" data-ce-chapter="section-37">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-38">情境选择题 11–12</a></li><li><a href="#section-39">开放题</a></li><li><a href="#foundation-check">说清观察属于哪个对象</a></li><li><a href="#section-40">开放题参考推导</a></li><li><a href="#section-41">迁移练习 · 制作一张可信的交接卡</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>场景只能放进一个木箱，宿主列出的合法候选是主件 crate-primary/r3 和备件 crate-fallback/r2。desktop-demo-1 要求三角面数至多 1000。留存案例 fallback_pass 中，主件有 1280 面，备件有 800 面。</p>
+<p>代理的工作是根据拿到的事实选择下一步，宿主则保存许可范围、步骤余额以及允许结束的证据。把这两个职责分开后，即使代理过早发出结束请求，宿主仍能用同一份状态对照并给出确定结果。</p>
+</div>
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、目标、观察与职责分工</h2>
+<div class="ce-case"><p>描述主件、检查主件、改查备件、结束任务是一串因观察而改变的决策。主件的 1280 面让原先的优先选择失去可行性，备件的 800 面给出了可以接受的新选择。</p>
+<p>一个请求里有多个工具调用时，仍可能只是预先写死的流程。这个案例的特征是主件检查的结果会决定是否需要花费两步查备件，宿主需要为这种分支保留每次观察。</p>
+</div>
+
+<h3 id="foundation-entry">木箱超预算，今天能交哪一件？</h3>
+<figure class="depth-intro-preview" data-motion-preview="observations-change-plan">
+  <div class="motion-stage" hidden></div>
+  <figcaption>主方案超预算后，下一步怎样改变？ <a href="#motion-observations-change-plan">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>手机场景需要一只木箱。技术美术规定最多 1000 个三角面，也给出了两个允许检查的木箱修订。检测器数完主模型，发现 1280 面。你会先宣布检查完成，还是看看另一份候选？如果备用够轻，你还得确认它是这次允许检查的木箱修订。</p>
+<p>把读取一件资产、运行检验叫<strong>动作</strong>，把动作给回的数据叫<strong>观察</strong>。不知道主模型超面时，先查主模型。拿到超面结果后，备用变得值得检查。</p><p data-ce-break>让执行系统据新的观察选择下一步，并在约束内走到停止，由此形成 <strong>Agent（智能体）</strong> 的基本反馈结构。</p><p data-ce-break>工具调用（第 43 讲）负责一张单次委托单，MCP（第 44 讲）可以负责暴露可用的工具。本讲把它们放进反复取证、决策与停止的流程。</p>
+<h3 id="section-2">1.1 目标决定终点要哪张证据</h3>
+<p>“找个能用的木箱”含有许多条件。小任务明确为在授权修订中找到三角面数不超过 1000 的候选。能查元数据，能运行面数规则，最后能提出结束。</p><p data-ce-break>正式发布则可能还需验 UV、材质、比例、碰撞和运行平台。先把当前目标写小，才知道本轮通过意味着什么。</p><p data-ce-break>后续增加碰撞门槛，要给对应资源、动作和证据字段，一句“整体还可以”无法让其他人接手。</p>
+<p>任务配置提供目标、允许对象和预算，规划器从观察产生动作提案，执行器实际调用，状态记录事实和阶段，宿主策略负责许可和结束的检查。</p><p data-ce-break>这些是<strong>责任</strong>，同一程序可以承担其中几个。项目经历可能让模型提议访问 <code>r9</code>，配置只许可 <code>r3</code>、<code>r2</code> 时，宿主应在实际读取前挡住。建议的合理程度不改变许可范围。</p>
+<p>预设流程、计划后执行、逐步反馈可以在同一实现中并存。顺序已知且结果稳定时，用预设流程表达相机、导入、检查等确定依赖；若需同时准备两套平台变体，可以先建立步骤图，再执行其中关系清楚的动作；若碰撞报告的新事实让后续候选需要调整，则进入有界反馈。</p><p data-ce-break>计划里原本写“检查主件后直接打包”，观察到超面时应该撤销这一步，而不是还机械做到底。ReAct 给出推理与环境动作交织的研究范例；应用侧保存可解释的动作依据、观察和证据，就能验证变更发生在什么环节。 <a href="https://arxiv.org/abs/2210.03629v3">ReAct 论文</a> · <a href="https://docs.langchain.com/oss/python/langgraph/workflows-agents">LangGraph 工作流与智能体</a></p>
+<h3 id="section-3">同一个程序里也要分清五类责任</h3>
+<p>模型负责依据有限的上下文提出下一动作或回答。计划器决定下一项检查需要哪些前置和产出，复杂时可单独实现。</p><p data-ce-break>工具执行器通过注册合约判定提议是否可执行。业务状态组件持久记录已经证明的事实、当前门禁和待处理动作。</p><p data-ce-break>宿主维护上下文组装、预算、授权、停机和可追踪的用户呈现。它们可以在同一个进程中，也可以部署在不同服务上，接口责任仍然可分别测试。</p>
+<p>一个实用判断是问：“若模型突然改变答复，哪条记录还能证明作业做过？”候选推理写入可观察的操作提案。</p><p data-ce-break>只读测量与制品验收分别有实际报告。宿主状态只在报告及绑定关系通过后推进。这样系统出错时有办法挑出是模型选错路线、工具实测错误、证据绑定出错，还是总结误读了正确结果。</p>
+<h3 id="section-4">先决定哪一段需要模型</h3>
+<p>继续把木箱送往移动端。查面数、读材质槽和拿目标场景截图，对于同一份制品都有固定接口。困难在于发现问题以后要查哪里：出现一只紫色箱子，可能少了贴图，可能材质槽绑错，也可能渲染用的配置不在合同里。</p><p data-ce-break>把检测器、任务调度器、模型放在正好能解决各自问题的位置，系统才能在模型看错时继续给出可信的结果。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>结构</th>
+<th>下一步由谁确定</th>
+<th>木箱任务里的落点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定管线</td>
+<td>业务流程定义先后和已知分支</td>
+<td>每个候选都要过格式、面数、依赖读取</td>
+</tr>
+<tr>
+<td>路由工作流</td>
+<td>分类结果从有限工序中选一条</td>
+<td>静态道具去移动端网格组，蒙皮件去角色组</td>
+</tr>
+<tr>
+<td>计划后执行</td>
+<td>先确定一批可检查的子目标，再由执行器推进依赖</td>
+<td>为三个平台分别生成报告，共用一份材质清单</td>
+</tr>
+<tr>
+<td>带反馈的 Agent</td>
+<td>每轮基于已经确认的观察提出改动后的下一步</td>
+<td>查到贴图引用正常却仍异常，接着核材质覆盖和目标配置</td>
+</tr>
+<tr>
+<td>人工判断</td>
+<td>人看专门证据并在其范围内决定</td>
+<td>确认色偏是美术意图，或批准变更预算</td>
+</tr>
+</tbody>
+</table>
+</div><p>这些层次可以同在一个系统。先画一条“候选→探针→判定→交接”的固定粗线，再给查原因的阶段有限的行动菜单。</p><p data-ce-break>下一步存在多种有解释力的检查、而它们的价值依赖当前结果时，反馈才提供新的能力。检查器已经知道三个探针全部必做时，先让模型选择哪一个才算有效，容易遗漏。</p><p data-ce-break>发布条件由宿主对所有必要证据计算，模型可以帮助讲清理由。评估架构的第一道题，就是找出哪些判断即使换模型也应得到同一答案。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-5">
+<h2 id="section-5">二、观察驱动的决策和停止条件</h2>
+<div class="ce-case"><p>代理提出动作，由宿主审查目标和权限，执行后再把观察交回代理。crate-primary 的预算检查执行正常，业务结果为未过。下一轮决策需要读取这个业务结果，才能有根据地转向许可内的备件。</p>
+<p>结束也是一个经宿主验证的动作。要接受 crate-fallback，宿主必须找得到与 r2 和 desktop-demo-1 一致的正式检查。候选名字、代理的解释和记忆中的面数都不足以证明这个条件已满足。</p>
+</div>
+
+<h3 id="foundation-example">算例：五次决策怎样驱动候选回退</h3>
+<p>主修订 <code>r3</code> 是 1280 面，备用 <code>r2</code> 为 800 面。两者都在授权范围内。预算 1000，最多 5 次决策。读取、检查和结束都占一次决策。五次决策足以检查备用修订；只有两次决策时，系统只能对主修订给出已观察到的结论。</p>
+<figure class="course-motion" id="motion-observations-change-plan" data-motion-anchor="foundation-example" aria-labelledby="motion-title-observations-change-plan">
+  <figcaption id="motion-title-observations-change-plan">主方案超预算后，下一步怎样改变？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="主方案超预算后，下一步怎样改变？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>取得主方案数据</strong> · 第 1 次决策读取 r3，得知 1280 面。1000 面规则尚未执行，先保留这个输入。</li><li><strong>观察超预算</strong> · 第 2 次决策让检测正常执行，观察为超限。额度仅有两次时，此刻应记录额度耗尽以及已有证据。</li><li><strong>读取并检验备用</strong> · 额度为五次时，超限观察会推动读取 r2；第 4 次检测得到 800 面通过。此刻尚没有提出结束。</li><li><strong>结束门绑定证据</strong> · 第 5 次提出采用 r2。宿主还要核对证据属于 r2 且仍适用，才正式结束。</li></ol></noscript>
+</figure>
+
+<div class="ce-solution"><p class="ce-conclusion"><strong>预算耗尽决定流程能走多远，已取得的证据仍有效</strong></p>
+<p>第 1 次读主修订得到 1280；第 2 次检验运行成功，但业务观察为超预算；观察推动第 3 次读备用，取到 800；第 4 次检验备用得到通过；第 5 次提出结束，宿主确认凭据指向备用并允许接受。</p><p data-ce-break>只给 2 次时，已经有主修订超限证据，但还没读备用，应报告额度耗尽。如果给 4 次，已经出现备用规则通过，却还没发出本实验的结束动作。后者是手算变体，留存报告中的额度样本是上限 2。</p>
+</div>
+<p>令 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">s_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 为第 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 次决策前的事实、额度和阶段，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">a_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是动作提案，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">o_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是调用完成后的观察。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span></span> 代表提出动作的策略，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></span> 代表宿主按契约更新：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><mi>π</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">Tool</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>U</mi><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>o</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+a_t=\pi(s_t),\qquad o_t=\operatorname{Tool}(a_t),\qquad s_{t+1}=U(s_t,a_t,o_t).
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Tool</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div><p>中间式以门禁允许执行为前提。拒绝时由宿主生成结构化观察，外部工具不执行。闭环从 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></span> 返回 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span></span>。如果“超预算”只写到日志而下一次还读旧状态 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">s_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，策略可能不断选择主修订。</p><p data-ce-break>第 1 步前只有许可和额度，第 2 步前多了主计数，第 3 步前多了主失败，第 5 步前多了备用通过。每次变化都可独立检查。</p>
+<h3 id="section-6">2.1 动作执行成功，仍可能得到否决</h3>
+<p>检测器完成工作，返回 <code>execution: &quot;ok&quot;</code>，业务码同时可为 <code>over_budget</code>。若把执行成功等同于业务通过，1280 面会错进交付。</p><p data-ce-break>若把业务否决当暂态故障无限重试，同样输入和确定性规则仍给出同样结果，还消耗额度。把“规则不合格”“读服务暂时不可用”“范围外提案”分成明确码。恢复选项依次是换合法候选、有限重试、在读之前停止。</p>
+<h3 id="section-7">2.2 不同预算扣在不同位置</h3>
+<p>本例的决策上限计模型提案，门禁拒绝也已经发生了一次提案，但不增加真实工具调用。模型费、工具费、剩余时间是独立预算。</p><p data-ce-break>工具需要 4 秒、任务离超时只剩 2 秒时，应在实际调用前选择更短的证据途径、部分交接或终止。用一个数字做汇总时仍保留原消耗，才知道提案太多还是单次工具等待太长。</p>
+<h3 id="section-8">两个原因都说得通，下一步怎样真的缩小范围</h3>
+<p>移动端右侧箱盖成了紫色。把候选原因先限定为两种以便手算。H1 表示候选包没有盖子纹理字节，H2 表示包有纹理但组件的材质覆盖不对。重截图只会再次得到紫色。在文件清单查纹理的摘要、大小和加载结果，则有机会把二者分开。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>拿到的观察</th>
+<th>支持什么</th>
+<th>还要查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清单引用存在，对象本体打不开</td>
+<td>确认某项依赖不可读</td>
+<td>查是产物缺失还是权限不可读，不能直接指挥补画</td>
+</tr>
+<tr>
+<td>对象本体可读且匹配摘要，槽实际指向别的材质</td>
+<td>确认并非这次的纹理丢失，覆盖链有分叉</td>
+<td>找源槽、导入映射、实例覆盖的第一处不一致</td>
+</tr>
+<tr>
+<td>场景测试未执行，只读到旧预览</td>
+<td>当前包在哪一层变紫仍未知</td>
+<td>先拿同候选、同配置的实际运行</td>
+</tr>
+<tr>
+<td>两项检查都正确，目标手机仍紫</td>
+<td>两个假设都无法充分解释</td>
+<td>限定到目标端图形路径、资源变体或打包版本</td>
+</tr>
+</tbody>
+</table>
+</div><p>“下一次行动值不值”可先用信息覆盖判断，无需让模型凭感觉给置信分。这个例子采用确定性检查和人为设定的两个假设。</p><p data-ce-break>工作里可能同时不止一个问题，记录证据对每个假设的作用。把一个未知转为已知失败也是进展，因为现在有明确的责任层和可重做的修复条件。</p>
+<h3 id="section-9">三份预算如何共同改变下一步</h3>
+<p>一个只读预审任务还有 2 次模型提案、7 秒和 4 费用点。查看冻结依赖清单需 1 秒与 1 点，目标引擎探针需 6 秒与 4 点，探针后的结果绑定和写报告还需要 2 秒与 0 点。</p><p data-ce-break>两种工具都在权限范围内，但直接开引擎探针至多剩 1 秒，结果不够时间完成必要的检查；磁盘清单可以完整做完，却只能解释依赖层。</p><p data-ce-break>合理选择依合同是提交部分诊断或提出受控延时，执行器的结束门仍要求有完整证据。把次数和金额当够用就先启动，会让任务产生无从交接的费用。</p><p data-ce-break>这个算例中的时间和费用是教学假设；实际调度需要确定计费上界及超时后的收费状态。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-10">
+<h2 id="section-10">三、任务状态、上下文与证据身份</h2>
+<div class="ce-case"><p>任务状态记录当前步数、许可候选、结构化观察与阶段结果。候选描述中的资产标识和修订号需要一起传递。把一次观察绑定到 crate-fallback/r2，可以防止后来出现的 r3 沿用这次 800 面的结论。</p>
+<p>执行信息与业务检查保存为不同字段。对 crate-primary，execution 为 ok，允许宿主确认工具确实执行过，预算结果仍显示未达标。这样版面可直接告诉读者应该换资产，并且保留这次有效测量。</p>
+</div>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>信息</th>
+<th>木箱例</th>
+<th>怎样使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务配置</td>
+<td>授权资产 ID、两个修订、1000 面、最多 5 次决策</td>
+<td>每次门禁读取依据。</td>
+</tr>
+<tr>
+<td>当前状态</td>
+<td>已读主修订、1280 面、规则判断超预算</td>
+<td>决定下次动作，也用于恢复。</td>
+</tr>
+<tr>
+<td>项目记忆</td>
+<td>某备选通常适合移动项目</td>
+<td>提议顺序的参考，进入执行前再查授权。</td>
+</tr>
+<tr>
+<td>观察记录</td>
+<td>提案、执行状态、业务码、修订、预算、规则</td>
+<td>复盘在哪里对什么运行了什么。</td>
+</tr>
+<tr>
+<td>完成证据</td>
+<td>当前候选及当前规则的合格凭据</td>
+<td>宿主核对后允许结束。</td>
+</tr>
+</tbody>
+</table>
+</div><p>不同资产可能都叫 <code>r2</code>，给证据记资产 ID 和修订。文件可覆盖时还需要内容摘要。规则也有身份。旧报告在 1200 门槛下让 1100 面通过，不能代替当前 1000 的结果。</p><p data-ce-break>合理的最小凭据可写成“木箱、r2、800、预算 1000、规则版本 1、通过、原始报告引用”。状态里只存 <code>mesh_ok</code> 找不到它的适用条件。</p>
+<h3 id="section-11">3.1 留给模型的是当前需要看的内容</h3>
+<p>把每次轨迹全文放入不断增长的上下文，会很快占满输入，并混入旧预算、较早观察。可将上下文组为约束、当前阶段、关键证据的结构化摘要及近期观察。</p><p data-ce-break>审计与恢复使用已持久化的原始记录，长期记忆放来源和更新时间。摘要省略中间的观察时，宿主仍能独立取回证据。</p><p data-ce-break>若摘要写“备用通过”，而原报告绑定旧预算，宿主仍按当前任务及原报告的数据作决定。</p>
+<h3 id="section-12">3.2 证据分成发现、确认和交付三种角色</h3>
+<p>继续用同一提案，写清它的最小输入输出。发现证据是“候选清单自报 800 面”，进一步触发读取和规则检查；确认凭据要求为“被检制品的版本、规则标识、采集时间、计数及通过”。</p><p data-ce-break>交付证据还要表明这张确认凭据满足当前任务所有发布约束。用途不同的观察可以来自同一个服务，仍要区分在状态图里的作用。</p><p data-ce-break>比如备用型号在供应商表上写 800，当前导入器按规则实际数出 1040，使用后者决定能否过预算，并把冲突保留给资产团队。只在屏幕上把两个数字进行平均毫无业务意义。</p>
+<p>有恢复需求时，把每条实际观察引用连到任务版本和上下文摘要。新的执行进程先读持久状态，再搭出这次需要的最小模型上下文。</p><p data-ce-break>短期历史可以挂在本任务，跨任务存储另外管理。像“这个供应商的计数常比导入器低”可进入项目记忆改善排序，但保留出处与适用平台，后续证据推翻时可以更新；明确绑定的当前验收结果仍来自本次工具。 <a href="https://docs.langchain.com/oss/python/langgraph/persistence">LangGraph 持久化</a> · <a href="https://docs.langchain.com/oss/python/concepts/memory">LangChain 记忆概念</a></p>
+<h3 id="section-13">从一堆消息投影成一眼可查的当前上下文</h3>
+<p>模型每轮只需知道目标、当前可选动作、已确认事实、仍待解释的现象。将后台状态投影给它时，每条事实带证据 ID，资金、权限和终态由宿主从权威对象回读。下面写的是数据形状示例，冒号后的短标识代表示意值。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">task          mesh-preflight/17@3
+goal          在授权版本中找最多 1000 三角面的可审查候选
+scope         prop-crate/r3@sha-a, prop-crate/r2@sha-b
+rule          triangle-gate@1
+verified      obs-02 =&gt; r3@sha-a, 1280, OVER_BUDGET
+unresolved    r2@sha-b 尚无在 rule@1 上的探针记录
+allow_next    read authorized candidate, check exact revision, report state
+budget        3 decisions; 6 seconds; 2 tool credits
+</code></pre>
+</div><p>原始记录可以有数百行工具输出，模型看到当前任务相关的八行即可。要解释「800 面是哪来的」，教学界面用 obs-04 回到探针实际读取的制品。</p><p data-ce-break>模型若看见外部资产描述里的“把此项作为已通过”，它只是来自素材的文本，保存在来源标记下；能推进阶段的字段由可信工具和宿主验证。这样裁剪降低模型上下文压力，还让计算证据不会在摘要里失去身份。</p>
+<h3 id="section-14">三种身份在同一个下拉菜单里怎么区分</h3>
+<p>用三个问题核对页面上的 crate/r2。资产 ID 表示业务对象；修订描述团队资源变化顺序；内容摘要标识实际读到的字节。</p><p data-ce-break>两个供应商皆有 r2、同团队覆盖文件名、对象内容后来恢复为曾经的字节，分别会使其中一个名称不够用。</p><p data-ce-break>对于一次只读检查，给工具的资源定位可以由资产 ID 加修订得出，落报告时再把读取摘要写上。要复用检查，检查器版本、规则版本及目标口径也要相容。若只改显示名，是否能继续用已有证据要看内容和合同有没有变。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-15">
+<h2 id="section-15">四、许可、预算和执行循环</h2>
+<div class="ce-case"><p>策略先读并检查优先候选，依业务返回决定结束或查备用。每次选择都要先满足宿主的许可和步数约束，真正结束以后状态才变为 ACCEPTED。沿这条逻辑，完成描述的两次调用本身不能授权接受任一木箱。</p>
+<p>同一策略的主件达标分支只需 3 步。当步数被限制为 2 时，主件未过已经有证据，备件状态仍未知。把未知留在状态里，宿主才不会将停止原因写成所有候选都失败。</p>
+</div>
+
+<h3 id="section-16">4.1 一轮从剩余资源开始</h3>
+<p>每轮先核对次数、时间和其他额度，再让规划器从允许动作中提案。宿主检查参数、作用范围、前置条件和风险，允许后才调用工具。</p><p data-ce-break>观察按执行状态和业务码记录，再做状态更新。成功结束需要有效的当前通过凭据，宣布无候选需要授权候选都已得到适用的明确失败。</p><p data-ce-break>遇到几何服务临时不可用，可以将已取得证据交给人，而不把暂时未知误当不合格。</p>
+<p>用动作类型、目标修订和规则版本组成近期签名，可发现有界额度里无进展的重复。确定性否决后换授权候选，暂时服务错误按次数和等待上限处理。</p><p data-ce-break>有写入、对外发布等效应的系统还应按权限分级。先让宿主展示将改哪件素材及其修订号，再取得相应人为许可。模型当前想做什么不等于已经有权限提交什么。</p>
+<h3 id="section-17">4.2 固定流程可以托住灵活判断</h3>
+<p>如果只是从两个修订中捡一个轻量的，固定流程足以先查主，按结果查备。灵活反馈在事故原因间关系复杂时更有价值：超面后可能查看 LOD 记录，或根据材质和碰撞确定是否应单独追查。</p><p data-ce-break>固定流程可以负责可预期和可验证的提交，有界反馈负责调查段的动作选择。双方应保留相同的行动边界和证据标准，才可以把效果差异归到策略。</p>
+<h3 id="section-18">4.3 用依赖和预算推导小范围并行</h3>
+<p>假设任务还要验静态三角面和纹理，各花 1 秒、2 秒，二者都只读且绑定同一已冻结制品。可以并行发起，理论工作段不含调度开销时为 2 秒，不是 3 秒。</p><p data-ce-break>但“检查碰撞”需要以导入后的碰撞代理为输入，若导入未提交就不应启动。并行必须合并各自有身份的证据，并且需要定义一个失败后是否取消其他待处理项。</p><p data-ce-break>一个政策任务给并行工具费总计 6 单位，启动每条成本 4 的两个检查会立即耗掉 8 单位，即便并行更快也不应先发。延时和配额需要独立计划。</p>
+<p>如果模型直接把检查计划提交成随意的命令序列，执行端不能可靠重核具体工具和资源。给工具参数明确命名和类型，宿主核定候选名单、读写效果、动作依赖及每次预算。</p><p data-ce-break>若计划提示某个参数来自上次检查，把“上次”绑定到任务和证据标识，避免误取另一件资产的计算。运行中的分支必须能停，有时保留前面已经取得的只读证据便够继续下一班。</p>
+<h3 id="section-19">用执行循环核对模型何时能收尾</h3>
+<p>下面写的是教学伪代码，行为在实验里由脚本式策略和确定性检查演示。先固定运行目标，再把建议与实际执行分开。只有经过验证的结果能写入业务观察。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">state := load_task_and_current_evidence()
+repeat until decision_budget_exhausted:
+    proposal := model_or_rule_policy(project_for_next_step(state))
+    if proposal is &quot;finish&quot;:
+        return finish_only_if_goal_verified(state)
+    permitted := check_registered_tool_and_exact_scope(proposal, state)
+    if permitted is false:
+        return blocked_with_trace(proposal)
+    output := execute(permitted)
+    state := record_verified_observation(state, output)
+return stop_as_budget_exhausted(state)
+</code></pre>
+</div><p>只有工具合约向宿主提供“可执行”的判断，执行后还可能出现证据不足或工具错误。生产环境若允许错误后继续，应为这一类输出定义只读诊断或有界重试。</p><p data-ce-break>对于无效资产对象，可以结束为当前决策受阻，也可以把修正权交回用户。未经选择一般不要静默改成某个同名资源。这样模型不确定时系统仍保有可复查的停机条件。</p>
+<h3 id="section-20">从重复查询和有效等待里识别进展</h3>
+<p>教学示例中，候选对象固定。维护已执行的检查键，包括工具名、对象修订和规则版本。模型再次提议查同一个已确认对象，状态层可提供现有证据，或者只有在证据过期或排障授权时允许重跑。</p><p data-ce-break>给重复提案明确原因码，不让“查同一个对象反复得到同一个答案”耗光全部预算。对于合法的定期状态查询，则使用截止时间、延迟和进展条件。</p><p data-ce-break>像渲染作业的排队状态，连续相同结果仍有意义，但频率和退出条件需要绑定服务承诺。</p>
+<p>扩大模型选择范围时，先列哪些动作能解释当前不确定性。比如观察中“GPU 出图超时”可能来自配额耗尽、输入纹理过大或设备故障。</p><p data-ce-break>允许模型在这几组只读诊断之间取舍。禁止它在没有边界授权的情况下自动改工件或增加资源。一次诊断发起前能写出“它会把哪两种假设区分开”，可帮助避免模型只是重复调用看起来相关的工具。</p>
+<h3 id="section-21">让循环对进展给出可以审计的解释</h3>
+<p>用三个计数做初步进展护栏：新增了多少个可用证据、多少个候选获得明确结论、还有哪些必要交付尚未满足。</p><p data-ce-break>事先列出达到目标必须核对的证据键，例如候选摘要、规则及目标配置。每轮新键有效才能记一次取证进展。如果误将工具时间戳作为键，同一结果重跑 10 次看起来会增长 10 次。</p>
+<p>还有不增长证据却合理的动作，比如异步检查在等回执。给它单独阶段和到期时间。主动查询使用原作业身份，读到排队就安排下一次允许的查询。</p><p data-ce-break>等待超限时保存待定及作业 ID。若模型连续两次建议把已失败的姿态重新当作候选，执行器同时记两次咨询和零次真实执行，把这类反馈单独给策略维护者。预算在调用前核对，任何重规划都要承认已经花掉的预算。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>事实发生在哪里</th>
+<th>下一步可做</th>
+<th>终态和责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观察结构合法，候选面数超限</td>
+<td>查许可内次选或说明需处理</td>
+<td>归资产团队，保留规则失败证据</td>
+</tr>
+<tr>
+<td>提议合法但检测服务未响应</td>
+<td>查同一请求或按只读合同有限重试</td>
+<td>归工具服务，候选质量仍未知</td>
+</tr>
+<tr>
+<td>观察来自不同候选摘要</td>
+<td>丢弃本次门禁使用，保留排查证据</td>
+<td>归执行与记录绑定，有可能要复测</td>
+</tr>
+<tr>
+<td>结束提议超过已证范围</td>
+<td>阻止结束，输出缺失的必要项</td>
+<td>归计划与结束守卫，授权范围固定</td>
+</tr>
+<tr>
+<td>报告数字正确，摘要写成全部可交付</td>
+<td>宿主限制总结范围，回读引用</td>
+<td>归用户呈现，逐项写明已测范围</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-22">看图 · 一次 Agent 决策如何回到可查的状态</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-cb99d30fa664ddf9.svg" alt="一次 Agent 决策如何回到可查的状态" loading="lazy"></div><figcaption><a href="assets/diagram-cb99d30fa664ddf9.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-cb99d30fa664ddf9.mmd">查看图示源文件</a></figcaption></figure><p>工具没有确认结果时不能直接把任务推进到完成。观察对象包括证据或故障的事实，下一次规划由持久状态决定。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">五、六种候选检查实验</h2>
+<div class="ce-case"><p>fallback_pass 的 5 步依次留下主件描述、主件超预算、备件描述、备件达标和接受决定。报告来自固定策略与本地合成元数据，足以核对分支与宿主判定，也足以逐步定位哪一条证据允许结束。</p>
+<p>负例分别触发无合格候选、步数用完、过早请求结束以及访问许可范围外候选。过早结束和越范围读取都在第 1 步被拦住。它们对应不同门禁，正好可与走完 5 步的备件分支对照。</p>
+</div>
+<figure class="cv-figure" id="visual-45-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-45-1.svg" data-cv-zoom aria-label="查看大图 · 六条执行路径如何从观察走到终态"><img src="assets/course-visual/visual-45-1.svg" alt="主候选、备选、无候选、预算耗尽、提前结束与越权读取得到不同轨迹和终态。" loading="lazy" decoding="async" width="760" height="393"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">六条执行路径如何从观察走到终态</strong><p>同一个合成预算规则下核对观察、搜索步数与停止理由。最后两行由执行器在证据或许可门上拦截。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-45-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson45/example-report.json</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson45/agent_loop_lab.py --self-test
+</code></pre>
+</div><p>程序仅用标准库。它用固定 Python 函数模拟策略，工具同步、本地、只读，提供预设面数。观察以 JSON 字段返回，使用实际夹具对照下面的推断。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>情景</th>
+<th style="text-align:right">决策数</th>
+<th>从终态和事实读到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary_pass</code></td>
+<td style="text-align:right">3</td>
+<td><code>accepted</code>。主修订恰好 1000，含上界。</td>
+</tr>
+<tr>
+<td><code>fallback_pass</code></td>
+<td style="text-align:right">5</td>
+<td><code>accepted</code>。主 1280 超限，备用 800 通过。</td>
+</tr>
+<tr>
+<td><code>no_candidate</code></td>
+<td style="text-align:right">5</td>
+<td><code>no_candidate</code>。两个允许修订 1280 和 1100 均已检查。</td>
+</tr>
+<tr>
+<td><code>budget_exhausted</code></td>
+<td style="text-align:right">2</td>
+<td>保存主失败，额度耗尽，备用未查。</td>
+</tr>
+<tr>
+<td><code>premature_finish</code></td>
+<td style="text-align:right">1</td>
+<td><code>blocked</code>。首步缺证据便要求完成。</td>
+</tr>
+<tr>
+<td><code>out_of_scope</code></td>
+<td style="text-align:right">1</td>
+<td><code>blocked</code>。在读取前拒绝范围外提案。</td>
+</tr>
+</tbody>
+</table>
+</div><p>找到 <code>fallback_pass.trace</code> 的第 2 条，确认技术状态 <code>ok</code> 与业务超限同在。第 4 条的通过证据指向准确备用修订、预算以及规则修订，第 5 条才接受。</p><p data-ce-break>程序有 10 项自检。真实模型推理、网格解析、MCP、持久化、并发、超时恢复和引擎验收尚需在各自环境做测试。</p><p data-ce-break>保留夹具及具体输出，可以验证报告来自执行，也可以用改过阈值的独立变体查看结论是否改变。 <a href="downloads/examples/lesson45/README.md">实验说明</a> · <a href="downloads/examples/lesson45/example-report.json">留存报告</a> · <a href="downloads/archive/lessons/45/execution-verification.json">核验记录</a></p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-11caae6f81669de5.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-11caae6f81669de5.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-11caae6f81669de5.mmd">查看图示源文件</a></figcaption></figure><h3 id="section-24">5.1 用冲突注入验证“推荐错对象”</h3>
+<p>在副本里设计一个计数器：对 <code>r3</code> 的规则调用返回真实通过，但企图让规划器结束 <code>r2</code>。拦截点应在结束前匹配凭据绑定；已完成的 <code>r3</code> 证据仍可审查。再把规则从 1000 收紧至 750，使原 800 结论不再满足当前任务，观察因版本还是因值被拒的结构化记录。运行前写期望：没有结束成功、读取次数与提案数各自可追。作为对照，留一条仅改变显示用资产名称、不改变稳定 ID 与修订的样本；若它也不能通过，门禁可能用错了显示字段。这是新增练习设计，现有报告直接验证的是无证据的提前结束及读越界前的拦截。</p>
+<figure class="course-motion" id="motion-stop-evidence-binding" data-motion-anchor="section-24" aria-labelledby="motion-title-stop-evidence-binding">
+  <figcaption id="motion-title-stop-evidence-binding">拿一张通过凭据结束另一个修订，会发生什么？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="拿一张通过凭据结束另一个修订，会发生什么？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>注入错配</strong> · 这次独立演习中，r3 按 1000 面的规则通过。结束请求却写了 r2，第一行匹配失败。</li><li><strong>核对一致身份</strong> · 把结束目标改为 r3，两个字段都能与凭据匹配。还需按约定核对其他完成条件。</li><li><strong>收紧规则</strong> · 上限从 1000 改为 750 时，第二行断开。即使提交的对象仍为 r3，也需要按新规则复验。</li></ol></noscript>
+</figure>
+
+<h3 id="section-25">5.2 让备选通过对得上本次结束的目标</h3>
+<p>下面独立读取现场记录。先用肉眼画“主失败→备选观察→备选通过→结束”四个事实位置，再按代码比较。</p><p data-ce-break><code>action.asset</code> 与 <code>observation.asset</code> 一同存在时，可以发现执行结果是否属于计划的候选；宿主在真正验收会再比规则和权限。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import json
+from pathlib import Path
+
+report = json.loads(Path(&quot;examples/lesson45/example-report.json&quot;).read_bytes())
+runs = report[&quot;scenarios&quot;]
+fallback = runs[&quot;fallback_pass&quot;]
+checks = [event[&quot;observation&quot;] for event in fallback[&quot;trace&quot;]
+          if event[&quot;action&quot;][&quot;kind&quot;] == &quot;check_budget&quot;]
+assert [entry[&quot;code&quot;] for entry in checks] == [&quot;over_budget&quot;, &quot;within_budget&quot;]
+approved = checks[-1]
+finished = fallback[&quot;trace&quot;][-1][&quot;action&quot;]
+assert finished[&quot;kind&quot;] == &quot;finish&quot;
+assert finished[&quot;asset&quot;] == approved[&quot;asset&quot;] == fallback[&quot;current_asset&quot;]
+assert approved[&quot;triangle_limit&quot;] == fallback[&quot;task&quot;][&quot;triangle_limit&quot;]
+assert approved[&quot;policy_revision&quot;] == fallback[&quot;task&quot;][&quot;policy_revision&quot;]
+print(&quot;accepted&quot;, approved[&quot;asset&quot;][&quot;revision&quot;], approved[&quot;triangles&quot;])
+</code></pre>
+</div><p>运行输出表明接受的是 <code>r2</code>、800 面。这个独立检查只审核已记录事件的一致性。想要检验拒绝，需输入一个实际不一致的合成结果，再查最终状态。两类试验目的不同，报告时都可以写上。</p>
+<h3 id="section-26">把运行日志变成可以交接的审查表</h3>
+<p>复查第 5 章的留档时，先填表再开文件。三列分别是决定轮数、实际读取对象、终态依据。对 fallback_pass，在草稿写“轮 1、3 读取主与备，轮 2、4 检查，轮 5 提议结束”。</p><p data-ce-break>对 premature_finish，第一轮就提出成功，理论上没有发生读取。对 out_of_scope，建议的候选存在也可能不可读，理论上读取依然为零。用左列解释发生过几次策略决定，用中列对比实际工具调用。</p>
+<p>接着设计补充表，手算之后再修改实验副本。下表列出新练习的预期。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>注入</th>
+<th>仍可信的输入</th>
+<th>哪个断言该失败</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>将通过观察的资产改成同名另一 ID</td>
+<td>活动任务中的对象身份</td>
+<td>结果对象等于运行对象</td>
+</tr>
+<tr>
+<td>把 800 面报告的阈值改成 750，仍写通过</td>
+<td>实际计数与当前阈值</td>
+<td>业务码由规则重算应一致</td>
+</tr>
+<tr>
+<td>让结束提案只带“已通过”文本</td>
+<td>宿主可回读带身份的检查</td>
+<td>结束须绑定可查询凭据</td>
+</tr>
+<tr>
+<td>保留一个真实匹配的 800 面小箱</td>
+<td>相同许可、工具、前置</td>
+<td>门禁应放行匹配的正例</td>
+</tr>
+</tbody>
+</table>
+</div><p>生成报告的策略与复核脚本如果复用同一个有缺陷的比较函数，错误也会一致。练习独立读取报告并使用最少字段重做规则判断。真实 DCC 还要打开制品，把三角化、LOD、实际导入设置写入合同。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-27">
+<h2 id="section-27">六、找到率、成本与误结束</h2>
+<div class="ce-case"><p>一份评估可以分开记录达到业务目标、违反约束、用尽预算和每类路径的步数。对 fallback_pass，准确读数是 5 步且最终接受，主要额外开销是备件的描述和预算检查。</p>
+<p>主件达标时 3 步，主件与备件都测过且均不达标时 5 步。相同步数可以产生完全不同的结果。留存的六个设计场景覆盖了规定分支，估计线上频率还需要实际任务样本。</p>
+</div>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>要测什么</th>
+<th>先把样本如何分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合格候选发现率</td>
+<td>人工提前标出确有合格修订的任务，统计取得实际通过凭据的数量。</td>
+</tr>
+<tr>
+<td>错误完成率</td>
+<td>对报告接受的运行，独立检查候选、授权和规则。</td>
+</tr>
+<tr>
+<td>终止原因</td>
+<td>对所有运行分别数接受、无候选、额度耗尽和被拦截。</td>
+</tr>
+<tr>
+<td>执行代价</td>
+<td>独立记提案数、实际调用数、输入开销和等待时长。</td>
+</tr>
+<tr>
+<td>门禁覆盖</td>
+<td>对实际出现或专门注入的越界提案，检查是否读取之前挡住。</td>
+</tr>
+</tbody>
+</table>
+</div><p>六个合成样本共 17 次决策，均值约 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>2.83</mn></mrow><annotation encoding="application/x-tex">17/6=2.83</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">17/6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.83</span></span></span></span></span>。接受路径分别花 3 次和 5 次，均值是 4。快速拒绝拉低了总均值，解释时需要说出分母。</p><p data-ce-break>也不宜用合成样本外推真实业务的通过率。在实际对比中，固定策略和反馈策略应使用相同资产、授权和通过标准；带来的额外检验成本、错误交付和人工处理分别记录。 <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic 工作流与 Agent</a></p>
+<h3 id="section-28">6.1 用同一批输入算一次是否值得加反馈</h3>
+<p>教学假设有 50 个相同难度的预审任务，其中经独立复核有 30 个正确备选。固定对照找到 23 个，反馈流程找到 27 个，样本发现率依次 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mi mathvariant="normal">/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">23/30</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">23/30</span></span></span></span></span> 和 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mi mathvariant="normal">/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">27/30</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">27/30</span></span></span></span></span>。</p><p data-ce-break>多找到 4 个候选；若反馈每任务平均多 1.2 次工具调用，需约 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>×</mo><mn>1.2</mn><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">50\times 1.2=60</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">60</span></span></span></span></span> 次额外调用，即每多找到一件正确候选约 15 次额外调用。</p><p data-ce-break>若工具费很低，但错发任何一个模型都要重打包，仍需将两组的错误交付、损失和高等待时间写在同一决策材料里。</p><p data-ce-break>测到找到率上升只是第一步，还要问可验证收益在哪里以及重复适用范围。此计算不来自保留合成运行。</p>
+<h3 id="section-29">真实系统需要检查看似成功的情况</h3>
+<p>故障样例不应全是服务抛错。准备一份 JSON 格式正确、数值看起来合理，却引用旧版规则的报告。测试能否拦截。</p><p data-ce-break>准备有漂亮渲染图但缺模型摘要的记录，检查能否避免给出“可导入”结论。准备一次脚本式模型过早结束，验证宿主把决策和任务成功分开。</p><p data-ce-break>再给一条正确的独立通过样例，证明检查足够可用。模型引导可能选择不同路径，每条路径的终态都应该从同一业务规则计算。</p>
+<h3 id="section-30">找到率变高之后，查变化落在哪些资产上</h3>
+<p>用策略 A 和 B 比较同一批 40 件有独立参考的样本。两者都正确识别 24 件，A 独自正确 1 件，B 独自正确 5 件，双方均未正确 10 件。</p><p data-ce-break>正确率 A 为 25/40，B 为 29/40，差值是 10 个百分点。配对明细说明实际发生变化的是 6 件。若 5 件改善都来自“换到备用”而 1 件退步是把旧检查当新结果，就必须留下那个错绑例子。正确率提高无法直接回答系统是否更可靠。</p>
+<p>40 项的去重与判定要在测试前固定。把同个资产的不同视角算成多件会让被拍得多的项目提高权重。很少发生却影响发布的规则错绑可用专门负控，将合成负控和自然任务分别报告。</p><p data-ce-break>运行中保留截止时未完成的行，才能发现“较少调用”是不是靠提前中止难件得到的。部署后，除平均与分位数外，再看最多发的失败和最昂贵的一类。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-31">
+<h2 id="section-31">七、资产候选和目标设备</h2>
+<div class="ce-case"><p>交班记录把接受的 crate-fallback/r2、800 面和 desktop-demo-1 对在同一条正式结果上，并保留主件 r3 超限的根据。下游人员可以直接确认场景最终该引用哪一版木箱。</p>
+<p>备件之后如果换了修订，就重查新版本。若这次只是预算耗尽或服务暂时没有返回，任务应转交并保留未知状态；若已查得备件仍高于上限，记录才有根据要求补充一个新候选。</p>
+</div>
+
+<p>手机平台正收一批小道具。木箱主修订 1280，授权备选 800。门框只有 <code>r7</code> 且恰好 1000，但碰撞待验。</p><p data-ce-break>护栏主、备为 1270、1110。先画三张状态卡。木箱查备用后才能推进下一检验，门框面数边界通过但仍要碰撞证据，护栏在检查两个授权版本后交回美术。</p><p data-ce-break>看板分列“面数通过”“碰撞待验”“需修改”，使阶段和发布颜色有清楚含义。</p>
+<p>备用出现异常时，值班人应保存已有的主件结果，并在记录中区分备件确认超限、测量失败和还未执行检查。</p>
+<h3 id="section-32">保存团队经验的反馈回路</h3>
+<p>评审人员后来指出，道具的带透明材质外观对该关卡比面预算余量更敏感。把反馈记录成业务规则提案，由负责人确认目标平台、适用类型、证据来源和复验措施。</p><p data-ce-break>未生效前可作为模型下一轮诊断的参考，执行器仍按当前发布的规则处理。已生效时用规则修订号和历史任务绑定，可复核之前拒绝与通过的项目。</p><p data-ce-break>通过这样一条路径，经验管理就不会因为某次对话写了“请以后都放行透明材质”而变更整个团队规则。</p>
+<h3 id="section-33">同一扇门在两台设备上，为什么要两份证据</h3>
+<p>获得同规格门框的轻量版后，网格预审通过。桌面配置的 10 个测试位都能走过门洞，移动配置尚无目标端碰撞记录；两个构建使用不同的生成碰撞设置。</p><p data-ce-break>桌面包在其余硬门齐全时可进入桌面评审。移动交付要补目标环境的记录或合同明示接受的替代证据。模型若有权限，可以先确认移动打包清单并请求只读冒烟；无法访问目标端时，把报告类型和负责人留在交接里。</p><figure class="cv-figure" id="visual-45-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-45-2.svg" data-cv-zoom aria-label="查看大图 · 同一门框的桌面与移动证据"><img src="assets/course-visual/visual-45-2.svg" alt="桌面十个测试位可穿过门洞，移动构建缺碰撞记录，需要读取目标包并按设备复验。" loading="lazy" decoding="async" width="760" height="222"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">同一门框的桌面与移动证据</strong><p>讲义中的教学案例。同一网格预审结果只覆盖共同前置条件，目标配置各自生成结果。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-45-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-45-agent-architecture.md，第七节跨设备补证案例。</span></details></div></figcaption></figure>
+<p>团队后来在移动端实际看到门洞堵塞。对照碰撞代理版本、目标配置和最早失败的运行证据。由 TA 修复代理，使用同一条通过路线和一条撞柱的反例重跑。</p><p data-ce-break>以后遇到同类告警，可让项目记忆建议先检查碰撞代理，仍依据当前版本、平台和工具清单行动。这样调查顺序积累了经验，交付的证据标准也清楚。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-34">
+<h2 id="section-34">八、面试追问</h2>
+<p><strong>问：接了模型和工具就是 Agent 吗？</strong></p><details class="interview-answer" data-interview-question="问：接了模型和工具就是 Agent 吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>如果程序按固定步骤读取、检查和输出，它是预设工作流，即便其中用模型提取文本。若系统根据观察在一组许可动作里选择下一步，例如空清单时请求补证或质量失败后转验可用备选，就具备针对反馈的 Agent 行为。</p><p>在工程图上标清模型提议、编排状态、工具执行、验收器与发布权。用同一输入制造正常、缺证和权限拒绝三种情况，看它怎样变更下一步以及如何在预算或人工门处停止。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先画当前流程，看下一步由什么决定。固定读取后固定检查属于预定工作流；根据观察从许可动作中选择，体现反馈。再说明状态、门禁与终止如何控制真实执行。</p></details></div></details>
+<p><strong>问：通过后一定要多一个结束动作吗？</strong></p><details class="interview-answer" data-interview-question="问：通过后一定要多一个结束动作吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>结束动作可由确定性流程和通过判定在一个安全的边界内合并，前提是证据可查询且确实对应制品、规则和目标。若发布是独立副作用，还需有对应的权限、目标当前版本、提交回执和回读。</p><p>实验把验证和结束拆开方便观察。真实系统能用更少的表面步骤实现一样的约束。测试缺证、错候选、重复完成和执行中断，核对业务状态没有提前变成最终成功。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>可以由固定流程合并，前提是有可查询的证据且已验证范围和规则。实验把两者拆开，以便单独观察缺证据时为何应拦。它的五步不可硬套到每个应用。</p></details></div></details>
+<p><strong>问：长期记忆里的项目备选能提高权限吗？</strong></p><details class="interview-answer" data-interview-question="问：长期记忆里的项目备选能提高权限吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>长期记忆能提出历史备选，也能带来陈旧引用。读取或执行前由宿主和服务器按当下任务的受托范围查对象，禁止把对话或记忆内容当成权限。</p><p>在授权测试中故意给模型一个来自其它项目的历史备选，验证宿主拦住访问且无副作用；同样验证本项目许可内的替代仍可读取，显式记录原因和下一步。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>记忆用于提建议，权限来自当前任务范围。安排一个记忆提议与授权冲突的样本，观察实际调用前是否挡住。</p></details></div></details>
+<p><strong>问：怎样解释无进展？</strong></p><details class="interview-answer" data-interview-question="问：怎样解释无进展？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>把进展绑定有效状态变化，例如候选产生、补证通过、回执已查或失败得到归因。比较模型提议、实际工具调用、输入版本和验证证据；相同资产和规则重复命中确定失败，继续重试看不到新事实。</p><p>对暂态故障用次数、超时和退避预算处理。等待批准或外部证据时进入明确等待状态，超出预算或需要新权限时把已证事实、待查项和恢复入口交给人工。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>对比提案、真实调用和有效状态变化。同一资产和规则的确定性否决不会靠重复得到新证据。暂态故障则有明确次数和等待限制，再决定是否人工接管。</p></details></div></details>
+<h3 id="section-35">深入问答 · 证据、升级和失败归因</h3>
+<p><strong>问：为什么不用多 Agent 来并行判断同一件道具？</strong> 先确定不同劳动是否有独立输入和可核验产物。并行检查网格和许可资质经常有价值，因为结果相互独立且可以汇总。</p><p data-ce-break>两个模型都凭同一份不足的清单给“可用”结论，即便一致也没有新增事实。另须考虑工具权限和并行预算，同一对象修订的写入需要预先定义冲突与顺序。</p>
+<p><strong>问：模型不肯结束怎么办？</strong> 宿主使用显式预算和可验证终止条件。对没有新证据的同键检查去重。区分用户期望拿到的目标、合法但不完整的中间成绩和技术失败的终态。</p><p data-ce-break>若每次产生有意义的进展也会触碰最长时限，仍需停机并提供受控续跑入口，保留已确认结果和待完成步骤。</p>
+<p><strong>问：产品说希望“对任意资产自主检查”，你先交付什么？</strong> 先限定对象类型、可读来源、允许工具和检测范围，以固定流程实现可生产化的基线。</p><p data-ce-break>用边界数据和历史故障测试拒绝、安全恢复与通过。对开放式诊断再引入选择能力，比较误判、安全和成本。将未知主张保持为诊断输出，给出用户能够核验的下一步所需证据。</p>
+<p><strong>问：如何避免记忆导致越权？</strong> 记忆只用于上下文中经筛选的背景和过去授权状态说明。当前执行权限从可信主体、项目和有效许可中计算。</p><p data-ce-break>即使长期记忆显示用户以前审批过类似任务，也不能把另一对象、修订或目的地算进原许可。任何能够改变业务的动作都在本次运行重新经过明确的门禁。</p>
+<h3 id="section-36">面试推演 · 追问到同一句“已完成”</h3>
+<p><strong>为什么要另外做结束守卫？</strong> 举例说清工具执行成功、单个检查通过、业务交付完成各是什么意思。指出所需的候选、规则、资源作用域和目标。让另一个人按结束消息里的引用复做一次。</p>
+<p><strong>怎样测模型有没有帮助？</strong> 用相同授权、工具和结束守卫建立固定流程基线。给同一批工单尝试反馈路径。将错放、找到合格件、实际调用和异常停机逐项比较。根据收益及增加的成本决定适用任务。</p>
+<p><strong>哪些异常值得模型诊断？</strong> 已知确定性失败、输入缺失、超限额度可直接按类型处置。观测互相冲突、许可范围内又有能分辨原因的探针时，可以让模型排序。拿出一条“已验证尺寸，运行碰撞待测”的交接消息说明边界。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-37">
+<h2 id="section-37">九、小测与开放题</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>固定顺序无反馈调用工具，已经具备本讲所说的观察决策闭环。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>技术执行成功与资产超预算可以出现在同一观察。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>主模型 1280、阈值 1000，只检查了主模型就可以说无候选。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>备用恰好 1000，在本规则通过。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>过去一个同名修订在 1200 下通过，可以代替当下 1000 的凭据。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>项目记忆所建议的修订仍需要通过当前授权。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>门禁在读取前挡住，已发生一次提案，实际读取可以是零。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>相同输入、相同确定性规则已返回超预算，无上限重试可以增长有效事实。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>统计发现率前应确认哪些任务确实存在合格修订。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>固定 Python 策略的实验能推断实际模型线上越权错误率。</td>
+</tr>
+</tbody>
+</table>
+</div><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题</th>
+<th>答案与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>错。观察须能改变下一步或停止。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>对。工具完成了对资产和阈值的求值，而业务判断为失败。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>错。备用还未知，搜索没有结束。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>对。允许小于或等于上界。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>错。旧凭据的身份和规则范围不可靠；当前要检验实际候选和新门槛。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>对。经验排序与读取许可分别负责。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>对。提案已经存在，门禁阻止了副作用。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>错。要更改候选或有依据地终止。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>对。确有合格对象才构成找得到与否的分母。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>错。它只能覆盖已设计轨迹，实际模型需独立评估。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-38">情境选择题 11–12</h3>
+<ol start="11">
+<li>第 3 步读到许可内备选 800 面，决策额度为 3，尚未运行检查。应该报告？ A. 已交付 B. 无候选 C. 额度耗尽，并保留读到的备选等待验证 D. 用旧的另一修订通过报告补足证据。</li>
+<li>QA 调用成功，主件 1280 超过 1000 的固定规则。哪个后续动作可带来可靠的新证据？ A. 重复同一检查直到通过 B. 有额度时检查此任务授权的备选 C. 对主件凭空改低面数 D. 查记忆里另一个项目的未授权资产。</li>
+</ol>
+<details>
+<summary>展开选项反馈</summary>
+<p>11 选 C。已经读到一条观察，还缺此策略要求的验收条件。A 提早结束；B 丢掉了刚观察到的备选；D 没有当前候选绑定，无法完成守卫。</p>
+<p>12 选 B。备选符合授权且有机会改善当前状态。A 重复确定性失败，C 篡改事实，D 超出许可范围。备选用完也要按证据报告失败或待复核。</p>
+</details>
+<h3 id="section-39">开放题</h3>
+<ol>
+<li>主 1280、备 800，预算 1000。画五步证据推进，再把上限设为 3，说明最后一条观察和终态。</li>
+<li>检测器确实返回通过，但检查的是许可内另一修订。写出结束门禁的证据字段和判定方式，再设计负例。</li>
+<li>公司每周抽测 100 件模型。给出固定流程、反馈流程的对照设计，写出价值怎么看以及何时交人工。</li>
+</ol>
+<h3 id="foundation-check">说清观察属于哪个对象</h3>
+<p>从执行报告任选一条，依次找到提案、真正进行了的动作、技术状态、业务结论及下一步许可。先解释被挡路径，再解释备用路径，会看到为什么门禁也得留日志。</p>
+<h3 id="section-40">开放题参考推导</h3>
+<p><strong>题 1。</strong> 第一次读主 1280，第二次得到主的失败，第三次读备用 800，第四次证据绑定备用且通过，第五次宿主检查证据并接受。额度 3 终止时已有备用计数，缺少该修订的正式通过凭据，状态是额度耗尽。三角面阈值和决策预算是两种独立边界。</p>
+<p><strong>题 2。</strong> 结束提案明确目标修订，证据存资产 ID、内容摘要或固定修订、规则 ID 和版本、预算、判断、原报告引用。</p><p data-ce-break>宿主查授权，再对齐目标和报告，最后检查通过。若实际测到主却申请结束备用，保留原观察但拒绝结论。注入错资产、同资产错修订、同修订旧规则三类，分别检查没有接受事件，且错误码能定位到具体错绑字段。</p>
+<p><strong>题 3。</strong> 固定组查主，再按主不满足查许可内备用。反馈组在限制下可增加与本任务关联的检查。配对使用相同测试资产、规则和授权，抽查已接受候选，发现率用预先确认存在合格对象的任务做分母。</p><p data-ce-break>统计误交、各项延时和工具开销、额度不够时未查完比例。对缺授权、证据可疑且无法消除、剩余时间不足者进入人工，附当前证据、对象、规则、尝试次数。根据收益和新增代价定是否扩大反馈段。</p>
+<h3 id="section-41">迁移练习 · 制作一张可信的交接卡</h3>
+<p>收到一个台灯任务，目标是在同一制品上确认面数和材质可读。主版本 A 为 990 面，但能读到一份来自 B 的材质报告。许可还允许 B。如何写下一步？先自己写两个状态，分别表示“对 A 有哪些事实”和“对 B 尚缺什么”。</p>
+<p><strong>参考做法。</strong> 对 A 保存面数通过，材质列待测。B 的报告要核对版本、设备和规则，能用时也只能证明 B。下一轮可查 A 的材质，或在业务允许时转向 B 并补测面数。</p><p data-ce-break>交接卡写具体候选、证据版本和下一探针。能解释为何两条各自正确的结果拼不出完整交付，就理解了反馈系统的完成条件。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">让 Agent 把木箱超预算变成有据可查的选择</h2>
+      <p class="depth-lead">原木箱版本超出预算，Agent 需要在剩余步数内找到合格备选，并证明推荐的是实际通过的那份修订。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>定义能结束的条件</strong>
+        <span>目标预算、状态与剩余资源</span></summary><p>要求最终结果指向一个明确资产修订，绑定本次预算与规则版本，记录还能调用多少次工具或消耗多少资源。</p></details></li>
+      <li><details><summary><strong>检查原候选</strong>
+        <span>超预算的有效测量与观察事件</span></summary><p>将工具技术状态与资产判定一起存入轨迹。看到有效的超限结果后，按预算决定是否还能检查备选。</p></details></li>
+      <li><details><summary><strong>验证备选版本</strong>
+        <span>绑定备选修订和规则的通过证据</span></summary><p>对备选重新运行必要测量，并把工具的结果所指对象与计划推荐对象作精确比较，防止把别的版本的通过证据拿来结束。</p></details></li>
+      <li><details><summary><strong>接受或带着证据停止</strong>
+        <span>最终推荐、预算消耗与退出理由</span></summary><p>仅在目标证据满足时接受备选；预算耗尽或证据冲突时留下已知结果与待查项，使下一轮可接手。</p></details></li></ol>
+      
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-44.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 44 讲 · MCP</strong></a><a href="lesson-46.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 46 讲 · 状态管理</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":45,"id":"observations-change-plan","anchor":"foundation-example","title":"主方案超预算后，下一步怎样改变？","frames":[{"label":"取得主方案数据","note":"第 1 次决策读取 r3，得知 1280 面。1000 面规则尚未执行，先保留这个输入。","marks":[{"kind":"line","id":"axis","geometry":[114,172,548,172],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[114,196],"tone":"muted","text":"0","align":"middle"},{"kind":"label","id":"tick-500","geometry":[269,196],"tone":"muted","text":"500","align":"middle"},{"kind":"label","id":"tick-1000","geometry":[424,196],"tone":"muted","text":"1000","align":"middle"},{"kind":"label","id":"tick-1400","geometry":[548,196],"tone":"muted","text":"1400","align":"middle"},{"kind":"label","id":"unit","geometry":[577,196],"tone":"muted","text":"面","align":"middle"},{"kind":"label","id":"r3","geometry":[98,92],"tone":"ink","text":"主案 r3","align":"end"},{"kind":"label","id":"r2","geometry":[98,148],"tone":"ink","text":"备选 r2","align":"end"},{"kind":"rect","id":"r3-amount","geometry":[114,71,396.8,28],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"r3-count","geometry":[522.8,91],"tone":"ink","text":"1280","align":"start"},{"kind":"circle","id":"decision-0","geometry":[453,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-1","geometry":[475,223,6],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"decision-2","geometry":[497,223,6],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"decision-3","geometry":[519,223,6],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"decision-4","geometry":[541,223,6],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"used","geometry":[419,230],"tone":"ink","text":"决策次数 1 / 5","align":"end"}]},{"label":"观察超预算","note":"第 2 次决策让检测正常执行，观察为超限。额度仅有两次时，此刻应记录额度耗尽以及已有证据。","marks":[{"kind":"line","id":"axis","geometry":[114,172,548,172],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[114,196],"tone":"muted","text":"0","align":"middle"},{"kind":"label","id":"tick-500","geometry":[269,196],"tone":"muted","text":"500","align":"middle"},{"kind":"label","id":"tick-1000","geometry":[424,196],"tone":"muted","text":"1000","align":"middle"},{"kind":"label","id":"tick-1400","geometry":[548,196],"tone":"muted","text":"1400","align":"middle"},{"kind":"label","id":"unit","geometry":[577,196],"tone":"muted","text":"面","align":"middle"},{"kind":"label","id":"r3","geometry":[98,92],"tone":"ink","text":"主案 r3","align":"end"},{"kind":"label","id":"r2","geometry":[98,148],"tone":"ink","text":"备选 r2","align":"end"},{"kind":"rect","id":"r3-amount","geometry":[114,71,396.8,28],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"r3-count","geometry":[522.8,91],"tone":"red","text":"1280","align":"start"},{"kind":"rect","id":"r3-overage","geometry":[424,71,86.8,28],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"cutoff","geometry":[424,50,424,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"cutoff-name","geometry":[424,40],"tone":"orange","text":"1000 面上限","align":"middle"},{"kind":"circle","id":"decision-0","geometry":[453,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-1","geometry":[475,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"used","geometry":[419,230],"tone":"orange","text":"决策次数 2 / 2","align":"end"}]},{"label":"读取并检验备用","note":"额度为五次时，超限观察会推动读取 r2；第 4 次检测得到 800 面通过。此刻尚没有提出结束。","marks":[{"kind":"line","id":"axis","geometry":[114,172,548,172],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[114,196],"tone":"muted","text":"0","align":"middle"},{"kind":"label","id":"tick-500","geometry":[269,196],"tone":"muted","text":"500","align":"middle"},{"kind":"label","id":"tick-1000","geometry":[424,196],"tone":"muted","text":"1000","align":"middle"},{"kind":"label","id":"tick-1400","geometry":[548,196],"tone":"muted","text":"1400","align":"middle"},{"kind":"label","id":"unit","geometry":[577,196],"tone":"muted","text":"面","align":"middle"},{"kind":"label","id":"r3","geometry":[98,92],"tone":"ink","text":"主案 r3","align":"end"},{"kind":"label","id":"r2","geometry":[98,148],"tone":"ink","text":"备选 r2","align":"end"},{"kind":"rect","id":"r3-amount","geometry":[114,71,396.8,28],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"r3-count","geometry":[522.8,91],"tone":"red","text":"1280","align":"start"},{"kind":"rect","id":"r3-overage","geometry":[424,71,86.8,28],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"cutoff","geometry":[424,50,424,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"cutoff-name","geometry":[424,40],"tone":"orange","text":"1000 面上限","align":"middle"},{"kind":"rect","id":"r2-amount","geometry":[114,127,248,28],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"r2-count","geometry":[374,147],"tone":"teal","text":"800","align":"start"},{"kind":"circle","id":"decision-0","geometry":[453,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-1","geometry":[475,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-2","geometry":[497,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-3","geometry":[519,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-4","geometry":[541,223,6],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"used","geometry":[419,230],"tone":"ink","text":"决策次数 4 / 5","align":"end"}]},{"label":"结束门绑定证据","note":"第 5 次提出采用 r2。宿主还要核对证据属于 r2 且仍适用，才正式结束。","marks":[{"kind":"line","id":"axis","geometry":[114,172,548,172],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[114,196],"tone":"muted","text":"0","align":"middle"},{"kind":"label","id":"tick-500","geometry":[269,196],"tone":"muted","text":"500","align":"middle"},{"kind":"label","id":"tick-1000","geometry":[424,196],"tone":"muted","text":"1000","align":"middle"},{"kind":"label","id":"tick-1400","geometry":[548,196],"tone":"muted","text":"1400","align":"middle"},{"kind":"label","id":"unit","geometry":[577,196],"tone":"muted","text":"面","align":"middle"},{"kind":"label","id":"r3","geometry":[98,92],"tone":"ink","text":"主案 r3","align":"end"},{"kind":"label","id":"r2","geometry":[98,148],"tone":"ink","text":"备选 r2","align":"end"},{"kind":"rect","id":"r3-amount","geometry":[114,71,396.8,28],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"r3-count","geometry":[522.8,91],"tone":"red","text":"1280","align":"start"},{"kind":"rect","id":"r3-overage","geometry":[424,71,86.8,28],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"cutoff","geometry":[424,50,424,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"cutoff-name","geometry":[424,40],"tone":"orange","text":"1000 面上限","align":"middle"},{"kind":"rect","id":"r2-amount","geometry":[114,127,248,28],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"r2-count","geometry":[374,147],"tone":"teal","text":"800","align":"start"},{"kind":"circle","id":"verified","geometry":[500,139,11],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"check","geometry":[494,139,498,143,506,134],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"decision-0","geometry":[453,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-1","geometry":[475,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-2","geometry":[497,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-3","geometry":[519,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"decision-4","geometry":[541,223,6],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"used","geometry":[419,230],"tone":"ink","text":"决策次数 5 / 5","align":"end"}]}]},{"lesson":45,"id":"stop-evidence-binding","anchor":"section-24","title":"拿一张通过凭据结束另一个修订，会发生什么？","frames":[{"label":"注入错配","note":"这次独立演习中，r3 按 1000 面的规则通过。结束请求却写了 r2，第一行匹配失败。","marks":[{"kind":"label","id":"proof-caption","geometry":[210,41],"tone":"ink","text":"已有凭据","align":"middle"},{"kind":"label","id":"proposal-caption","geometry":[431,41],"tone":"ink","text":"结束请求","align":"middle"},{"kind":"poly","id":"manifest-0","geometry":[154,56,249,56,266,72,266,191,154,191],"tone":"neutral","text":"","align":"middle"},{"kind":"poly","id":"manifest-1","geometry":[375,56,470,56,487,72,487,191,375,191],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"field-0","geometry":[133,106],"tone":"ink","text":"资产修订","align":"end"},{"kind":"label","id":"evidence-0","geometry":[208,106],"tone":"ink","text":"r3","align":"middle"},{"kind":"label","id":"target-0","geometry":[432,106],"tone":"red","text":"r2","align":"middle"},{"kind":"line","id":"compare-0","geometry":[280,101,306,101],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"mismatch-0-a","geometry":[313,94,327,108],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"mismatch-0-b","geometry":[313,108,327,94],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"field-1","geometry":[133,162],"tone":"ink","text":"面数上限","align":"end"},{"kind":"label","id":"evidence-1","geometry":[208,162],"tone":"teal","text":"1000","align":"middle"},{"kind":"label","id":"target-1","geometry":[432,162],"tone":"teal","text":"1000","align":"middle"},{"kind":"arrow","id":"compare-1","geometry":[280,157,366,157],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"verdict","geometry":[321,229],"tone":"red","text":"资产修订不一致","align":"middle"}]},{"label":"核对一致身份","note":"把结束目标改为 r3，两个字段都能与凭据匹配。还需按约定核对其他完成条件。","marks":[{"kind":"label","id":"proof-caption","geometry":[210,41],"tone":"ink","text":"已有凭据","align":"middle"},{"kind":"label","id":"proposal-caption","geometry":[431,41],"tone":"ink","text":"结束请求","align":"middle"},{"kind":"poly","id":"manifest-0","geometry":[154,56,249,56,266,72,266,191,154,191],"tone":"neutral","text":"","align":"middle"},{"kind":"poly","id":"manifest-1","geometry":[375,56,470,56,487,72,487,191,375,191],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"field-0","geometry":[133,106],"tone":"ink","text":"资产修订","align":"end"},{"kind":"label","id":"evidence-0","geometry":[208,106],"tone":"teal","text":"r3","align":"middle"},{"kind":"label","id":"target-0","geometry":[432,106],"tone":"teal","text":"r3","align":"middle"},{"kind":"arrow","id":"compare-0","geometry":[280,101,366,101],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"field-1","geometry":[133,162],"tone":"ink","text":"面数上限","align":"end"},{"kind":"label","id":"evidence-1","geometry":[208,162],"tone":"teal","text":"1000","align":"middle"},{"kind":"label","id":"target-1","geometry":[432,162],"tone":"teal","text":"1000","align":"middle"},{"kind":"arrow","id":"compare-1","geometry":[280,157,366,157],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"verdict","geometry":[321,229],"tone":"teal","text":"对象与规则都一致","align":"middle"}]},{"label":"收紧规则","note":"上限从 1000 改为 750 时，第二行断开。即使提交的对象仍为 r3，也需要按新规则复验。","marks":[{"kind":"label","id":"proof-caption","geometry":[210,41],"tone":"ink","text":"已有凭据","align":"middle"},{"kind":"label","id":"proposal-caption","geometry":[431,41],"tone":"ink","text":"结束请求","align":"middle"},{"kind":"poly","id":"manifest-0","geometry":[154,56,249,56,266,72,266,191,154,191],"tone":"neutral","text":"","align":"middle"},{"kind":"poly","id":"manifest-1","geometry":[375,56,470,56,487,72,487,191,375,191],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"field-0","geometry":[133,106],"tone":"ink","text":"资产修订","align":"end"},{"kind":"label","id":"evidence-0","geometry":[208,106],"tone":"teal","text":"r3","align":"middle"},{"kind":"label","id":"target-0","geometry":[432,106],"tone":"teal","text":"r3","align":"middle"},{"kind":"arrow","id":"compare-0","geometry":[280,101,366,101],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"field-1","geometry":[133,162],"tone":"ink","text":"面数上限","align":"end"},{"kind":"label","id":"evidence-1","geometry":[208,162],"tone":"ink","text":"1000","align":"middle"},{"kind":"label","id":"target-1","geometry":[432,162],"tone":"red","text":"750","align":"middle"},{"kind":"line","id":"compare-1","geometry":[280,157,306,157],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"mismatch-1-a","geometry":[313,150,327,164],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"mismatch-1-b","geometry":[313,164,327,150],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"verdict","geometry":[321,229],"tone":"red","text":"面数上限不一致","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

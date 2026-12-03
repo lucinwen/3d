@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant H as 宿主
+  participant Q as 渲染队列
+  participant L as 受理账本
+  H->>Q: c1 使用业务键 o7 提交
+  Q->>L: 原子登记 o7 与作业 J19
+  Q--xH: 受理回执此前未送达
+  H->>Q: c2 用原业务键查询
+  Q->>L: 读取同主体和参数的权威回执
+  L-->>Q: o7 对应 J19
+  Q-->>H: 已受理 J19，工件还未验

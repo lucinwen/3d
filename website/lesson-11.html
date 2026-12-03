@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 11 讲：NeRF（Neural Radiance Fields，神经辐射场） · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="11" data-lesson-title="NeRF"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html" selected>第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 11 讲 <span aria-hidden="true">/</span> 51</p><h1>第 11 讲：NeRF（Neural Radiance Fields，神经辐射场）</h1><p>Radiance Field、位置编码、射线采样、体渲染、密度/颜色、训练损失、几何提取。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-11-nerf.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（8）</summary><ul><li><a href="math-lab.html#powers-logs">平方、开根、指数与对数</a></li><li><a href="math-lab.html#unit-circle">正弦、余弦与角度单位</a></li><li><a href="math-lab.html#pinhole-projection">针孔投影与深度反投影</a></li><li><a href="math-lab.html#ray-opacity">一条光线怎样从前到后分颜色？</a></li><li><a href="math-lab.html#gradient-step">损失函数怎样告诉模型往哪走？</a></li><li><a href="math-lab.html#pixel-mse-psnr">MSE 与 PSNR：逐像素量一遍</a></li><li><a href="math-lab.html#image-ssim">SSIM：亮度、对比度和结构</a></li><li><a href="math-lab.html#learned-feature-metrics">CLIP 与 LPIPS：在特征里比较</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 一条射线沿途经历了什么？</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 半透明玻璃挡在亮物体前面</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 背景为什么需要单列？</a></li><li class="depth-2"><a href="#section-1">0. 本讲要解决的问题</a></li><li class="depth-1"><a href="#section-2">第一部分：概念</a></li><li class="depth-2"><a href="#section-3">11.1 NeRF 是什么？</a></li><li class="depth-2"><a href="#section-4">11.2 Radiance Field 与普通 Mesh 有什么区别？</a></li><li class="depth-2"><a href="#section-5">11.3 NeRF 与体渲染</a></li><li class="depth-1"><a href="#section-6">第二部分：原理</a></li><li class="depth-2"><a href="#section-7">11.4 相机射线如何构造？</a></li><li class="depth-2"><a href="#section-8">11.5 沿射线采样</a></li><li class="depth-2"><a href="#section-9">11.6 从连续体渲染积分到离散公式</a></li><li class="depth-2"><a href="#section-10">11.7 为什么颜色依赖观察方向？</a></li><li class="depth-2"><a href="#section-11">11.8 Position Encoding（位置编码）</a></li><li class="depth-2"><a href="#section-12">11.9 训练目标</a></li><li class="depth-1"><a href="#section-13">第三部分：数据结构</a></li><li class="depth-2"><a href="#section-14">11.10 训练数据需要什么？</a></li><li class="depth-2"><a href="#section-15">11.11 单条训练射线的数据结构</a></li><li class="depth-2"><a href="#section-16">11.12 网络输入输出张量</a></li><li class="depth-1"><a href="#section-17">第四部分：算法</a></li><li class="depth-2"><a href="#section-18">11.13 经典 NeRF 训练步骤</a></li><li class="depth-2"><a href="#section-19">11.14 Coarse-to-fine Hierarchical Sampling</a></li><li class="depth-2"><a href="#section-20">11.15 训练与推理</a></li><li class="depth-1"><a href="#section-21">第五部分：工程实现</a></li><li class="depth-2"><a href="#section-22">11.16 工程路线选择</a></li><li class="depth-2"><a href="#section-23">11.17 伪代码：体渲染</a></li><li class="depth-2"><a href="#section-24">11.18 工程排障顺序</a></li><li class="depth-1"><a href="#section-25">第六部分：评价指标</a></li><li class="depth-2"><a href="#section-26">11.19 新视角合成指标</a></li><li class="depth-2"><a href="#section-27">11.20 几何指标</a></li><li class="depth-2"><a href="#section-28">11.21 训练效率和资源指标</a></li><li class="depth-2"><a href="#section-29">11.22 NeRF 的评价边界</a></li><li class="depth-1"><a href="#section-30">第七部分：实际案例</a></li><li class="depth-2"><a href="#section-31">11.23 用 NeRF 重建一个静态小场景</a></li><li class="depth-2"><a href="#section-32">11.24 面向腾讯混元的案例分析</a></li><li class="depth-1"><a href="#section-33">第八部分：面试追问</a></li><li class="depth-1"><a href="#section-34">第九部分：小测</a></li><li class="depth-2"><a href="#section-35">基础题</a></li><li class="depth-2"><a href="#section-36">开放题</a></li><li class="depth-2"><a href="#section-37">评分维度</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 一条射线沿途经历了什么？</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 半透明玻璃挡在亮物体前面</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 背景为什么需要单列？</a></li><li class="depth-2"><a href="#section-1">0. 本讲要解决的问题</a></li><li class="depth-1"><a href="#section-2">第一部分：概念</a></li><li class="depth-2"><a href="#section-3">11.1 NeRF 是什么？</a></li><li class="depth-2"><a href="#section-4">11.2 Radiance Field 与普通 Mesh 有什么区别？</a></li><li class="depth-2"><a href="#section-5">11.3 NeRF 与体渲染</a></li><li class="depth-1"><a href="#section-6">第二部分：原理</a></li><li class="depth-2"><a href="#section-7">11.4 相机射线如何构造？</a></li><li class="depth-2"><a href="#section-8">11.5 沿射线采样</a></li><li class="depth-2"><a href="#section-9">11.6 从连续体渲染积分到离散公式</a></li><li class="depth-2"><a href="#section-10">11.7 为什么颜色依赖观察方向？</a></li><li class="depth-2"><a href="#section-11">11.8 Position Encoding（位置编码）</a></li><li class="depth-2"><a href="#section-12">11.9 训练目标</a></li><li class="depth-1"><a href="#section-13">第三部分：数据结构</a></li><li class="depth-2"><a href="#section-14">11.10 训练数据需要什么？</a></li><li class="depth-2"><a href="#section-15">11.11 单条训练射线的数据结构</a></li><li class="depth-2"><a href="#section-16">11.12 网络输入输出张量</a></li><li class="depth-1"><a href="#section-17">第四部分：算法</a></li><li class="depth-2"><a href="#section-18">11.13 经典 NeRF 训练步骤</a></li><li class="depth-2"><a href="#section-19">11.14 Coarse-to-fine Hierarchical Sampling</a></li><li class="depth-2"><a href="#section-20">11.15 训练与推理</a></li><li class="depth-1"><a href="#section-21">第五部分：工程实现</a></li><li class="depth-2"><a href="#section-22">11.16 工程路线选择</a></li><li class="depth-2"><a href="#section-23">11.17 伪代码：体渲染</a></li><li class="depth-2"><a href="#section-24">11.18 工程排障顺序</a></li><li class="depth-1"><a href="#section-25">第六部分：评价指标</a></li><li class="depth-2"><a href="#section-26">11.19 新视角合成指标</a></li><li class="depth-2"><a href="#section-27">11.20 几何指标</a></li><li class="depth-2"><a href="#section-28">11.21 训练效率和资源指标</a></li><li class="depth-2"><a href="#section-29">11.22 NeRF 的评价边界</a></li><li class="depth-1"><a href="#section-30">第七部分：实际案例</a></li><li class="depth-2"><a href="#section-31">11.23 用 NeRF 重建一个静态小场景</a></li><li class="depth-2"><a href="#section-32">11.24 面向腾讯混元的案例分析</a></li><li class="depth-1"><a href="#section-33">第八部分：面试追问</a></li><li class="depth-1"><a href="#section-34">第九部分：小测</a></li><li class="depth-2"><a href="#section-35">基础题</a></li><li class="depth-2"><a href="#section-36">开放题</a></li><li class="depth-2"><a href="#section-37">评分维度</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 11 讲导读</b></div><h2 id="foundation-entry">入门导览 · 一条射线沿途经历了什么？</h2>
+<p><a href="lesson-06.html">第 6 讲</a>中的针孔让每个像素对应空间一条射线。把这条射线想成从镜头向前走的路线，沿途按照规定间隔取点。在每个点，NeRF（Neural Radiance Fields）用网络给出局部<strong>密度</strong>和沿指定观察方向的<strong>颜色</strong>。密度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span> 是每单位长度的衰减强度。以米为单位时则是 m⁻¹。<strong>透过率</strong>告诉你前面有多少光线份额还能走到这个位置。<strong>不透明度</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span> 由密度和实际步长共同决定，介于 0 和 1，不能与密度直接互换。</p>
+<p>沿射线合成屏幕上的颜色，就是<strong>体渲染</strong>。前段贡献颜色后，留给背面和背景的份额变少。训练时多数像素只有最终颜色目标，网络通过多相机视图学习怎样分配沿途密度。要复习相机位置怎样从图像拟合，衔接<a href="lesson-10.html">第 10 讲</a>。单点密度的大小和栅格化后得到的拓扑另需验证。</p>
+<h2 id="foundation-example">跟算示例 · 半透明玻璃挡在亮物体前面</h2>
+<p>用灰度与单条射线，教学模型有两段和一块背景。前段颜色按强度 0.2，透明度设为 0.75，也就是不透明度 0.25。后段颜色 0.8、不透明度 0.6，背景亮度为 1。沿光线由近到远计算。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>一段</th>
+<th style="text-align:right">到达前的透过份额</th>
+<th style="text-align:right">本段不透明度</th>
+<th style="text-align:right">像素权重</th>
+<th style="text-align:right">灰度贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近处</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">0.05</td>
+</tr>
+<tr>
+<td>远处</td>
+<td style="text-align:right">0.75</td>
+<td style="text-align:right">0.6</td>
+<td style="text-align:right">0.45</td>
+<td style="text-align:right">0.36</td>
+</tr>
+<tr>
+<td>背景</td>
+<td style="text-align:right"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mo>×</mo><mn>0.4</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">0.75\times0.4=0.30</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.75</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.30</span></span></span></span></span></td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.30</td>
+<td style="text-align:right">0.30</td>
+</tr>
+</tbody>
+</table>
+</div><p>权重和为 1，像素亮度是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn><mo>+</mo><mn>0.36</mn><mo>+</mo><mn>0.30</mn><mo>=</mo><mn>0.71</mn></mrow><annotation encoding="application/x-tex">0.05+0.36+0.30=0.71</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.05</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.36</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.71</span></span></span></span></span>。若把两段对调，权重先是 0.6，再是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">0.4\times0.25=0.10</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.10</span></span></span></span></span>，背景 0.30。亮度变成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.48</mn><mo>+</mo><mn>0.02</mn><mo>+</mo><mn>0.30</mn><mo>=</mo><mn>0.80</mn></mrow><annotation encoding="application/x-tex">0.48+0.02+0.30=0.80</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.48</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.02</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.80</span></span></span></span></span>。同样两种颜色和密度，遮挡排序不同，最终图像不同。</p>
+<p>若一小段密度固定 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mtext> </mtext><msup><mtext>m</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2\,\text{m}^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord text"><span class="mord">m</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></span>，长度 0.5 m，透过率为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>0.368</mn></mrow><annotation encoding="application/x-tex">e^{-2(0.5)}=e^{-1}\approx0.368</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.888em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span><span class="mopen mtight">(</span><span class="mord mtight">0.5</span><span class="mclose mtight">)</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.368</span></span></span></span></span>。若把这段均分两格，分别透过 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>0.5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-0.5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">0.5</span></span></span></span></span></span></span></span></span></span></span></span></span>，相乘仍 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></span>。乘法来自每段只对进入自身的剩余份额起作用；采样步长变化因此要进入不透明度换算。</p>
+<h2 id="foundation-check">检查点 · 背景为什么需要单列？</h2>
+<ol>
+<li><strong>将近处不透明度变为 1，最终灰度多少？</strong> 近处权重为 1，后方与背景权重为 0，最终是 0.2。训练图不再通过这条射线约束近处后面的颜色。</li>
+<li><strong>同一相机位置渲染几乎无误差，怎么验证能绕着看？</strong> 用未参与训练的相机位和真实图验证新视角。若目标需要实体尺寸，另采测距或表面真值，再套用几何评测。图像拟合可以由不同密度分配解释，深度与拓扑仍需额外验证。</li>
+</ol>
+</section><article class="lesson-body"><blockquote>
+<p>课程：2 — 3D 生成模型与重建<br>
+本讲状态：已编写教学稿，学习者尚未完成测验与实践验收。<br>
+前置知识：第 6 讲 Camera/Coordinate System、第 9 讲 Image-to-3D、第 10 讲 Multi-view Reconstruction。<br>
+本讲边界：只讲 NeRF，不提前展开 3D Gaussian Splatting、SDF 或 Diffusion 的完整课程。</p>
+</blockquote>
+<hr>
+<h2 id="section-1">0. 本讲要解决的问题</h2>
+<p>给定同一个静态场景的多张图片，以及每张图片对应的相机内外参，怎样学习一个连续的三维场景表示，使它能够从训练中没有出现过的新相机视角合成合理图像？</p>
+<p>NeRF 的核心目标首先是 Novel View Synthesis（新视角合成），不是直接生成一个拓扑良好的游戏 Mesh。必须区分：</p>
+<ul>
+<li>能渲染新视角；</li>
+<li>学到了可用的三维密度/外观场；</li>
+<li>能提取几何表面；</li>
+<li>能得到适合绑定、UV、编辑和游戏引擎的生产 Mesh。</li>
+</ul>
+<p>这四件事并不等价。</p>
+<h1 id="section-2">第一部分：概念</h1>
+<h2 id="section-3">11.1 NeRF 是什么？</h2>
+<p>NeRF = Neural Radiance Fields，神经辐射场。它使用一个神经网络表示连续空间中的体密度与视角相关颜色。</p>
+<p>经典形式：
+[
+F_\theta(\mathbf{x},\mathbf{d})=(\sigma,\mathbf{c})
+]</p>
+<ul>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">x</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{x}=(x,y,z)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="mclose">)</span></span></span></span></span>：三维空间位置，通常在场景坐标系中。</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">d</mi></mrow><annotation encoding="application/x-tex">\mathbf{d}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathbf">d</span></span></span></span></span>：观察方向，通常为单位向量。</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span>：体密度（volume density），非负，描述沿射线的遮挡/吸收强度。</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">c</mi><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>g</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{c}=(r,g,b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span>：该位置沿给定方向观察时的颜色。</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span>：网络参数。</li>
+</ul>
+<p>经典 NeRF 通过多视图图片监督训练，不需要一开始就显式存储 Mesh 的顶点和面片。</p>
+<h2 id="section-4">11.2 Radiance Field 与普通 Mesh 有什么区别？</h2>
+<p>Mesh 是显式表面表示：顶点、边、面、UV 等。
+NeRF 是连续神经场表示：查询一个空间位置和观察方向，网络返回密度和颜色。</p>
+<p>Mesh 适合显式编辑、拓扑处理、UV、绑定和实时资产管线。NeRF 擅长从训练视角学习连续场景外观并合成新视角，但其内部没有天然的标准面片拓扑。</p>
+<h2 id="section-5">11.3 NeRF 与体渲染</h2>
+<p>NeRF 将场景看作一个可被射线穿过的连续体。沿一条相机射线采样多个位置，累积每个位置的颜色贡献和透射率，得到像素颜色。</p>
+<p>这不是简单地把一个点投影成像素，而是对射线上的体积贡献进行积分。</p>
+<h1 id="section-6">第二部分：原理</h1>
+<h2 id="section-7">11.4 相机射线如何构造？</h2>
+<p>针孔相机中，一个像素 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span></span> 可通过内参矩阵 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span> 反投影为相机坐标系方向：
+[
+\tilde{\mathbf{d}}_c=K^{-1}[u,v,1]^T
+]
+归一化后得到方向。再利用相机到世界的旋转将方向转换到世界坐标系。</p>
+<p>若相机中心为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">o</mi></mrow><annotation encoding="application/x-tex">\mathbf{o}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">o</span></span></span></span></span>，世界坐标系射线为：
+[
+\mathbf{r}(t)=\mathbf{o}+t\mathbf{d}
+]
+其中 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 是沿射线的参数。若方向归一化，t 可解释为距离；否则不一定是米制距离。</p>
+<p>必须统一相机位姿约定：有的系统存 world-to-camera，有的存 camera-to-world。混用会导致射线方向和原点错误。</p>
+<h2 id="section-8">11.5 沿射线采样</h2>
+<p>在近远边界 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>n</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">t_n,t_f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 之间采样：
+[
+t_1,t_2,\ldots,t_N
+]
+对应空间点：
+[
+\mathbf{x}_i=\mathbf{r}(t_i)
+]
+将 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo separator="true">,</mo><mi mathvariant="bold">d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\mathbf{x}_i,\mathbf{d})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">d</span><span class="mclose">)</span></span></span></span></span> 输入网络，得到：
+[
+(\sigma_i,\mathbf{c}_i)
+]</p>
+<p>经典方法使用分层随机采样（stratified sampling），训练阶段在每个采样区间内加入随机扰动，减少固定采样造成的离散伪影。经典 NeRF 还使用 coarse-to-fine hierarchical sampling：先用粗网络估计权重，再依据权重分布进行重要性采样，细网络在更有贡献的区间增加采样点。</p>
+<h2 id="section-9">11.6 从连续体渲染积分到离散公式</h2>
+<p>沿射线的连续颜色表达：
+[
+\mathbf{C}(\mathbf{r})=
+\int_{t_n}^{t_f}
+T(t)\sigma(\mathbf{r}(t))
+\mathbf{c}(\mathbf{r}(t),\mathbf{d})dt
+]
+其中透射率：
+[
+T(t)=\exp\left(-\int_{t_n}^{t}\sigma(\mathbf{r}(s))ds\right)
+]
+直觉：</p>
+<ul>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span></span></span></span></span> 越大，该位置越容易遮挡后方。</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span> 表示光线到达 t 之前没有被吸收/遮挡的比例。</li>
+<li>颜色贡献由透射率、密度和颜色共同决定。</li>
+</ul>
+<p>离散化后：
+[
+\hat{\mathbf{C}}(\mathbf{r})=
+\sum_{i=1}^{N}T_i\alpha_i\mathbf{c}<em>i
+]
+[
+\alpha_i=1-\exp(-\sigma_i\delta_i)
+]
+[
+T_i=\prod</em>{j=1}^{i-1}(1-\alpha_j)
+]
+<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\delta_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是相邻采样点之间沿射线的距离间隔。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是该区间的不透明贡献，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">T_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是到达当前采样区间前的累计透射率。</p>
+<p>最后一段通常按实现约定处理为足够大的终止距离或背景贡献。</p>
+<h2 id="section-10">11.7 为什么颜色依赖观察方向？</h2>
+<p>经典 NeRF 输入位置 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">x</mi></mrow><annotation encoding="application/x-tex">\mathbf{x}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">x</span></span></span></span></span> 和方向 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">d</mi></mrow><annotation encoding="application/x-tex">\mathbf{d}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathbf">d</span></span></span></span></span>，输出密度和颜色。密度通常主要由位置决定，颜色可以依赖方向。</p>
+<p>原因：镜面高光等视角相关外观会随相机方向变化。若颜色完全只依赖位置，就难以表示部分视角相关效果。</p>
+<p>但视角相关颜色也可能让网络把外观变化解释成颜色场，而不是几何变化。因此 NeRF 的外观拟合好，不代表几何一定准确。</p>
+<h2 id="section-11">11.8 Position Encoding（位置编码）</h2>
+<p>普通 MLP 对高频细节拟合能力有限，经典 NeRF 对输入位置使用 Fourier positional encoding：
+[
+\gamma(p)=
+(\sin(2^0\pi p),\cos(2^0\pi p),\ldots,
+\sin(2^{L-1}\pi p),\cos(2^{L-1}\pi p))
+]
+对三维位置的各坐标分别编码。方向通常使用较低频率编码。</p>
+<p>作用：把低维坐标映射到包含不同频率的特征空间，帮助 MLP 表示高频变化和细节。</p>
+<p>频率过低可能丢失细节；频率过高也可能增加优化难度或引入不稳定，需要结合场景尺度和实现选择。</p>
+<h2 id="section-12">11.9 训练目标</h2>
+<p>对训练图片中的像素采样射线，使用 NeRF 渲染颜色 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>C</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat C(r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1968em;vertical-align:-0.25em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">^</span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span>，与真实像素颜色 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C(r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span> 比较。</p>
+<p>经典像素重建损失可写为：
+[
+L=\sum_{r\in\mathcal{R}}
+|\hat C(r)-C(r)|_2^2
+]
+经典 coarse 和 fine 网络可以分别计算监督损失并组合。实际扩展方法可能加入感知、正则化或其他约束，但不能把这些扩展说成原始 NeRF 必需项。</p>
+<h1 id="section-13">第三部分：数据结构</h1>
+<h2 id="section-14">11.10 训练数据需要什么？</h2>
+<p>一个多视图 NeRF 数据集通常至少包含：</p>
+<ul>
+<li>RGB images。</li>
+<li>每张图像的 camera intrinsics。</li>
+<li>每张图像的 camera extrinsics / pose。</li>
+<li>图像尺寸与预处理信息。</li>
+<li>场景坐标系和尺度约定。</li>
+<li>训练/验证视图划分。</li>
+</ul>
+<p>可选数据：</p>
+<ul>
+<li>Mask。</li>
+<li>Depth。</li>
+<li>Normal。</li>
+<li>曝光/白平衡信息。</li>
+<li>相机畸变参数。</li>
+<li>语义分割。</li>
+</ul>
+<h2 id="section-15">11.11 单条训练射线的数据结构</h2>
+<p>概念性 schema：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">ray = {
+    "origin": [ox, oy, oz],
+    "direction": [dx, dy, dz],
+    "near": near,
+    "far": far,
+    "pixel_rgb": [r, g, b],
+    "camera_id": camera_id,
+    "image_id": image_id,
+    "pixel_xy": [u, v]
+}
+</code></pre>
+</div><p>方向是否归一化、near/far 的单位、颜色范围（0–1 或 0–255）都必须明确。</p>
+<h2 id="section-16">11.12 网络输入输出张量</h2>
+<p>典型采样批次：</p>
+<ul>
+<li>positions: [batch_rays, samples_per_ray, 3]</li>
+<li>directions: [batch_rays, 3] 或广播到采样维度</li>
+<li>density: [batch_rays, samples_per_ray, 1]</li>
+<li>rgb: [batch_rays, samples_per_ray, 3]</li>
+<li>rendered_rgb: [batch_rays, 3]</li>
+</ul>
+<p>具体维度依实现而定；有的实现把射线与采样点展平为一个维度。</p>
+<h1 id="section-17">第四部分：算法</h1>
+<h2 id="section-18">11.13 经典 NeRF 训练步骤</h2>
+<ol>
+<li>读取多视图 RGB 和相机参数。</li>
+<li>从训练图像采样像素。</li>
+<li>根据像素和相机参数生成射线。</li>
+<li>在 near/far 范围内采样位置。</li>
+<li>对位置/方向做编码。</li>
+<li>MLP 预测密度与颜色。</li>
+<li>使用体渲染公式合成像素颜色。</li>
+<li>与真实像素计算重建损失。</li>
+<li>反向传播更新网络参数。</li>
+<li>周期性在验证视图评估新视角合成质量。</li>
+</ol>
+<h2 id="section-19">11.14 Coarse-to-fine Hierarchical Sampling</h2>
+<p>粗网络先在射线上采样并渲染，得到各采样区间的权重。根据权重构造近似概率分布，再采样额外位置给 fine network。这样可将更多计算放在对最终像素贡献较大的区域。</p>
+<p>注意：权重高代表该区间对当前射线渲染贡献较大，不等于一定存在准确的物体表面。</p>
+<h2 id="section-20">11.15 训练与推理</h2>
+<p>训练时需要相机参数、真实图像像素监督和随机射线采样。推理时给定新相机，沿其像素射线采样、查询网络并体渲染，生成新视角图像。</p>
+<p>新视角必须处于训练视角覆盖和场景先验能够支持的范围内。大幅外推可能产生模糊、漂浮或结构错误。</p>
+<h1 id="section-21">第五部分：工程实现</h1>
+<h2 id="section-22">11.16 工程路线选择</h2>
+<p>原始 NeRF 的完整实现涉及数据集、相机坐标、射线采样、MLP、位置编码、体渲染和训练。教学建议分两层：</p>
+<ul>
+<li>第一层：运行成熟实现，验证数据与相机位姿正确。</li>
+<li>第二层：实现最小 NeRF 核心模块，理解射线、采样、网络和体渲染。</li>
+</ul>
+<p>推荐实验数据：小规模、静态、纹理丰富、相机覆盖较好的对象/场景。避免一开始使用动态人物、镜面、透明物体或极低纹理场景。</p>
+<h2 id="section-23">11.17 伪代码：体渲染</h2>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">def volume_render(sigmas, rgbs, deltas):
+    alpha = 1.0 - exp(-sigmas * deltas)
+    transmittance = exclusive_cumprod(1.0 - alpha)
+    weights = transmittance * alpha
+    rgb = sum(weights * rgbs, axis=samples)
+    opacity = sum(weights, axis=samples)
+    return rgb, opacity, weights
+</code></pre>
+</div><p>这是概念伪代码；真实实现需处理数值稳定、背景颜色、最后一个采样间隔、批量张量维度和自动微分。</p>
+<h2 id="section-24">11.18 工程排障顺序</h2>
+<p>若训练结果模糊或漂浮，按顺序检查：</p>
+<ol>
+<li>图片是否来自同一静态场景。</li>
+<li>相机位姿方向是否正确（world-to-camera / camera-to-world）。</li>
+<li>内参、畸变和图像缩放是否一致。</li>
+<li>场景尺度和 near/far 是否合理。</li>
+<li>相机覆盖是否充分、是否有足够视差。</li>
+<li>图像曝光、动态物体和反光是否造成不一致。</li>
+<li>射线采样、位置编码和网络容量。</li>
+<li>训练步数、学习率和损失实现。</li>
+</ol>
+<p>不要一开始就盲目增加网络层数；坐标系或相机位姿错误时，增加模型容量无法修复错误监督。</p>
+<h1 id="section-25">第六部分：评价指标</h1>
+<h2 id="section-26">11.19 新视角合成指标</h2>
+<p>在留出的真实相机视角上渲染，并与对应真实图像比较：</p>
+<ul>
+<li>PSNR：像素误差转为对数峰值信噪比，越高通常越好。</li>
+<li>SSIM：结构相似性，越高通常越好。</li>
+<li>LPIPS：深度特征感知距离，通常越低越好。</li>
+</ul>
+<p>必须固定图像分辨率、颜色空间、曝光/色调映射、背景和对齐方式。不同论文的评测协议可能不同。</p>
+<h2 id="section-27">11.20 几何指标</h2>
+<p>如果存在真实几何 GT，可提取表面后比较：</p>
+<ul>
+<li>Chamfer Distance。</li>
+<li>F-score。</li>
+<li>Normal Consistency。</li>
+<li>Completeness / Accuracy。</li>
+</ul>
+<p>但原始 NeRF 的主要监督常来自图像，不代表一定有可靠 GT Mesh。没有 GT 几何时不能报告真实 CD/F-score。</p>
+<h2 id="section-28">11.21 训练效率和资源指标</h2>
+<ul>
+<li>训练耗时。</li>
+<li>渲染 FPS / latency。</li>
+<li>GPU memory。</li>
+<li>参数量。</li>
+<li>每条射线采样点数。</li>
+<li>新视角质量随训练时间的变化。</li>
+</ul>
+<h2 id="section-29">11.22 NeRF 的评价边界</h2>
+<p>高 PSNR 不保证几何真实；新视角图像好看不保证 Mesh 可用；密度场中高密度区域不必然对应干净、单层、可制造的表面。</p>
+<h1 id="section-30">第七部分：实际案例</h1>
+<h2 id="section-31">11.23 用 NeRF 重建一个静态小场景</h2>
+<p>输入：</p>
+<ul>
+<li>约定数量的静态场景照片。</li>
+<li>相机内参和位姿。</li>
+<li>训练/验证视角划分。</li>
+</ul>
+<p>流程：</p>
+<ol>
+<li>使用 COLMAP 或已知标定获取相机位姿。</li>
+<li>统一坐标系和尺度约定。</li>
+<li>训练 NeRF。</li>
+<li>在训练视角和留出视角渲染。</li>
+<li>计算 PSNR/SSIM/LPIPS。</li>
+<li>检查未见视角的漂浮、模糊和几何伪影。</li>
+<li>如需 Mesh，执行密度/表面提取和清理。</li>
+<li>对提取 Mesh 做课程 1 的资产验收。</li>
+</ol>
+<h2 id="section-32">11.24 面向腾讯混元的案例分析</h2>
+<p>如果一个 NeRF 在训练视角下表现很好，但新视角出现漂浮物体：</p>
+<ul>
+<li>检查相机位姿和训练视角覆盖。</li>
+<li>检查相机图是否断裂或尺度/坐标不一致。</li>
+<li>检查动态物体、反光、曝光变化。</li>
+<li>检查训练视角是否过度集中。</li>
+<li>对留出视角分层报告指标。</li>
+</ul>
+<p>如果 NeRF 渲染好看但提取 Mesh 很差：</p>
+<ul>
+<li>这不一定意味着新视角合成失败。</li>
+<li>可能是密度场表面不够清晰、薄结构/遮挡区域不稳定或提取阈值不合适。</li>
+<li>应分别报告 Novel View Synthesis 与 Geometry Extraction 质量。</li>
+</ul>
+<h1 id="section-33">第八部分：面试追问</h1>
+<ol>
+<li>NeRF 的输入和输出是什么？</li>
+<li>Radiance Field 与 Mesh 有什么区别？</li>
+<li>为什么 NeRF 需要相机位姿？</li>
+<li>体渲染公式中 T、sigma、alpha、weight 分别是什么？</li>
+<li>Position Encoding 解决什么问题？</li>
+<li>为什么颜色可以依赖观察方向，而密度通常主要依赖位置？</li>
+<li>Coarse-to-fine Sampling 为什么有效？</li>
+<li>PSNR 很高是否代表几何准确？</li>
+<li>为什么 NeRF 不一定能直接导出游戏 Mesh？</li>
+<li>NeRF 训练出现漂浮伪影，如何定位原因？</li>
+</ol>
+<p>参考回答结构：</p>
+<ul>
+<li>先定义任务目标。</li>
+<li>解释表示和数学原理。</li>
+<li>指出数据/相机前提。</li>
+<li>给出算法和工程流程。</li>
+<li>解释评价指标与局限。</li>
+<li>给出失败归因和排查顺序。</li>
+</ul>
+<h1 id="section-34">第九部分：小测</h1>
+<h2 id="section-35">基础题</h2>
+<ol>
+<li>NeRF 的网络输入和输出是什么？</li>
+<li>Radiance Field 中 density 的含义是什么？</li>
+<li>为什么需要沿相机射线采样？</li>
+<li>Alpha 与 Transmittance 有什么区别？</li>
+<li>Position Encoding 的作用是什么？</li>
+<li>为什么 NeRF 需要相机内外参？</li>
+<li>Coarse 和 Fine Network 如何配合？</li>
+<li>PSNR 高为什么不代表 Mesh 拓扑正确？</li>
+</ol>
+<h2 id="section-36">开放题</h2>
+<ol>
+<li>给定 50 张静态场景图片，设计 NeRF 数据准备、训练和验证流程。</li>
+<li>NeRF 训练视角效果好、留出视角很差，你如何分层排查？</li>
+<li>NeRF 可以渲染新视角，但导出的 Mesh 有孔洞和漂浮面，你如何区分表示、几何提取和后处理问题？</li>
+</ol>
+<h2 id="section-37">评分维度</h2>
+<ul>
+<li>概念准确性 20%。</li>
+<li>数学和坐标理解 25%。</li>
+<li>算法流程 20%。</li>
+<li>工程排障 20%。</li>
+<li>评价边界 15%。</li>
+</ul>
+<p>达到熟练掌握需要能独立解释体渲染公式、说明坐标约定、运行一个可复现实验，并对新视角质量与几何质量分别评价。</p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-10.html"><span>上一讲</span><strong>第 10 讲 · Multi-view Reconstruction</strong></a><a href="lesson-12.html"><span>下一讲</span><strong>第 12 讲 · 3D Gaussian Splatting</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-ray-sampling" aria-labelledby="motion-title-ray-sampling">
+  <figcaption id="motion-title-ray-sampling">从一个像素发出射线并取样</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="从一个像素发出射线并取样的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>限定射线区间</strong> · 像素和相机内外参确定射线方向。在近平面与远平面之间查询场景。</li><li><strong>粗采样</strong> · 沿射线取少量位置，查询网络返回的体密度和当前方向上的颜色。</li><li><strong>在高贡献处加采样</strong> · 经典 NeRF 用粗采样的渲染权重得到分布，再在更可能贡献像素的区域增加采样。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-volume-weights" aria-labelledby="motion-title-volume-weights">
+  <figcaption id="motion-title-volume-weights">前面的样本怎样逐步挡住后面的光</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="前面的样本怎样逐步挡住后面的光的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>第一个样本</strong> · 从相机向远处累积。进入第一个样本时 T=1，它的不透明度 α=.4，所以颜色权重为 .40。</li><li><strong>第二个样本</strong> · 剩余透射率为 .6。第二个样本 α=.5，因此它的权重为 .30。</li><li><strong>第三个样本</strong> · 只剩 .30 的透射率，即使第三个样本 α=.8，权重也只有 .24。若有背景，可分到余下的 .06。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-position-frequencies" aria-labelledby="motion-title-position-frequencies">
+  <figcaption id="motion-title-position-frequencies">位置编码怎样从同一坐标读出不同频带</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="位置编码怎样从同一坐标读出不同频带的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>低频：1 个周期</strong> · 橙线固定在 x = 0.28，两个橙点分别标出当前位置的正弦与余弦。</li><li><strong>频率翻倍</strong> · 同一位置开始对应另一对波形读数。把两对数值拼接，网络就能同时接收两种频带。</li><li><strong>更高频率</strong> · 橙线没有移动，波形缩短了。更高频的特征对更小的位置变化也会产生明显不同的响应。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-11-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-11-1.svg" data-cv-zoom aria-label="查看大图 · 将评测机位留出，再和同机位参考图对比"><img src="assets/course-visual/visual-11-1.svg" alt="第一格相机围绕同一物体，紫色机位是留出测试视角。后两格是留出机位下的参考与示意预测，预测图红框内的高光位置偏移。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">将评测机位留出，再和同机位参考图对比</strong><p>同一解析形状，画面裁切和机位一致。青色相机参与训练，紫色相机留出。参考与预测示例专门演示比较方法，未运行 NeRF 训练。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-11-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-11-nerf.md · 新视角测试；解析形状与独立留出机位</span></details></div></figcaption></figure><figure class="cv-figure" id="visual-11-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-11-2.svg" data-cv-zoom aria-label="查看大图 · 同一密度场用不同提取阈值会得到不同表面"><img src="assets/course-visual/visual-11-2.svg" alt="同一高斯密度剖面，阈值 0.30 对应较大的红色等值线，阈值 0.70 对应较小的红色等值线。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">同一密度场用不同提取阈值会得到不同表面</strong><p>自制径向解析密度 ρ=exp(−r²/(2σ²))，σ 固定。红线表示提取网格与剖面的交线，不代表 NeRF 真实输出或推荐阈值。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-11-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-11-nerf.md · 提取 Mesh；相同解析密度场的等值线复算</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

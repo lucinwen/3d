@@ -1,0 +1,23 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 50,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson50/review_gate_lab.py --self-test --output examples/lesson50/example-report.json",
+  "checks": [
+    "two reports match",
+    "approval changes with asset, target or time window",
+    "one actor cannot meet the fixture two-person rule",
+    "authorized rejection and hard failure block",
+    "approval never implies an executed release"
+  ],
+  "report_sha256": "cdf6af30e4fc9b7159602a8a3d177d9aa4b02bc9fca1000a7cf88da37f982444",
+  "limitations": [
+    "synthetic decision, time and role directory",
+    "no live authentication, credential validation, publisher or learner assessment"
+  ]
+}

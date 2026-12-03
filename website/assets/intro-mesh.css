@@ -1,0 +1,123 @@
+.intro-mesh {
+  --mesh-accent: #254eaf;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .95rem 1.3rem;
+  align-items: center;
+  margin: 0;
+}
+
+.intro-mesh-stage {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  padding: 1.2rem .65rem;
+  border: 1px solid #c8d7f2;
+  border-radius: .65rem;
+  background-color: #f1f6ff;
+  background-image: radial-gradient(circle, #c2d3f1 1px, transparent 1.2px);
+  background-position: center;
+  background-size: 1rem 1rem;
+}
+
+.intro-mesh-shape {
+  position: relative;
+  width: min(92%, 19rem);
+  aspect-ratio: 2 / 1;
+}
+
+.intro-mesh-face,
+.intro-mesh-edges {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-mesh-face {
+  clip-path: polygon(50% 14%, 13% 82%, 87% 82%);
+  background: linear-gradient(132deg, #b6ccfb, #8edacb);
+}
+
+.intro-mesh-edges {
+  background: var(--mesh-accent);
+  clip-path: polygon(evenodd, 50% 14%, 13% 82%, 87% 82%, 50% 14%, 50% 18%, 84.7% 80%, 15.3% 80%, 50% 18%);
+}
+
+.intro-mesh[data-mesh-active="points"] .intro-mesh-edges,
+.intro-mesh[data-mesh-active="points"] .intro-mesh-face,
+.intro-mesh[data-mesh-active="edges"] .intro-mesh-face {
+  opacity: 0;
+}
+
+.intro-mesh-point {
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  color: #233564;
+  font: 700 .85rem / 1 "Segoe UI", sans-serif;
+  translate: -.375rem -50%;
+}
+
+.intro-mesh-point::before {
+  content: '';
+  width: .75rem;
+  height: .75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--mesh-accent);
+  box-shadow: 0 0 0 1px #22499c;
+}
+
+.intro-mesh-point-a { --point-x: 50%; --point-y: 14%; }
+.intro-mesh-point-b {
+  --point-x: 13%;
+  --point-y: 82%;
+  flex-direction: row-reverse;
+  translate: calc(-100% + .375rem) -50%;
+}
+.intro-mesh-point-c { --point-x: 87%; --point-y: 82%; }
+
+.intro-mesh-guide { min-width: 0; }
+
+.intro-mesh-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .36rem;
+}
+
+.intro-mesh-steps[hidden] { display: none; }
+
+.intro-mesh-steps button {
+  min-height: 2.75rem;
+  border: 1px solid #aebfe4;
+  border-radius: .4rem;
+  padding: .18rem .25rem;
+  color: var(--mesh-accent);
+  background: #f6f9ff;
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.intro-mesh-steps button:not([aria-pressed="true"]):hover { background: #e5eeff; }
+.intro-mesh-steps button[aria-pressed="true"] { color: #fff; background: var(--mesh-accent); border-color: var(--mesh-accent); }
+
+.intro-mesh .intro-mesh-caption {
+  margin: .6rem 0 0;
+  color: #344967;
+  font-size: .91rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 58rem) {
+  .intro-mesh { grid-template-columns: minmax(0, 1.25fr) minmax(10rem, 1fr); }
+  .intro-mesh .intro-mesh-caption { min-height: 4.3em; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mesh-interacted] :is(.intro-mesh-face, .intro-mesh-edges) { transition: opacity .18s ease-out; }
+}

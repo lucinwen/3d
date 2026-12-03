@@ -1,0 +1,741 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 46 讲 · 状态管理 State Management · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="46" data-lesson-title="状态管理" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="6"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-6">Agent 工程</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html" selected>第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 46 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>状态管理与可靠交接</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>任务状态机、上下文、检查点、幂等和版本。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-reliable-agent-workflow"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从工具调用到可恢复的资产验收流程</a><a class="motion-jump" href="#motion-stale-row-version"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>同读行版本 1，为什么只能有一个启动成功？</a><a class="motion-jump" href="#motion-outbox-delivery-window"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>业务状态与通知一起落库，发送仍可能重复</a><a class="motion-jump" href="#motion-parallel-proof-join"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>两项并行验证，父任务何时才能结束？</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson46/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson46.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-46-state-management.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（1）</summary><ul><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、任务阶段与合法转换</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">加工窗口关了，纸灯笼能交了吗？</a></li><li><a href="#section-2">1.1 用事件把日常语言变成条件</a></li><li><a href="#section-3">三个维度分别建模</a></li><li><a href="#section-4">先画合法转换，再问页面该显示什么</a></li></ol></details></li><li><a href="#section-5" data-ce-chapter="section-5">二、操作键、并发版本与租约</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：旧行版本与异常事务的状态结果</a></li><li><a href="#section-6">2.1 操作键帮你回答“那一笔有没有成功”</a></li><li><a href="#section-7">2.2 租约解决接手时间，代数拦下迟到的人</a></li><li><a href="#section-8">手算变式 · 刷新行版本还挡得住迟到工作者吗</a></li><li><a href="#section-9">反例 · 提前刷新版本仍会把两个人同时当赢家</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、事件、快照与回执</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">3.1 画一张故障时仍可核对的结构</a></li><li><a href="#section-12">事件编号、行版本和编码版本什么时候不相等</a></li><li><a href="#section-13">快照、事件和回执可以指到同一事件，但用途不同</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">四、事务提交、重启与迁移</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">4.1 处理一次转换的顺序</a></li><li><a href="#section-16">4.2 通知有自己的提交窗口</a></li><li><a href="#section-17">4.3 重启后按可信事实分流</a></li><li><a href="#section-18">4.4 当两个子步骤并行，状态如何表示？</a></li><li><a href="#section-19">分别迁移记录格式和流程语义</a></li><li><a href="#section-20">按中断发生阶段选择恢复路线</a></li><li><a href="#section-21">迁移一份旧检查点的顺序</a></li><li><a href="#section-22">两条支线相互打架时，先固定可合并的对象</a></li><li><a href="#section-23">看图 · 客户端重放时，如何知道任务做过了</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">五、SQLite 故障窗口实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">5.1 按提交点做一列预测，再找反例</a></li><li><a href="#section-26">5.2 独立复核“当前世界”与“历史回执”</a></li><li><a href="#section-27">实操变式 · 把记录中的负例和正例配成对</a></li></ol></details></li><li><a href="#section-28" data-ce-chapter="section-28">六、重复效果、回执与状态延迟</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-29">手算回执完整率和重复效果率</a></li><li><a href="#section-30">把“状态有延迟”拆成三个应测的差</a></li></ol></details></li><li><a href="#section-31" data-ce-chapter="section-31">七、候选切换与值班交接</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-32">7.1 重跑文件生成前，先看中断发生在哪里</a></li><li><a href="#section-33">值班交接 · 一盏灯笼切换导入规则的下午</a></li></ol></details></li><li><a href="#section-34" data-ce-chapter="section-34">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-35">深入问答 · 线上恢复判据</a></li></ol></details></li><li><a href="#section-36" data-ce-chapter="section-36">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-37">情境选择题 11–12</a></li><li><a href="#section-38">开放题</a></li><li><a href="#foundation-check">画两条线后再重开实验</a></li><li><a href="#section-39">开放题参考推导</a></li><li><a href="#section-40">迁移练习 · 四个号码从同一条消息出来</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、任务阶段与合法转换</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">加工窗口关了，纸灯笼能交了吗？</a></li><li><a href="#section-2">1.1 用事件把日常语言变成条件</a></li><li><a href="#section-3">三个维度分别建模</a></li><li><a href="#section-4">先画合法转换，再问页面该显示什么</a></li></ol></details></li><li><a href="#section-5" data-ce-chapter="section-5">二、操作键、并发版本与租约</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：旧行版本与异常事务的状态结果</a></li><li><a href="#section-6">2.1 操作键帮你回答“那一笔有没有成功”</a></li><li><a href="#section-7">2.2 租约解决接手时间，代数拦下迟到的人</a></li><li><a href="#section-8">手算变式 · 刷新行版本还挡得住迟到工作者吗</a></li><li><a href="#section-9">反例 · 提前刷新版本仍会把两个人同时当赢家</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、事件、快照与回执</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">3.1 画一张故障时仍可核对的结构</a></li><li><a href="#section-12">事件编号、行版本和编码版本什么时候不相等</a></li><li><a href="#section-13">快照、事件和回执可以指到同一事件，但用途不同</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">四、事务提交、重启与迁移</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">4.1 处理一次转换的顺序</a></li><li><a href="#section-16">4.2 通知有自己的提交窗口</a></li><li><a href="#section-17">4.3 重启后按可信事实分流</a></li><li><a href="#section-18">4.4 当两个子步骤并行，状态如何表示？</a></li><li><a href="#section-19">分别迁移记录格式和流程语义</a></li><li><a href="#section-20">按中断发生阶段选择恢复路线</a></li><li><a href="#section-21">迁移一份旧检查点的顺序</a></li><li><a href="#section-22">两条支线相互打架时，先固定可合并的对象</a></li><li><a href="#section-23">看图 · 客户端重放时，如何知道任务做过了</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">五、SQLite 故障窗口实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">5.1 按提交点做一列预测，再找反例</a></li><li><a href="#section-26">5.2 独立复核“当前世界”与“历史回执”</a></li><li><a href="#section-27">实操变式 · 把记录中的负例和正例配成对</a></li></ol></details></li><li><a href="#section-28" data-ce-chapter="section-28">六、重复效果、回执与状态延迟</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-29">手算回执完整率和重复效果率</a></li><li><a href="#section-30">把“状态有延迟”拆成三个应测的差</a></li></ol></details></li><li><a href="#section-31" data-ce-chapter="section-31">七、候选切换与值班交接</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-32">7.1 重跑文件生成前，先看中断发生在哪里</a></li><li><a href="#section-33">值班交接 · 一盏灯笼切换导入规则的下午</a></li></ol></details></li><li><a href="#section-34" data-ce-chapter="section-34">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-35">深入问答 · 线上恢复判据</a></li></ol></details></li><li><a href="#section-36" data-ce-chapter="section-36">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-37">情境选择题 11–12</a></li><li><a href="#section-38">开放题</a></li><li><a href="#foundation-check">画两条线后再重开实验</a></li><li><a href="#section-39">开放题参考推导</a></li><li><a href="#section-40">迁移练习 · 四个号码从同一条消息出来</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>灯笼任务 lantern 的资产指纹没有变，任务数据库却先后经历模式升级、两个处理器竞争启动、一次写入中断和一次旧回执重放。要接续这个任务，系统需要分别回答当前走到哪一步、哪次请求已经成功以及质量结论对应哪件输出。</p>
+<p>报告的两条线索是 row_version 和事件回执。任务行从旧模式的第 0 版推进到交付时的第 4 版，启动回执仍准确指向第 2 版。流程恢复依赖前者，追查某次启动的结果依赖后者。</p>
+</div>
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、任务阶段与合法转换</h2>
+<div class="ce-case"><p>一条可恢复任务至少需要稳定输入、明确阶段和可核对的产物。lantern 从旧记录升级后仍用原来的输入指纹，处理中断后可以确认它已经启动，随后再检查新的输出是否写进任务行。</p>
+<p>阶段应该反映已提交的事实。该任务只有录下输出后才进入 VALIDATING，只有质量检查绑定到该输出后才进入 DELIVERED。这样中断后每种阶段都能决定去核对哪一部分记录。</p>
+</div>
+
+<h3 id="foundation-entry">加工窗口关了，纸灯笼能交了吗？</h3>
+<figure class="depth-intro-preview" data-motion-preview="stale-row-version">
+  <div class="motion-stage" hidden></div>
+  <figcaption>同读行版本 1，为什么只能有一个启动成功？ <a href="#motion-stale-row-version">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>昨天你负责加工纸灯笼 <code>lantern</code>。你记得自己已生成优化模型，却没看到“提交成功”。今天两位同事同时准备接手。一个在临时目录看到一份新模型，另一个只看到系统写着“正在加工”。他们该依据什么继续？</p>
+<p>设想每件资产有一张生产记录卡。卡上写着阶段、原始素材编号、登记的候选和验收凭据。加工电脑里的文件可能仍在写，回包也可能丢失。</p><p data-ce-break>接手的人先读有共同依据的持久记录，再用其中的证据选择下一步。这份内部自洽的快照叫<strong>检查点</strong>（checkpoint）。</p><p data-ce-break>比如待验 <code>VALIDATING</code> 阶段要求候选已登记，后续通过还要求报告确实指向该候选。</p>
+<p>把模型对话里一句“我已经验过了”放在另一栏。它能提示人去查报告，但关窗口、压缩上下文或换模型之后可能看不到。</p><p data-ce-break><strong>流程状态</strong>回答“允许尝试什么”，<strong>运行数据</strong>回答“对哪一件、拿什么证据”，<strong>执行上下文</strong>帮助当次调用做决定。</p><p data-ce-break>三者可引用彼此，拥有各自的更新权限和寿命。另有产物本身：例如两百兆的模型可能存在对象仓库，检查点只保存能找到那份确定内容的引用。</p>
+<h3 id="section-2">1.1 用事件把日常语言变成条件</h3>
+<p>开始加工是一个<strong>事件</strong>：它表示有人提出启动。状态记录应用结果，例如从 <code>RECEIVED</code> 变为 <code>RUNNING</code>。</p><p data-ce-break>“验收通过”也是申请应用的事件，开发时要写出所需阶段和证据。决定是否允许事件的条件叫<strong>守卫</strong>（guard）。</p><p data-ce-break>从加工阶段直接报验收通过，阶段不合法；在待验阶段拿别的灯笼的通过报告，证据绑定不合法。流程图先回答“哪里允许尝试继续”，随后才帮助设计按钮。把成功事实交给状态转换，另一个客户端重开后也能显示真实阶段。</p>
+<h3 id="section-3">三个维度分别建模</h3>
+<p>同一个任务可能同时在等待人审、仍有一个远端作业未说明结果、用户界面仍显示较旧进度。控制阶段是可执行下一步的制度事实，远端执行状态是后端事实，展示是派生视图。</p><p data-ce-break>把这些全塞进单一字符串会导致状态爆炸，如 <code>RUNNING_WAITING_APPRAISAL_WITH_CANCEL_PENDING</code>。</p><p data-ce-break>可以将阶段、外部动作和审批拆为各自具有明确约束的记录，再由守卫关联。结合得恰当时，模型能够看到必要的分支，后台仍可处理并发消息和审计。</p>
+<h3 id="section-4">先画合法转换，再问页面该显示什么</h3>
+<p>可以把每一个状态画成站点，把请求当火车。车能否进站取决于它从哪一站来和带了哪张票。对于灯笼，成功生成临时文件只意味着一趟加工尝试产出候选；只有内容可读且登记到当前尝试，才进入待验。</p><p data-ce-break>可以同时有一份通过的旧候选、当前新候选待验、一个取消请求等待确认。页面只写一个“通过”会让值班者误把历史好货当当前成品。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>当前阶段</th>
+<th>接收事件</th>
+<th>最少能核对的东西</th>
+<th>合法的新阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已接收</td>
+<td>启动加工</td>
+<td>冻结输入、当前接手权、合法工具范围</td>
+<td>加工中</td>
+</tr>
+<tr>
+<td>加工中</td>
+<td>登记输出</td>
+<td>同尝试的可读候选摘要、许可修改范围、有效代数</td>
+<td>待验</td>
+</tr>
+<tr>
+<td>待验</td>
+<td>记录验收通过</td>
+<td>同候选、同规则、必要覆盖齐全</td>
+<td>可交付</td>
+</tr>
+<tr>
+<td>待验</td>
+<td>记录硬失败</td>
+<td>指向同候选的违约观察与责任人</td>
+<td>待处理</td>
+</tr>
+<tr>
+<td>加工中</td>
+<td>收到取消申请</td>
+<td>确认申请属于当前作业</td>
+<td>保留加工事实并标取消待查</td>
+</tr>
+</tbody>
+</table>
+</div><p>最后一行有意把“提出取消”和“后台已不再耗费”拆开。阶段表示当前流程到哪里，事件表保存已经观察到的事实。交接界面可以把两个栏位合读成「取消请求已收到，GPU 工单仍未确认」。这样比增加一堆组合状态更容易核实，也能让人知道要查哪个服务。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-5">
+<h2 id="section-5">二、操作键、并发版本与租约</h2>
+<div class="ce-case"><p>两个处理器读到升级后的第 1 版。一个处理器提交 START，把任务推到第 2 版。另一个还携带第 1 版，版本比较判定 version_conflict，它需要刷新任务行再判断该做什么。</p>
+<p>处理中断发生在写任务行之后、写回执之前，两项写入位于同一个事务。重新打开数据库，当前仍是第 2 版 RUNNING，输出和这次回执都没有生效。原操作以同一个键重试可以继续推进。</p>
+</div>
+
+<h3 id="foundation-example">算例：旧行版本与异常事务的状态结果</h3>
+<p>两位同事都读到记录的行版本为 1，阶段 <code>RECEIVED</code>。甲成功启动，行版本变成 2。乙拿着版本 1 发出自己的启动申请。甲随后登记候选，但应用在状态更新后、回执插入前异常退出事务。两次启动使用不同的操作键，甲重试登记候选沿用原键。新连接的读数由事务是否提交和当前行版本共同决定。</p>
+<figure class="course-motion" id="motion-stale-row-version" data-motion-anchor="foundation-example" aria-labelledby="motion-title-stale-row-version">
+  <figcaption id="motion-title-stale-row-version">同读行版本 1，为什么只能有一个启动成功？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="同读行版本 1，为什么只能有一个启动成功？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>并行读取</strong> · 甲和乙都读到行 1 的 RECEIVED，分别持有不同的操作键和共同的预期版本。</li><li><strong>甲先提交</strong> · 甲的条件更新匹配行 1，提交后变为 RUNNING、行 2。</li><li><strong>乙来晚了</strong> · 乙仍要求行 1，和当前行 2 不符。需要保留冲突结果，避免用旧快照覆盖甲。</li><li><strong>候选登记恢复</strong> · 甲登记候选时若在事务提交前退出，行 2 保持不变。沿原键重试后才到 VALIDATING、行 3。</li></ol></noscript>
+</figure>
+
+<div class="ce-solution"><p class="ce-conclusion"><strong>行版本排除过期写入，事务保证状态和回执一起提交</strong></p>
+<p>甲以预期版本 1 更新，实际版本也为 1，提交启动后得到行版本 2。乙的键没有回执，其预期版本 1 已落后于 2，写入被拒。</p><p data-ce-break>甲的候选登记在同一事务内出错，状态更新和插回执均未提交。新连接读到的仍是 <code>RUNNING</code>、行 2。甲重试尚未看到该操作的回执，从行 2 登记后达到 <code>VALIDATING</code>、行 3。</p><p data-ce-break>若甲此前已经提交，而回复消息丢失，重试应拿到已有回执。两条轨迹在界面上都可能叫“超时”，判断依据是数据库的提交事实。</p>
+</div>
+<p>把行版本记为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span></span></span></span></span>，读到并作为前置条件带回的版本为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">v_e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。当前阶段是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span>，申请的事件是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></span>，运行数据是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(s,e,d)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">G</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></span> 表示守卫通过。当前没有同操作的已有回执时，可以把一次转换写成：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>s</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>e</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>v</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>v</mi><mo>=</mo><msub><mi>v</mi><mi>e</mi></msub><mtext> 且 </mtext><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>其他情形</mtext></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+(s&#x27;,v&#x27;)=
+\begin{cases}
+(\delta(s,e),v+1), &amp; v=v_e\ \text{且}\ G(s,e,d)\\
+(s,v), &amp; \text{其他情形}
+\end{cases}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">且</span></span><span class="mspace"> </span><span class="mord mathnormal">G</span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">其他情形</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span></span></span></span></span> 可理解为按当前阶段和事件查表。实验中的编码升级也算一次已提交的转换，虽然阶段原样保留，行版本仍增加。</p><p data-ce-break><strong>比较并交换</strong>（compare-and-swap）把期望版本校验与写入连起来。先 GET 查版，之后无条件写，两步之间仍有其他人能成功写入。</p><p data-ce-break>HTTP 的 <code>If-Match</code> 表达同一种防止旧表示覆盖的思想，真正原子的并发条件仍要由有权限写入的数据层保证。 <a href="https://www.w3.org/TR/scxml/#transition">SCXML 状态转换</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-if-match">RFC 9110 If-Match</a></p>
+<h3 id="section-6">2.1 操作键帮你回答“那一笔有没有成功”</h3>
+<p>甲周一发 <code>START</code>，任务周二验完，周三网络重发周一的请求。先查操作回执，周一的操作会拿到当时提交到行 2 的证据，周三的当前记录仍在行 4。用晚到回执直接覆盖 UI 会让列表显示为又开始加工。应按接口区分历史回执与当前检查点。</p>
+<p>操作键代表业务意图，例如“针对任务 T 登记这份候选”。调用 ID 随传输尝试可变。同一操作键第二次提交不同候选，属于键重用冲突。</p><p data-ce-break>实验按任务给键设作用域，再比较事件和负载。同一回执的重放判定无需比新的行版本，新的写入才校验预期版本。</p><p data-ce-break>生产契约要明示哪些字段共同构成同一意图，关联字段顺序或编码变化时可以用定义好的规范化方式计算指纹。</p>
+<h3 id="section-7">2.2 租约解决接手时间，代数拦下迟到的人</h3>
+<p>一件模型可能要烘焙十分钟。工人受领任务拿一段有到期时间的租约。到期后可以另派人，旧进程可能此时仍在运行。</p><p data-ce-break>如果 A 的租约代数为 7，B 接管后取得 8，提交点还须校验代数，否则 A 醒来仍可提交。这个单调代数常称 fencing token。</p><p data-ce-break>行版本判定读取和写入的时序，代数判定工人是否仍持执行权。约束要在真正产生效果的写入处生效。即使 A 刷新到最新行，它所带的旧代数也仍是 7。</p>
+<h3 id="section-8">手算变式 · 刷新行版本还挡得住迟到工作者吗</h3>
+<p>时间线全是教学设定。两人都参与同一灯笼任务。甲在第 0 分钟启动，拿到代数 12，行版本 4。第 4 分钟租约到期。</p><p data-ce-break>乙在第 5 分钟接手，代数 13。令其接手时业务行也从 4 变成 5。甲并未终止，读到了最新行 5，拿着旧租约完成了旧候选。</p><p data-ce-break>乙则刚保存新候选，准备提交。设提交必须同时满足期望行、当前代数、正确候选来源。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>发起方</th>
+<th style="text-align:right">期望行</th>
+<th style="text-align:right">执行代数</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲第一次</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">12</td>
+<td>行和代数都过时，拦</td>
+</tr>
+<tr>
+<td>甲刷新后</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">12</td>
+<td>行相等，代数落后，仍拦</td>
+</tr>
+<tr>
+<td>乙第一次</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">13</td>
+<td>若内容可读且关联当前尝试，可提交到行 6</td>
+</tr>
+<tr>
+<td>乙同键重传</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">13</td>
+<td>若原负载一致，返行 6 的原回执，业务不再写</td>
+</tr>
+</tbody>
+</table>
+</div><p>这张表里 CAS 和接手权分别查两件事。如果写存储只会核对行版本，甲刷新后可能获准覆盖。目标就是把单调代数放到能挡住真实效果的接口。</p><p data-ce-break>如果依赖服务不支持代数，则让旧进程只写不可变尝试区，活动指针的更新由能检查代数的记录层接管。外部工作仍可能浪费计算，保护活动候选并不等价于后台完全停住。</p><p data-ce-break>若候选属于旧尝试，即使字节合法也只保存在原作用域里；是否能复用要走明确的登记决策。</p>
+<h3 id="section-9">反例 · 提前刷新版本仍会把两个人同时当赢家</h3>
+<p>甲、乙在同一分钟都以版本 6 发出各自事件。二者在外层先读取，看到的检查点相同。如果分别做“读到 6”和“无条件写 7”，第二笔能覆盖第一笔，两人都会收到成功。</p><p data-ce-break>只有把“匹配 6”与“提交新值”放进一次条件更新，先提交的一方才会改变下一次判断。第二方应重读，并重新理解自己原来要做的事，不能只替换数字再无条件重复。</p><p data-ce-break>例如第一方刚承认候选 A，第二方想承认不同候选 B，在新阶段应先检查是否允许更换候选。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-10">
+<h2 id="section-10">三、事件、快照与回执</h2>
+<div class="ce-case"><p>任务主记录的 schema_version 说明按哪个结构解码，row_version 说明该记录经历了多少次成功更新。lantern 的 UPGRADE 将 schema 从 1 升至 2，同时行号从 0 升至 1，两个数字服务于不同检查。</p>
+<p>输入、输出和质量引用需要独立保留。输出进入任务行时的指纹前缀是 2c9115，后来只有针对它的质量引用才能进入交付记录。当前阶段与这些字段配套，历史回执另外保留当时的结果。</p>
+</div>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>灯笼例中的用途</th>
+<th>能据此断言什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_id</code></td>
+<td>始终指向 <code>lantern</code></td>
+<td>两次更新属于同一任务。资产重名时仍需唯一标识。</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>从接收经加工、待验到发布</td>
+<td>决定允许尝试的边，提交前仍需检查守卫。</td>
+</tr>
+<tr>
+<td><code>row_version</code></td>
+<td>依次是 0、1、2、3、4</td>
+<td>同行成功更新的次序。跨任务不能比较新旧。</td>
+</tr>
+<tr>
+<td><code>schema_version</code></td>
+<td>格式 1 用 <code>asset</code>，格式 2 用 <code>input_ref</code></td>
+<td>告诉程序用哪种结构解码。</td>
+</tr>
+<tr>
+<td><code>input_ref</code>、<code>output_ref</code>、<code>qa_ref</code></td>
+<td>输入、候选及验收证据</td>
+<td>验收报告要另证实它测了哪个候选。</td>
+</tr>
+<tr>
+<td>操作键和回执</td>
+<td>记下操作的前后阶段与历史快照</td>
+<td>能针对具体操作回答“做成了什么”。</td>
+</tr>
+</tbody>
+</table>
+</div><p>资产摘要通常绑定内容字节，<strong>事件序号</strong>可以标流水顺序，<strong>流程规则版本</strong>标明采用哪个转换或验收策略，<strong>编码版本</strong>指导字段解析。</p><p data-ce-break>给报告额外记 <code>policy_revision</code>，旧阈值下通过才可以留下来并独立对照新要求。实验校验输出摘要，规则修订绑定是后续扩展。把“要不要允许旧报告”写成“行版本大于 3”，会误判不同推进次数的任务。</p>
+<p>诊断记录只有“交付成功”，验收人往往找不到谁把哪份 FBX 送进了哪套规则。把检查点的候选引用带到请求，再从验收响应读回被检查的候选引用。</p><p data-ce-break>回执提供任务、期望或观察到的阶段和成功行版本，生产诊断再补运行器与规则修订。持久引用可以让程序定位几十兆资产而无需反复拷贝；被引用的对象要不可变或支持按版本读取。</p>
+<h3 id="section-11">3.1 画一张故障时仍可核对的结构</h3>
+<p>检查点以任务 ID 为主键，回执以任务 ID 加操作键定位；所以两条任务都可以有键 <code>start-1</code>。先写事件和负载的规范形式，回执中的历史快照与之关联。</p><p data-ce-break>假设同一任务下的源记录先读字段 A 后字段 B，客户端重发时对象的字段顺序反过来，规范化后业务含义可以一致。</p><p data-ce-break>若值发生变化则应比较出冲突。对于二进制资产，引用可以使用内容摘要。摘要能让人复核内容一致，但资产仓权限、报告真实性和规则覆盖仍需另外验证。</p>
+<p>线上再给日志加关联 ID、提交时间、事务结果和预期/实际行版。若要保留记录给复盘，不把整份原始布料文件直接塞到事件文本中。</p><p data-ce-break>证据探针记录其存储引用与可校验摘要；原始报告应能由具有对应权限的人或服务取回。没有版本绑定的“最新报告”不适合用作恢复的唯一依据。</p>
+<h3 id="section-12">事件编号、行版本和编码版本什么时候不相等</h3>
+<p>假设任务先收到两个外部诊断通知，二者按事件顺序写审计日志，却未改变业务阶段。行版本只在状态有明确提交时增加。</p><p data-ce-break>事件序号与行版本可以不同。编码版本用于解释像 <code>input_ref</code> 这样的存储字段，只有迁移时改变。同一个编码可以表达多个工作流修订。</p><p data-ce-break>实际应用使用哪一套守卫由 <code>workflow_revision</code> 决定。把编号都放成一个递增整数，读历史时就无法得到原来合法转换的解释。</p>
+<p>缓存和搜索索引还可有自己的读视图版本。界面展示版本为 7，后台已到 8，操作时不能把界面的旧快照直接当权限。</p><p data-ce-break>用条件请求或读取当前权威对象重新判断。界面可提示已更新、显示差异并允许合规的续动作。用户能看到什么与运行时可以执行什么是两套不同接口。</p>
+<h3 id="section-13">快照、事件和回执可以指到同一事件，但用途不同</h3>
+<p>用户页面频繁打开灯笼当前进度，直接读检查点便能得到行 9。首班值班工具要复盘为什么进入待验，读取事件并查看哪次实际输出。</p><p data-ce-break>持久日志可以搭配周期检查点：全量重放用于排查，热路径从最新有效检查点顺序应用之后的合法事件，减少反复读全史。</p><p data-ce-break>历史源数据保留期、顺序和事件语义要与重放承诺相配。只靠应用调试日志，则不能保证所有必要输入都被记录。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>信息</th>
+<th>示例值</th>
+<th>查询目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>快照</td>
+<td>lantern，行 9，待验，cand-b</td>
+<td>这会儿可以尝试什么</td>
+</tr>
+<tr>
+<td>事件</td>
+<td>事件 108，收到平台探针输出</td>
+<td>当时发生什么</td>
+</tr>
+<tr>
+<td>回执</td>
+<td>操作 op-77，行 8→9，登记 cand-b</td>
+<td>我的这笔请求生效了吗</td>
+</tr>
+<tr>
+<td>审批快照</td>
+<td>QA 和审批分别引用同一 cand-b</td>
+<td>当前可以交到哪个目标范围</td>
+</tr>
+<tr>
+<td>搜索索引</td>
+<td>页面已投影到事件 104</td>
+<td>看板落后了多少，如何回到权威源</td>
+</tr>
+</tbody>
+</table>
+</div><p>合成数据里生产事件可能很多，行版本每次实体推进才增加。把事件的先后用可比较的流位置表达，不依赖两台机器的时间恰好同步。</p><p data-ce-break>时间戳仍对排查滞后有用。异步投影若收到 108 后才收到 107，保留原事件时间，按定义的有序游标应用或补齐，避免进度倒退。界面讲清看到的序号，人工操作携带正在确认的候选版本。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-14">
+<h2 id="section-14">四、事务提交、重启与迁移</h2>
+<div class="ce-case"><p>宿主先识别是否为已经成功的同键请求，再检查请求预期行号以及当前阶段是否允许所请求动作。新写入要将状态和回执一起提交，由事务避免成功记录与现状互相矛盾。</p>
+<p>质量通过还需要核对报告针对的输出。如果提交错资产的报告，规则返回 qa_output_mismatch，lantern 保持第 3 版 VALIDATING。后续能安全提交正确报告，并使用同一个版本预期继续转移。</p>
+</div>
+
+<h3 id="section-15">4.1 处理一次转换的顺序</h3>
+<p>先解析事件和参数，再在短事务中查该任务与操作键对应的回执。有回执，判断意图一致并返回旧结果或报冲突。</p><p data-ce-break>无回执，读取当前检查点，验证编码版本、期望版、阶段和证据，再带着版本条件更新状态、插入回执并一次提交。</p><p data-ce-break>SQLite 实验用显式写事务控制进入写入阶段。等待或错误应按数据库语义处理，持续数分钟的候选加工要放在事务之外。 <a href="https://www.sqlite.org/lang_transaction.html">SQLite 事务</a> · <a href="https://www.sqlite.org/atomiccommit.html">SQLite 原子提交</a></p>
+<p>状态先单独提交，会出现“行已推进、没回执”的窗口。回执先单独提交，重试可能被告知成功，却查不到已声明存在的状态。</p><p data-ce-break>放同一短事务中，另一个连接只观察到共同成功或共同未提交。对象存储和本地事务各有边界。可先按不变摘要保存和核验外部对象，再提交引用。</p><p data-ce-break>若数据库提交失败，外部对象可能暂未被引用；回收前要区分其他任务正在用的对象和可删对象，并留足重试缓冲期。</p>
+<h3 id="section-16">4.2 通知有自己的提交窗口</h3>
+<p>验收后通常还要通知发布队列。状态提交了、通知没发，资产会滞留；通知先发、状态没提交，可能有人发布未验候选。把待发送记录（transactional outbox）与状态一并提交，再由发送器投递。如果送出后没来得及记发送完成，恢复时可能重投。用稳定事件 ID 让消费者识别重复，条件允许时将副作用和消费凭据一起提交。只有本地两张表由这里的 SQLite 事务保护，外部效果还依赖投递端和消费端的保证。</p>
+<figure class="course-motion" id="motion-outbox-delivery-window" data-motion-anchor="section-16" aria-labelledby="motion-title-outbox-delivery-window">
+  <figcaption id="motion-title-outbox-delivery-window">业务状态与通知一起落库，发送仍可能重复</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="业务状态与通知一起落库，发送仍可能重复的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>固定事务边界</strong> · 在本地事务建立状态变更和待发送记录。提交前，发送器还没有可以处理的记录。</li><li><strong>提交状态和待发项</strong> · 两张本地表同时提交。即使发布队列暂时不可用，恢复者也能找到需要投递的 E81。</li><li><strong>发送后失去应答</strong> · 消费者收到 E81 并提交效果，发送器在记录完成之前中断。本地仍可能把 E81 当成待发。</li><li><strong>恢复后投递原事件</strong> · 发送器再投 E81。消费者依据同一稳定 ID 原子去重，因此本例只产生一次业务效果。</li></ol></noscript>
+</figure>
+
+<h3 id="section-17">4.3 重启后按可信事实分流</h3>
+<p>凡是 <code>RUNNING</code>，可使用的事实是已提交的输入和启动回执。找到临时文件也要核对任务、完整性、代数并登记，才能进待验。</p><p data-ce-break>凡是 <code>VALIDATING</code>，去找与持久候选绑定且仍适用于规则的报告。可交付时按证据推进，拒绝时带诊断转人工复核。</p><p data-ce-break>对当前无法解释的未来模式隔离留存。对可迁旧格式先解码，随后核对输入和阶段等不应被重写的业务事实，最后一起提交新格式和迁移记录。更改验收政策时为流程另定义迁移策略。</p>
+<h3 id="section-18">4.4 当两个子步骤并行，状态如何表示？</h3>
+<p>某次待验需要 UV 报告和碰撞报告。两项可以独立执行，对着同一个候选摘要，各自产生一张记录。若将任务阶段只写成 <code>UV_DONE</code> 或 <code>COLLISION_DONE</code>，哪个进程最后写就覆盖前一个结论，无法表达两者都完成。可将父状态保持为 <code>VALIDATING</code>，并为每条验证维护独立记录和状态，或用含两个字段的联合状态。一个合并动作在同一一致性边界内核验候选与两个合格凭据，再更新父行。若几何更新，该动作看到的新候选与旧证据摘要不同，守卫拒绝。出现并行重试时，每项也各有操作键，不共享一条含义模糊的 <code>QA</code>。</p>
+<figure class="course-motion" id="motion-parallel-proof-join" data-motion-anchor="section-18" aria-labelledby="motion-title-parallel-proof-join">
+  <figcaption id="motion-title-parallel-proof-join">两项并行验证，父任务何时才能结束？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="两项并行验证，父任务何时才能结束？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>同时开始两项验证</strong> · UV 和碰撞检查各自为 C₁ 写证据。父状态统一保持「待验证」。</li><li><strong>UV 先完成</strong> · UV 的通过凭据已到，碰撞凭据还空着。先到的一项不能覆盖父状态。</li><li><strong>按同一候选合并</strong> · 两条凭据都通过并绑定 C₁ 时，在同一一致性边界核对候选，再更新父阶段。</li><li><strong>在合并前换了候选</strong> · 若提交前当前候选已变为 C₂，两个 C₁ 的通过结果都不能用来结束 C₂。</li></ol></noscript>
+</figure>
+
+<p>这类状态会组合爆炸。若有五个互不依赖的三态检查项，朴素枚举阶段名需 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>5</mn></msup><mo>=</mo><mn>243</mn></mrow><annotation encoding="application/x-tex">3^5=243</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">243</span></span></span></span></span> 种。拆成五个有界子状态加父阶段，能明确写出聚合规则，比如“覆盖所有适用项且全通过”。</p><p data-ce-break>人工豁免若可用，应作为单独带负责人、范围和期限的记录，加入守卫。复杂流程把依赖图、持久状态和并行调度分开测试，知道错的是聚合条件、版本判断还是工具结果。</p>
+<h3 id="section-19">分别迁移记录格式和流程语义</h3>
+<p>检查点模式迁移（Schema Migration）要保留业务身份、阶段和证据含义。实验只允许 <code>RECEIVED</code> 阶段从 v1 升级到 v2，把 <code>asset</code> 重命名为 <code>input_ref</code>，保留不可变摘要，删除旧字段并推进一次行版本。</p><p data-ce-break>迁移用同样的原子条件写，防止覆盖并发写入。旧回执继续保留当时的结构。读者需要按其已知版本解释回执。</p><p data-ce-break>遇到未知新版本、缺少必填历史字段或无法证明等价的记录时，原样保留并交给兼容处理。</p>
+<p>滚动升级可先部署兼容旧新编码的读者，验证历史夹具，再允许写入新版本，最后撤除旧写者。采用双写时应定义原子边界和分歧检测。</p><p data-ce-break>流程语义变化要独立管理。新增审批要求可能改变 <code>VALIDATING</code> 阶段的既有任务，即使旧 JSON 仍可解码。</p><p data-ce-break>可以让在途实例继续使用固定流程版本，或在显式边界迁移并验证历史重放。Temporal 的 Patch Marker 是其中一种控制历史兼容性的实现。 <a href="https://docs.temporal.io/patching">Temporal Patching</a></p>
+<h3 id="section-20">按中断发生阶段选择恢复路线</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>崩溃窗口</th>
+<th>当前能够证明什么</th>
+<th>恢复动作</th>
+<th>守卫重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地状态更新前</td>
+<td>上次提交的检查点仍是起点</td>
+<td>复核原意图及是否另有外部作用，再派发</td>
+<td>当前授权、原语义和剩余预算</td>
+</tr>
+<tr>
+<td>本地 SQL 执行后、回执前，事务未提交</td>
+<td>同事务内的修改和回执均应回滚</td>
+<td>从持久化读点重读，校验回滚后用同键续发</td>
+<td>数据库耐久假设和实际重启测试</td>
+</tr>
+<tr>
+<td>远端已提交，本地还没登记</td>
+<td>远端可能有作业，界面未必有回执</td>
+<td>按已有操作身份查询，再条件登记</td>
+<td>远端证据和返回对象绑定，避免双做</td>
+</tr>
+<tr>
+<td>已持久化完成但响应丢失</td>
+<td>按稳定操作键可查登记过的回执</td>
+<td>返回原回执给重复请求</td>
+<td>同键负载一致，不执行第二次副作用</td>
+</tr>
+<tr>
+<td>已派发的旧尝试迟到</td>
+<td>外部结果可能存在，当前运行权已变</td>
+<td>对产物隔离或归档，复查其所属尝试</td>
+<td>隔离令牌或活动尝试匹配</td>
+</tr>
+</tbody>
+</table>
+</div><p>执行状态变更与外部工作常分开。不要在持有数据库写锁时长时间等待 GPU、网络或人工。将“意图已登记”与“后端已接收”“后端已完成”“本地证据已验收”分别编码，再分阶段原子登记。</p><p data-ce-break>这样可重启时从事实更新，降低长锁和失败传播。系统是否能保证外部动作的效应应由真实调用与对账契约决定。</p>
+<h3 id="section-21">迁移一份旧检查点的顺序</h3>
+<p>先列旧字段是否能被无损转换。将 <code>asset</code> 更名为 <code>input_ref</code> 时，检查历史样本里是否既有摘要也有旧的路径字符串。</p><p data-ce-break>如果旧数据只存路径，缺失的摘要应该标为需修复，而不是写猜测的值。先部署双读者，再从目标范围逐批转换并验证同一逻辑对象。</p><p data-ce-break>未知版本等需要人工检查的项另列，保留原始记录，别用默认空值让其进入执行。</p>
+<p>流程语义版本另设切换点。如果 <code>VALIDATING</code> 的新规则增加“引擎版本检查”，允许旧实例按固定策略完成还是要求迁移由业务决定。</p><p data-ce-break>要求升级时，需要一致地使旧审批和 QA 证据停用，并记录再验收理由。测试可取旧版、已迁移版和未知未来版本三组，验证它们分别正常续跑、按新约束续跑、或者受控拒绝。记录迁移批次、输入输出摘要和读者版本，方便失效时隔离或回退。</p>
+<h3 id="section-22">两条支线相互打架时，先固定可合并的对象</h3>
+<p>设材质检查和移动碰撞都针对当时登记的候选 C1。材质先回完，随后同事把碰撞代理写入新模型 C2。C2 可能没有改变贴图内容，但碰撞报告在 C1 上收尾，无法盖到 C2。</p><p data-ce-break>先把每条支线写成依赖声明，碰撞读网格和代理，材质读材质图与贴图及目标设置。资产完整摘要变化默认使绑定不合，除非合同有可复核的局部产物依赖，允许重新证明材质输入无变并重新登记引用。</p><p data-ce-break>父阶段在事务内核当前摘要、所有适用支线和必要审批后再推进。单独更新 JSON 的 “done” 数量不能代替合并。</p>
+<p>任务很多时将完成事件指向所处节点和具体执行尝试。根据输入版本维护受到变更影响的反向边，常规检查只对可达下游，而不是把整个项目所有检查重算。仍需保留落在旧版本上的报告。它能解释为什么首轮没有放行，也能防止重新编排时丢掉重要回归例。</p>
+<h3 id="section-23">看图 · 客户端重放时，如何知道任务做过了</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-7e93dd0b763c1cc8.svg" alt="客户端重放时，如何知道任务做过了" loading="lazy"></div><figcaption><a href="assets/diagram-7e93dd0b763c1cc8.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-7e93dd0b763c1cc8.mmd">查看图示源文件</a></figcaption></figure><p>尝试序号解释一次发生过的执行，稳定操作键解释这是不是同一件事。恢复前对账，区分结果已存在与根本未提交。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-24">
+<h2 id="section-24">五、SQLite 故障窗口实验</h2>
+<div class="ce-case"><p>留存报告中，写入被中断后重开数据库能读到 RUNNING 和第 2 版，原操作随后成功写入输出形成第 3 版。有效质量报告最终让它达到 DELIVERED 和第 4 版，qa_ref 前缀是 e83bdf。</p>
+<p>同一份报告还包含再次请求启动。回执重放准确返回那次 START 的第 2 版，重新查询任务行仍然得到第 4 版。客户端若想正确刷新任务卡片，需要在接到历史回执后查询当前状态。</p>
+</div>
+
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson46/state_lab.py --self-test
+</code></pre>
+</div><p>夹具只用 Python 标准库，测试期间创建临时 SQLite 文件。按这些报告字段能复查前面的手算。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>持久结果</th>
+<th>可推出的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>migration</code></td>
+<td>接收阶段，编码 2，行 1</td>
+<td>同一输入摘要从 <code>asset</code> 移到 <code>input_ref</code>。</td>
+</tr>
+<tr>
+<td><code>worker_versions_before</code> 及 <code>stale_writer</code></td>
+<td>两连接先看见 1，第二写者返回 <code>version_conflict</code></td>
+<td>已应用的第一笔把版本推进到 2。</td>
+</tr>
+<tr>
+<td><code>interrupted_write</code> 及 <code>checkpoint_after_reopen</code></td>
+<td>异常发生在写状态后、插回执前，新连接见加工阶段、行 2</td>
+<td>候选登记未提交。</td>
+</tr>
+<tr>
+<td><code>output_retry</code></td>
+<td>原逻辑键提交成待验、行 3</td>
+<td>同键可以重试此前未完成的业务意图。</td>
+</tr>
+<tr>
+<td><code>wrong_asset_qa</code> 及 <code>delivery</code></td>
+<td>错绑证据被拒，正确证据使行版本到 4</td>
+<td>报告必须被绑定到这行登记的对象。</td>
+</tr>
+<tr>
+<td><code>replayed_start</code> 及 <code>final_checkpoint</code></td>
+<td>回执在历史行 2，当前行 4</td>
+<td>回执与当前状态分别用来回答不同问题。</td>
+</tr>
+</tbody>
+</table>
+</div><p>实验验证 12 项。灯笼回执数 4，对应升级、启动、登记候选和交付。独立椅子样本进 <code>NEEDS_REVIEW</code>，回执数 3。</p><p data-ce-break>未来模式样本保持编码 99、行 0。两连接按固定顺序交错，用抛异常演示事务回滚。真实进程强杀、掉电、网络投递、锁负载和几何验证需另行测试。</p><p data-ce-break>先预测最后几行，再运行程序找一条能推翻预测的证据。 <a href="downloads/examples/lesson46/README.md">实验说明</a> · <a href="downloads/examples/lesson46/example-report.json">留存报告</a> · <a href="downloads/archive/lessons/46/execution-verification.json">执行记录</a></p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-614b94977c1640d4.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-614b94977c1640d4.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-614b94977c1640d4.mmd">查看图示源文件</a></figcaption></figure><h3 id="section-25">5.1 按提交点做一列预测，再找反例</h3>
+<p>挑关键检查点手动维护一列成功回执数：已播种灯笼时为 0，升级后 1，甲启动后 2，乙版本冲突后仍为 2。</p><p data-ce-break>登记第一次回滚后仍为 2，原键重试后 3，错对象报告被退后仍停 3，正确证据提交后 4。晚到启动和错误复用成功键也不会新增成功回执。</p><p data-ce-break>报告只输出最终各任务回执数，不逐次输出该列；但能用各步骤状态、状态版本和自检轨迹验证推导。想观察真正竞争中的等待，可在副本中另安排两个进程和明确事务阻塞点，记录 busy/timeout，并复验最终行。</p><p data-ce-break>现有实验不能证明高并发下无服务降级，也不能把 SQLite 行版本复制成跨系统事务保证。</p>
+<h3 id="section-26">5.2 独立复核“当前世界”与“历史回执”</h3>
+<p>这段读报告的脚本比较启动回执的历史行号与交付后的当前行号，检测界面把历史事件误当现状的问题。</p><figure class="cv-figure" id="visual-46-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-46-1.svg" data-cv-zoom aria-label="查看大图 · 检查点和历史回执是两条轨道"><img src="assets/course-visual/visual-46-1.svg" alt="事务中断回滚后，检查点仍为v2。重试写v3，随后交付v4。重放启动键只回原v2回执。" loading="lazy" decoding="async" width="760" height="333"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">检查点和历史回执是两条轨道</strong><p>SQLite 教学实验依据两个独立读源定位当前状态与已发生动作。中断点在状态更新与回执插入之间。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-46-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson46/example-report.json</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import json
+from pathlib import Path
+
+trace = json.loads(Path(&quot;examples/lesson46/example-report.json&quot;).read_bytes())[&quot;trace&quot;]
+observed = [
+    trace[&quot;migration&quot;][&quot;receipt&quot;][&quot;checkpoint&quot;][&quot;row_version&quot;],
+    trace[&quot;start&quot;][&quot;receipt&quot;][&quot;checkpoint&quot;][&quot;row_version&quot;],
+    trace[&quot;output_retry&quot;][&quot;receipt&quot;][&quot;checkpoint&quot;][&quot;row_version&quot;],
+    trace[&quot;delivery&quot;][&quot;receipt&quot;][&quot;checkpoint&quot;][&quot;row_version&quot;],
+]
+assert observed == [1, 2, 3, 4]
+assert trace[&quot;checkpoint_after_reopen&quot;][&quot;row_version&quot;] == observed[1]
+assert trace[&quot;replayed_start&quot;][&quot;receipt&quot;] == trace[&quot;start&quot;][&quot;receipt&quot;]
+assert trace[&quot;final_checkpoint&quot;][&quot;row_version&quot;] == observed[-1]
+assert trace[&quot;receipt_count_by_task&quot;][&quot;lantern&quot;] == len(observed)
+print(&quot;lodged versions&quot;, observed, &quot;current&quot;, trace[&quot;final_checkpoint&quot;][&quot;phase&quot;])
+</code></pre>
+</div><p>实际写入中，数据库更新语句的 <code>WHERE</code> 包含任务 ID 和期望行版本。成功应受影响一行，否则应读回并报告冲突；更新与回执插入共享一次提交。使用直接执行报告的脚本可验证异常复现，本段只复核证据之间的版本关系。</p>
+<h3 id="section-27">实操变式 · 把记录中的负例和正例配成对</h3>
+<p>在现有留档先圈出错误验收和成功验收。为每一处写出操作前的当前阶段、它提交的候选引用和期望行，接着查重启后的结果。</p><p data-ce-break>课堂目标是同时证明错绑会失败、正确报告会放行。仅跑错误报告会让“永远拒绝”的程序也看上去正确。以下是可以追加到练习记录的四组输入，而非原留档新结果。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>成对探针</th>
+<th>正例</th>
+<th>负例</th>
+<th>不变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>并发</td>
+<td>当前行更新</td>
+<td>旧行更新</td>
+<td>最终只有一项活动候选</td>
+</tr>
+<tr>
+<td>重发</td>
+<td>同键同负载查旧回执</td>
+<td>同键改候选</td>
+<td>实际效果仍只有一笔</td>
+</tr>
+<tr>
+<td>格式</td>
+<td>能译且保持相同输入摘要的 v1</td>
+<td>未来格式或无可靠历史输入</td>
+<td>不凭空补默认摘要</td>
+</tr>
+<tr>
+<td>质检</td>
+<td>候选与 QA 同一身份</td>
+<td>同名另一候选的报告</td>
+<td>未验制品不能进交付阶段</td>
+</tr>
+</tbody>
+</table>
+</div><p>可对进程中断做独立测试。把实验改到可保留的隔离测试数据库，另开只读连接查询检查点和回执计数，并在进程写入前、事务中、事务提交后分别截断。</p><p data-ce-break>先写每个时点应该观察到的状态，再打开数据库对比。实测范围要明确进程重启还是掉电；只有在支持的磁盘与配置上进行相应测试，才好解释真实耐久性。原课的保存报告只证明现有受控断点和单机事务行为。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-28">
+<h2 id="section-28">六、重复效果、回执与状态延迟</h2>
+<div class="ce-case"><p>lantern 留有 4 条已提交回执，分别覆盖升级、启动、写入输出和记录质量结论。竞争失败、中断回滚及拒绝错绑报告都没有让成功回执数增长，可据此核对状态和事件账目。</p>
+<p>发生 version_conflict 时可以单独记录冲突次数。有冲突说明两个处理器曾基于同一版本判断，判断任务是否受影响还要看重读行号和最终状态。这个夹具的最终行号是 4，历史成功重放不会使它增长。</p>
+</div>
+
+<p>一次任务能带来多个操作，一个操作也能带来多次传输。拿回执总条数除以传输次数，会把重放、错误请求和多个阶段混入同一分母。</p><p data-ce-break>对重复抑制，单独标明成功操作的重发样本，要求重发命中正确回执且没有再次写入副作用。对并发保护，安排两个不同提案竞争同一行，并预先指定最终应达到的版本、失败码和回执数。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>样本分母</th>
+<th>复盘时还要记什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重发抑制率</td>
+<td>已提交语义操作的有效重发</td>
+<td>写入次数、回执版本、键是否被重用。</td>
+</tr>
+<tr>
+<td>陈旧写拦截率</td>
+<td>明确带着旧版本的新写尝试</td>
+<td>实际版、预期版、是否有历史回执。</td>
+</tr>
+<tr>
+<td>错绑通过率</td>
+<td>报告指向别的候选的测试尝试</td>
+<td>错误候选是否进入发布记录。目标为 0。</td>
+</tr>
+<tr>
+<td>到可继续的恢复时长</td>
+<td>发生约定中断的任务</td>
+<td>出错步骤、回执状态、下一合法步骤提交时刻。</td>
+</tr>
+<tr>
+<td>可迁移覆盖</td>
+<td>已知历史编码模式和相应代表快照</td>
+<td>旧业务事实是否保持，能否重试，未来模式是否留存。</td>
+</tr>
+</tbody>
+</table>
+</div><p>安排 8 个已知成功操作各重发 2 次，共 16 个请求。15 个读回正确回执且未发生副作用，一个产生重复导出，则重发抑制率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>93.75</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">15/16=93.75\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">15/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">93.75%</span></span></span></span></span>。</p><p data-ce-break>追查出错的那条操作，即使随后 100 个普通请求都成功，其重复导出仍然存在。生产日志可以记录三个不同时间：事务提交、回包完成、下一个合法状态提交。前两者间隔长的故障和状态恢复后迟迟过不了下一守卫的故障，处理方法不同。</p>
+<h3 id="section-29">手算回执完整率和重复效果率</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义与单位</th>
+<th>读数时的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑重复效果数</td>
+<td>每个同键同载荷提交超过第一次的实际副作用数，计数</td>
+<td>同键重传但复用旧回执不算新增，查后端凭据</td>
+</tr>
+<tr>
+<td>陈旧写拒绝覆盖</td>
+<td>已明确构造陈旧写者中被守卫拒绝的数除以总数，比例</td>
+<td>同时测正确版本被放行，避免全拒绝造成漂亮比例</td>
+</tr>
+<tr>
+<td>回执完整性</td>
+<td>应具有回执的已提交状态变更中可查询且一致的比例</td>
+<td>对状态和回执从同一权威读点核对</td>
+</tr>
+<tr>
+<td>恢复墙钟时长</td>
+<td>从安全检测到故障的时刻至恢复动作取得有效确认，秒或分钟</td>
+<td>还未恢复的任务按观察窗列出尾数</td>
+</tr>
+<tr>
+<td>错绑状态率</td>
+<td>测试的 QA 证据中来自别的摘要却被接受的比例</td>
+<td>对新旧缓存、相同资产名、不同版本做负例</td>
+</tr>
+</tbody>
+</table>
+</div><p>在教学算例中，100 个提交的状态转换都应有回执，97 个从冷启动查到正确回执，另 2 个查不到，1 个指向错误版本。</p><p data-ce-break>完整性比率为 97%，要分别报告两种缺口。另构造 12 个重送，11 个复用回执，1 个确实触发额外外部动作，测试场景的重复效果率是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">1/12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/12</span></span></span></span></span>，约 8.3%。不能用前面的 97% 推断后面的外部效果去重可靠。</p>
+<p>可观测发生延迟时，最好同时给出恢复检测、首次查证、判定状态、续跑结束这些时间点。只统计容易读的已完成任务会美化恢复状态。将未解决事项和未知远端效果单独计数，保留责任人、影响和准确的观测截止。</p>
+<h3 id="section-30">把“状态有延迟”拆成三个应测的差</h3>
+<p>区别业务变化、投影滞后和人看到的进度。设实际事务在 09:00:03 完成，事件消费者在 09:00:06 入索引，当前页面于 09:00:11 刷新。</p><p data-ce-break>同一时钟下，后端投影滞后为 3 秒，页面晚到为 5 秒，用户所见较业务提交晚 8 秒。拿这组样例加索引分位数时保留还未消费的事件，不能只数已显示者。</p><p data-ce-break>跨系统时钟可能有偏差，确认分辨率和采集位置，能用同端时间差时优先用同端。发现回执与行时点不一致，先看是不是在比较历史运行和当前世界，再查真正的事务破坏。</p><figure class="cv-figure" id="visual-46-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-46-2.svg" data-cv-zoom aria-label="查看大图 · 状态晚到的三次时间观测"><img src="assets/course-visual/visual-46-2.svg" alt="上午9点03秒提交、06秒进索引、11秒刷新。两段延迟分别是3秒和5秒，总延迟8秒。" loading="lazy" decoding="async" width="760" height="292"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">状态晚到的三次时间观测</strong><p>同一时钟的例子把业务动作、索引投影和用户看到的进度分别计时。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-46-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-46-state-management.md，第六节状态延迟算例。</span></details></div></figcaption></figure>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-31">
+<h2 id="section-31">七、候选切换与值班交接</h2>
+<div class="ce-case"><p>交给下一班的资料应包含 lantern 的当前交付行、准确输出指纹和质量引用。若对某个旧动作还有疑问，再用操作键查历史回执，指出它所对应的状态行号。</p>
+<p>更改状态字段时，迁移记录需要保留原输入身份。更新处理器时，仍须验证竞争启动、中断恢复和输出绑定三个行为。对 lantern 而言，这三项分别解释了为何只启动一次、为何重试能接续、为何交付结论能指回准确产物。</p>
+</div>
+
+<p>团队提交纸灯笼 A 的优化版 B。A 的检验报告先到且通过，B 正在 UV 验证。你是值班人，当前记录待验，页面又弹出 A 通过的信息。</p><p data-ce-break>若依据同名和“通过”发布 B，会把 A 的质量结论套到未知对象。先查当前检查点的候选摘要，再核对报告检查对象；绑不上就留在 A 的证据历史。</p><p data-ce-break>业务确实需要发 A 时，走明确选择 A 的授权动作并保留切换依据。同一任务同一行若正在改变候选，执行该动作前还要核对自己读到的行版仍有效。</p>
+<p>第二天另一个人收到昨天 A 的已完成操作的晚到回执。把它贴到任务时间线，页面同时显示“以前提交的是行 2，当前候选 B 在行 5”。</p><p data-ce-break>后续可以查 B 验收进度，或走有权限的候选选择流程，两条路都有事实依据。让值班人能从“当时做了什么”查到“现在允许做什么”，再处理产物内容本身。</p>
+<h3 id="section-32">7.1 重跑文件生成前，先看中断发生在哪里</h3>
+<p>假设 B 已生成但还没写本地检查点，执行者看到新文件。直接重做会浪费长时间烘焙，直接发会绕过候选登记和验收；先核对输出对象的真实摘要、对应任务输入和现任执行代数，可以判定是否允许重新登记这份完整候选。</p><p data-ce-break>如对象截断或日志无法证明它属于这轮，应按流程重新生成并留缺证理由。若本地提交已成功、只是回包丢失，应按原键取回回执，沿已有候选继续验收。故障前保留无需改变的输入和规则信息，接班人才有机会证明某项旧产物可用。</p>
+<h3 id="section-33">值班交接 · 一盏灯笼切换导入规则的下午</h3>
+<p>第 1 次交接有 C1 的网格和基本材质报告。引擎组在午后增加了目标手机的纹理覆盖验收。本地状态格式可以原样读，新的发布规则却不可沿用旧票。</p><p data-ce-break>记录旧流程修订及各条报告适用范围。若允许在途处理用旧合同结束，限定交付范围并写明老策略。若必须切换，写一项从旧的待验开始迁移的事件，现有网格证据可在规则不变时重新绑定，移动报告单项待补。</p><p data-ce-break>切换后当前候选因为错误缩放被换成 C2，重新计算受影响的网格和目标运行检查。交接写“旧 C1 曾在桌面合格；现在 C2 在指定目标待证”，让人知道补哪一个观察。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-34">
+<h2 id="section-34">八、面试追问</h2>
+<p><strong>问：为什么先查回执？</strong></p><details class="interview-answer" data-interview-question="问：为什么先查回执？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>同一业务意图可能已经成功，只是第一次响应丢了。例如操作 K 按期待版本 2 成功，资源随后到版本 4；重放 K 若先比旧版本，会把已经成功的历史操作误报为冲突。</p><p>先在调用者与任务作用域内查操作键及规范化请求指纹。同键同参且已完成时返回原回执；同键异参判冲突；未受理的新操作再按当前规则检查预期版本。若还在途，返回可查询状态，避免发起第二次。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>启动提交到行 2 后，到行 4 才收到重发。先比预期版会误报冲突，客户端就无法确认此前成功。先匹配任务、操作键与内容，再选择返回旧回执或进入新写入验证。</p></details></div></details>
+<p><strong>问：CAS 有了，还要事务吗？</strong></p><details class="interview-answer" data-interview-question="问：CAS 有了，还要事务吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>CAS（Compare-and-Swap）解决并发竞争，例如版本符合才更新业务行。业务行和幂等回执若分开落盘，崩溃可能只成功一半，恢复进程无法判断原意图状态。</p><p>若它们位于同一数据库，用一个事务提交带版本条件的业务写、回执和必要的消息发件箱记录。跨服务不能借本地事务宣称原子性；采用契约支持的幂等、对账和补偿。</p><p class="interview-sources"><a href="https://kubernetes.io/docs/reference/using-api/api-concepts/#updates-to-existing-resources" rel="noreferrer">Kubernetes 条件更新实例</a></p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>带版本条件的更新保护同一行的竞争。回执和业务行分写仍可能只提交了其中一张表。同一事务负责把本地两张表作一致提交。</p></details></div></details>
+<p><strong>问：数据库锁和工人租约如何配合？</strong></p><details class="interview-answer" data-interview-question="问：数据库锁和工人租约如何配合？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>数据库锁用于保护很短的决定或提交。长时生成和烘焙在事务外运行，租约记录当前工人和期限。租约过期后另一个工人可接手，但旧工人可能因暂停或网络故障晚到。</p><p>给接手者递增的 fencing token（隔离令牌），在权威产物登记或目标写入处核验该令牌和预期版本。用模拟停顿让旧工人在移交后尝试提交，应被拒绝；接手者能继续已确认的步骤。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>锁保护一小段数据库操作，优化模型等长任务会在事务外运行。任务执行权有可能移交给另一个工人。说明锁持有者、期限和离开后恢复行为；随后用代数加有条件提交保护下一次产生实际副作用的位置。</p></details></div></details>
+<p><strong>问：部署新规则能直接用以前的通过报告吗？</strong></p><details class="interview-answer" data-interview-question="问：部署新规则能直接用以前的通过报告吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>历史报告有效于其制品、依赖、环境、规则版本和签发的作用域。核对新旧规则具体变化以及原证据是否足够。若只是显示格式迁移，可保留旧结论和来源；若新增门禁、收紧阈值或改变坐标/工具语义，按策略重算或补验受影响项。</p><p>继续使用旧批准必须有明确的迁移策略、范围和有效期限。保留历史结果和新判定版本，任何人都能解释通过或待补的来源。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>比较规则修订、适用资产和原始证据。验证历史记录格式能解码，不等于旧报告覆盖了新增验收项。要按当前发布策略决定补验或保留旧许可，并标明当时用了哪版规范。</p></details></div></details>
+<h3 id="section-35">深入问答 · 线上恢复判据</h3>
+<p><strong>问：为什么先查回执再看版本冲突？</strong> 合法重复请求的版本往往早已过时。原操作成功后行版本已前进，再接收同一意图应返回原有回执，而不是让调用者误以为第一次没有成功。</p><p data-ce-break>先核对同键和负载绑定，再检查当前版本，可同时处理重送与新写竞争。回执查询的作用域必须和真实任务、主体规则及操作身份一致。</p>
+<p><strong>问：数据库事务能保证每个远端处理只跑一次吗？</strong> 单库事务约束其内部更新。远端调用的提交有其他边界。可以同事务记录待发送意图，并由消息处理方按稳定操作标识去重。</p><p data-ce-break>若后端无法提供可靠幂等，又有回包失联，就需要对账或人工决策。强回答应指出要看执行端作业或收费证据，并给出无法查证时的状态。</p>
+<p><strong>问：为了恢复为什么不能重新调用模型生成过去的选择？</strong> 过去选择来自当时的输入、模型和上下文，复算可能得到新的提议。</p><p data-ce-break>回放应该依据历史已记录的有效事件与决策，确认任务为什么在目前状态。若确实要重新规划，应把它作为新决策，重新核对当前目标、版本与权限，记录对已有证据的处理。重放和重规划满足不同诉求。</p>
+<p><strong>问：热修复改字段后哪些老任务最难发现会出错？</strong> 途中断在待外部回执或待审批的任务，可能看起来能解码，却失去对外部动作或原批准范围的引用。</p><p data-ce-break>选取状态矩阵，针对有在途动作和已确认历史审批的实例分别演练批准读取、事件接收与安全兼容。验收需要审查旧数据、配置版本、制品摘要和重放，确保过渡与停机条件清楚。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-36">
+<h2 id="section-36">九、小测与开放题</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>本地有新临时 FBX 证明检查点已经推进到待验。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>两个不同操作都带着行 1，第一个成功后第二个可能因旧版本被拒。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>相同键提交了新候选，按同一操作返回此前成功回执即可。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>在同一事务内先更新状态后抛异常并回滚，新连接仍看到此前状态。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>验收报告引用另一份候选，可以依据明确的通过结论交付当前候选。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>晚到的启动回执为行 2，说明当前行也回退到行 2。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>旧记录升级到新编码，生产阶段可以保持接收。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>旧执行者到期后仍可能醒来，真正写入处需检查代数。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>出站记录与状态同一事务提交后，消费者仍可能重复收到。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>可以用所有请求的平均响应时间直接统计恢复耗时。</td>
+</tr>
+</tbody>
+</table>
+</div><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题</th>
+<th>答案与依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>错。临时产物只提示可以尝试登记，持久状态还要通过守卫推进。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>对。第一项把版推进到 2，第二项仍要求是 1，比较失败。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>错。键找到候选历史，语义相同才能复用回执。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>对。未完成统一提交时，事务内变化不会成为新连接可见事实。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>错。通过只覆盖所测对象，错绑放行会交付未经验证内容。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>错。回执保留历史快照，读取当前检查点才能知道当下阶段。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>对。字段编码解释变化，业务阶段可保持一致，行版本记录这次更新。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>对。租约允许另一执行者接管，需要在写入处执行相应屏障。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>对。发送后、保存发送确认前仍可能中断并重发。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>错。恢复测量从中断到下一合法步骤完成，可能跨多个客户端请求。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-37">情境选择题 11–12</h3>
+<ol start="11">
+<li>已完成的启动以原键重发，当前任务已到行 4，被返回的启动回执是行 2。页面下一步应该？ A. 给当前行回退到 2 B. 修改回执，使其伪装成最新状态 C. 分别显示行 2 成功历史和行 4 当前状态 D. 扔掉原任务新建一条。</li>
+<li>恢复时观测 <code>RUNNING</code> 行 2，而临时目录有生成物，原登记键查不到回执。哪种处理可复核？ A. 用原键和合法条件登记经身份、完整性确认且执行权仍有效的候选 B. 直接发布 C. 认定生成物一定已验收 D. 把格式版本改成 3 跳过记录。</li>
+</ol>
+<details>
+<summary>展开选项反馈</summary>
+<p>11 选 C。历史回答某个逻辑操作，当前行回答此时所处阶段。A 会让已交付对象倒退；B 破坏审计；D 增加一个从未请求的新任务。</p>
+<p>12 选 A。应移交的是有来源、完整、当前权限允许的产物，再经合法转换继续验收。B 跨过证据守卫；C 把文件存在误作验收；D 混淆字段编码和生产阶段。</p>
+</details>
+<h3 id="section-38">开放题</h3>
+<ol>
+<li>行 1 收到两个不同启动操作。A 提交后回包丢失，B 带原预期版继续提交，随后 A 沿原键重试。给出各响应、状态与回执变化。</li>
+<li>你要把记录的旧资产名字段换成输入摘要，还要同时提高验收要求。写一个可中断升级方案，说明如何区分编码、流程和证据。</li>
+<li>发布队列日志记到两次同名对象投递，仓库显示两个候选。写出诊断链和防重策略，并说明如何验证从中断恢复的一致性。</li>
+</ol>
+<h3 id="foundation-check">画两条线后再重开实验</h3>
+<p>一条画状态行，一条画回执。异常未提交时两条线都停住。成功重试时两条线一起前进。晚到的操作返回旧位置，当前进度继续有效。先画清楚是哪条线，再打开示例报告找对应字段。</p>
+<h3 id="section-39">开放题参考推导</h3>
+<p><strong>题 1。</strong> A 从接收合法启动，提交行 2、加工阶段，写稳一条 A 的成功回执。回包丢失影响传输。B 与 A 是不同操作，无 B 的历史，预期行 1 与实际行 2 不符，回执不新增。</p><p data-ce-break>A 原键同语义重试读回行 2 的历史回执，当前行仍为 2，启动回执总计一条。B 换成最新版本也必须经过阶段守卫，已启动不允许无条件启动第二次。</p>
+<p><strong>题 2。</strong> 先为旧字段建立解码器，核对冻结输入清单，旧资产名可唯一定位到摘要时，再生成新结构。不确定的样本隔离留存。</p><p data-ce-break>已对齐样本提交新结构与迁移回执，阶段和业务引用保持，格式记 2。在事务提交前模拟中断，重启后应看到旧编码，同键可重试。</p><p data-ce-break>新验收规则有专门的策略修订，留存旧报告及当时规则。当前政策要求严格者另走明确的补验流程，留下升级原因和新证据。</p>
+<p><strong>题 3。</strong> 比较两次投递的稳定事件 ID 和内容指纹。若同 ID 重投，查发送确认和消费者登记去重的时间。若不同 ID 内容同，再追生产方是否重复生成逻辑事件。</p><p data-ce-break>比较两份对象摘要及源任务，确认副作用实际发生在哪层。生产端使用稳定出站事件 ID，消费端尽量让业务效果和处理凭据原子提交；对外部对象用有条件写入或定义明确的幂等操作。</p><p data-ce-break>分别在生产事务提交后、投递后未确认、外部效果成功后三个窗口引入中断。每次恢复核对任务阶段、处理凭据、投递次数和最终对象数。</p>
+<h3 id="section-40">迁移练习 · 四个号码从同一条消息出来</h3>
+<p>某任务事件号到 19，当前行版为 6，存储编码 2，工作流修订 11。外部报警服务投递一条诊断通知，未修改任务阶段。</p><p data-ce-break>随后值班者执行过期前的修复授权，任务行升至 7。最后做一次仅改存储格式的迁移且提交有效。分别指出四个号码哪些一定变化，哪些由设计而定。</p>
+<p><strong>解题路径。</strong> 事件号只有在决定把那些通知、提交和迁移写入该序列时才增加，不能用行版推知。成功修复授权使当前行进入 7。</p><p data-ce-break>按本实验每个实际迁移也推进 CAS 版本的约定，完成格式迁移后为 8。编码从 2 到下一已定义格式，工作流修订仍为 11，除非另有流程合同变更。</p><p data-ce-break>能分别给出对应的权威记录，以及怎样验证旧快照读到的阶段和授权含义等价，就完成了题目。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">让灯笼工单在换人和重启后能接着走</h2>
+      <p class="depth-lead">一位同事接手灯笼时，上一位仍握着旧记录。沿版本、租约和事务回执找出谁能推进当前状态。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>读出工单目前的事实</strong>
+        <span>状态快照、修订号与当前租约代数</span></summary><p>从持久存储读取当前候选和检查证据，保存本次读取时的版本与执行者资格。</p></details></li>
+      <li><details><summary><strong>带着前置条件提交</strong>
+        <span>携带预期版本和代数的转换请求</span></summary><p>为登记候选或交付分配操作键，要求写入时同时检查旧状态、修订、代数与验收证据，拦下迟到执行者。</p></details></li>
+      <li><details><summary><strong>提交状态和回执</strong>
+        <span>新快照、操作回执与待发通知记录</span></summary><p>把业务状态和相关回执放在同一事务边界，需要通知时持久记录待发送项，避免进程重启使任务事实消失。</p></details></li>
+      <li><details><summary><strong>重启后先读回执</strong>
+        <span>可重放的历史和当前接手决定</span></summary><p>按操作键读取以前是否提交，再读当前状态。如果已有回执就复用，如果新旧记录冲突就重新基于快照规划。</p></details></li></ol>
+      
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-45.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 45 讲 · Agent 架构</strong></a><a href="lesson-47.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 47 讲 · 任务规划</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":46,"id":"stale-row-version","anchor":"foundation-example","title":"同读行版本 1，为什么只能有一个启动成功？","frames":[{"label":"并行读取","note":"甲和乙都读到行 1 的 RECEIVED，分别持有不同的操作键和共同的预期版本。","marks":[{"kind":"label","id":"a","geometry":[68,100],"tone":"ink","text":"甲","align":"middle"},{"kind":"label","id":"b","geometry":[68,179],"tone":"ink","text":"乙","align":"middle"},{"kind":"rect","id":"snapshot-a","geometry":[98,75,110,36],"tone":"blue","text":"读到版本 1","align":"middle"},{"kind":"rect","id":"snapshot-b","geometry":[98,155,110,36],"tone":"purple","text":"读到版本 1","align":"middle"},{"kind":"label","id":"db-title","geometry":[482,44],"tone":"ink","text":"权威行的版本历史","align":"middle"},{"kind":"rect","id":"db","geometry":[390,58,182,161],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"row-0","geometry":[391,110,570,110],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-0","geometry":[418,85,13],"tone":"teal","text":"1","align":"middle"},{"kind":"label","id":"state-0","geometry":[490,91],"tone":"teal","text":"待处理","align":"middle"},{"kind":"line","id":"row-1","geometry":[391,164,570,164],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-1","geometry":[418,139,13],"tone":"muted","text":"2","align":"middle"},{"kind":"label","id":"state-1","geometry":[490,145],"tone":"muted","text":"—","align":"middle"},{"kind":"line","id":"row-2","geometry":[391,218,570,218],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-2","geometry":[418,193,13],"tone":"muted","text":"3","align":"middle"},{"kind":"label","id":"state-2","geometry":[490,199],"tone":"muted","text":"—","align":"middle"},{"kind":"arrow","id":"compare","geometry":[379,86,222,92],"tone":"blue","text":"","align":"middle"},{"kind":"arrow","id":"read-b","geometry":[379,87,222,172],"tone":"purple","text":"","align":"middle"}]},{"label":"甲先提交","note":"甲的条件更新匹配行 1，提交后变为 RUNNING、行 2。","marks":[{"kind":"label","id":"a","geometry":[68,100],"tone":"ink","text":"甲","align":"middle"},{"kind":"label","id":"b","geometry":[68,179],"tone":"ink","text":"乙","align":"middle"},{"kind":"rect","id":"snapshot-a","geometry":[98,75,110,36],"tone":"blue","text":"读到版本 1","align":"middle"},{"kind":"rect","id":"snapshot-b","geometry":[98,155,110,36],"tone":"purple","text":"读到版本 1","align":"middle"},{"kind":"label","id":"db-title","geometry":[482,44],"tone":"ink","text":"权威行的版本历史","align":"middle"},{"kind":"rect","id":"db","geometry":[390,58,182,161],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"row-0","geometry":[391,110,570,110],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-0","geometry":[418,85,13],"tone":"muted","text":"1","align":"middle"},{"kind":"label","id":"state-0","geometry":[490,91],"tone":"muted","text":"待处理","align":"middle"},{"kind":"line","id":"row-1","geometry":[391,164,570,164],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-1","geometry":[418,139,13],"tone":"teal","text":"2","align":"middle"},{"kind":"label","id":"state-1","geometry":[490,145],"tone":"teal","text":"执行中","align":"middle"},{"kind":"line","id":"row-2","geometry":[391,218,570,218],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-2","geometry":[418,193,13],"tone":"muted","text":"3","align":"middle"},{"kind":"label","id":"state-2","geometry":[490,199],"tone":"muted","text":"—","align":"middle"},{"kind":"arrow","id":"compare","geometry":[220,92,379,139],"tone":"teal","text":"","align":"middle"}]},{"label":"乙来晚了","note":"乙仍要求行 1，和当前行 2 不符。需要保留冲突结果，避免用旧快照覆盖甲。","marks":[{"kind":"label","id":"a","geometry":[68,100],"tone":"ink","text":"甲","align":"middle"},{"kind":"label","id":"b","geometry":[68,179],"tone":"ink","text":"乙","align":"middle"},{"kind":"rect","id":"snapshot-a","geometry":[98,75,110,36],"tone":"blue","text":"读到版本 1","align":"middle"},{"kind":"rect","id":"snapshot-b","geometry":[98,155,110,36],"tone":"purple","text":"读到版本 1","align":"middle"},{"kind":"label","id":"db-title","geometry":[482,44],"tone":"ink","text":"权威行的版本历史","align":"middle"},{"kind":"rect","id":"db","geometry":[390,58,182,161],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"row-0","geometry":[391,110,570,110],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-0","geometry":[418,85,13],"tone":"muted","text":"1","align":"middle"},{"kind":"label","id":"state-0","geometry":[490,91],"tone":"muted","text":"待处理","align":"middle"},{"kind":"line","id":"row-1","geometry":[391,164,570,164],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-1","geometry":[418,139,13],"tone":"teal","text":"2","align":"middle"},{"kind":"label","id":"state-1","geometry":[490,145],"tone":"teal","text":"执行中","align":"middle"},{"kind":"line","id":"row-2","geometry":[391,218,570,218],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-2","geometry":[418,193,13],"tone":"muted","text":"3","align":"middle"},{"kind":"label","id":"state-2","geometry":[490,199],"tone":"muted","text":"—","align":"middle"},{"kind":"arrow","id":"commit-a","geometry":[220,92,379,139],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"compare","geometry":[219,173,340,173],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"stale-b-a","geometry":[348,166,362,180],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"stale-b-b","geometry":[348,180,362,166],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"conflict","geometry":[282,209],"tone":"red","text":"1 ≠ 当前 2","align":"middle"}]},{"label":"候选登记恢复","note":"甲登记候选时若在事务提交前退出，行 2 保持不变。沿原键重试后才到 VALIDATING、行 3。","marks":[{"kind":"label","id":"a","geometry":[68,100],"tone":"ink","text":"甲","align":"middle"},{"kind":"label","id":"b","geometry":[68,179],"tone":"ink","text":"乙","align":"middle"},{"kind":"rect","id":"snapshot-a","geometry":[98,75,110,36],"tone":"blue","text":"读到版本 2","align":"middle"},{"kind":"rect","id":"snapshot-b","geometry":[98,155,110,36],"tone":"purple","text":"读到版本 1","align":"middle"},{"kind":"label","id":"db-title","geometry":[482,44],"tone":"ink","text":"权威行的版本历史","align":"middle"},{"kind":"rect","id":"db","geometry":[390,58,182,161],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"row-0","geometry":[391,110,570,110],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-0","geometry":[418,85,13],"tone":"muted","text":"1","align":"middle"},{"kind":"label","id":"state-0","geometry":[490,91],"tone":"muted","text":"待处理","align":"middle"},{"kind":"line","id":"row-1","geometry":[391,164,570,164],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-1","geometry":[418,139,13],"tone":"muted","text":"2","align":"middle"},{"kind":"label","id":"state-1","geometry":[490,145],"tone":"muted","text":"执行中","align":"middle"},{"kind":"line","id":"row-2","geometry":[391,218,570,218],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"version-2","geometry":[418,193,13],"tone":"teal","text":"3","align":"middle"},{"kind":"label","id":"state-2","geometry":[490,199],"tone":"teal","text":"待验证","align":"middle"},{"kind":"arrow","id":"compare","geometry":[220,92,379,193],"tone":"teal","text":"","align":"middle"}]}]},{"lesson":46,"id":"outbox-delivery-window","anchor":"section-16","title":"业务状态与通知一起落库，发送仍可能重复","frames":[{"label":"固定事务边界","note":"在本地事务建立状态变更和待发送记录。提交前，发送器还没有可以处理的记录。","marks":[{"kind":"label","id":"db-label","geometry":[137,38],"tone":"ink","text":"本地事务","align":"middle"},{"kind":"label","id":"con-label","geometry":[478,38],"tone":"ink","text":"消费者记录","align":"middle"},{"kind":"rect","id":"tx","geometry":[46,51,184,132],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"consumer","geometry":[395,51,177,132],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"tx-rule","geometry":[46,112,230,112],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"consumer-rule","geometry":[395,112,572,112],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"state","geometry":[136,89],"tone":"muted","text":"状态：待验收","align":"middle"},{"kind":"label","id":"source-event","geometry":[136,150],"tone":"muted","text":"待发项：—","align":"middle"},{"kind":"label","id":"dedup-row","geometry":[481,89],"tone":"muted","text":"未见事件","align":"middle"},{"kind":"label","id":"effects","geometry":[481,150],"tone":"ink","text":"业务效果 0 次","align":"middle"},{"kind":"label","id":"status","geometry":[310,227],"tone":"ink","text":"两端尚无事件","align":"middle"}]},{"label":"提交状态和待发项","note":"两张本地表同时提交。即使发布队列暂时不可用，恢复者也能找到需要投递的 E81。","marks":[{"kind":"label","id":"db-label","geometry":[137,38],"tone":"ink","text":"本地事务","align":"middle"},{"kind":"label","id":"con-label","geometry":[478,38],"tone":"ink","text":"消费者记录","align":"middle"},{"kind":"rect","id":"tx","geometry":[46,51,184,132],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"consumer","geometry":[395,51,177,132],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"tx-rule","geometry":[46,112,230,112],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"consumer-rule","geometry":[395,112,572,112],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"state","geometry":[136,89],"tone":"teal","text":"状态：已验收","align":"middle"},{"kind":"label","id":"source-event","geometry":[136,150],"tone":"orange","text":"待发 E81","align":"middle"},{"kind":"label","id":"dedup-row","geometry":[481,89],"tone":"muted","text":"未见事件","align":"middle"},{"kind":"label","id":"effects","geometry":[481,150],"tone":"ink","text":"业务效果 0 次","align":"middle"},{"kind":"label","id":"status","geometry":[310,227],"tone":"ink","text":"状态与 E81 同时落库","align":"middle"}]},{"label":"发送后失去应答","note":"消费者收到 E81 并提交效果，发送器在记录完成之前中断。本地仍可能把 E81 当成待发。","marks":[{"kind":"label","id":"db-label","geometry":[137,38],"tone":"ink","text":"本地事务","align":"middle"},{"kind":"label","id":"con-label","geometry":[478,38],"tone":"ink","text":"消费者记录","align":"middle"},{"kind":"rect","id":"tx","geometry":[46,51,184,132],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"consumer","geometry":[395,51,177,132],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"tx-rule","geometry":[46,112,230,112],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"consumer-rule","geometry":[395,112,572,112],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"state","geometry":[136,89],"tone":"teal","text":"状态：已验收","align":"middle"},{"kind":"label","id":"source-event","geometry":[136,150],"tone":"orange","text":"待发 E81","align":"middle"},{"kind":"label","id":"dedup-row","geometry":[481,89],"tone":"teal","text":"已见 E81","align":"middle"},{"kind":"label","id":"effects","geometry":[481,150],"tone":"ink","text":"业务效果 1 次","align":"middle"},{"kind":"arrow","id":"sent","geometry":[241,81,384,81],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"sent-id","geometry":[312,71],"tone":"teal","text":"E81","align":"middle"},{"kind":"line","id":"ack","geometry":[383,111,330,111],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"lost-ack-a","geometry":[313,104,327,118],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"lost-ack-b","geometry":[313,118,327,104],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"status","geometry":[310,227],"tone":"ink","text":"送达一次，应答丢失","align":"middle"}]},{"label":"恢复后投递原事件","note":"发送器再投 E81。消费者依据同一稳定 ID 原子去重，因此本例只产生一次业务效果。","marks":[{"kind":"label","id":"db-label","geometry":[137,38],"tone":"ink","text":"本地事务","align":"middle"},{"kind":"label","id":"con-label","geometry":[478,38],"tone":"ink","text":"消费者记录","align":"middle"},{"kind":"rect","id":"tx","geometry":[46,51,184,132],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"consumer","geometry":[395,51,177,132],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"tx-rule","geometry":[46,112,230,112],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"consumer-rule","geometry":[395,112,572,112],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"state","geometry":[136,89],"tone":"teal","text":"状态：已验收","align":"middle"},{"kind":"label","id":"source-event","geometry":[136,150],"tone":"orange","text":"待发 E81","align":"middle"},{"kind":"label","id":"dedup-row","geometry":[481,89],"tone":"teal","text":"已见 E81","align":"middle"},{"kind":"label","id":"effects","geometry":[481,150],"tone":"ink","text":"业务效果 1 次","align":"middle"},{"kind":"arrow","id":"sent","geometry":[241,81,384,81],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"sent-id","geometry":[312,71],"tone":"teal","text":"E81","align":"middle"},{"kind":"line","id":"ack","geometry":[383,111,330,111],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"lost-ack-a","geometry":[313,104,327,118],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"lost-ack-b","geometry":[313,118,327,104],"tone":"red","text":"","align":"middle"},{"kind":"arrow","id":"replay","geometry":[241,154,384,154],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"replay-id","geometry":[311,144],"tone":"orange","text":"E81","align":"middle"},{"kind":"label","id":"status","geometry":[310,227],"tone":"ink","text":"送达两次，效果一次","align":"middle"}]}]},{"lesson":46,"id":"parallel-proof-join","anchor":"section-18","title":"两项并行验证，父任务何时才能结束？","frames":[{"label":"同时开始两项验证","note":"UV 和碰撞检查各自为 C₁ 写证据。父状态统一保持「待验证」。","marks":[{"kind":"label","id":"digest-label","geometry":[74,35],"tone":"ink","text":"当前候选","align":"middle"},{"kind":"rect","id":"digest","geometry":[39,102,72,52],"tone":"blue","text":"C₁","align":"middle"},{"kind":"line","id":"fan-stem","geometry":[122,128,148,128],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-uv","geometry":[148,128,148,79,187,79],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-collision","geometry":[148,128,148,177,187,177],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"record-0","geometry":[190,53,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-0","geometry":[247,53,247,105],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-0","geometry":[218,85],"tone":"ink","text":"UV","align":"middle"},{"kind":"label","id":"evidence-0","geometry":[279,85],"tone":"muted","text":"等待","align":"middle"},{"kind":"arrow","id":"child-0","geometry":[329,79,390,119],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"record-1","geometry":[190,151,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-1","geometry":[247,151,247,203],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-1","geometry":[218,183],"tone":"ink","text":"碰撞","align":"middle"},{"kind":"label","id":"evidence-1","geometry":[279,183],"tone":"muted","text":"等待","align":"middle"},{"kind":"arrow","id":"child-1","geometry":[329,177,390,139],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"join","geometry":[405,103,444,128,405,153,369,128],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"join-symbol","geometry":[406,134],"tone":"ink","text":"∧","align":"middle"},{"kind":"label","id":"join-caption","geometry":[405,178],"tone":"ink","text":"同版本合并","align":"middle"},{"kind":"arrow","id":"aggregate","geometry":[449,128,482,128],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"parent","geometry":[535,35],"tone":"ink","text":"父阶段","align":"middle"},{"kind":"label","id":"phase","geometry":[532,134],"tone":"ink","text":"待验证","align":"middle"}]},{"label":"UV 先完成","note":"UV 的通过凭据已到，碰撞凭据还空着。先到的一项不能覆盖父状态。","marks":[{"kind":"label","id":"digest-label","geometry":[74,35],"tone":"ink","text":"当前候选","align":"middle"},{"kind":"rect","id":"digest","geometry":[39,102,72,52],"tone":"blue","text":"C₁","align":"middle"},{"kind":"line","id":"fan-stem","geometry":[122,128,148,128],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-uv","geometry":[148,128,148,79,187,79],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-collision","geometry":[148,128,148,177,187,177],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"record-0","geometry":[190,53,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-0","geometry":[247,53,247,105],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-0","geometry":[218,85],"tone":"ink","text":"UV","align":"middle"},{"kind":"label","id":"evidence-0","geometry":[279,85],"tone":"teal","text":"C₁ ✓","align":"middle"},{"kind":"arrow","id":"child-0","geometry":[329,79,390,119],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"record-1","geometry":[190,151,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-1","geometry":[247,151,247,203],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-1","geometry":[218,183],"tone":"ink","text":"碰撞","align":"middle"},{"kind":"label","id":"evidence-1","geometry":[279,183],"tone":"muted","text":"等待","align":"middle"},{"kind":"arrow","id":"child-1","geometry":[329,177,390,139],"tone":"muted","text":"","align":"middle"},{"kind":"poly","id":"join","geometry":[405,103,444,128,405,153,369,128],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"join-symbol","geometry":[406,134],"tone":"ink","text":"∧","align":"middle"},{"kind":"label","id":"join-caption","geometry":[405,178],"tone":"ink","text":"同版本合并","align":"middle"},{"kind":"arrow","id":"aggregate","geometry":[449,128,482,128],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"parent","geometry":[535,35],"tone":"ink","text":"父阶段","align":"middle"},{"kind":"label","id":"phase","geometry":[532,134],"tone":"ink","text":"待验证","align":"middle"}]},{"label":"按同一候选合并","note":"两条凭据都通过并绑定 C₁ 时，在同一一致性边界核对候选，再更新父阶段。","marks":[{"kind":"label","id":"digest-label","geometry":[74,35],"tone":"ink","text":"当前候选","align":"middle"},{"kind":"rect","id":"digest","geometry":[39,102,72,52],"tone":"blue","text":"C₁","align":"middle"},{"kind":"line","id":"fan-stem","geometry":[122,128,148,128],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-uv","geometry":[148,128,148,79,187,79],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-collision","geometry":[148,128,148,177,187,177],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"record-0","geometry":[190,53,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-0","geometry":[247,53,247,105],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-0","geometry":[218,85],"tone":"ink","text":"UV","align":"middle"},{"kind":"label","id":"evidence-0","geometry":[279,85],"tone":"teal","text":"C₁ ✓","align":"middle"},{"kind":"arrow","id":"child-0","geometry":[329,79,390,119],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"record-1","geometry":[190,151,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-1","geometry":[247,151,247,203],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-1","geometry":[218,183],"tone":"ink","text":"碰撞","align":"middle"},{"kind":"label","id":"evidence-1","geometry":[279,183],"tone":"teal","text":"C₁ ✓","align":"middle"},{"kind":"arrow","id":"child-1","geometry":[329,177,390,139],"tone":"teal","text":"","align":"middle"},{"kind":"poly","id":"join","geometry":[405,103,444,128,405,153,369,128],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"join-symbol","geometry":[406,134],"tone":"ink","text":"∧","align":"middle"},{"kind":"label","id":"join-caption","geometry":[405,178],"tone":"ink","text":"同版本合并","align":"middle"},{"kind":"arrow","id":"aggregate","geometry":[449,128,482,128],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"parent","geometry":[535,35],"tone":"ink","text":"父阶段","align":"middle"},{"kind":"label","id":"phase","geometry":[532,134],"tone":"teal","text":"通过","align":"middle"}]},{"label":"在合并前换了候选","note":"若提交前当前候选已变为 C₂，两个 C₁ 的通过结果都不能用来结束 C₂。","marks":[{"kind":"label","id":"digest-label","geometry":[74,35],"tone":"ink","text":"当前候选","align":"middle"},{"kind":"rect","id":"digest","geometry":[39,102,72,52],"tone":"orange","text":"C₂","align":"middle"},{"kind":"line","id":"fan-stem","geometry":[122,128,148,128],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-uv","geometry":[148,128,148,79,187,79],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"fan-collision","geometry":[148,128,148,177,187,177],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"record-0","geometry":[190,53,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-0","geometry":[247,53,247,105],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-0","geometry":[218,85],"tone":"ink","text":"UV","align":"middle"},{"kind":"label","id":"evidence-0","geometry":[279,85],"tone":"teal","text":"C₁ ✓","align":"middle"},{"kind":"arrow","id":"child-0","geometry":[329,79,390,119],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"record-1","geometry":[190,151,127,52],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"rule-1","geometry":[247,151,247,203],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"name-1","geometry":[218,183],"tone":"ink","text":"碰撞","align":"middle"},{"kind":"label","id":"evidence-1","geometry":[279,183],"tone":"teal","text":"C₁ ✓","align":"middle"},{"kind":"arrow","id":"child-1","geometry":[329,177,390,139],"tone":"teal","text":"","align":"middle"},{"kind":"poly","id":"join","geometry":[405,103,444,128,405,153,369,128],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"join-symbol","geometry":[406,134],"tone":"ink","text":"∧","align":"middle"},{"kind":"label","id":"join-caption","geometry":[405,178],"tone":"ink","text":"同版本合并","align":"middle"},{"kind":"line","id":"digest-conflict-a","geometry":[454,121,468,135],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"digest-conflict-b","geometry":[454,135,468,121],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"parent","geometry":[535,35],"tone":"ink","text":"父阶段","align":"middle"},{"kind":"label","id":"phase","geometry":[532,134],"tone":"red","text":"待验证","align":"middle"},{"kind":"label","id":"mismatch","geometry":[408,221],"tone":"red","text":"C₂ ≠ C₁ · 旧证据失效","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

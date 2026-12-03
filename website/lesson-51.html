@@ -1,0 +1,876 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 51 讲 · 端到端 3D Agent Harness · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><script src="assets/course-depth.js" defer></script><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="51" data-lesson-title="端到端 3D Agent Harness" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="6"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-6">Agent 工程</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html" selected>第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 51 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>端到端 3D Agent Harness</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>需求→生成→处理→评测→修复→回归→交付。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-jump" href="#flow-agent-to-delivery">跨讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-reliable-agent-workflow"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从工具调用到可恢复的资产验收流程</a><a class="motion-jump" href="#motion-bow-grip-versus-span"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>整把弓横移，握点和端点间距会怎么变？</a><a class="motion-jump" href="#motion-durable-bow-readback"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>修后的 OBJ 怎样经过审批、写入和重启回读？</a><a class="motion-jump" href="#motion-verify-bytes-and-receipt-count"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>回执相符，还要打开哪份文件验证？</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson51/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson51.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-51-end-to-end-3d-agent-harness.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（7）</summary><ul><li><a href="math-lab.html#endpoint-centroids">顶点均值、端点中心与长度</a></li><li><a href="math-lab.html#production-delivery-metrics">生产指标：交付率、单位成本和尾延迟</a></li><li><a href="math-lab.html#critical-path">关键路径与资源容量下界</a></li><li><a href="math-lab.html#logic-gates">布尔条件、审批与三态验收</a></li><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li><li><a href="math-lab.html#retry-backoff">指数退避、抖动与截止时间</a></li><li><a href="math-lab.html#maximum-error">最大误差、允许偏差与验收证据</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、交付目标与执行系统的边界</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">先翻哪三张纸</a></li><li><a href="#section-2">项目需求：把一把弓从候选库放到小范围演练环境</a></li><li><a href="#section-3">期末项目的最小交付如何定义</a></li></ol></details></li><li><a href="#section-4" data-ce-chapter="section-4">二、几何测量与发布的共同条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：整体尺寸与参考落位的分别验收</a></li><li><a href="#section-5">2.2 写入点需要哪些事实同时成立</a></li><li><a href="#section-6">读集、写集和权威边界</a></li><li><a href="#section-7">算例 · 修小了一处，为什么另外两处要复验</a></li></ol></details></li><li><a href="#section-8" data-ce-chapter="section-8">三、候选、报告、批准与回读</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-9">3.2 再画一张读写图</a></li><li><a href="#section-10">让合同能随业务演进，又能回放上周的事件</a></li><li><a href="#section-11">画出能定位故障的最小记录图</a></li><li><a href="#section-12">一张资产清单与三个下游回读怎样对齐</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">四、正常流程和中断恢复</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-14">正常跑通一遍，再指出每条故障分支停在哪里</a></li><li><a href="#section-15">给每种异常画一个停止点和可继续点</a></li><li><a href="#section-16">看图 · 端到端交付如何证明恢复和修复都生效</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">五、平面网格与持久提交实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">5.1 平面网格，证明「何处恢复」</a></li><li><a href="#section-19">5.2 可打开的 OBJ，证明「何处只写一次」</a></li><li><a href="#section-20">5.3 写一个观察者，独立检查目标及落盘字节</a></li><li><a href="#section-21">练习 · 用一个短程序推演提交门</a></li><li><a href="#section-22">复跑时怎样设计故障对照</a></li><li><a href="#section-23">实验审阅清单 · 不运行第二次写，只检验第一次的证据</a></li><li><a href="#section-24">把现有两个演练换成一个可交的课程项目</a></li></ol></details></li><li><a href="#section-25" data-ce-chapter="section-25">六、质量、交付和恢复的指标</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-26">度量本地流程能证明的部分</a></li><li><a href="#section-27">把整体通过率改写成能指导迭代的指标组</a></li></ol></details></li><li><a href="#section-28" data-ce-chapter="section-28">七、并发换版时的资产交接</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-29">给下一步的生产演练列出一份可评分的验收</a></li><li><a href="#section-30">一次值班交接示范</a></li><li><a href="#section-31">工程落地 · 让真实资产进入可评分的演练</a></li></ol></details></li><li><a href="#section-32" data-ce-chapter="section-32">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-33">一个三分钟系统设计回答</a></li><li><a href="#section-34">面试收束 · 怎么解释自己设计过端到端，而不是只连了工具</a></li></ol></details></li><li><a href="#section-35" data-ce-chapter="section-35">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">写下每条预期，再打开实验看看</a></li><li><a href="#section-36">期末作品 · 用一件合成资产重做交接</a></li><li><a href="#section-37">期末答辩 · 用四句话复盘失败</a></li><li><a href="#section-38">参考资料</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、交付目标与执行系统的边界</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">先翻哪三张纸</a></li><li><a href="#section-2">项目需求：把一把弓从候选库放到小范围演练环境</a></li><li><a href="#section-3">期末项目的最小交付如何定义</a></li></ol></details></li><li><a href="#section-4" data-ce-chapter="section-4">二、几何测量与发布的共同条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：整体尺寸与参考落位的分别验收</a></li><li><a href="#section-5">2.2 写入点需要哪些事实同时成立</a></li><li><a href="#section-6">读集、写集和权威边界</a></li><li><a href="#section-7">算例 · 修小了一处，为什么另外两处要复验</a></li></ol></details></li><li><a href="#section-8" data-ce-chapter="section-8">三、候选、报告、批准与回读</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-9">3.2 再画一张读写图</a></li><li><a href="#section-10">让合同能随业务演进，又能回放上周的事件</a></li><li><a href="#section-11">画出能定位故障的最小记录图</a></li><li><a href="#section-12">一张资产清单与三个下游回读怎样对齐</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">四、正常流程和中断恢复</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-14">正常跑通一遍，再指出每条故障分支停在哪里</a></li><li><a href="#section-15">给每种异常画一个停止点和可继续点</a></li><li><a href="#section-16">看图 · 端到端交付如何证明恢复和修复都生效</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">五、平面网格与持久提交实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">5.1 平面网格，证明「何处恢复」</a></li><li><a href="#section-19">5.2 可打开的 OBJ，证明「何处只写一次」</a></li><li><a href="#section-20">5.3 写一个观察者，独立检查目标及落盘字节</a></li><li><a href="#section-21">练习 · 用一个短程序推演提交门</a></li><li><a href="#section-22">复跑时怎样设计故障对照</a></li><li><a href="#section-23">实验审阅清单 · 不运行第二次写，只检验第一次的证据</a></li><li><a href="#section-24">把现有两个演练换成一个可交的课程项目</a></li></ol></details></li><li><a href="#section-25" data-ce-chapter="section-25">六、质量、交付和恢复的指标</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-26">度量本地流程能证明的部分</a></li><li><a href="#section-27">把整体通过率改写成能指导迭代的指标组</a></li></ol></details></li><li><a href="#section-28" data-ce-chapter="section-28">七、并发换版时的资产交接</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-29">给下一步的生产演练列出一份可评分的验收</a></li><li><a href="#section-30">一次值班交接示范</a></li><li><a href="#section-31">工程落地 · 让真实资产进入可评分的演练</a></li></ol></details></li><li><a href="#section-32" data-ce-chapter="section-32">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-33">一个三分钟系统设计回答</a></li><li><a href="#section-34">面试收束 · 怎么解释自己设计过端到端，而不是只连了工具</a></li></ol></details></li><li><a href="#section-35" data-ce-chapter="section-35">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">写下每条预期，再打开实验看看</a></li><li><a href="#section-36">期末作品 · 用一件合成资产重做交接</a></li><li><a href="#section-37">期末答辩 · 用四句话复盘失败</a></li><li><a href="#section-38">参考资料</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>这次交付追踪一件数字装饰网格 bow-local-051/v1。原始 OBJ 通过静态跨度和闭合定向检查，但对齐标记距合同参考位置 19 毫米，超过 1 毫米限值。修订候选将残差降到 0.7 毫米，随后还要为该候选补齐证据和批准。</p>
+<p>贯穿流程的线索是资产指纹。新 OBJ、质量结果、批准和最终回执都要指向同一个修订。试验还让客户端在服务端提交后掉线，借一次恢复和回读验证这个绑定一路保留到了本地目标。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、交付目标与执行系统的边界</h2>
+<div class="ce-case"><p>整条流程要交付可复查的资产以及对应的证据。跨度和闭合定向通过，只证明原网格满足这两项合同要求。静态标记的位置也独立参与验收，有位置超差就不能提交该版本。</p>
+<p>同样一张渲染图可能让两版网格看起来都合格。精确的静态标记测量能解释为何打包使用修订版，也能锁定这次修订具体解决了哪类问题。动画行为需通过带动画的独立场景验收。</p>
+</div>
+
+<h3 id="foundation-entry">先翻哪三张纸</h3>
+<figure class="depth-intro-preview" data-motion-preview="durable-bow-readback">
+  <div class="motion-stage" hidden></div>
+  <figcaption>修后的 OBJ 怎样经过审批、写入和重启回读？ <a href="#motion-durable-bow-readback">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>目录里同时出现 raw.obj 和 repaired.obj。单看文件名容易把原件选成新件。读固定内容并计算文件摘要，得到这张纸上的版本指纹。</p><p data-ce-break>接着翻 QA 报告，核对它计算的是否正好是这个文件。最后查目标服务记录的当前摘要和世代，确认同事实取到哪件。这三张纸分别回答制品身份、质量证据和目标状态。</p>
+<p>把这三张纸背后的流程封装起来，就有了 <strong>Agent Harness</strong>。它是模型周围开始任务、驱动工具、限制权力和验证交付的执行系统。</p><p data-ce-break>语言模型可以提出「把握点对齐参考」，也可以列出多个候选。应用持有任务状态、估算预算、读写文件。验证器对候选及适用条件给出可复查的记录，人工批准和目标提交各有权威边界。即使模型自信地说「好了」，你仍能独立检查。</p>
+<p>这里演练的是没有材质和动画的弓形<strong>游戏装饰网格</strong>。平面实验用重复三角形检查「遇到可修问题时，能否在修前保存并重放」。</p><p data-ce-break>独立 OBJ 实验用三个进程检查「指针已提交、应答丢失时，能否证明只写过一次」。把两个命题各自跑通，再考虑生产里复杂的模型、DCC、引擎和权限。</p>
+<h3 id="section-2">项目需求：把一把弓从候选库放到小范围演练环境</h3>
+<p>前几讲分别讨论接口、MCP、运行架构、状态、计划、验收、恢复和人审。毕业任务把这些界面连接起来。</p><p data-ce-break>角色道具是一把弓。源材料含米制转换之前的模型、绑定、材质和一段审定动作，输出应是公司内部目标环境可读取的候选包。</p><p data-ce-break>业务负责人只批准小范围演练环境的一个版本。任务中断后允许恢复，质量门失败应留证并交回责任人。输出包括可读交付、权威发布回执、当前引用回读和可复查的失败事件。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对谁承诺</th>
+<th>正常交付</th>
+<th>明确要处理的异常</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动画师</td>
+<td>握点位置与可见方向在目标动作落位</td>
+<td>左右不是画面左右，镜像与比例错误分开查</td>
+</tr>
+<tr>
+<td>技术美术</td>
+<td>材质、LOD 和坐标约定可定位到合同</td>
+<td>要求的贴图丢失，或运行环境不支持该候选</td>
+</tr>
+<tr>
+<td>验收者</td>
+<td>需求、证据、规则与报告指向同一制品</td>
+<td>给旧版本通过报告，或只有执行成功没有测量</td>
+</tr>
+<tr>
+<td>发布负责人</td>
+<td>只把当前已批准候选发到指定环境</td>
+<td>旧批准或异环境批准，当前指针已被另一人更新</td>
+</tr>
+<tr>
+<td>值班人员</td>
+<td>超时可恢复，消费积压和中断位置可追查</td>
+<td>外部写入已发生但客户端没收到回执</td>
+</tr>
+</tbody>
+</table>
+</div><p>拆分交付目标能防范示例只跑「输入一个 JSON，然后脚本打印 done」。先把每个角色所需的证据讲清，再决定哪些步骤适合自动、哪些需要目标端测量和实际授权。主实验是合成件，可以展示这些路由的正确性，不能证明任何真实引擎交付达标。</p>
+<h3 id="section-3">期末项目的最小交付如何定义</h3>
+<p>如果把演练资产换为一扇庭院拱门，学习任务仍是把模型提出的候选变成别人能复核的交付。输入可以是带正面和标尺的概念图、一份允许使用的参考网格、目标设备和场景地图。</p><p data-ce-break>输出分别有候选资产、同版的质量报告、适用的审批与一张只供沙盒用的回执。目标是从需求到回读的闭环；若只有渲染，有没有同步修改碰撞、LOD 或贴图依赖仍要补证。</p><p data-ce-break>可先选一条可控小路径，例如本地网格的确定性处理和单目标验收，随后再增加生成器和真实 DCC。</p>
+<p>交付前画出责任划分。业务明确“允许保留哪些形状差异，在哪个环境看”，模型探索候选，执行器限定工具的动作和读写集，独立检查器负责可以重复读到的事实，审阅者对需要人的判断签范围，发布端最后对条件与事实负责。</p><p data-ce-break>每层要有故障样例。模型建议错误权重不等于挂整个工作流；观察结果仍需落到门禁、回修、未知和可交接的结果。期末成果包含一份从最终回执逐步追到源输入的演示。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-4">
+<h2 id="section-4">二、几何测量与发布的共同条件</h2>
+<div class="ce-case"><p>总流程将来源、候选、质量、审批和提交连在一起，每项结果成为下一项的可核对输入。报告分别保留原件指纹 4d84f750 和修订件指纹 5d204de7，准备阶段的记录回答修订输入来自哪里。</p>
+<p>阶段推进依赖各自的条件。质量过门允许该候选进入审批，审批的摘要适用才允许提交，本地目标的写入要等回读确认。即使一次调用超时，也可以沿权威回执核查实际已经走到哪一阶段。</p>
+</div>
+
+<h3 id="foundation-example">算例：整体尺寸与参考落位的分别验收</h3>
+<p>外部任务合同约定右手 XYZ、Z 向上，单位为米；第 9–12 号 OBJ 顶点的均值是握点，参考原点。实际均值是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.019</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.019,0,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.019</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span></span>。上下端点中心的参考位置是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>0.08</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mo>±</mo><mn>0.65</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-0.08,0,\pm0.65)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.08</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">±</span><span class="mord">0.65</span><span class="mclose">)</span></span></span></span></span> 米，原件中测得 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>0.061</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mo>±</mo><mn>0.65</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-0.061,0,\pm0.65)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.061</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">±</span><span class="mord">0.65</span><span class="mclose">)</span></span></span></span></span> 米，正号对应上端，负号对应下端。上下端点相隔 1.3 米。合同准许沿 X 平移 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.0183</mn></mrow><annotation encoding="application/x-tex">-0.0183</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.0183</span></span></span></span></span> 米。这组证据要分别解释两件事：角点间距是否符合尺寸契约，以及整个资产是否落在参考位置。共同平移只会影响绝对位置。</p>
+<figure class="course-motion" id="motion-bow-grip-versus-span" data-motion-anchor="foundation-example" aria-labelledby="motion-title-bow-grip-versus-span">
+  <figcaption id="motion-title-bow-grip-versus-span">整把弓横移，握点和端点间距会怎么变？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="整把弓横移，握点和端点间距会怎么变？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>查看原件</strong> · OBJ 握点偏离参考原点 19 mm，端点间距仍为 1.3 m。位置规则失败、长度规则通过。横向偏移放大显示。</li><li><strong>平移所有顶点</strong> · 给每个顶点的 X 同加 −18.3 mm，两端差向量中的平移相消。新候选握点只剩 0.7 mm 偏差。</li><li><strong>逐项验证新制品</strong> · 握点和两个端点分别使用 1 mm 位置容差，间距独立验收。量测绑定修后 OBJ，再进入复核。</li></ol></noscript>
+</figure>
+
+<div class="ce-solution"><p class="ce-conclusion"><strong>等量平移改变绝对位置，保留点与点之间的距离</strong></p>
+<p>原件握点误差为 19 毫米，超过 1 毫米容差。将每个顶点平移 −18.3 毫米，得到 0.7 毫米的残差，满足容差。</p><p data-ce-break>两个端点都移动了同一个向量，相减后它消掉，长度仍是 1.3 米。原件要逐项记录握点与端点位置失败、间距通过，才能判断哪里偏了。新版本仍要重新验证各规则。</p>
+</div>
+<p>对第 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span> 个位置量，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">I_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 为合同给出的顶点索引集合，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">v_i\in\mathbb R^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6891em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> 是米制顶点，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 为独立参考点。</p><p data-ce-break>用均值求中心，再以欧氏距离算偏差。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>U</mi><mo separator="true">,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">j=U,L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span></span></span></span></span> 标记两个端点，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><mn>1.3</mn><mtext> </mtext><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">L_0=1.3\,\mathrm m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.3</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">m</span></span></span></span></span> 是约定跨度，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>L</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext> </mtext><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\tau_L=10^{-6}\,\mathrm m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">6</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathrm">m</span></span></span></span></span> 是本夹具的跨度容差。</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><msub><mi>I</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>I</mi><mi>j</mi></msub></mrow></munder><msub><mi>v</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"/><msub><mi>e</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="normal">∥</mi><msub><mi>c</mi><mi>j</mi></msub><mo>−</mo><msub><mi>r</mi><mi>j</mi></msub><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo separator="true">,</mo><mspace width="2em"/><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mtext> </mtext><mi mathvariant="normal">∥</mi><msub><mi>c</mi><mi>U</mi></msub><mo>−</mo><msub><mi>c</mi><mi>L</mi></msub><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo>−</mo><msub><mi>L</mi><mn>0</mn></msub><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mo>≤</mo><msub><mi>τ</mi><mi>L</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+c_j=\frac{1}{|I_j|}\sum_{i\in I_j}v_i,\qquad
+e_j=\|c_j-r_j\|_2,\qquad
+\big|\,\|c_U-c_L\|_2-L_0\,\big|\le\tau_L.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.8131em;vertical-align:-1.4917em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3281em;"><span style="top:-2.357em;margin-left:-0.0785em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4917em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-2.85em;"><span class="pstrut" style="height:3.2em;"></span><span style="width:0.333em;height:1.2em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.2em" viewBox="0 0 333 1200"><path d="M145 15 v585 v0 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">U</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.2em;vertical-align:-0.35em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.85em;"><span style="top:-2.85em;"><span class="pstrut" style="height:3.2em;"></span><span style="width:0.333em;height:1.2em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="1.2em" viewBox="0 0 333 1200"><path d="M145 15 v585 v0 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v0 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v0 v585 h43z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.35em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div><p>三个位置的偏差分别过 0.001 米门，平移向量 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord">Δ</span></span></span></span></span> 同时加到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>U</mi></msub></mrow><annotation encoding="application/x-tex">c_U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">U</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 与 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">c_L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，所以相对向量保持。</p><p data-ce-break>拓扑检查又问另一个问题。夹具要求每条无向边恰有两个方向相反的相邻面。这能发现缺面及一部分方向错。</p><p data-ce-break>边检查也允许整件网格同时翻面，且顶点邻域仍可能非流形，所以上述规则的结果不能代替面朝外及顶点邻域检查。</p><p data-ce-break>任意三角自相交也需要另测，视觉盲区的材质和动作也需要额外证据。每条规则把「我们可以证明什么」限制在自己的数据上。</p>
+<h3 id="section-5">2.2 写入点需要哪些事实同时成立</h3>
+<p>用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 表示目标，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> 表示请求预期的目标世代，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span> 表示制品、QA、合同摘要，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 表示执行端检查时刻。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Match</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Match}(a,e,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Match</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span> 检查三份记录相互引用一致，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Gate</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Gate}(a,e,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Gate</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span> 检查证据充分且未出现硬失败，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Auth</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Auth}(s,a,e,c,t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Auth</span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span> 检查动作、范围、身份与时效。把它们和目标条件放在一个提交约束里。</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Allow</mi><mo>⁡</mo><mo>=</mo><mi mathvariant="normal">Match</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>∧</mo><mi mathvariant="normal">Gate</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>∧</mo><mi mathvariant="normal">Auth</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><mi>e</mi><mo separator="true">,</mo><mi>c</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">[</mo><mi mathvariant="normal">epoch</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false">]</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{Allow}
+ = \operatorname{Match}(a,e,c)
+   \land \operatorname{Gate}(a,e,c)
+   \land \operatorname{Auth}(s,a,e,c,t)
+   \land [\operatorname{epoch}(s)=g].
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mop"><span class="mord mathrm" style="margin-right:0.0139em;">Allow</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Match</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Gate</span></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Auth</span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mop"><span class="mord mathrm">epoch</span></span><span class="mopen">(</span><span class="mord mathnormal">s</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">]</span><span class="mord">.</span></span></span></span></span></div><p>这是更新门槛。已存在相同意图及相同内容的回执时，对账走读路径。三个问题贯穿实现：这个键能找到回执吗？目标现在答几号世代？两份记录指的制品一致吗？第三个答案可能随之后的更新改变。</p>
+<h3 id="section-6">读集、写集和权威边界</h3>
+<p>把候选看成一个有序文件清单。清单每项是路径、字节数、内容摘要和用途。真实项目的清单还要标规范化方式，因为路径大小写、换行、浮点序列化和打包顺序会影响摘要。规范化只用来构建稳定表示，原始输入仍可独立回读。</p>
+<p>一次工具任务分为读集和写集。读集声明依赖的制品摘要、规则与目标配置。写集声明可能新增的资源及可更改的共享对象。</p><p data-ce-break>重新启动进程时，逐项核对检查点上的读集；任何影响候选身份的输入变化，都把对应下游观察标成待更新。</p><p data-ce-break>并行两个只读检查时，二者可读同一快照。两个任务同时想换同一正式指针，则必须通过服务端条件更新解决竞争。</p>
+<p>下表用于答辩说明谁拥有事实。可以把工具界面的自由文本保留作调试，但使用这些事实时从指定权威库回读。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>要回答的事实</th>
+<th>权威来源</th>
+<th>典型误用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行读到了哪个候选</td>
+<td>内容寻址制品清单、执行回执</td>
+<td>读取名称近似的 asset_latest</td>
+</tr>
+<tr>
+<td>候选是否通过那个规则</td>
+<td>规则版本确定的独立验收报告及观测</td>
+<td>把调用返回 200 写成通过</td>
+</tr>
+<tr>
+<td>哪个身份批准了什么</td>
+<td>权限服务、审批事件与生命周期</td>
+<td>用模型置信度或用户输入自证角色</td>
+</tr>
+<tr>
+<td>正式指针更新到哪里</td>
+<td>发布服务提交回执与当前引用回读</td>
+<td>用 UI 的「已完成」标志代替回读</td>
+</tr>
+<tr>
+<td>为什么决定待复核</td>
+<td>可查的风险、输入和未测项</td>
+<td>用「系统异常」吞掉范围、原因和所有者</td>
+</tr>
+</tbody>
+</table>
+</div><p>例如 r091 与 r092 可能只有一字节差异而摘要不同。r091 通过的验收和已记录的批准不得复用到 r092，除非合同明确哪些证据域与变更无关且有可审计的重新绑定步骤。即使允许先重用某个只读探针，也应保留旧记录与新批准决策出处。</p>
+<h3 id="section-7">算例 · 修小了一处，为什么另外两处要复验</h3>
+<p>教学版庭院拱门目标高度 2.00 m、净开口宽度至少 0.90 m，固定碰撞体要保留 0.80 m 入口通道。</p><p data-ce-break>生成候选 V1 高 2.10 m、净开口宽 0.92 m。美术提出全局等比缩放，高度要减小可用比例 2.00/2.10≈0.95238。</p><p data-ce-break>新净开口将是 0.92×0.95238≈0.876 m，已小于 0.90 m。缩放满足一条尺度合同却破坏另一条。</p><p data-ce-break>若此前还有碰撞体约束，必须在目标引擎上查新网格与实际代理。这个例子中的阈值由虚构合同给出；线上须从项目物理、关卡和角色尺寸获得。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">高度</th>
+<th style="text-align:right">净开口</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1 原件</td>
+<td style="text-align:right">2.10 m</td>
+<td style="text-align:right">0.92 m</td>
+<td>高度偏大，保留原失败</td>
+</tr>
+<tr>
+<td>V2 全局等比</td>
+<td style="text-align:right">2.00 m</td>
+<td style="text-align:right">0.876 m</td>
+<td>宽度失约，不入沙盒</td>
+</tr>
+<tr>
+<td>V3 只移动上部平直标记</td>
+<td style="text-align:right">待实测</td>
+<td style="text-align:right">待实测</td>
+<td>核门洞、渲染和碰撞间距，不依赖文字描述</td>
+</tr>
+</tbody>
+</table>
+</div><p>修复候选来自什么算法并不自动决定能接收哪些变化。根据契约，看是哪几个结构或规则被影响。只动顶部也可能改变可通过高度、光照阴影和物理边界。</p><p data-ce-break>把更改的范围当线索，用独立探针量到的新结果完成验证。一个强的端到端例子会存 V1 的原失败、V2 的新失败、V3 的候选证据，不把失败候选丢到一个无名目录里。这样优化方法差异才可查明。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-8">
+<h2 id="section-8">三、候选、报告、批准与回读</h2>
+<div class="ce-case"><p>这份合同以 bow-local-qa/1 固定静态检测规则，以 local-stage/bow-blank 标识目标。冻结时保留坐标约定、参考证据、阈值和预期指针世代。接收件要把这些条件与实际资产指纹对在一起。</p>
+<p>质量报告能证明 5d204de7 在本次合同下的各项读数，审批也要绑定 5d204de7 与同一质量证据。拿原件批准去提交新件会明确得到 APPROVAL_MISMATCH，来源关系只说明两个版本的继承。</p>
+</div>
+
+<p>release-readback.json 包含目标、世代、当前制品摘要以及可定位到的回执。沿回执的操作键找到批准、QA 和合同，再通过 QA 的制品摘要找到原始字节，独立重复测量。</p><p data-ce-break>若多个部件来自不同模型，清单还需为每件部件保存角色、内容摘要、坐标转换和资质引用。候选变了，仍保留旧关系；给新候选生产新证据。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>最小可用字段</th>
+<th>从哪里核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务合同</td>
+<td>请求 ID、单位轴向、目标、约束、预算、可修动作和规则版本</td>
+<td>用户意图、目标权限</td>
+</tr>
+<tr>
+<td>制品与谱系</td>
+<td>内容摘要、媒体类型、父摘要、生成工具版本与输入</td>
+<td>对象存储或本地只读文件</td>
+</tr>
+<tr>
+<td>QA 证据</td>
+<td>候选、合同、测量、未测项、规则和工具版本</td>
+<td>输入快照与检查输出</td>
+</tr>
+<tr>
+<td>批准</td>
+<td>身份、角色、有效期、动作、目标、制品及证据摘要</td>
+<td>权威决策事件</td>
+</tr>
+<tr>
+<td>检查点</td>
+<td>请求、阶段、事件序号、已完成节点、预算消耗</td>
+<td>持久事件链或账本</td>
+</tr>
+<tr>
+<td>回执和回读</td>
+<td>操作键、前后世代、当前目标、制品/证据/批准摘要</td>
+<td>权威写入和读取</td>
+</tr>
+</tbody>
+</table>
+</div><p>JSON Schema 用来查字段类型、枚举和必填项。业务检查打开文件、核对字节，确认 QA 测到了合同要求的条件。模式确认单位为字符串；业务规则把坐标换算到合同的米，再比较实际位置。 <a href="https://json-schema.org/draft/2020-12">JSON Schema · Draft 2020-12</a></p>
+<h3 id="section-9">3.2 再画一张读写图</h3>
+<p>生成节点读输入图和提示，写候选；QA 读候选及合同，写证据；批准读候选及 QA，写决定。发布读这些记录并写权威目标。</p><p data-ce-break>质量校验分别写自己的不可变报告，可以并行；两工人写同一目标时必须按世代比较。对象上传可以提前，改变用户可见指针保持独立。只把可读制品引用给视觉模型，将目标写能力留给发布器。</p>
+<h3 id="section-10">让合同能随业务演进，又能回放上周的事件</h3>
+<p>假设引擎组把握点容差从 1 毫米收严到 0.5 毫米。旧合同验收的 0.7 毫米今天要重测，旧回执仍能证明当时按旧约定提交。</p><p data-ce-break>新请求绑定新的合同版本、验证器版本和目标约束，对已有候选重新出报告；读到旧设备的检查点按旧合同语义回放，或执行明示的兼容迁移并记录父事件。</p><p data-ce-break>同一事件标识若需要跨系统传递，用稳定对象及版本作为去重范围。分布式快照要能读到对应制品，权威回执、事件和对象保留期需要约定共同的审计窗口。孤儿制品回收前应扫描当前指针、有效候选、未结束重放和审计关系。</p>
+<p>生产场景通常出现多级缓存。比较「引擎频道地址回读的是候选」和「发布账本已经提交候选」时，要明确 CDN 更新延迟、写后读一致性和验收窗口。</p><p data-ce-break>版本化制品 URL 可让客户端在实际下载时复算摘要。若缓存超时或可见性未知，用户端显示等待，队列继续跑回读。以原始 trace 跨阶段找时间点，以权威事务审计判定提交结果。</p>
+<h3 id="section-11">画出能定位故障的最小记录图</h3>
+<p>下表中的标识是例子，真实实现需要内容摘要和规则版本。分清 UUID、内容哈希、版本号和人类可读名称各自负责什么。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>主键示例</th>
+<th>核心连接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作业</td>
+<td>job-bow-17</td>
+<td>源摘要 S084、目标 stage-a、策略 rev12</td>
+</tr>
+<tr>
+<td>步骤运行</td>
+<td>job-bow-17/convert/2</td>
+<td>父输入、工具版本、候选 C091、stderr 与过期租约</td>
+</tr>
+<tr>
+<td>验收观察</td>
+<td>grip-check/091/run-05</td>
+<td>C091、目标 profile、独立参考 G12、最坏点帧</td>
+</tr>
+<tr>
+<td>审批事件</td>
+<td>decision-408</td>
+<td>C091、G12 相关验收摘要、目标 stage-a、允许时窗、审核人</td>
+</tr>
+<tr>
+<td>发布动作</td>
+<td>stage-a/bow/intent-441</td>
+<td>C091、decision-408、预期指针 r084、原动作键</td>
+</tr>
+<tr>
+<td>权威回执</td>
+<td>publish/441/server-10</td>
+<td>条件写入成功、提交后的指针版本和回读</td>
+</tr>
+</tbody>
+</table>
+</div><p>这张记录是假设的引擎验收卡，要求绑定 r091、指定骨架和动作的第 42、57 帧，并引用实际帧测量。</p><p data-ce-break>前文的 0.7 mm 来自静态 OBJ 合成夹具的握点误差。若发布动作中的候选还是 C091、但验收绑定的是另一运行安装版本，仍要查这是政策是否允许的目标差异。</p><p data-ce-break>当故障发生，清单 id 人看得懂，但诊断应从报告找到实际能重新取到的证据。跨系统使用关联键只为拼接观察，不应把不同的提交编号冒充同一次事务。</p>
+<h3 id="section-12">一张资产清单与三个下游回读怎样对齐</h3>
+<p>以下短标识均为示意。拱门 V3 由网格 M3、材质表 Mat2、碰撞代理 Col4 和纹理 T6 组成，四项名称及各自字节摘要参与包摘要。</p><p data-ce-break>把源生成器的种子与明确运行标识记录在谱系，必要时保存工具配置和生成产物。种子便于分析同一分布的候选，不应被当成跨硬件和版本逐字节复现保证。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>去哪里查</th>
+<th>至少能回答什么</th>
+<th>当前教学合成例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制品仓</td>
+<td>包所引用的文件字节是否可以打开</td>
+<td>四项明细按内容身份保存</td>
+</tr>
+<tr>
+<td>验收器</td>
+<td>哪项报告实测了哪个网格和代理</td>
+<td>量测第一个堵塞点、引擎配置与实际包</td>
+</tr>
+<tr>
+<td>审批权威</td>
+<td>是否批准了准确的包、证据、动作和目标</td>
+<td>只批准沙盒演示</td>
+</tr>
+<tr>
+<td>发布权威</td>
+<td>哪次意图写了哪一世代，当前是什么</td>
+<td>历史回执与当前指针各自读</td>
+</tr>
+<tr>
+<td>接收者的目标端</td>
+<td>活动资源是否实际加载可见</td>
+<td>记录版本化 URL、下载摘要与运行观察</td>
+</tr>
+</tbody>
+</table>
+</div><p>批准前读取的包与目标端实际加载的包若不同，要从发布指针、缓存、依赖的包类型逐层查。给每个观察留采集时点。目标端读不到包也可能是网络、权限或目标区域，并非证明候选字节丢失。允许使用缓存时，预先说明何时必须回读权威和何时等待读模型追上。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-13">
+<h2 id="section-13">四、正常流程和中断恢复</h2>
+<div class="ce-case"><p>提交端先核对候选、质量与批准绑定，再确认目标的预期世代。事务一起写入指针和回执。只要这些动作共用同一提交边界，客户端恢复时就可以用操作键查回执并回读所指候选。</p>
+<p>如果另一个合格候选提交时仍引用旧世代，流程会收到 POINTER_CONFLICT，须以当前权威值重新评估。这样可以保留已经推进到第 1 世代的修订件，不会由较晚到达的旧请求覆盖。</p>
+</div>
+
+<p>生成前冻结合同及工具参数，候选存为不可变对象。遇到明确、预算内可修的问题，复制出后继版本，留父摘要，重跑失败规则和可能受影响的回归项。若修复预算耗尽或没有证据，挂起并把最后有效记录交给人。直到 QA 和授权均满足，再交给发布服务条件提交。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-67a325b70f727f28.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-67a325b70f727f28.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-67a325b70f727f28.mmd">查看图示源文件</a></figcaption></figure><p>平面实验暂停在首次 VALIDATE 完成、下一步 REPAIR 的位置。检查点记录请求、候选、证据、修复计数和事件链接。</p><p data-ce-break>恢复时读这些现成成果，不用猜上次在哪个分支。对顶点集合相同的重复三角面做局部去重，保留正确两个面。</p><p data-ce-break>再验收合格后构建清单。同一初始检查点恢复两次会得到同一 release 摘要。生产环境里，具有非确定性或外部副作用的操作要记录结果，可借助工作流引擎将活动 I/O 和可确定性重放的部分隔离，活动自己的效果还需稳定操作键。 <a href="https://docs.temporal.io/activities">Temporal · Activities</a></p>
+<p>在 OBJ 实验中，一步提交包含两件事。先在本地权威事务校验目标当前世代为 0，改成 1 并登记唯一操作键及回执。</p><p data-ce-break>事务提交后进程以 75 退出，调用者没有收到有效应答。第三个进程重开数据库，用原键找到回执，读目标世代仍为 1。</p><p data-ce-break>另一候选还期待 0，条件更新发生冲突。换键或猜测预期世代要增到 1，会制造另一个业务意图，可能覆盖合法结果。</p><p data-ce-break>跨服务时定义哪个域拥有发布权，以及该域怎样在超时后产生可核验的承诺。 <a href="https://www.sqlite.org/lang_transaction.html">SQLite · Transaction</a></p>
+<h3 id="section-14">正常跑通一遍，再指出每条故障分支停在哪里</h3>
+<ol>
+<li><strong>创建请求。</strong> 用版本化任务规格冻结源数据、目标范围与权限。模型可以说明为什么需要测握点，但计划器只从允许的步骤接口中选择。打开任务时记录当前正式引用 r084 作为条件写入的起点。</li>
+<li><strong>产出候选。</strong> 在工作区执行转换，形成可回读清单 C091。记录写入结果和工具本地日志；失败不清理用于排障的证据。工具若只返回路径，要在写保护范围内重新打开并校验内容。</li>
+<li><strong>独立验收。</strong> 轴、单位、握点姿势和纹理引用分别取证。对合同必要项使用独立参考；未知时输出缺证，已知失败时呈现具体断言。更新候选后重跑受影响项。</li>
+<li><strong>批准候选。</strong> 权威审批人可读到 C091 的风险、配对证据和目标作用域。在事件中保留其决策、角色和时限。策略变化或证据摘要失效时重新发起审批。</li>
+<li><strong>有条件发布。</strong> 用规范化请求派生固定业务键，通过 CAS 只在当前引用为 r084 时切换到 C091。看见冲突，更新前先确定由谁决策以免覆盖并发。调用超时则按原键查回执，查不到不造新键。</li>
+<li><strong>确认结束。</strong> 回读目标条目及指针比对 C091，记录时点。输出最终报告指向机制上可复查的结果。对被保留的未知项明确列出接手者、截止时间和下一次观察。</li>
+</ol>
+<p>扩展演练时先演示一次失败链。错误米制导致握点偏差 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.02</mn></mrow><annotation encoding="application/x-tex">0.02</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.02</span></span></span></span></span> m 后应停在质量门。修成 C092 后旧审批 C091 不适用，停在人审门。</p><p data-ce-break>C092 获批后遇到 CAS 冲突，停在发布确认动作。三次停下来对应的证据与修复者都不同。把它们都归为 FAILED 后自动重跑会掩盖故障归因。</p>
+<h3 id="section-15">给每种异常画一个停止点和可继续点</h3>
+<p>端到端流程包含有成本的生成和允许只读回看的阶段。输入授权不足先停止；任务尚可运行检查时，生成的合理备选可独立保存；验证失败时只允许合同明确可做的修复。把修复前父摘要、受影响规则和已消耗预算记进任务，确保一边重试一边不会失去原证据。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>异常</th>
+<th>第一个受影响的阶段</th>
+<th>还有什么可以继续</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入参考缺单位</td>
+<td>需求冻结</td>
+<td>核来源和申请依据，避免猜尺度</td>
+</tr>
+<tr>
+<td>清单中的实际材质文件少一张</td>
+<td>候选完整性</td>
+<td>保存可读文件和具体缺项</td>
+</tr>
+<tr>
+<td>网格能读，门洞运行中被阻挡</td>
+<td>独立验收</td>
+<td>对照代理估算首因，保留问题场景</td>
+</tr>
+<tr>
+<td>审批过期或只批准另一目标</td>
+<td>动作授权</td>
+<td>复用仍适用证据，重新进入审阅</td>
+</tr>
+<tr>
+<td>条件写时目标已变化</td>
+<td>发布</td>
+<td>读历史和现值，交适当决策者</td>
+</tr>
+<tr>
+<td>提交成功后进程无应答</td>
+<td>对账</td>
+<td>查稳定操作键并回读，不开新提交</td>
+</tr>
+<tr>
+<td>沙盒显示旧值，权威已指新候选</td>
+<td>交付确认</td>
+<td>检查读源与时延并列明已证范围</td>
+</tr>
+</tbody>
+</table>
+</div><p>保留第一个失败位置，后续可能发现其他问题，不必集中覆盖成 FAILED。若两个工作流都想把不同候选推进到相同目标，二者已经通过的质量证据可以同时成立；最终写入仍由权威条件更新保证。</p><p data-ce-break>对口面试时能说出“候选合格、提交被正确拒绝”两个事实，比只报系统红灯准确。</p>
+<h3 id="section-16">看图 · 端到端交付如何证明恢复和修复都生效</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-725cab5309e6aa90.svg" alt="端到端交付如何证明恢复和修复都生效" loading="lazy"></div><figcaption><a href="assets/diagram-725cab5309e6aa90.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-725cab5309e6aa90.mmd">查看图示源文件</a></figcaption></figure><p>沿一件资产追合同、测量、变更和实际交付摘要。回执中断时从已保存状态核对交付，原缺陷是否消失则由独立回归证据说明。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-17">
+<h2 id="section-17">五、平面网格与持久提交实验</h2>
+<div class="ce-case"><p>课程留存有一条持久化试验。准备进程退出码为 0。提交进程故意在 SQLite 提交完成、确认返回以前停止，退出码为 75。第三个进程重新打开数据库，从同一个操作键找到既有回执。</p>
+<p>恢复进程退出码为 0，返回 REUSED_RECEIPT。留存只有一张回执，目标回读为第 1 世代并指向 5d204de7。相同章节中的方形网格小夹具演示流程分支，关于跨进程恢复的证据来自这件装饰网格和它的 SQLite 报告。</p>
+</div>
+
+<h3 id="section-18">5.1 平面网格，证明「何处恢复」</h3>
+<p>用 Python 3.10+ 标准库，在仓库或完整实验 ZIP 的根目录运行。拿到报告先看事件序列。序号 4 发现 duplicate_triangle，5 生成新摘要，6 对新摘要验收，7 给出 release。</p><p data-ce-break>invalid_geometry 的退化面和 pointer_conflict 的目标占用应进入 NEEDS_HUMAN。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson51/workbench_lab.py --self-test --output lesson51-replay.json
+</code></pre>
+</div><h3 id="section-19">5.2 可打开的 OBJ，证明「何处只写一次」</h3>
+<p>选一个尚不存在的 evidence 目录。下面的命令会留原件、候选、量测、审批、SQLite 指针和回执。命令总退出码为 0，里面故意中断的子进程退出码为 75。</p>
+<figure class="course-motion" id="motion-durable-bow-readback" data-motion-anchor="section-19" aria-labelledby="motion-title-durable-bow-readback">
+  <figcaption id="motion-title-durable-bow-readback">修后的 OBJ 怎样经过审批、写入和重启回读？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="修后的 OBJ 怎样经过审批、写入和重启回读？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>旧批准拦下</strong> · 旧批准绑定原件，把它用于修后 OBJ 会得到 APPROVAL_MISMATCH。确认批准作用域不对时，无发布写入。</li><li><strong>复核修后候选</strong> · 量测报告和批准绑定修后 OBJ 的摘要，并在写入点核对当前目标世代。</li><li><strong>提交后模拟中断</strong> · SQLite 已原子提交指针与回执。子进程故意以 75 退出，外部未拿到通常的成功返回。</li><li><strong>换进程对账</strong> · 沿原操作键查到同一张回执，回读世代 1 的修后 OBJ。该单机实验无需第二次发布写入。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-51-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-51-1.svg" data-cv-zoom aria-label="查看大图 · 原件与修复候选同尺度复核"><img src="assets/course-visual/visual-51-1.svg" alt="原件握点误差19毫米，修复后0.7毫米。两个合成OBJ的端点跨度同为1.3米。" loading="lazy" decoding="async" width="760" height="390"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">原件与修复候选同尺度复核</strong><p>原件与修复候选以 XZ 平面同尺度展示，几何来自随课 OBJ 和回放使用的契约变换，测量数字读取结业实验报告。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-51-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson51/bow-offset.obj、3d-ai-data-academy/examples/lesson51/capstone-contract.json、3d-ai-data-academy/examples/lesson51/capstone-report.json</span></details></div></figcaption></figure>
+
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python -B examples/lesson51/durable_bow_lab.py --workspace bow-evidence --output bow-report.json
+</code></pre>
+</div><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>核对步骤</th>
+<th>预期</th>
+<th>打开的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看原件</td>
+<td>20 顶点、36 三角面，握点偏移 19 毫米</td>
+<td>raw.obj、raw-qa.json、contract.json</td>
+</tr>
+<tr>
+<td>看修后</td>
+<td>残差 0.7 毫米，端点间距 1.3 米，闭合有向边规则过门</td>
+<td>repaired.obj、repaired-qa.json</td>
+</tr>
+<tr>
+<td>用旧审批</td>
+<td>APPROVAL_MISMATCH</td>
+<td>prior-approval.json、stale-approval-result.json</td>
+</tr>
+<tr>
+<td>提交后中断</td>
+<td>子进程退出 75，指针和回执已写入</td>
+<td>release.sqlite3、restart-result.json</td>
+</tr>
+<tr>
+<td>换进程对账</td>
+<td>REUSED_RECEIPT，一张回执，目标为世代 1</td>
+<td>recovered-receipt.json、release-readback.json</td>
+</tr>
+<tr>
+<td>另一候选更新</td>
+<td>POINTER_CONFLICT，其预期世代错了</td>
+<td>bow-report.json 的 alternate</td>
+</tr>
+</tbody>
+</table>
+</div><p>OBJ 数字的合同单位要看外部记录。用建模器对照两文件，应以同样导入轴向与缩放定位参考点，比较确认轴设置。这个实验只处理给定的 ASCII OBJ 三角索引子集、单机数据库及合成审查，未验证分布式发布、引擎集成和通用自相交。</p>
+<h3 id="section-20">5.3 写一个观察者，独立检查目标及落盘字节</h3>
+<p>在生成两个 JSON 的目录执行。它打开修后 OBJ 重算摘要，并对照报告与回读。需要更强的独立性时再用只读 SQLite 访问直接跟踪唯一操作键。</p>
+<figure class="course-motion" id="motion-verify-bytes-and-receipt-count" data-motion-anchor="section-20" aria-labelledby="motion-title-verify-bytes-and-receipt-count">
+  <figcaption id="motion-title-verify-bytes-and-receipt-count">回执相符，还要打开哪份文件验证？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="回执相符，还要打开哪份文件验证？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>重算目标文件的摘要</strong> · 观察者自己打开落盘 OBJ 重算 SHA-256，再和指针、操作回执的摘要核对。h₁、h₂ 是教学用的摘要代号。</li><li><strong>模拟文件字节被改动</strong> · 日志的两列仍写着 h₁，实际文件却算出 h₂。本次对照说明只看日志无法确认落盘文件。</li><li><strong>模拟重复业务效果</strong> · 即使三份摘要相同，若同一操作却出现两张回执，也没有通过本例「世代为 1、回执只有一张」的验收。</li></ol></noscript>
+</figure>
+
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import hashlib
+import json
+from pathlib import Path
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding=&quot;utf-8&quot;))
+
+plane = load(&quot;lesson51-replay.json&quot;)
+bow = load(&quot;bow-report.json&quot;)
+asset = Path(&quot;bow-evidence&quot;, &quot;repaired.obj&quot;).read_bytes()
+digest = hashlib.sha256(asset).hexdigest()
+
+assert plane[&quot;interrupted&quot;][&quot;phase&quot;] == &quot;REPAIR&quot;
+assert plane[&quot;resumed&quot;][&quot;phase&quot;] == plane[&quot;replay&quot;][&quot;phase&quot;] == &quot;DELIVERED&quot;
+assert plane[&quot;resumed&quot;][&quot;release&quot;][&quot;release_sha256&quot;] == plane[&quot;replay&quot;][&quot;release&quot;][&quot;release_sha256&quot;]
+assert bow[&quot;phase_exit_codes&quot;][&quot;commit_without_ack&quot;] == 75
+assert bow[&quot;prior_approval&quot;][&quot;status&quot;] == &quot;APPROVAL_MISMATCH&quot;
+assert bow[&quot;alternate&quot;][&quot;status&quot;] == &quot;POINTER_CONFLICT&quot;
+assert bow[&quot;replay&quot;][&quot;status&quot;] == &quot;REUSED_RECEIPT&quot;
+receipt = bow[&quot;replay&quot;][&quot;receipt&quot;]
+readback = bow[&quot;readback&quot;]
+assert (receipt[&quot;before_epoch&quot;], receipt[&quot;after_epoch&quot;]) == (0, 1)
+assert (readback[&quot;epoch&quot;], readback[&quot;receipt_count&quot;]) == (1, 1)
+assert receipt[&quot;artifact_sha256&quot;] == readback[&quot;artifact_sha256&quot;] == digest
+print(&quot;Checkpoint, replay, commit-after-exit, and artifact verified.&quot;)
+</code></pre>
+</div><p>对照<a href="downloads/archive/lessons/51/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-21">练习 · 用一个短程序推演提交门</h3>
+<p>先运行本讲主实验。逐案从工作台生成的记录读出评测门、人工门和发布状态。先记录预期，再对比程序。不要看到 fixture 的行动名称就猜结果；核查同一文件中有无候选摘要、状态是否按前置顺序生效。</p>
+<p>下面的可运行代码用 Python 3 标准库演示独立的作用域、候选批准、CAS 及超时回读。可保存为 pointer_probe.py 运行，期望输出 stale/current 不匹配被拦，合法提交后的迟到应答可由一条回执恢复。字典存在内存，此代码只用于推导，不代表事务、并发或权限认证。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from hashlib import sha256
+from json import dumps
+
+def digest(value):
+    encoded = dumps(value, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False).encode()
+    return sha256(encoded).hexdigest()
+
+previous = digest({&quot;bow&quot;: &quot;r084&quot;})
+candidate = digest({&quot;bow&quot;: &quot;r091&quot;})
+unapproved = digest({&quot;bow&quot;: &quot;r092&quot;})
+target = &quot;stage-a&quot;
+approval = (candidate, target)
+pointers = {target: previous}
+receipts = {}
+
+def promote(value, stage, expected, *, lose_reply=False):
+    key = digest({&quot;candidate&quot;: value, &quot;stage&quot;: stage, &quot;expected&quot;: expected})
+    if key in receipts:
+        return receipts[key]
+    if approval != (value, stage):
+        return {&quot;result&quot;: &quot;APPROVAL_MISMATCH&quot;}
+    if pointers.get(stage) != expected:
+        return {&quot;result&quot;: &quot;POINTER_CONFLICT&quot;}
+    pointers[stage] = value
+    receipt = {&quot;result&quot;: &quot;COMMITTED&quot;, &quot;key&quot;: key, &quot;value&quot;: value}
+    receipts[key] = receipt
+    if lose_reply:
+        raise TimeoutError(&quot;read by key&quot;)
+    return receipt
+
+assert promote(unapproved, target, previous)[&quot;result&quot;] == &quot;APPROVAL_MISMATCH&quot;
+assert promote(candidate, target, unapproved)[&quot;result&quot;] == &quot;POINTER_CONFLICT&quot;
+try:
+    promote(candidate, target, previous, lose_reply=True)
+except TimeoutError:
+    action = digest({&quot;candidate&quot;: candidate, &quot;stage&quot;: target, &quot;expected&quot;: previous})
+    assert receipts[action][&quot;value&quot;] == candidate
+assert promote(candidate, target, previous) == receipts[action]
+assert pointers[target] == candidate and len(receipts) == 1
+print(&quot;approval mismatch blocked; pointer conflict blocked; one commit recovered&quot;)
+</code></pre>
+</div><p>实际系统的信任检查应在正式运行端，并把指针更新与权威回执置于可证明的事务范围。此处没有租约或竞争调度。</p><p data-ce-break>如果将示例改成多 worker，读到旧值并在不同时间写入会形成竞态，需要数据库事务、对象存储条件写或同等服务端保护。用反例证明同一摘要、不同目标环境仍需新批准。</p>
+<h3 id="section-22">复跑时怎样设计故障对照</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>注入点</th>
+<th>预计停止位置</th>
+<th>可持续做的独立工作</th>
+<th>跑完要取什么证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁盘只剩两张贴图</td>
+<td>候选清单完整性</td>
+<td>整理预期输入和出错路径</td>
+<td>清单失败和实际已写项</td>
+</tr>
+<tr>
+<td>转换程序全绿但使用错误轴</td>
+<td>自动验收</td>
+<td>测合法的其他探针</td>
+<td>独立握点参考、实测值和失败规则</td>
+</tr>
+<tr>
+<td>通过审核后改制品</td>
+<td>审批子系统</td>
+<td>重放对新候选仍适用的探测</td>
+<td>旧批准范围、变化内容和拟申请</td>
+</tr>
+<tr>
+<td>另一个任务先更新指针</td>
+<td>条件提交</td>
+<td>查询作用域当前状态</td>
+<td>期望值和权威实际修订</td>
+</tr>
+<tr>
+<td>已提交后响应丢失</td>
+<td>对账与回读</td>
+<td>计算等待预算和审计记录</td>
+<td>相同业务键、唯一提交回执、现指针</td>
+</tr>
+<tr>
+<td>看到了旧缓存值</td>
+<td>回读完整性</td>
+<td>到权威源重读</td>
+<td>读来源和一致性，与流水编号分离</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-23">实验审阅清单 · 不运行第二次写，只检验第一次的证据</h3>
+<p>打开现有实验的产物文件，独立阅读四张卡：合同、修后报告、未生效旧批准、当前指针与回执。用报告输入引用找到实际文件重算内容摘要；再用合同上的顶点索引和单位独立量测。</p><p data-ce-break>打开旧批准时检查它绑定的候选是否为新摘要。最后按目标与操作键读取 SQLite 中的回执数。练习重要之处在证据间的连接，即使动手者没写过主脚本，也能证明为什么只能用新候选提交，且客户端掉线后不必实际再写。</p>
+<p>接着将某个输出目录复制到新实验目录而保留旧目录供对照。只改一条副本里的结果陈述，比如把旧批准结果从不匹配写成批准，或把某报告的测量对象换成另一个文件。</p><p data-ce-break>观测者是否会重新取证而拒绝矛盾？写变体预期，再运行相应的独立复核程序。真实参与者的批准事件不能作为练习修改，副本只模拟破损日志。</p><p data-ce-break>测试表区分合成计划、已执行本机测试和仍未运行的目标环境；这三类记录合在一起，可说明下一步还需验证什么。</p>
+<h3 id="section-24">把现有两个演练换成一个可交的课程项目</h3>
+<p>先选择一种本地可重复读取的三维文件，制作一个良好候选与一个明显偏移候选。给三个非共线标记独立参考，并有至少一个方向判断。</p><p data-ce-break>做一项由确定性脚本执行、影响范围清楚的修复。准备两条批准事件，一条绑定旧候选、一条在目标和时窗上绑定新候选。</p><p data-ce-break>用沙盒里的目标条件更新演示提交前中断和提交后回包丢失。作业材料包含固定输入、执行命令、版本、两份观察报告和能够另开进程验证的办法。</p><p data-ce-break>补一条恢复不了的情形，例如目标侧证据不可读，正确结果是留待处理，不以任何结束文案补齐未知。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-25">
+<h2 id="section-25">六、质量、交付和恢复的指标</h2>
+<div class="ce-case"><p>静态标记的限值为 1 毫米。原件超出限值 18 毫米，修订件有 0.3 毫米余量。沿用同一合同计量可以说明修订解决了标记偏移，其他静态规则仍需逐项看报告。</p>
+<p>提交指标在这次试验里直接读一次确认中断、一张权威回执、一个最终世代和一次候选回读。退出码支持解释进程发生了什么，登记是否生效由权威回执及指纹一致性支持。</p>
+</div>
+
+<p>同一候选可能跑多次 QA，一份任务可能换多个候选，发布意图可以尝试多次网络提交。每项指标先挑合适的去重键。</p><p data-ce-break>举一批虚拟的 80 条任务，72 条有全部适用证据，64 条最终读回到要求的目标与制品。按入口任务算，证据覆盖 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mi mathvariant="normal">/</mi><mn>80</mn><mo>=</mo><mn>90</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">72/80=90\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">72/80</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">90%</span></span></span></span></span>，经核验交付 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mi mathvariant="normal">/</mi><mn>80</mn><mo>=</mo><mn>80</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">64/80=80\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">64/80</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">80%</span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>64</mn><mi mathvariant="normal">/</mi><mn>72</mn><mo>≈</mo><mn>88.9</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">64/72\approx88.9\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">64/72</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">88.9%</span></span></span></span></span> 描述证据齐备组的条件交付率。报表还应解释 8 条证据缺失和 8 条有证据仍未交付的原因。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>想证明的能力</th>
+<th>分母</th>
+<th>同报信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标资产质量过门</td>
+<td>按规则有资格被验收的候选</td>
+<td>未测项、失败规则、来源</td>
+</tr>
+<tr>
+<td>流程可靠</td>
+<td>全部入口请求，按场景分组</td>
+<td>硬失败、需人工、超过截止</td>
+</tr>
+<tr>
+<td>恢复安全</td>
+<td>故障注入轮次，分提交前后</td>
+<td>重复副作用、许可错版、读回未知</td>
+</tr>
+<tr>
+<td>尾延迟与资源</td>
+<td>同一窗口内有事件或计费的任务</td>
+<td>P50/P95、超时删失、失败成本</td>
+</tr>
+</tbody>
+</table>
+</div><p>例如 20 次已提交后失联，18 次在约定时限内找到唯一回执，2 次结果未知。报告 90% 的按时可复核恢复，另列已知重复写和未知范围。</p><p data-ce-break>成本记录每步 GPU/CPU 秒、存储传输量和人工分钟；架构对比还可比较总成本除以经核验交付件数。用 trace 做延迟归因，业务回执确认发布事实。 <a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></p>
+<h3 id="section-26">度量本地流程能证明的部分</h3>
+<p>示例一次回归故障注入覆盖十种开关。八种有确定可自动恢复，另两种设计为人工。若八种自动应恢复中的七种到达正确终态，自动恢复成功率为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>87.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/8=87.5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">87.5%</span></span></span></span></span>，人工两种遗漏则还要独立计其交接证据覆盖。</p><p data-ce-break>一百份测试任务共有九十个候选可验收，五个验证输入缺失，五个还未完成。说「90 份测试具有某测量」比报一个混合成功率有意义。</p><p data-ce-break>生产还会把用时从接入到排队、执行、门禁、等待批准和最终核对分别统计，报告单位与分位数。选定 SLO 的关键故障域，并给出小样本的不确定性。</p>
+<p>对可审计率给出一个可复做的定义：在抽到且有权查看的已发布任务中，能从权威回执重新定位候选、被批准的作用域、验收证据、指针版本和回读时间的任务数占比。缺任意必要项都标其原因。脚本能生成 JSON 并不自动等于可审计，验证者还得真的打开引用。</p>
+<h3 id="section-27">把整体通过率改写成能指导迭代的指标组</h3>
+<p>给 100 个合成请求，92 个形成候选，85 个进入有效验收，75 个验收通过，70 个有作用域批准，68 个取得权威发布回执，67 个真正读回并匹配。</p><p data-ce-break>100 是任务口径，85 是已覆盖验收口径，68 是已发布口径。75/85≈88.2% 可描述已验证候选的规则通过，整体有证交付为 67/100。</p><p data-ce-break>如果优化产生了更多候选，却让查证或审批积压，最终读回仍可能下降。每阶段只给一个转化率也不够，需要保存流失是否来自失败、未知、范围不适用，或者任务尚未走完。</p>
+<p>复盘时先选一个真实分流控成本。7 个未验候选中若主要是报告平台缺失，应打通目标采集，继续生成未必增加交付。</p><p data-ce-break>65 件在等待上很快、另 2 件回读高延迟，先看引擎、网络还是缓存，再决定服务优化。这个教学漏斗使用一任务对应最多一个候选的简化口径，允许多候选的真实系统还应区分请求质量、候选质量和替换率。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-28">
+<h2 id="section-28">七、并发换版时的资产交接</h2>
+<div class="ce-case"><p>给下游的交付包可以从目标回读开始，确认当前世代为 1 且资产指纹为 5d204de7。沿回执字段核对静态质量报告和适用批准，再到准备记录比较原件与修订件，接收方据此能复核实际收到的版本。</p>
+<p>已有报告覆盖静态标记、跨度与闭合定向。若项目下一阶段加入动画、碰撞或材质验收，交接单需要补充相应证据、检查条件与绑定，才能承诺相应的交付结果。</p>
+</div>
+
+<p>夹具的两个网格版本各有相应的质量记录。交接从第 1 世代的目标回读核对修订件，历史原件及其批准可以继续查证。</p>
+<p>引擎组下周要导入更复杂的道具。给他两张清单。一张是本次事实，操作键、指针世代、候选/QA 摘要以及 OBJ。</p><p data-ce-break>另一张是要约定的真实验收范围，包括导入单位、枢轴、碰撞、LOD、材质引用、运行环境截图与受众。每项取得独立验证再生成批准。</p><p data-ce-break>如果另有人更早发布，发生世代冲突后保存候选和原批准，请人看两个版本的证据作新决定。若要回退，以当前世代条件提交一个重新授权的回退意图，保留全程审计链。</p>
+<h3 id="section-29">给下一步的生产演练列出一份可评分的验收</h3>
+<p>安排三个人分别扮演生成、质量审核和发布值守。让生成者只能向沙盒提交候选。审核者拿到合同和两件网格，在第三方脚本里按同一输入重算。</p><p data-ce-break>值守者在只读角色核对发布前后世代。如果在其工作期间注入一次重复提交和一次进程中断，观察候选仍可读、回执可查询且目标没有第二次改变。</p><p data-ce-break>再提供一个没有 QA 或错误作用域的候选，验证目标全程没动。这些录屏和文件才是发布安全的证据。生产试点可预先写清「任何一次未经授权或重复写都中止升级」「允许若干经标记的补证超时」等不同处理，防止用高平均通过率掩盖原则性失败。事故后的回退单也得给出批准对象、预期世代和新回执，由第二人复核。</p>
+<h3 id="section-30">一次值班交接示范</h3>
+<p>给值班者三张证据卡：当前输入和候选摘要、已确认的质量与批准快照、发布动作的回执/当前指针。静态 OBJ 夹具中，握点位置误差从 19 mm 降为 0.7 mm。</p><p data-ce-break>本段的值班交接以另一条假设发布记录说明审批和回执；若交付合同还要求右手动作验收，交接卡应引用同一候选版本在目标引擎中的指定动作帧测量。</p><p data-ce-break>原本的 C091 通过有误版本，已明确废弃，C092 与目标 stage-a 的新批准在规定时窗内。当发布 HTTP 超时，请先查固定操作键；如果查到服务已选择 C092，再比对后续读到的当前指针是否仍然是 C092。</p><p data-ce-break>如果另一个任务随后推进到 C093，报告说明 C092 曾成功提交、当前为 C093，两件事都保留，既不重复提交也不撤销别人。</p><figure class="cv-figure" id="visual-51-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-51-2.svg" data-cv-zoom aria-label="查看大图 · 交接时独立读回资产、回执和当前指针"><img src="assets/course-visual/visual-51-2.svg" alt="从候选摘要匹配QA与审批，再沿操作键回读回执。新进程查到一个回执，发布指针世代为1。" loading="lazy" decoding="async" width="760" height="252"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">交接时独立读回资产、回执和当前指针</strong><p>本地结业夹具留下的证据链。回执记录该动作结果，目标指针负责报告当前对象。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-51-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson51/capstone-report.json</span></details></div></figcaption></figure>
+<p>把面试演示和实际发布隔开。展示沙盒的前置合同、从故障到证据的复盘路径、真实工程案需要的额外目标端验证。使用者用 C092 内容证明可重复观察，但不应把本地夹具报告对外当成商业资产的生产验证。</p>
+<h3 id="section-31">工程落地 · 让真实资产进入可评分的演练</h3>
+<p>把拱门带入沙盒，登记源、候选、目标地图、适用平台、玩家胶囊和既有碰撞合同。在一条应通过的中线和一条擦到柱边的路线采原始观察。</p><p data-ce-break>先给旧候选演示一个明显堵住门洞的故障，再运行修复候选。如果两条路线同时能走，无阻碍可能来自关掉了碰撞。</p><p data-ce-break>检查材料与视觉时需要另验目标光照和资源依赖。一套好演练让正确通过和正确失败都可重复看到。</p>
+<p>呈交给 TA 的材料包括首因、修复范围、两边的证据和仍未测的目标。给发布人的材料多一列任务范围、批准和权威读回。</p><p data-ce-break>给值班者另加原操作键、写前世代、当前指针、耗时和下一查证依据。三个读者看同一套事实，优先看到要完成的工作。</p><p data-ce-break>若尚未真实运行引擎，把状态设为待试，实做本机事务的证据仍可作为恢复行为的课程成果。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-32">
+<h2 id="section-32">八、面试追问</h2>
+<p><strong>问一。模型有记忆，还存检查点干什么？</strong></p><details class="interview-answer" data-interview-question="问一。模型有记忆，还存检查点干什么？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>模型记忆帮助理解需求和上下文。检查点让另一进程可以从确定的业务事实恢复，例如资产摘要、状态机阶段、已完成和待执行边、规则版本、授权范围及操作键与回执。</p><p>在安全边界提交状态，恢复后先查询潜在在途副作用，再消耗剩余任务。测试在生成后、验收后、发布已提交但回包前中断，确认恢复后不会跳过验证或重复改变目标。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>对话能帮助模型解释上下文，业务状态需要让另一个进程恢复相同阶段。保存未完成边、输入输出和权威回执。提交采用稳定操作键，重放时抓住发布的并发约束。</p></details></div></details>
+<p><strong>问二。摘要能证明记录来源吗？</strong></p><details class="interview-answer" data-interview-question="问二。摘要能证明记录来源吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>普通摘要在拥有可信对照值时可检查完整性或标识候选内容。若对方能同时改记录和摘要，也能重新计算，因此内容摘要本身不认证来源。</p><p>需要用系统可信身份、签名或基于密钥的认证码绑定摘要、任务、版本、角色和上下文，结合有受控写入与留存的审计记录。验证签名主体、时效和授权，区分产物没变、谁签发以及签发者是否有权。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>普通哈希能查意外破坏和版本混淆。能改全部记录的人还可能重算普通摘要。认证、签名或可信审计存储，用来证明记录确从相应角色与系统而来。</p></details></div></details>
+<p><strong>问三。同一件资产的两种交付能共用批准吗？</strong></p><details class="interview-answer" data-interview-question="问三。同一件资产的两种交付能共用批准吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>以批准绑定的操作、候选、规则、目标环境、目的地和受众判断。两次交付的技术检查若输入、规则和执行环境等价，某些验收证据可以复用；业务批准还要覆盖第二个目的地和受众。</p><p>例如同一内部演示目录的同意并不自然延伸到客户下载。对变化做影响分析，复用可追溯的证据，为变化的授权、目标设备检查和发布副作用补签或复测。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先确定验证语义是否相同。合同、输出内容、目的地、受众或业务动作若不同，要把受影响项映射到证明和批准。验收边界是合同的一部分。</p></details></div></details>
+<p><strong>问四。系统设计开头怎样让面试官听懂？</strong></p><details class="interview-answer" data-interview-question="问四。系统设计开头怎样让面试官听懂？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会先用一个交付定义说明输入、输出、目标和硬门，例如「把候选角色转换成指定引擎构建可用的资产包，通过绑定与性能验证后写入团队预览目录」。画出约束、生成候选、加工、独立验收、有限修复和回归，最后才是有授权的发布和回读。</p><p>选一个最难的失败场景讲清楚，例如发布超时后如何按原操作键查权威回执、怎样用预期世代挡并发覆盖，以及如何证明实际目录中的制品和通过验收的摘要一致。最后用计划样本定义成功率，并单独报告质量、交付、成本及未知项。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>给出一件可交付的制品和目标路径，画出读写关系，圈出验证与发布间的权威边界。从一次提交超时，说透用何键查、回执何处存、怎样只执行一次。最后解释规则范围和度量分母。</p></details></div></details>
+<h3 id="section-33">一个三分钟系统设计回答</h3>
+<p>「我先把业务交付写成可验证的制品合同。代理提出候选方案，调用器在批准范围内运行有类型的工具，每步记录输入和输出摘要。目标侧用独立参考测几何、依赖和动作语义，必需证据缺失走待复核。审批由策略和实际身份决定，精确绑定候选及目标。发布由带条件更新的服务完成。如果超时，通过同一动作键读取权威回执，用当前指针判断结束状态。故障注入按转换失败、证据缺失、审批变更与已提交无应答分别覆盖。」</p>
+<p><strong>追问你如何证明阶段之间没有偷换候选？</strong> 展示清单摘要贯穿转换回执、验收报告、决策记录和发布命令。然后实际抽取一个多文件制品重算每项哈希。</p><p data-ce-break>若同一工作流允许规范化，说明是哪一级规范以及原始保留位置。最后区分 Markdown 演示、合成实验与真实目标工程结果。</p>
+<p><strong>追问你怎样让系统自动化程度更高？</strong> 先找高覆盖、低风险、证据可独立重做且可以撤回的范围。从旁路记录开始，测误放误拒和待复核吞吐，再扩自动。</p><p data-ce-break>涉及正式目标、权限改变或不可逆副作用仍由政策校验。遇到无状态旧接口，考虑先改造它的回执契约，而不是让模型猜测结果。</p>
+<h3 id="section-34">面试收束 · 怎么解释自己设计过端到端，而不是只连了工具</h3>
+<p>从具体交付说起：“同一个通过审批的目标资产，在演练环境可以打开，运行功能有同版证据，失败可查到第一环节。”</p><p data-ce-break>接着用一条记录链说明来源、候选、证据、范围、提交与回读如何统一。再挑两处边界给反例，如“更新候选后旧批准不能用”和“客户端超时后查原键得到一次写”。</p><p data-ce-break>最后说清哪些真实执行、哪些属于纸算和设计。能够展示反例，意味着你知道自己的系统在哪些条件下应该停。</p>
+<p>如果对方问什么时候值得配模型，明确它在弱结构需求和诊断选择上提出方案；原料不可读、请求无权限、量测有效性、权威提交仍要可确定判断。课程综合能力在于把生成、质量和交付责任接到一起，同时让每环能够独立验证。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-35">
+<h2 id="section-35">九、小测与开放题</h2>
+<h3 id="foundation-check">写下每条预期，再打开实验看看</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>解题依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 握点偏 19 毫米，端点距合格。怎么记？</td>
+<td>位置失败和跨度通过同时留档，两条规则独立。</td>
+</tr>
+<tr>
+<td>2. 沿 X 平移 −18.3 毫米，握点残差在哪轴？</td>
+<td>X 轴 0.7 毫米；端点相减抵消该平移。</td>
+</tr>
+<tr>
+<td>3. 拷贝 QA 到另一件 OBJ 旁边，如何查出来？</td>
+<td>重算制品摘要，与报告的制品引用对照。</td>
+</tr>
+<tr>
+<td>4. 边邻接规则过关，能证明没有自相交吗？</td>
+<td>该规则只提供边的性质，额外三角相交或实体判定需要另测。</td>
+</tr>
+<tr>
+<td>5. 平面实验首次在哪里停？</td>
+<td>完成首次 VALIDATE，状态 REPAIR，证据记录重复三角。</td>
+</tr>
+<tr>
+<td>6. 新件质量过门，旧审批能用吗？</td>
+<td>它绑定旧制品和旧 QA，候选换过需新决定。</td>
+</tr>
+<tr>
+<td>7. 子进程退出 75，第一步该重写吗？</td>
+<td>先按原操作键查回执，再读目标。</td>
+</tr>
+<tr>
+<td>8. 候选期待世代 0，目标已是 1，应该怎样处理？</td>
+<td>权威条件更新拒绝，保留记录，重新确认新意图。</td>
+</tr>
+<tr>
+<td>9. 80 个请求，有 64 个读回，对入口交付率是什么？</td>
+<td>80%，还该说明余下请求分别去了哪里。</td>
+</tr>
+<tr>
+<td>10. 有一条成功 trace，足以确认交付吗？</td>
+<td>继续核对权威回执与目标当前读回，定位实际副作用。</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>迁移一。用失败证明恢复保护存在。</strong></p>
+<p><strong>解。</strong> 在新的目录跑一次，展示旧版审批拒绝、提交者退出、找到唯一回执和竞争冲突。逐项记录不同候选摘要及目标世代。把修后 OBJ 复制一份改一个字节，用独立探针验证新摘要不再与旧报告对应。把位置和输出交给同事复核。</p>
+<p><strong>迁移二。把合同扩展到带材质与 LOD 的场景。</strong></p>
+<p><strong>解。</strong> 在几何规则旁增加网格级别、材质图和导入场景的角色清单。固定各级尺度和命名；对照磁盘清单、运行环境实际访问的内容。标注未测项，测试一项会被拦住的缺失，例如某张材质图被替换。重新绑定批准对象并验证目的地。</p>
+<p><strong>迁移三。比较都自称恢复率 95% 的两个系统。</strong></p>
+<p><strong>解。</strong> 统一故障组合、观察窗口和分母，按未提交、提交中断、提交成功但无应答、后来有其他更新分层。查回执唯一性、错误版本与结果未知三项，把请求、候选、目标联系起来。将恢复时间与发布正确性分开统计。</p>
+<h3 id="section-36">期末作品 · 用一件合成资产重做交接</h3>
+<p>作业选择一项简单合成资产，手工构造正常候选和一个坐标错误候选。独立提供至少三个不共线、覆盖 Z 符号的参考点。</p><p data-ce-break>先演示正常路径，输出每个阶段的版本、报告和发布回读。再让同一个动作在提交后丢应答，恢复时用原操作键找回一条回执。</p><p data-ce-break>补演一次并发指针变化或过期审批。每个实验先写预期状态，再保存实际状态及差异说明。</p>
+<p>完整开放题答案应给出如下闭环：目标和权限明确 → 工具版本可复现 → 证据绑定的质量验收 → 限定范围的人审 → 条件发布 → 权威回读。</p><p data-ce-break>能口头说明至少一个会失败的反例和处置的责任人。把合成边界、漏测项和无法获得的外部证据留在报告。只有提交作业、跑出证据并解释反例，才有依据进入实操评估。</p>
+<h3 id="section-37">期末答辩 · 用四句话复盘失败</h3>
+<p>候选 R2 在本地量测通过，目标侧可能读取 R1；发布请求超时前代码打印“已写入”，审批仅涵盖预览项目。要求分别向美术、发布负责人、值班者说明事实和下一步。</p>
+<p><strong>参考答复。</strong> R2 本地相应量测成立，运行可用性仍要在正确目标复验。审批权限限制在预览项目，目标不同要重开动作决策。</p><p data-ce-break>如果实际动作已按授权路由发出，找原操作回执和读回；控制台日志只能告诉你进程走到哪里。权威现值若仍未确认，就将交付记待处理并留给具体负责人。</p><p data-ce-break>答辩评分看证据是否有对象和时间，是否解释最少两个出错分支，是否说出生产环境还需要的测试。</p>
+<h3 id="section-38">参考资料</h3>
+<ul>
+<li><a href="https://json-schema.org/draft/2020-12">JSON Schema · Draft 2020-12</a></li>
+<li><a href="https://docs.temporal.io/activities">Temporal · Activities</a></li>
+<li><a href="https://www.sqlite.org/lang_transaction.html">SQLite · Transaction</a></li>
+<li><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry · Traces</a></li>
+</ul>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">从木弓请求追到可打开且只发布一次的交付包</h2>
+      <p class="depth-lead">同一份木弓请求沿原始 OBJ、修正候选和验收证据前进；最后人为丢掉响应，检验另一人能否复核交付。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>把请求固定为可执行合同</strong>
+        <span>木弓约束、源 OBJ 与任务依赖</span></summary><p>写清握点、尺度、量测规则和目标格式，保存 raw.obj 及源摘要，为后续修正、验证和打包记录输入关系。</p></details></li>
+      <li><details><summary><strong>制作并独立检查候选</strong>
+        <span>候选 OBJ 及绑定候选摘要的测量报告</span></summary><p>从源修正木弓并记录派生关系。在独立步骤中重读候选字节，按规则核对关键点，并把报告交给人工批准。</p></details></li>
+      <li><details><summary><strong>按批准写入一次</strong>
+        <span>交付 ZIP、清单与持久回执</span></summary><p>在提交时检查候选、验收和批准是否指向同一内容，绑定原操作键写入 ZIP，并持久记录该次效果。</p></details></li>
+      <li><details><summary><strong>断开响应再回读</strong>
+        <span>ZIP 内文件摘要、已提交回执与恢复记录</span></summary><p>用同一操作键追回已提交状态，独立打开 ZIP 核对清单和工件摘要。比较重复调用前后的发布计数，证实交接可安全复跑。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-51.html#flow-agent-to-delivery-stage-6">同一份 3D 道具请求，从执行到可重试交付 · 交付与回查</a></nav>
+    </section>
+    <section class="depth-flow" id="flow-agent-to-delivery" aria-labelledby="flow-agent-to-delivery-heading" data-course-flow>
+      <h2 id="flow-agent-to-delivery-heading">同一份 3D 道具请求，从执行到可重试交付</h2>
+      <p class="depth-lead">跟踪一个游戏木弓资产任务的工具调用、文件证据和审批状态，观察工具返回超时时怎样查找已提交的结果。案例为教学假设。</p>
+      <ol class="depth-flow-steps" aria-label="流程阶段" hidden>
+        <li><button type="button" aria-controls="flow-agent-to-delivery-stage-1" aria-pressed="true">
+          <span class="depth-step-number">01</span>
+          <strong>工具契约</strong><span>第 43 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-agent-to-delivery-stage-2" aria-pressed="false">
+          <span class="depth-step-number">02</span>
+          <strong>依赖与状态</strong><span>第 47 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-agent-to-delivery-stage-3" aria-pressed="false">
+          <span class="depth-step-number">03</span>
+          <strong>自动验收</strong><span>第 48 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-agent-to-delivery-stage-4" aria-pressed="false">
+          <span class="depth-step-number">04</span>
+          <strong>异常恢复</strong><span>第 49 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-agent-to-delivery-stage-5" aria-pressed="false">
+          <span class="depth-step-number">05</span>
+          <strong>人工复核</strong><span>第 50 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-agent-to-delivery-stage-6" aria-pressed="false">
+          <span class="depth-step-number">06</span>
+          <strong>交付与回查</strong><span>第 51 讲</span>
+        </button></li></ol>
+      <div class="depth-flow-panels" aria-live="polite">
+        <div class="depth-flow-panel" id="flow-agent-to-delivery-stage-1">
+          <header><h3>把木弓需求转成类型明确的工具调用</h3><a href="lesson-43.html">回读第 43 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>木弓道具要求、面数预算、材质输入和目标交付格式。</dd></div>
+          <div><dt>处理</dt><dd>定义生成、转换、检查工具的输入输出规则和副作用边界，为请求分配任务 ID。对支持幂等的写入工具，明确持久化请求键的契约。</dd></div>
+          <div><dt>输出</dt><dd>任务 ID、资产规格和可调用的工具契约。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 用一组非法面数参数演练拒绝路径，确认工具未生成任何文件。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-agent-to-delivery-stage-2">
+          <header><h3>让每个步骤只在依赖真实就绪后运行</h3><a href="lesson-47.html">回读第 47 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>任务 ID、资产规格和可调用的工具契约。</dd></div>
+          <div><dt>处理</dt><dd>建立生成、转换、验收和打包的依赖图。持久化每步的请求键、输入哈希和检查点，只有依赖产物核验有效才推进。</dd></div>
+          <div><dt>输出</dt><dd>执行依赖图、持久化检查点和候选资产。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 从空任务开始模拟，确认生成产物校验前无法进入转换或打包。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-agent-to-delivery-stage-3">
+          <header><h3>用可重跑证据确认候选是否合格</h3><a href="lesson-48.html">回读第 48 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>执行依赖图、持久化检查点和候选资产。</dd></div>
+          <div><dt>处理</dt><dd>重新读取最终文件，检查格式、面数、贴图和结构完整性。把检查条件、结果和资产哈希一起写入验收报告。</dd></div>
+          <div><dt>输出</dt><dd>候选资产哈希、验收报告和执行状态。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 故意移除一项纹理依赖，应能得到可定位的失败项及关联文件路径。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-agent-to-delivery-stage-4">
+          <header><h3>在超时后核实已提交状态再推进</h3><a href="lesson-49.html">回读第 49 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>候选资产哈希、验收报告和执行状态。</dd></div>
+          <div><dt>处理</dt><dd>打包工具超时时按请求键查持久化提交记录。已完成就核对产物并接回工作流。确认允许安全重试时沿用相同请求键，其他状态转人工处理。</dd></div>
+          <div><dt>输出</dt><dd>核对后的包哈希、验收证据与恢复决定。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 模拟写入完成后响应丢失，核对系统恢复后仍只有一份有效交付产物。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-agent-to-delivery-stage-5">
+          <header><h3>让人工批准明确指向已验收的产物</h3><a href="lesson-50.html">回读第 50 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>核对后的包哈希、验收证据与恢复决定。</dd></div>
+          <div><dt>处理</dt><dd>将自动验收结果、预览图和人审事项交给复核人。批准记录绑定包哈希，修改后重新执行受影响的验证和必要审批。</dd></div>
+          <div><dt>输出</dt><dd>绑定包哈希的审批记录和交付清单。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 替换预览背后的资产文件，检查审批校验能否检测到哈希变化。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-agent-to-delivery-stage-6">
+          <header><h3>用清单把交付、复跑和故障追查接起来</h3><a href="lesson-51.html">回读第 51 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>绑定包哈希的审批记录和交付清单。</dd></div>
+          <div><dt>处理</dt><dd>交付受审核的资产包和验收清单。记录输入、工具版本、关键检查点和测量结果，关联同一任务 ID。</dd></div>
+          <div><dt>输出</dt><dd>可回查的资产包、验收报告和运行记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 从最终包哈希回查审批和输入，或从任务 ID 定位第一次打包超时后的恢复记录。</p>
+        </div></div>
+      <div class="depth-scenario">
+        <h3>工具超时，交付目录却已有一个 ZIP</h3><p>应继续打包、直接交付，还是先查什么？怎样避免重复产物或交错审批？</p>
+        <details><summary>查看诊断思路</summary><p>按任务和请求键查打包提交记录，核对 ZIP 是否完整且与预期输入、验收哈希匹配。已提交就接回对应产物并核对审批。能确定安全重试时沿用同一请求键。无法判定时保留证据并提交人工复核。</p></details>
+      </div>
+      <p class="depth-sources"><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="noreferrer">Amazon Builders’ Library｜幂等 API 与安全重试</a> · <a href="https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html" rel="noreferrer">AWS Step Functions 官方文档｜重试与错误分支</a></p>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-50.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 50 讲 · Human-in-the-loop</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":51,"id":"bow-grip-versus-span","anchor":"foundation-example","title":"整把弓横移，握点和端点间距会怎么变？","frames":[{"label":"查看原件","note":"OBJ 握点偏离参考原点 19 mm，端点间距仍为 1.3 m。位置规则失败、长度规则通过。横向偏移放大显示。","marks":[{"kind":"line","id":"ref-axis","geometry":[158,32,158,209],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"ref-horizontal","geometry":[44,123,318,123],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"bow","geometry":[212,55,251,73,241,101,212,123,241,145,251,173,212,191],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"span","geometry":[193,55,193,191],"tone":"purple","text":"","align":"middle"},{"kind":"line","id":"span-top","geometry":[193,55,212,55],"tone":"purple","text":"","align":"middle"},{"kind":"line","id":"span-bottom","geometry":[193,191,212,191],"tone":"purple","text":"","align":"middle"},{"kind":"label","id":"span-value","geometry":[181,127],"tone":"purple","text":"1.3 m","align":"end"},{"kind":"circle","id":"grip-actual","geometry":[212,123,6],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"tip-a","geometry":[212,55,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"tip-b","geometry":[212,191,5],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"metric","geometry":[465,82],"tone":"ink","text":"握点绝对误差","align":"middle"},{"kind":"line","id":"error-axis","geometry":[359,152,565,152],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"allowed","geometry":[359,103,10.300000000000011,49],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"allowed-label","geometry":[366,180],"tone":"teal","text":"≤ 1 mm","align":"middle"},{"kind":"circle","id":"error","geometry":[554.7,132,7],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"error-label","geometry":[555,127],"tone":"red","text":"19 mm","align":"middle"},{"kind":"label","id":"plot-caption","geometry":[173,232],"tone":"muted","text":"横向偏移放大示意","align":"middle"}]},{"label":"平移所有顶点","note":"给每个顶点的 X 同加 −18.3 mm，两端差向量中的平移相消。新候选握点只剩 0.7 mm 偏差。","marks":[{"kind":"line","id":"ref-axis","geometry":[158,32,158,209],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"ref-horizontal","geometry":[44,123,318,123],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"previous","geometry":[212,55,251,73,241,101,212,123,241,145,251,173,212,191],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"bow","geometry":[160,55,199,73,189,101,160,123,189,145,199,173,160,191],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"span","geometry":[141,55,141,191],"tone":"purple","text":"","align":"middle"},{"kind":"line","id":"span-top","geometry":[141,55,160,55],"tone":"purple","text":"","align":"middle"},{"kind":"line","id":"span-bottom","geometry":[141,191,160,191],"tone":"purple","text":"","align":"middle"},{"kind":"label","id":"span-value","geometry":[129,127],"tone":"purple","text":"1.3 m","align":"end"},{"kind":"circle","id":"grip-actual","geometry":[160,123,6],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"tip-a","geometry":[160,55,5],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"tip-b","geometry":[160,191,5],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"metric","geometry":[465,82],"tone":"ink","text":"握点绝对误差","align":"middle"},{"kind":"line","id":"error-axis","geometry":[359,152,565,152],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"allowed","geometry":[359,103,10.300000000000011,49],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"allowed-label","geometry":[366,180],"tone":"teal","text":"≤ 1 mm","align":"middle"},{"kind":"circle","id":"error","geometry":[366.21,132,7],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"error-label","geometry":[426,127],"tone":"teal","text":"0.7 mm","align":"middle"},{"kind":"arrow","id":"measurement","geometry":[544.7,109,380.3,109],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"plot-caption","geometry":[173,232],"tone":"muted","text":"横向偏移放大示意","align":"middle"}]},{"label":"逐项验证新制品","note":"握点和两个端点分别使用 1 mm 位置容差，间距独立验收。量测绑定修后 OBJ，再进入复核。","marks":[{"kind":"line","id":"ref-axis","geometry":[158,32,158,209],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"ref-horizontal","geometry":[44,123,318,123],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"previous","geometry":[212,55,251,73,241,101,212,123,241,145,251,173,212,191],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"bow","geometry":[160,55,199,73,189,101,160,123,189,145,199,173,160,191],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"span","geometry":[141,55,141,191],"tone":"purple","text":"","align":"middle"},{"kind":"line","id":"span-top","geometry":[141,55,160,55],"tone":"purple","text":"","align":"middle"},{"kind":"line","id":"span-bottom","geometry":[141,191,160,191],"tone":"purple","text":"","align":"middle"},{"kind":"label","id":"span-value","geometry":[129,127],"tone":"purple","text":"1.3 m","align":"end"},{"kind":"circle","id":"grip-actual","geometry":[160,123,6],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"tip-a","geometry":[160,55,5],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"tip-b","geometry":[160,191,5],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"metric","geometry":[465,82],"tone":"ink","text":"握点绝对误差","align":"middle"},{"kind":"line","id":"error-axis","geometry":[359,152,565,152],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"allowed","geometry":[359,103,10.300000000000011,49],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"allowed-label","geometry":[366,180],"tone":"teal","text":"≤ 1 mm","align":"middle"},{"kind":"circle","id":"error","geometry":[366.21,132,7],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"error-label","geometry":[426,127],"tone":"teal","text":"0.7 mm","align":"middle"},{"kind":"label","id":"decision","geometry":[464,212],"tone":"teal","text":"位置与间距均通过","align":"middle"},{"kind":"label","id":"plot-caption","geometry":[173,232],"tone":"muted","text":"横向偏移放大示意","align":"middle"}]}]},{"lesson":51,"id":"durable-bow-readback","anchor":"section-19","title":"修后的 OBJ 怎样经过审批、写入和重启回读？","frames":[{"label":"旧批准拦下","note":"旧批准绑定原件，把它用于修后 OBJ 会得到 APPROVAL_MISMATCH。确认批准作用域不对时，无发布写入。","marks":[{"kind":"label","id":"candidate-label","geometry":[108,32],"tone":"ink","text":"候选文件","align":"middle"},{"kind":"label","id":"db-label","geometry":[499,32],"tone":"ink","text":"SQLite 权威记录","align":"middle"},{"kind":"poly","id":"file-0","geometry":[44,52,157,52,175,68,175,102,44,102],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-0","geometry":[111,83],"tone":"ink","text":"raw.obj","align":"middle"},{"kind":"poly","id":"file-1","geometry":[44,120,157,120,175,136,175,170,44,170],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-1","geometry":[111,151],"tone":"teal","text":"repaired.obj","align":"middle"},{"kind":"circle","id":"seal","geometry":[200,77,11],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"seal-stem","geometry":[176,77,188,77],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"approval-caption","geometry":[247,83],"tone":"orange","text":"旧批准","align":"middle"},{"kind":"line","id":"mismatch-a","geometry":[319,139,333,153],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"mismatch-b","geometry":[319,153,333,139],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"mismatch-label","geometry":[315,176],"tone":"red","text":"目标摘要不同","align":"middle"},{"kind":"rect","id":"db","geometry":[425,47,153,142],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"db-divider","geometry":[425,117,578,117],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"head-caption","geometry":[500,74],"tone":"ink","text":"发布指针","align":"middle"},{"kind":"label","id":"head","geometry":[500,103],"tone":"muted","text":"未写入","align":"middle"},{"kind":"label","id":"receipt-caption","geometry":[500,148],"tone":"ink","text":"操作回执","align":"middle"},{"kind":"label","id":"receipt","geometry":[500,174],"tone":"muted","text":"—","align":"middle"}]},{"label":"复核修后候选","note":"量测报告和批准绑定修后 OBJ 的摘要，并在写入点核对当前目标世代。","marks":[{"kind":"label","id":"candidate-label","geometry":[108,32],"tone":"ink","text":"候选文件","align":"middle"},{"kind":"label","id":"db-label","geometry":[499,32],"tone":"ink","text":"SQLite 权威记录","align":"middle"},{"kind":"poly","id":"file-0","geometry":[44,52,157,52,175,68,175,102,44,102],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-0","geometry":[111,83],"tone":"ink","text":"raw.obj","align":"middle"},{"kind":"poly","id":"file-1","geometry":[44,120,157,120,175,136,175,170,44,170],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-1","geometry":[111,151],"tone":"teal","text":"repaired.obj","align":"middle"},{"kind":"circle","id":"seal","geometry":[200,145,11],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"seal-stem","geometry":[176,145,188,145],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"approval-caption","geometry":[247,151],"tone":"teal","text":"新版批准","align":"middle"},{"kind":"arrow","id":"commit","geometry":[292,145,412,145],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"db","geometry":[425,47,153,142],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"db-divider","geometry":[425,117,578,117],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"head-caption","geometry":[500,74],"tone":"ink","text":"发布指针","align":"middle"},{"kind":"label","id":"head","geometry":[500,103],"tone":"muted","text":"未写入","align":"middle"},{"kind":"label","id":"receipt-caption","geometry":[500,148],"tone":"ink","text":"操作回执","align":"middle"},{"kind":"label","id":"receipt","geometry":[500,174],"tone":"muted","text":"—","align":"middle"}]},{"label":"提交后模拟中断","note":"SQLite 已原子提交指针与回执。子进程故意以 75 退出，外部未拿到通常的成功返回。","marks":[{"kind":"label","id":"candidate-label","geometry":[108,32],"tone":"ink","text":"候选文件","align":"middle"},{"kind":"label","id":"db-label","geometry":[499,32],"tone":"ink","text":"SQLite 权威记录","align":"middle"},{"kind":"poly","id":"file-0","geometry":[44,52,157,52,175,68,175,102,44,102],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-0","geometry":[111,83],"tone":"ink","text":"raw.obj","align":"middle"},{"kind":"poly","id":"file-1","geometry":[44,120,157,120,175,136,175,170,44,170],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-1","geometry":[111,151],"tone":"teal","text":"repaired.obj","align":"middle"},{"kind":"circle","id":"seal","geometry":[200,145,11],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"seal-stem","geometry":[176,145,188,145],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"approval-caption","geometry":[247,151],"tone":"teal","text":"新版批准","align":"middle"},{"kind":"arrow","id":"commit","geometry":[292,145,412,145],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"db","geometry":[425,47,153,142],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"db-divider","geometry":[425,117,578,117],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"head-caption","geometry":[500,74],"tone":"ink","text":"发布指针","align":"middle"},{"kind":"label","id":"head","geometry":[500,103],"tone":"teal","text":"世代 1","align":"middle"},{"kind":"label","id":"receipt-caption","geometry":[500,148],"tone":"ink","text":"操作回执","align":"middle"},{"kind":"label","id":"receipt","geometry":[500,174],"tone":"teal","text":"#1","align":"middle"},{"kind":"line","id":"ack","geometry":[431,211,335,211],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"crash-a","geometry":[317,204,331,218],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"crash-b","geometry":[317,218,331,204],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"crash-label","geometry":[253,234],"tone":"orange","text":"应答前退出 · 75","align":"middle"}]},{"label":"换进程对账","note":"沿原操作键查到同一张回执，回读世代 1 的修后 OBJ。该单机实验无需第二次发布写入。","marks":[{"kind":"label","id":"candidate-label","geometry":[108,32],"tone":"ink","text":"候选文件","align":"middle"},{"kind":"label","id":"db-label","geometry":[499,32],"tone":"ink","text":"SQLite 权威记录","align":"middle"},{"kind":"poly","id":"file-0","geometry":[44,52,157,52,175,68,175,102,44,102],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-0","geometry":[111,83],"tone":"ink","text":"raw.obj","align":"middle"},{"kind":"poly","id":"file-1","geometry":[44,120,157,120,175,136,175,170,44,170],"tone":"neutral","text":"","align":"middle"},{"kind":"label","id":"file-id-1","geometry":[111,151],"tone":"teal","text":"repaired.obj","align":"middle"},{"kind":"circle","id":"seal","geometry":[200,145,11],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"seal-stem","geometry":[176,145,188,145],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"approval-caption","geometry":[247,151],"tone":"teal","text":"新版批准","align":"middle"},{"kind":"arrow","id":"commit","geometry":[292,145,412,145],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"db","geometry":[425,47,153,142],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"db-divider","geometry":[425,117,578,117],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"head-caption","geometry":[500,74],"tone":"ink","text":"发布指针","align":"middle"},{"kind":"label","id":"head","geometry":[500,103],"tone":"teal","text":"世代 1","align":"middle"},{"kind":"label","id":"receipt-caption","geometry":[500,148],"tone":"ink","text":"操作回执","align":"middle"},{"kind":"label","id":"receipt","geometry":[500,174],"tone":"teal","text":"#1","align":"middle"},{"kind":"arrow","id":"readback","geometry":[481,213,179,213],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"reply","geometry":[287,240],"tone":"teal","text":"读到原回执 #1","align":"middle"}]}]},{"lesson":51,"id":"verify-bytes-and-receipt-count","anchor":"section-20","title":"回执相符，还要打开哪份文件验证？","frames":[{"label":"重算目标文件的摘要","note":"观察者自己打开落盘 OBJ 重算 SHA-256，再和指针、操作回执的摘要核对。h₁、h₂ 是教学用的摘要代号。","marks":[{"kind":"label","id":"file-title","geometry":[99,38],"tone":"ink","text":"落盘 OBJ 字节","align":"middle"},{"kind":"rect","id":"byte-0","geometry":[47,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-1","geometry":[74,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-2","geometry":[101,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-3","geometry":[128,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-4","geometry":[47,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-5","geometry":[74,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-6","geometry":[101,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-7","geometry":[128,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"arrow","id":"hash-arrow","geometry":[165,83,234,83],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"hash-method","geometry":[198,69],"tone":"muted","text":"SHA-256","align":"middle"},{"kind":"label","id":"digest","geometry":[264,90],"tone":"teal","text":"h₁","align":"middle"},{"kind":"label","id":"ledger-title","geometry":[474,38],"tone":"ink","text":"权威记录","align":"middle"},{"kind":"rect","id":"ledger","geometry":[387,51,180,127],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"ledger-rule-a","geometry":[387,98,567,98],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"ledger-rule-b","geometry":[387,137,567,137],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,83],"tone":"ink","text":"指针摘要 h₁","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,125],"tone":"ink","text":"回执摘要 h₁","align":"middle"},{"kind":"label","id":"count","geometry":[470,164],"tone":"teal","text":"回执数量 1","align":"middle"},{"kind":"arrow","id":"check","geometry":[282,82,374,82],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"check-second","geometry":[281,91,374,122],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"result","geometry":[310,224],"tone":"teal","text":"三个摘要一致 · 一张回执","align":"middle"}]},{"label":"模拟文件字节被改动","note":"日志的两列仍写着 h₁，实际文件却算出 h₂。本次对照说明只看日志无法确认落盘文件。","marks":[{"kind":"label","id":"file-title","geometry":[99,38],"tone":"ink","text":"落盘 OBJ 字节","align":"middle"},{"kind":"rect","id":"byte-0","geometry":[47,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-1","geometry":[74,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-2","geometry":[101,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-3","geometry":[128,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-4","geometry":[47,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-5","geometry":[74,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-6","geometry":[101,82,23,19],"tone":"red","text":"","align":"middle"},{"kind":"rect","id":"byte-7","geometry":[128,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"arrow","id":"hash-arrow","geometry":[165,83,234,83],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"hash-method","geometry":[198,69],"tone":"muted","text":"SHA-256","align":"middle"},{"kind":"label","id":"digest","geometry":[264,90],"tone":"red","text":"h₂","align":"middle"},{"kind":"label","id":"ledger-title","geometry":[474,38],"tone":"ink","text":"权威记录","align":"middle"},{"kind":"rect","id":"ledger","geometry":[387,51,180,127],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"ledger-rule-a","geometry":[387,98,567,98],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"ledger-rule-b","geometry":[387,137,567,137],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,83],"tone":"ink","text":"指针摘要 h₁","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,125],"tone":"ink","text":"回执摘要 h₁","align":"middle"},{"kind":"label","id":"count","geometry":[470,164],"tone":"teal","text":"回执数量 1","align":"middle"},{"kind":"line","id":"check","geometry":[281,82,326,82],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"digest-mismatch-a","geometry":[335,75,351,91],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"digest-mismatch-b","geometry":[335,91,351,75],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"result","geometry":[310,224],"tone":"red","text":"摘要不一致 · 文件需要核查","align":"middle"}]},{"label":"模拟重复业务效果","note":"即使三份摘要相同，若同一操作却出现两张回执，也没有通过本例「世代为 1、回执只有一张」的验收。","marks":[{"kind":"label","id":"file-title","geometry":[99,38],"tone":"ink","text":"落盘 OBJ 字节","align":"middle"},{"kind":"rect","id":"byte-0","geometry":[47,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-1","geometry":[74,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-2","geometry":[101,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-3","geometry":[128,59,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-4","geometry":[47,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-5","geometry":[74,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-6","geometry":[101,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"byte-7","geometry":[128,82,23,19],"tone":"neutral","text":"","align":"middle"},{"kind":"arrow","id":"hash-arrow","geometry":[165,83,234,83],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"hash-method","geometry":[198,69],"tone":"muted","text":"SHA-256","align":"middle"},{"kind":"label","id":"digest","geometry":[264,90],"tone":"teal","text":"h₁","align":"middle"},{"kind":"label","id":"ledger-title","geometry":[474,38],"tone":"ink","text":"权威记录","align":"middle"},{"kind":"rect","id":"ledger","geometry":[387,51,180,127],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"ledger-rule-a","geometry":[387,98,567,98],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"ledger-rule-b","geometry":[387,137,567,137],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,83],"tone":"ink","text":"指针摘要 h₁","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,125],"tone":"ink","text":"回执摘要 h₁","align":"middle"},{"kind":"label","id":"count","geometry":[470,164],"tone":"red","text":"回执数量 2","align":"middle"},{"kind":"arrow","id":"check","geometry":[282,82,374,82],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"check-second","geometry":[281,91,374,122],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"result","geometry":[310,224],"tone":"red","text":"摘要一致 · 回执却有两张","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

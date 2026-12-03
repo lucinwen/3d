@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第十八讲：Data Cleaning &amp; Deduplication · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="18" data-lesson-title="Data Cleaning &amp; Deduplication"><header class="lesson-hero" data-course="3"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-3">数据生产与 QA</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html" selected>第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 18 讲 <span aria-hidden="true">/</span> 51</p><h1>第十八讲：Data Cleaning &amp; Deduplication</h1><p>数据清洗、异常检测、格式/坐标/尺度标准化、几何修复、文件/几何近重复、非破坏处理</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-18-data-cleaning-deduplication.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（6）</summary><ul><li><a href="math-lab.html#icp-alignment">点云怎么对齐，平墙为什么容易滑？</a></li><li><a href="math-lab.html#dedup-distance">近重复、Jaccard、Hamming 与版本差异</a></li><li><a href="math-lab.html#group-leakage">同源样本泄漏概率</a></li><li><a href="math-lab.html#standard-score">均值方差、z-score、MAD 与异常值</a></li><li><a href="math-lab.html#nearest-neighbor-metrics">点云距离：Chamfer 和 Hausdorff</a></li><li><a href="math-lab.html#unit-budget">单位换算、引擎尺度与屏幕大小</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 清洗是改副本，去重是判断关系</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 高度相差 100 倍，还是格式不同？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 什么时候可以动原数据？</a></li><li class="depth-2"><a href="#section-1">三维数据清洗、异常检测、几何去重、近重复检测与数据筛选</a></li><li class="depth-2"><a href="#section-2">学习目标</a></li><li class="depth-2"><a href="#section-3">1. 概念</a></li><li class="depth-3"><a href="#section-4">1.1 Data Cleaning</a></li><li class="depth-3"><a href="#section-5">1.2 Data Deduplication</a></li><li class="depth-3"><a href="#section-6">1.3 Outlier</a></li><li class="depth-3"><a href="#section-7">1.4 Cleaning vs Filtering</a></li><li class="depth-3"><a href="#section-8">1.5 四种处置策略</a></li><li class="depth-2"><a href="#section-9">2. 异常分类</a></li><li class="depth-3"><a href="#section-10">2.1 Geometry Anomaly</a></li><li class="depth-3"><a href="#section-11">2.2 Topology Anomaly</a></li><li class="depth-3"><a href="#section-12">2.3 Point Cloud Anomaly</a></li><li class="depth-3"><a href="#section-13">2.4 Appearance Anomaly</a></li><li class="depth-3"><a href="#section-14">2.5 Semantic Anomaly</a></li><li class="depth-3"><a href="#section-15">2.6 五层验证体系</a></li><li class="depth-2"><a href="#section-16">3. 统计异常检测</a></li><li class="depth-3"><a href="#section-17">3.1 Bounding Box</a></li><li class="depth-3"><a href="#section-18">3.2 Z-score</a></li><li class="depth-3"><a href="#section-19">3.3 MAD / Robust Z-score</a></li><li class="depth-3"><a href="#section-20">3.4 IQR</a></li><li class="depth-3"><a href="#section-21">3.5 多变量异常</a></li><li class="depth-2"><a href="#section-22">4. 几何去重</a></li><li class="depth-3"><a href="#section-23">4.1 第一层：File Hash</a></li><li class="depth-3"><a href="#section-24">4.2 第二层：Canonicalization</a></li><li class="depth-3"><a href="#section-25">4.3 第三层：Geometry Fingerprint</a></li><li class="depth-3"><a href="#section-26">4.4 第四层：Chamfer Distance</a></li><li class="depth-3"><a href="#section-27">4.5 第五层：ICP Alignment</a></li><li class="depth-3"><a href="#section-28">4.6 第六层：Multi-view Render Similarity</a></li><li class="depth-3"><a href="#section-29">4.7 完整六层架构</a></li><li class="depth-2"><a href="#section-30">5. 近重复检测与判定</a></li><li class="depth-3"><a href="#section-31">5.1 阈值</a></li><li class="depth-3"><a href="#section-32">5.2 Precision / Recall</a></li><li class="depth-3"><a href="#section-33">5.3 Duplicate Graph</a></li><li class="depth-3"><a href="#section-34">5.4 重复组保留策略</a></li><li class="depth-3"><a href="#section-35">5.5 ANN</a></li><li class="depth-2"><a href="#section-36">6. 清洗策略与非破坏性处理</a></li><li class="depth-3"><a href="#section-37">6.1 自动修复候选</a></li><li class="depth-3"><a href="#section-38">6.2 Non-destructive Cleaning</a></li><li class="depth-2"><a href="#section-39">7. 工程实现</a></li><li class="depth-3"><a href="#section-40">7.1 扫描文件</a></li><li class="depth-3"><a href="#section-41">7.2 SHA256</a></li><li class="depth-3"><a href="#section-42">7.3 Mesh 基础检查</a></li><li class="depth-3"><a href="#section-43">7.4 退化面与重复面</a></li><li class="depth-3"><a href="#section-44">7.5 非破坏性基础修复示例</a></li><li class="depth-3"><a href="#section-45">7.6 Open3D 点云清洗</a></li><li class="depth-3"><a href="#section-46">7.7 简单几何指纹（仅候选检索）</a></li><li class="depth-3"><a href="#section-47">7.8 FAISS 候选检索</a></li><li class="depth-3"><a href="#section-48">7.9 清洗报告</a></li><li class="depth-2"><a href="#section-49">8. 评价指标</a></li><li class="depth-2"><a href="#section-50">9. 百万级系统设计</a></li><li class="depth-2"><a href="#section-51">10. 面试问题与参考答案</a></li><li class="depth-3"><a href="#section-52">Q1：3D Data Cleaning 包含什么？</a></li><li class="depth-3"><a href="#section-53">Q2：为什么 SHA256 不能完成几何去重？</a></li><li class="depth-3"><a href="#section-54">Q3：如何进行几何近重复检测？</a></li><li class="depth-3"><a href="#section-55">Q4：为什么需要 Precision 和 Recall？</a></li><li class="depth-3"><a href="#section-56">Q5：为什么不能把所有异常删除？</a></li><li class="depth-3"><a href="#section-57">Q6：如何设计百万级去重？</a></li><li class="depth-3"><a href="#section-58">Q7：如何证明清洗有效？</a></li><li class="depth-3"><a href="#section-59">Q8：如何接入 Agent？</a></li><li class="depth-3"><a href="#section-60">高阶追问</a></li><li class="depth-2"><a href="#section-61">11. 小测</a></li><li class="depth-2"><a href="#section-62">参考资料</a></li><li class="depth-2"><a href="#section-63">图片恢复清单</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 清洗是改副本，去重是判断关系</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 高度相差 100 倍，还是格式不同？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 什么时候可以动原数据？</a></li><li class="depth-2"><a href="#section-1">三维数据清洗、异常检测、几何去重、近重复检测与数据筛选</a></li><li class="depth-2"><a href="#section-2">学习目标</a></li><li class="depth-2"><a href="#section-3">1. 概念</a></li><li class="depth-3"><a href="#section-4">1.1 Data Cleaning</a></li><li class="depth-3"><a href="#section-5">1.2 Data Deduplication</a></li><li class="depth-3"><a href="#section-6">1.3 Outlier</a></li><li class="depth-3"><a href="#section-7">1.4 Cleaning vs Filtering</a></li><li class="depth-3"><a href="#section-8">1.5 四种处置策略</a></li><li class="depth-2"><a href="#section-9">2. 异常分类</a></li><li class="depth-3"><a href="#section-10">2.1 Geometry Anomaly</a></li><li class="depth-3"><a href="#section-11">2.2 Topology Anomaly</a></li><li class="depth-3"><a href="#section-12">2.3 Point Cloud Anomaly</a></li><li class="depth-3"><a href="#section-13">2.4 Appearance Anomaly</a></li><li class="depth-3"><a href="#section-14">2.5 Semantic Anomaly</a></li><li class="depth-3"><a href="#section-15">2.6 五层验证体系</a></li><li class="depth-2"><a href="#section-16">3. 统计异常检测</a></li><li class="depth-3"><a href="#section-17">3.1 Bounding Box</a></li><li class="depth-3"><a href="#section-18">3.2 Z-score</a></li><li class="depth-3"><a href="#section-19">3.3 MAD / Robust Z-score</a></li><li class="depth-3"><a href="#section-20">3.4 IQR</a></li><li class="depth-3"><a href="#section-21">3.5 多变量异常</a></li><li class="depth-2"><a href="#section-22">4. 几何去重</a></li><li class="depth-3"><a href="#section-23">4.1 第一层：File Hash</a></li><li class="depth-3"><a href="#section-24">4.2 第二层：Canonicalization</a></li><li class="depth-3"><a href="#section-25">4.3 第三层：Geometry Fingerprint</a></li><li class="depth-3"><a href="#section-26">4.4 第四层：Chamfer Distance</a></li><li class="depth-3"><a href="#section-27">4.5 第五层：ICP Alignment</a></li><li class="depth-3"><a href="#section-28">4.6 第六层：Multi-view Render Similarity</a></li><li class="depth-3"><a href="#section-29">4.7 完整六层架构</a></li><li class="depth-2"><a href="#section-30">5. 近重复检测与判定</a></li><li class="depth-3"><a href="#section-31">5.1 阈值</a></li><li class="depth-3"><a href="#section-32">5.2 Precision / Recall</a></li><li class="depth-3"><a href="#section-33">5.3 Duplicate Graph</a></li><li class="depth-3"><a href="#section-34">5.4 重复组保留策略</a></li><li class="depth-3"><a href="#section-35">5.5 ANN</a></li><li class="depth-2"><a href="#section-36">6. 清洗策略与非破坏性处理</a></li><li class="depth-3"><a href="#section-37">6.1 自动修复候选</a></li><li class="depth-3"><a href="#section-38">6.2 Non-destructive Cleaning</a></li><li class="depth-2"><a href="#section-39">7. 工程实现</a></li><li class="depth-3"><a href="#section-40">7.1 扫描文件</a></li><li class="depth-3"><a href="#section-41">7.2 SHA256</a></li><li class="depth-3"><a href="#section-42">7.3 Mesh 基础检查</a></li><li class="depth-3"><a href="#section-43">7.4 退化面与重复面</a></li><li class="depth-3"><a href="#section-44">7.5 非破坏性基础修复示例</a></li><li class="depth-3"><a href="#section-45">7.6 Open3D 点云清洗</a></li><li class="depth-3"><a href="#section-46">7.7 简单几何指纹（仅候选检索）</a></li><li class="depth-3"><a href="#section-47">7.8 FAISS 候选检索</a></li><li class="depth-3"><a href="#section-48">7.9 清洗报告</a></li><li class="depth-2"><a href="#section-49">8. 评价指标</a></li><li class="depth-2"><a href="#section-50">9. 百万级系统设计</a></li><li class="depth-2"><a href="#section-51">10. 面试问题与参考答案</a></li><li class="depth-3"><a href="#section-52">Q1：3D Data Cleaning 包含什么？</a></li><li class="depth-3"><a href="#section-53">Q2：为什么 SHA256 不能完成几何去重？</a></li><li class="depth-3"><a href="#section-54">Q3：如何进行几何近重复检测？</a></li><li class="depth-3"><a href="#section-55">Q4：为什么需要 Precision 和 Recall？</a></li><li class="depth-3"><a href="#section-56">Q5：为什么不能把所有异常删除？</a></li><li class="depth-3"><a href="#section-57">Q6：如何设计百万级去重？</a></li><li class="depth-3"><a href="#section-58">Q7：如何证明清洗有效？</a></li><li class="depth-3"><a href="#section-59">Q8：如何接入 Agent？</a></li><li class="depth-3"><a href="#section-60">高阶追问</a></li><li class="depth-2"><a href="#section-61">11. 小测</a></li><li class="depth-2"><a href="#section-62">参考资料</a></li><li class="depth-2"><a href="#section-63">图片恢复清单</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 18 讲导读</b></div><h2 id="foundation-entry">入门导览 · 清洗是改副本，去重是判断关系</h2>
+<p>一个模型读不进来、单位看不明白或顶点含非有限数值时，要先登记问题。可重复的标准化可以生成一个新版本，例如把经确认的 cm 转成 m。旧文件不动，变化用记录说明，才能核对到底是采集的问题还是修复的问题。清洗还要分清「坐标修复」和「修改设计」。修复一个翻转法线目标是恢复预期的表面方向，填补杯把的孔可能是在破坏本来正确的结构。</p>
+<p>去重需要比较层次。哈希（hash）可把字节映射为固定长度摘要，相同摘要可用逐字节比较再确认完全相同的文件。不同文件可能只是另存格式或重排索引，几何仍接近。几何指纹（geometry fingerprint）是在特定对齐、采样与尺度协议下对形状的粗略表示，用来检索疑似近重，不足以证明同一资产。第 1 讲介绍网格数据，像点数一样的单字段不能代表拓扑或形状。</p>
+<h2 id="foundation-example">跟算示例 · 高度相差 100 倍，还是格式不同？</h2>
+<p>给出四份合成网格：A 的标尺高度 170，确认单位为 cm；B 高度 1.70，单位 m，且与 A 共享导出源；C 与 B 的字节逐个相同；D 高度 1.70 m，但扶手造型不同。A 的高度换算为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>170</mn><mi mathvariant="normal">/</mi><mn>100</mn><mo>=</mo><mn>1.70</mn></mrow><annotation encoding="application/x-tex">170/100=1.70</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">170/100</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.70</span></span></span></span></span> m。因此不能拿原始的 170 和 1.70 比，未换算前相差 168.30 属于混单位的数字比较。相同高度也无法决定是否相同形状。</p>
+<p>先将 B 和 C 识别为字节拷贝，仍保留二者的路径与来源。对 A 和 B，要在同一坐标、同一尺度、同一采样规则下比表面；在此夹具规定对应点的三处局部偏差为 0、1、2 mm，平均偏差为 1 mm。即使该教学阈值接受，也要结合两者共同导出源，在划分中按同一家族处理。D 假如采样时没覆盖扶手，可能也得到很低偏差。额外比扶手分区或独立局部点，再决定是否近重；不能因整体接近丢掉稀有变体。</p>
+<h2 id="foundation-check">检查点 · 什么时候可以动原数据？</h2>
+<ol>
+<li>同一有效网格转出 OBJ 与 GLB，两个文件哈希不同。能据此判定是两份独立训练资产吗？</li>
+<li>一个杯体和杯把没有共享顶点。自动工具报告两个连通分量。应当合并或删掉杯把吗？</li>
+</ol>
+<p><strong>解 1。</strong> 不行。格式本来会改变字节。沿原始血缘判断同一资产，在可解释的几何协议检查派生关系，仍给两个文件独立制品 ID。</p>
+<p><strong>解 2。</strong> 先看规范是否允许拼装与独立部件。两个分量只描述网格连接。记录有语义的分量、几何贴合及变换，取得规则或资产作者依据后才处理，原文件应留着。</p>
+</section><article class="lesson-body"><h2 id="section-1">三维数据清洗、异常检测、几何去重、近重复检测与数据筛选</h2>
+<blockquote>
+<p>课程 3：3D 数据生产与质量管理<br>
+状态：教学稿已归档；小测与实践尚未验收。<br>
+本讲定位：腾讯混元 3D AI Data 专项。<br>
+归档说明：本文件是本讲结构化教学稿；聊天中展示的图片查询不等于原始图片二进制文件，图片主题另列于文末。</p>
+</blockquote>
+<h2 id="section-2">学习目标</h2>
+<p>建立一套可扩展、可追溯、可回滚的 3D 数据清洗与去重系统。掌握文件级、几何级、拓扑级、点云级、外观级和语义级异常检测；掌握 SHA256、Canonicalization、Geometry Fingerprint、Chamfer、ICP、ANN、Duplicate Graph；理解 Precision/Recall、阈值校准、非破坏性清洗和百万级 Pipeline。</p>
+<h2 id="section-3">1. 概念</h2>
+<h3 id="section-4">1.1 Data Cleaning</h3>
+<p>数据清洗是识别原始数据中的错误、异常、不一致、缺失和无效信息，并按数据用途进行修复、标准化、隔离或剔除。对象包括几何、拓扑、坐标、尺度、法线、材质、UV、纹理、语义标签、元数据和来源。</p>
+<h3 id="section-5">1.2 Data Deduplication</h3>
+<p>数据去重是识别重复或高度相似样本，并控制重复数据对训练和评测的影响。</p>
+<p>三类重复：</p>
+<ul>
+<li>Exact Duplicate：字节内容完全一致。</li>
+<li>Geometric Duplicate：几何相同或近似，但格式、顶点顺序、网格密度或导出方式不同。</li>
+<li>Semantic Near-duplicate：设计/语义高度相似但仍有真实几何差异。</li>
+</ul>
+<p>几何相似不等于应该删除。高模/低模、不同材质版本和不同设计变体可能都具有任务价值。</p>
+<h3 id="section-6">1.3 Outlier</h3>
+<p>异常样本可以是几何、统计、语义、尺度或质量异常。异常候选不等于坏数据；需要结合类别、来源和任务判断。</p>
+<h3 id="section-7">1.4 Cleaning vs Filtering</h3>
+<ul>
+<li>Cleaning：修复和处理数据问题。</li>
+<li>Filtering：按类别、质量、用途选择目标子集。</li>
+</ul>
+<h3 id="section-8">1.5 四种处置策略</h3>
+<ul>
+<li>Pass：直接通过。</li>
+<li>Repair：修复后重新验证。</li>
+<li>Review：低置信度交人工审核。</li>
+<li>Quarantine/Reject：隔离或拒收。</li>
+</ul>
+<p>异常不意味着必须删除。开放曲面、多组件装配、特殊比例和有意重叠可能是合法结构。</p>
+<h2 id="section-9">2. 异常分类</h2>
+<h3 id="section-10">2.1 Geometry Anomaly</h3>
+<ul>
+<li>Invalid Coordinates：NaN、+Inf、-Inf。</li>
+<li>Degenerate Face：面积为零或接近零。</li>
+<li>Self-intersection：表面自相交。</li>
+<li>Missing Geometry：局部结构缺失。</li>
+<li>Scale Anomaly：单位或尺度异常。</li>
+<li>Floating/Disconnected Geometry：悬浮或意外断开的几何碎片。</li>
+</ul>
+<p>三角形面积：
+[
+A=\frac12|(v_2-v_1)\times(v_3-v_1)|
+]
+若 A 接近 0，可能是退化面；阈值必须按单位、归一化尺度和精度校准。</p>
+<h3 id="section-11">2.2 Topology Anomaly</h3>
+<ul>
+<li>Non-manifold Edge / Vertex。</li>
+<li>Duplicate Face。</li>
+<li>Inconsistent Winding。</li>
+<li>Boundary Edge。</li>
+<li>Isolated Vertex。</li>
+<li>Connected Components 异常。</li>
+</ul>
+<p>闭合二流形三角网格的内部边通常由两个面共享；只被一个面使用的边通常是边界边。开放曲面可以合法存在边界。多组件也不必然是错误。</p>
+<h3 id="section-12">2.3 Point Cloud Anomaly</h3>
+<p>Outlier、Duplicate Points、Non-uniform Density、Missing Regions、Registration Artifacts、Background Contamination、Floating Clusters。</p>
+<h3 id="section-13">2.4 Appearance Anomaly</h3>
+<p>Missing Texture、Broken Material Reference、UV Stretching、UV Seam、Texture Corruption、Incorrect Color Space、Inconsistent Material Assignment。</p>
+<h3 id="section-14">2.5 Semantic Anomaly</h3>
+<p>类别错误、部件标签错误、文本与模型不匹配、材质描述错误、左右部件混淆、实例关系错误。需要结合规则、视觉/3D 模型和人工审核。</p>
+<h3 id="section-15">2.6 五层验证体系</h3>
+<ol>
+<li>File-level：能否读取、格式、依赖、损坏。</li>
+<li>Geometry-level：坐标、面片面积、尺度、Bounding Box、自相交。</li>
+<li>Topology-level：连通性、边界、非流形、重复面、法线/绕序。</li>
+<li>Semantic-level：类别、部件、文本、材质、空间关系。</li>
+<li>Task-level：是否符合具体训练目标。</li>
+</ol>
+<h2 id="section-16">3. 统计异常检测</h2>
+<h3 id="section-17">3.1 Bounding Box</h3>
+<p>对顶点集合 V：
+[
+L_x=x_{max}-x_{min},<br>
+L_y=y_{max}-y_{min},<br>
+L_z=z_{max}-z_{min}
+]
+AABB 与坐标轴对齐；OBB 可旋转以贴近物体主方向。可以用尺寸和比例筛查异常，但不能仅凭 Bounding Box 删除样本。</p>
+<h3 id="section-18">3.2 Z-score</h3>
+<p>[
+z_i=\frac{x_i-\mu}{\sigma}
+]
+例如 |z|&gt;3 可标记异常候选。均值和标准差会受极端值影响。</p>
+<h3 id="section-19">3.3 MAD / Robust Z-score</h3>
+<p>[
+m=Median(x),<br>
+MAD=Median(|x_i-m|),<br>
+z_{robust}=\frac{0.6745(x_i-m)}{MAD}
+]
+MAD 对极端值较稳健；MAD=0 时需考虑 IQR、类别分位数或专门规则。</p>
+<h3 id="section-20">3.4 IQR</h3>
+<p>[
+IQR=Q_3-Q_1
+]
+常见候选区间：
+[
+x&lt;Q_1-1.5IQR\quad\text{或}\quad x&gt;Q_3+1.5IQR
+]</p>
+<h3 id="section-21">3.5 多变量异常</h3>
+<p>Mahalanobis Distance：
+[
+D_M(x)=\sqrt{(x-\mu)^T\Sigma^{-1}(x-\mu)}
+]
+考虑特征间相关性，但高维协方差估计和非椭球分布可能带来问题。</p>
+<p>Isolation Forest：异常点通常更容易被随机切分隔离。可用面数、顶点数、尺寸、体积、表面积和几何描述子。</p>
+<p>LOF：比较样本与局部邻居的密度差异，适合发现局部异常。以上方法只发现特征空间异常，不理解语义是否合理。</p>
+<h2 id="section-22">4. 几何去重</h2>
+<h3 id="section-23">4.1 第一层：File Hash</h3>
+<p>[
+h_i=SHA256(file_i)
+]
+相同哈希意味着字节内容完全一致。无法发现格式转换、顶点重排、重新导出或几何相同但文件不同的情况。</p>
+<h3 id="section-24">4.2 第二层：Canonicalization</h3>
+<p>中心化：
+[
+c=\frac1N\sum_i v_i,\quad v_i'=v_i-c
+]
+尺度归一化：
+[
+s=max(L_x,L_y,L_z),\quad v_i''=v_i'/s
+]
+方向统一可用已知姿态、PCA 主轴、特征配准或旋转不变描述子。PCA 对称物体可能主轴不稳定或有符号歧义，不能保证唯一姿态。再使用统一表面采样（Area-weighted、Poisson-disk、Farthest Point Sampling），避免原始顶点分布偏差。</p>
+<h3 id="section-25">4.3 第三层：Geometry Fingerprint</h3>
+<p>可组合：</p>
+<ul>
+<li>Bounding Box：尺寸、比例、主方向、OBB。</li>
+<li>Surface Area / Volume / A/V（开放曲面体积可能无定义）。</li>
+<li>D2 Distance Histogram。</li>
+<li>FPFH、SHOT 等局部描述子。</li>
+<li>Learned Embeddings。</li>
+</ul>
+<p>不同描述子有不同适用场景，不能视为完全等价。</p>
+<h3 id="section-26">4.4 第四层：Chamfer Distance</h3>
+<p>[
+CD(P,Q)=\frac1N\sum_{p\in P}\min_{q\in Q}|p-q|^2+
+\frac1M\sum_{q\in Q}\min_{p\in P}|q-p|^2
+]
+CD 适合几何相似性比较，但不能单独决定删除；相似设计可能有很低 CD。</p>
+<h3 id="section-27">4.5 第五层：ICP Alignment</h3>
+<p>[
+P'=RP+t
+]
+先对齐再计算 CD。ICP 对初始值敏感，可能受对称结构、重复部件和大差异影响，不能保证全局最优。</p>
+<h3 id="section-28">4.6 第六层：Multi-view Render Similarity</h3>
+<p>渲染 Front、Back、Left、Right、Top、Perspective 等视图，使用 pHash、SSIM、LPIPS、CLIP Embedding 辅助召回。受相机、材质、光照、遮挡影响，不能单独作为几何重复最终判据。</p>
+<h3 id="section-29">4.7 完整六层架构</h3>
+<ol>
+<li>File Hash。</li>
+<li>Canonicalization。</li>
+<li>Geometry Fingerprint。</li>
+<li>Candidate Retrieval。</li>
+<li>Fine-grained Geometry Matching。</li>
+<li>Duplicate Decision。</li>
+</ol>
+<p>Candidate Retrieval 与 Final Verification 必须区分：前者尽量召回候选，后者减少误删。</p>
+<h2 id="section-30">5. 近重复检测与判定</h2>
+<h3 id="section-31">5.1 阈值</h3>
+<p>[
+D(A,B)=CD(P_A,P_B),<br>
+D(A,B)&lt;\tau
+]
+可标记为相似候选。没有适用于所有类别的固定阈值。需按归一化方法、采样、平方/非平方距离、类别、任务和人工标签校准。</p>
+<h3 id="section-32">5.2 Precision / Recall</h3>
+<p>[
+Precision=\frac{TP}{TP+FP},<br>
+Recall=\frac{TP}{TP+FN},<br>
+F1=2\frac{Precision\cdot Recall}{Precision+Recall}
+]
+Precision 低会误删有效设计；Recall 低会漏掉重复。还应关注类别级 Precision/Recall、稀有样本误删率、人工审核成本和有效数据保留率。</p>
+<h3 id="section-33">5.3 Duplicate Graph</h3>
+<p>[
+G=(V,E)
+]
+节点是模型，边表示重复或近重复关系。可用 Connected Components、Union-Find 或 Clustering 组织资产家族。</p>
+<p>相似关系不一定传递：A~B、B~C 不保证 A~C。高风险删除需进行组内成对验证、代表样本比较、Complete-linkage 等约束或人工审核。</p>
+<h3 id="section-34">5.4 重复组保留策略</h3>
+<p>不要默认每组只留一个文件。原始扫描、高模、低模、带 UV 版本、带材质 GLB 可能对不同任务有价值。建立 Asset Family，保留派生关系，按任务选择合适版本。</p>
+<h3 id="section-35">5.5 ANN</h3>
+<p>百万规模两两比较需要约 N(N-1)/2 次比较，成本过高。将模型编码为向量 z∈R^d，使用 FAISS、HNSW、ScaNN、Annoy 等进行 Top-K 候选召回，再做精确几何验证。ANN 近邻不是重复事实。</p>
+<h2 id="section-36">6. 清洗策略与非破坏性处理</h2>
+<h3 id="section-37">6.1 自动修复候选</h3>
+<ul>
+<li>NaN/Inf：删除或隔离关联数据，不盲目补坐标。</li>
+<li>Duplicate Vertices：Merge Vertices，注意 UV、法线和材质边界。</li>
+<li>Duplicate Faces：Remove Duplicate Faces，确认非有意重叠。</li>
+<li>Degenerate Faces：删除并检查局部损伤。</li>
+<li>Inconsistent Normals：重算法线，开放表面需方向参考。</li>
+<li>Isolated Vertices：清理未引用顶点，确认特殊属性用途。</li>
+<li>Point Cloud Outliers：统计/半径过滤，避免误删细长结构。</li>
+<li>Noise：平滑或去噪，注意细节损失。</li>
+</ul>
+<p>几何位置相同的顶点不一定属性相同；UV、法线、材质边界可能要求保留分裂顶点。</p>
+<h3 id="section-38">6.2 Non-destructive Cleaning</h3>
+<p>保留 Raw、Staging、Processed、Approved、Quarantine。每次处理记录：</p>
+<ul>
+<li>原始文件和哈希。</li>
+<li>处理版本与参数。</li>
+<li>检测问题。</li>
+<li>实际执行操作。</li>
+<li>修复前后指标。</li>
+<li>删除/修改元素。</li>
+<li>人工审核。</li>
+<li>回滚信息。</li>
+</ul>
+<p>不要覆盖原始数据。</p>
+<h2 id="section-39">7. 工程实现</h2>
+<p>环境：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">pip install numpy scipy trimesh open3d scikit-learn
+</code></pre>
+</div><h3 id="section-40">7.1 扫描文件</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from pathlib import Path
+ROOT = Path("data/raw")
+SUPPORTED = {".obj", ".ply", ".stl", ".glb", ".gltf"}
+files = [p for p in ROOT.rglob("*")
+         if p.is_file() and p.suffix.lower() in SUPPORTED]
+print("Total assets:", len(files))
+</code></pre>
+</div><p>实际工程应按 Asset Manifest 管理多文件资产；OBJ 可能依赖 MTL/纹理，GLB 可能包含多个 Mesh。</p>
+<h3 id="section-41">7.2 SHA256</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import hashlib
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+def find_exact_duplicates(files):
+    seen, duplicates = {}, []
+    for path in files:
+        digest = sha256_file(path)
+        if digest in seen:
+            duplicates.append({
+                "duplicate": str(path),
+                "original": seen[digest],
+                "hash": digest
+            })
+        else:
+            seen[digest] = str(path)
+    return duplicates
+</code></pre>
+</div><h3 id="section-42">7.3 Mesh 基础检查</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import trimesh
+import numpy as np
+
+def inspect_mesh(path):
+    mesh = trimesh.load(path, force="mesh", process=False)
+    vertices = np.asarray(mesh.vertices)
+    faces = np.asarray(mesh.faces)
+    return {
+        "path": str(path),
+        "is_empty": mesh.is_empty,
+        "vertex_count": len(vertices),
+        "face_count": len(faces),
+        "finite_vertices": bool(np.isfinite(vertices).all()),
+        "bounds": mesh.bounds.tolist() if len(vertices) else None,
+        "watertight": bool(mesh.is_watertight),
+        "winding_consistent": bool(mesh.is_winding_consistent)
+    }
+</code></pre>
+</div><p>process=False 用于尽量保留输入状态以供原始检测；读取阶段自动修复会改变证据。</p>
+<h3 id="section-43">7.4 退化面与重复面</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import numpy as np
+
+def triangle_areas(vertices, faces):
+    tri = vertices[faces]
+    a = tri[:, 1] - tri[:, 0]
+    b = tri[:, 2] - tri[:, 0]
+    return 0.5 * np.linalg.norm(np.cross(a, b), axis=1)
+
+def inspect_faces(vertices, faces, area_eps=1e-12):
+    areas = triangle_areas(vertices, faces)
+    degenerate = areas &lt; area_eps
+    canonical = np.sort(faces, axis=1)
+    unique = np.unique(canonical, axis=0)
+    return {
+        "degenerate_face_count": int(degenerate.sum()),
+        "duplicate_face_count": int(len(faces) - len(unique)),
+        "min_area": float(areas.min()) if len(areas) else None
+    }
+</code></pre>
+</div><p>area_eps 是示例阈值，需根据单位、尺度、数值精度校准。</p>
+<h3 id="section-44">7.5 非破坏性基础修复示例</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import trimesh
+
+def clean_mesh_copy(source_path, output_path):
+    mesh = trimesh.load(source_path, force="mesh", process=False)
+    if mesh.is_empty:
+        raise ValueError("Empty mesh")
+    before = {"vertices": len(mesh.vertices), "faces": len(mesh.faces)}
+    cleaned = mesh.copy()
+    cleaned.process(validate=False)
+    cleaned.process(validate=True)
+    after = {"vertices": len(cleaned.vertices), "faces": len(cleaned.faces)}
+    cleaned.export(output_path)
+    return {"before": before, "after": after}
+</code></pre>
+</div><p>这只是基础网格处理，不保证修复所有自相交、非流形、语义组件、UV 和纹理问题。必须对比修复前后结果。</p>
+<h3 id="section-45">7.6 Open3D 点云清洗</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import open3d as o3d
+pcd = o3d.io.read_point_cloud("data/raw/scan.ply")
+down = pcd.voxel_down_sample(voxel_size=0.005)
+cleaned, indices = down.remove_statistical_outlier(
+    nb_neighbors=20, std_ratio=2.0
+)
+outliers = down.select_by_index(indices, invert=True)
+print(len(pcd.points), len(cleaned.points), len(outliers.points))
+</code></pre>
+</div><p>参数依赖单位和采样密度；需要检查是否误删细长结构。</p>
+<h3 id="section-46">7.7 简单几何指纹（仅候选检索）</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import numpy as np
+import trimesh
+
+def geometry_fingerprint(path):
+    mesh = trimesh.load(path, force="mesh")
+    if mesh.is_empty:
+        raise ValueError("Empty mesh")
+    vertices = np.asarray(mesh.vertices)
+    vertices = vertices - vertices.mean(axis=0)
+    scale = np.max(np.ptp(vertices, axis=0))
+    if scale &lt;= 1e-12:
+        raise ValueError("Degenerate geometry")
+    vertices = vertices / scale
+    normalized = trimesh.Trimesh(
+        vertices=vertices, faces=mesh.faces, process=False
+    )
+    points, _ = trimesh.sample.sample_surface(normalized, 2048)
+    bbox = np.sort(np.ptp(vertices, axis=0))
+    radial = np.linalg.norm(points, axis=1)
+    hist, _ = np.histogram(radial, bins=32, range=(0, 1.5), density=True)
+    return np.concatenate([bbox, hist])
+</code></pre>
+</div><p>该指纹没有消除任意旋转；径向直方图会丢失方向和局部结构信息，只能用于粗筛，不可作为最终重复判据。</p>
+<h3 id="section-47">7.8 FAISS 候选检索</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import faiss
+import numpy as np
+fingerprints = np.asarray(fingerprints, dtype=np.float32)
+index = faiss.IndexFlatL2(fingerprints.shape[1])
+index.add(fingerprints)
+distances, indices = index.search(fingerprints[:1], 10)
+</code></pre>
+</div><p>IndexFlatL2 是精确向量搜索，不是 ANN；百万规模可按召回、内存和延迟需求考虑 IVF/HNSW 等索引。向量近邻仍需几何验证。</p>
+<h3 id="section-48">7.9 清洗报告</h3>
+<p>每个资产记录 asset_id、original_hash、pipeline_version、processing_config、detected_issues、repair_operations、before_metrics、after_metrics、decision、reviewer、日志、规则版本和修复后哈希。参数配置不等于实际执行成功，必须记录实际处理数量。</p>
+<h2 id="section-49">8. 评价指标</h2>
+<ul>
+<li>Parsing Success Rate。</li>
+<li>Invalid Geometry Rate。</li>
+<li>Non-manifold Rate。</li>
+<li>Repair Success Rate。</li>
+<li>False Rejection Rate。</li>
+<li>Retention Rate。</li>
+<li>Duplicate Rate。</li>
+<li>Review Rate。</li>
+<li>Processing Throughput。</li>
+<li>Duplicate Precision / Recall / F1。</li>
+<li>Candidate Recall@K。</li>
+<li>False Positive Rate。</li>
+<li>稀有类别误删率。</li>
+<li>人工审核成本。</li>
+</ul>
+<p>阈值校准必须使用人工标注的正负样本对，并按类别和任务分层。不要把教学示例阈值直接用于生产。</p>
+<h2 id="section-50">9. 百万级系统设计</h2>
+<p>数据规模示例：100 万资产、平均 20 MB，原始数据约 20 TB（不含中间文件、渲染和版本）。</p>
+<p>架构：</p>
+<ol>
+<li>Raw Asset Storage：原始文件不可覆盖。</li>
+<li>Parallel Ingestion：解析、元数据、依赖检查。</li>
+<li>File Hash：精确去重。</li>
+<li>Geometry QA / Topology QA。</li>
+<li>Canonicalization / Fingerprinting。</li>
+<li>ANN Candidate Retrieval。</li>
+<li>Geometric Verification / Duplicate Graph。</li>
+<li>Repair / Review / Reject。</li>
+<li>Approved Dataset + Cleaning Report。</li>
+</ol>
+<p>工程组件：</p>
+<ul>
+<li>Task Queue：任务拆分。</li>
+<li>Worker Pool：并行处理。</li>
+<li>Object Storage：存原始与处理文件。</li>
+<li>Metadata Database：存索引和报告。</li>
+<li>Retry：失败重试，超限隔离。</li>
+<li>Idempotency：同一资产、处理版本和配置不重复产生不可控写入。</li>
+</ul>
+<p>示例 Job ID：
+[
+JobID=Hash(AssetID+PipelineVersion+Config)
+]</p>
+<p>三级筛选：</p>
+<ul>
+<li>Stage 1 低成本：Hash、解析、面数、Bounding Box、非法坐标。</li>
+<li>Stage 2 中成本：指纹、统计特征、ANN。</li>
+<li>Stage 3 高成本：ICP、Chamfer、局部几何、多视角渲染、人工审核。</li>
+</ul>
+<h2 id="section-51">10. 面试问题与参考答案</h2>
+<h3 id="section-52">Q1：3D Data Cleaning 包含什么？</h3>
+<p>从文件、几何、拓扑、外观、语义和任务适用性分层检查；按问题类型通过、修复、审核或拒收。</p>
+<h3 id="section-53">Q2：为什么 SHA256 不能完成几何去重？</h3>
+<p>SHA256 比较字节内容，无法识别格式转换、顶点重排、重新导出或几何相同但文件不同的情况。</p>
+<h3 id="section-54">Q3：如何进行几何近重复检测？</h3>
+<p>统一坐标/尺度和采样；提取指纹或 Embedding；ANN 召回候选；ICP 对齐；Chamfer、Hausdorff 和局部特征验证；再结合语义和来源判断。</p>
+<h3 id="section-55">Q4：为什么需要 Precision 和 Recall？</h3>
+<p>Precision 低会误删有效设计；Recall 低会漏掉重复。通过标注验证集校准阈值，并按类别、用途和误删成本制定策略。</p>
+<h3 id="section-56">Q5：为什么不能把所有异常删除？</h3>
+<p>开放曲面、多组件装配、特殊比例和有意重叠可能合法；需要结合任务判定。</p>
+<h3 id="section-57">Q6：如何设计百万级去重？</h3>
+<p>文件哈希 → 几何标准化和指纹 → ANN 候选召回 → ICP/Chamfer/局部几何验证 → 重复关系图 → 按任务保留资产家族。</p>
+<h3 id="section-58">Q7：如何证明清洗有效？</h3>
+<p>比较解析率、异常率、重复率、类别分布、多样性和人工审核结果；用固定测试集验证模型效果。不能只看清洗率。</p>
+<h3 id="section-59">Q8：如何接入 Agent？</h3>
+<p>将解析、检测、召回、匹配、修复、验收封装为工具；Agent 规划并编排，处理重试、策略切换和人工介入；保存版本、哈希和报告。</p>
+<h3 id="section-60">高阶追问</h3>
+<ol>
+<li>CD 很低但设计不同，怎样识别？检查局部结构、部件数量、语义、视角轮廓和关键特征。</li>
+<li>Recall 高而 Precision 低，怎样改进？提高精细验证、引入局部几何和语义约束、类别阈值、困难负样本和人工审核。</li>
+<li>如何防止误删稀有资产？类别分层、长尾标记、保留资产家族和人工审核。</li>
+<li>清洗后指标提高但生成质量下降，如何分析？检查过度清洗、长尾损失、分布变化、合成比例、类别平衡；通过版本回滚和分层消融实验定位。</li>
+</ol>
+<h2 id="section-61">11. 小测</h2>
+<p>基础题：</p>
+<ol>
+<li>SHA256 能识别什么？</li>
+<li>为什么需要 Canonicalization？</li>
+<li>退化三角面面积公式？</li>
+<li>MAD 为什么稳健？</li>
+<li>ICP 解决什么问题？</li>
+<li>CD 低能否证明完全重复？</li>
+<li>ANN 的作用？</li>
+<li>Precision 低意味着什么？</li>
+<li>为什么不能删除所有异常？</li>
+<li>为什么百万级去重需要多阶段检索？</li>
+</ol>
+<p>高阶题：</p>
+<ol>
+<li>设计百万级 3D Mesh 去重系统，识别文件重复、不同格式、旋转缩放后的相同模型和相似但不应删除的模型。</li>
+<li>对含非流形边、退化面、重复顶点、UV 接缝和多组件的 Mesh 设计非破坏性清洗策略。</li>
+<li>Recall 98%、Precision 70%，且训练多样性下降，分析原因并设计实验。</li>
+</ol>
+<p>评分建议：异常检测 20%，几何去重 25%，统计评价 20%，工程系统 20%，数据治理与长尾保护 15%。完成测验与实践后才能标记 mastered。</p>
+<h2 id="section-62">参考资料</h2>
+<ul>
+<li>Open3D：Point Cloud Outlier Removal. <a href="https://www.open3d.org/html/tutorial/geometry/pointcloud_outlier_removal.html">https://www.open3d.org/html/tutorial/geometry/pointcloud_outlier_removal.html</a></li>
+<li>Open3D：Point Cloud / Voxel Downsampling. <a href="https://www.open3d.org/docs/latest/tutorial/t_geometry/pointcloud.html">https://www.open3d.org/docs/latest/tutorial/t_geometry/pointcloud.html</a></li>
+<li>Trimesh：Mesh Processing and Validation. <a href="https://trimesh.org/">https://trimesh.org/</a></li>
+<li>FAISS：Similarity Search and Clustering of Dense Vectors. <a href="https://faiss.ai/">https://faiss.ai/</a></li>
+<li>PointNet++. <a href="https://arxiv.org/abs/1706.02413">https://arxiv.org/abs/1706.02413</a></li>
+<li>DGCNN. <a href="https://arxiv.org/abs/1801.07829">https://arxiv.org/abs/1801.07829</a></li>
+</ul>
+<h2 id="section-63">图片恢复清单</h2>
+<p>聊天中的图片查询/示意图不是原始二进制图片备份。恢复原图时逐一核验：</p>
+<ol>
+<li>3D mesh corrupted geometry / holes / non-manifold / self-intersection。</li>
+<li>Exact duplicate 3D models。</li>
+<li>Geometric near-duplicate high/low poly models。</li>
+<li>Semantic near-duplicate chair variants。</li>
+<li>Bounding Box AABB/OBB。</li>
+<li>Z-score/MAD/IQR/Isolation Forest/LOF diagrams。</li>
+<li>Geometry fingerprint and shape descriptors。</li>
+<li>ICP alignment before/after。</li>
+<li>Chamfer nearest-neighbor correspondences。</li>
+<li>Multi-view render similarity.</li>
+<li>Duplicate Graph / asset family.</li>
+<li>ANN candidate retrieval.</li>
+<li>Non-destructive cleaning stages.</li>
+<li>Million-scale cleaning pipeline.</li>
+<li>Precision/Recall and threshold calibration visualizations.</li>
+</ol>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-17.html"><span>上一讲</span><strong>第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</strong></a><a href="lesson-19.html"><span>下一讲</span><strong>第 19 讲 · Semantic Annotation &amp; Part Labeling</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="cv-figure" id="visual-18-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-18-1.svg" data-cv-zoom aria-label="查看大图 · 同一网格的四种几何状态"><img src="assets/course-visual/visual-18-1.svg" alt="四个同轮廓三角网格特写，分别标出正常面、三点共线造成的退化面、内部交叉面、缺失面后露出的开边。" loading="lazy" decoding="async" width="780" height="414"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">同一网格的四种几何状态</strong><p>从同一个手绘网格修改缺陷。红色实线与虚线分别标出交叉或缺失的位置，处理前仍需核对容差和资产用途。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-18-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-18-data-cleaning-deduplication.md · 18.7 Geometry Anomaly</span></details></div></figcaption></figure><figure class="course-motion" id="motion-robust-scale" aria-labelledby="motion-title-robust-scale">
+  <figcaption id="motion-title-robust-scale">一个异常尺寸怎样拉动统计中心</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="一个异常尺寸怎样拉动统计中心的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>正常批次</strong> · 六个示意观测集中在 9–13，均值和中位数都在 11。</li><li><strong>加入离群点</strong> · 误导入的观测值 45 把均值拉到约 15.86，同时抬高以均值为中心的标准差。</li><li><strong>用中位数和 MAD</strong> · 中位数仍为 11，绝对偏差的中位数为 1。稳健统计便于定位异常，再结合单位和类别复核。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-18-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-18-2.svg" data-cv-zoom aria-label="查看大图 · 字节不同之后，怎样复核两份几何的关系"><img src="assets/course-visual/visual-18-2.svg" alt="左侧两把同形椅的A和B文件摘要不同、形状相同。右侧同角度的A和C外形相似，但C少一个横梁。" loading="lazy" decoding="async" width="780" height="407"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">字节不同之后，怎样复核两份几何的关系</strong><p>先用字节摘要检查完全相同的文件，再用规范化的形状与局部检查复核近重复候选。示意的摘要用字母代号，没有声称对椅图运行哈希。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-18-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-18-data-cleaning-deduplication.md · 四、几何去重</span></details></div></figcaption></figure><figure class="course-motion" id="motion-duplicate-chain" aria-labelledby="motion-title-duplicate-chain">
+  <figcaption id="motion-title-duplicate-chain">A 像 B、B 像 C，能直接删除 C 吗？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="A 像 B、B 像 C，能直接删除 C 吗？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>支持 A↔B</strong> · 候选 A、B 的示意相似度为 0.96，达到 0.90 阈值，因此连一条候选边。</li><li><strong>支持 B↔C</strong> · B、C 同样达到阈值。三个资产连成了一个候选连通分量。</li><li><strong>复核 A↔C</strong> · A、C 的直接分数只有 0.82。删除前可检查组内两两关系，并区分真正重复、同族变体和不同层级细节。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-clean-copy-rollback" aria-labelledby="motion-title-clean-copy-rollback">
+  <figcaption id="motion-title-clean-copy-rollback">自动删错面，还能找回哪一份？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="自动删错面，还能找回哪一份？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>复制源文件</strong> · 源文件 g0 只读。橙色网片是靠背的一处装饰，把同一份几何复制到工作目录做检查。</li><li><strong>误删装饰</strong> · 清洗把装饰误判成噪声，候选 g1 缺少网片。源文件中的装饰依然完整。</li><li><strong>修正后重跑</strong> · 从 g0 按修正后的规则重跑，得到可复核的候选 g2。保留两个候选、操作参数及修复记录。</li></ol></noscript>
+</figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

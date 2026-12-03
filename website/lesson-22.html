@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第二十二讲：Training Dataset Construction · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="22" data-lesson-title="Training Dataset Construction"><header class="lesson-hero" data-course="3"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-3">数据生产与 QA</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html" selected>第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 22 讲 <span aria-hidden="true">/</span> 51</p><h1>第二十二讲：Training Dataset Construction</h1><p>目标任务与分布、训练/验证/测试角色、分组和分层划分、时间/域外评估、训练集内拟合与增强、分布审计和泄漏防范</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/examples/lesson22/README.md">工程实验</a><a href="downloads/lessons/lesson-22-training-dataset-construction.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（8）</summary><ul><li><a href="math-lab.html#dedup-distance">近重复、Jaccard、Hamming 与版本差异</a></li><li><a href="math-lab.html#group-leakage">同源样本泄漏概率</a></li><li><a href="math-lab.html#stratified-sampling">分层比例、总变差与目标分布</a></li><li><a href="math-lab.html#standard-score">均值方差、z-score、MAD 与异常值</a></li><li><a href="math-lab.html#paired-uncertainty">配对均值、效应量和置信区间</a></li><li><a href="math-lab.html#weighted-aggregation">加权平均：总体由哪些样本组成</a></li><li><a href="math-lab.html#paired-sample-size">配对样本量：想分辨的差越小，要测得越多</a></li><li><a href="math-lab.html#audit-weight">逆概率加权与分层人工抽检</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 将「课后练习」和「最后考试」分开</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 8 张图随机分错，成绩可能只是识别熟人</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 产物变化会不会带来泄漏？</a></li><li class="depth-2"><a href="#section-1">训练数据集构建：控制分布、划分偏差和数据泄漏</a></li><li class="depth-2"><a href="#section-2">一、概念：数据集构建是在设计什么？</a></li><li class="depth-3"><a href="#section-3">1.1 它同时是一项训练设计和评估设计</a></li><li class="depth-3"><a href="#section-4">1.2 先写目标：你希望泛化到哪里？</a></li><li class="depth-3"><a href="#section-5">1.3 训练、验证、测试分别负责什么？</a></li><li class="depth-3"><a href="#section-6">1.4 文件、样本和独立单位不是同一件事</a></li><li class="depth-2"><a href="#section-7">二、原理：为什么“随机划分”仍可能错？</a></li><li class="depth-3"><a href="#section-8">2.1 评测估计的是某个分布下的风险</a></li><li class="depth-3"><a href="#section-9">2.2 没有泄漏，也可能没有代表性</a></li><li class="depth-3"><a href="#section-10">2.3 随机的是文件，不代表独立的是物体</a></li><li class="depth-3"><a href="#section-11">2.4 分组隔离是一个约束</a></li><li class="depth-3"><a href="#section-12">2.5 不只是重复文件：七种常见泄漏</a></li><li class="depth-3"><a href="#section-13">2.6 需要学习的预处理状态，只从训练部分取得</a></li><li class="depth-3"><a href="#section-14">2.7 先去重再划分，与先划分再拟合并不矛盾</a></li><li class="depth-2"><a href="#section-15">三、数据结构：一份可维护的数据集应该有哪些记录？</a></li><li class="depth-3"><a href="#section-16">3.1 每条样本至少回答四类问题</a></li><li class="depth-3"><a href="#section-17">3.2 划分规则和划分结果都要保存</a></li><li class="depth-3"><a href="#section-18">3.3 训练数据加载器要区分输入字段与审计字段</a></li><li class="depth-2"><a href="#section-19">四、算法：怎样构建可信的划分与训练流程？</a></li><li class="depth-3"><a href="#section-20">4.1 第一步：定义任务契约</a></li><li class="depth-3"><a href="#section-21">4.2 第二步：先建立不能拆开的组</a></li><li class="depth-3"><a href="#section-22">4.3 第三步：在整组隔离的前提下考虑分层</a></li><li class="depth-3"><a href="#section-23">4.4 第四步：选择适合任务的划分方式</a></li><li class="depth-3"><a href="#section-24">4.5 第五步：冻结划分，再拟合、采样和增强</a></li><li class="depth-3"><a href="#section-25">4.6 第六步：训练采样不必复制测试分布</a></li><li class="depth-3"><a href="#section-26">4.7 第七步：增强要继承来源，并正确变换标签</a></li><li class="depth-3"><a href="#section-27">4.8 第八步：比例服从样本支持与评测精度</a></li><li class="depth-3"><a href="#section-28">4.9 第九步：发现测试污染后，保存事实并修订评估</a></li><li class="depth-2"><a href="#section-29">五、工程实现：一个可以实际运行的构建实验</a></li><li class="depth-3"><a href="#section-30">5.1 实验要验证什么？</a></li><li class="depth-3"><a href="#section-31">5.2 相同比例，可以得到完全不同的评测协议</a></li><li class="depth-3"><a href="#section-32">5.3 预处理要检查实际成员，不能只信一个声明</a></li><li class="depth-3"><a href="#section-33">5.4 八种故障，必须明确失败</a></li><li class="depth-3"><a href="#section-34">5.5 为什么代码里还放了一个“身份查表”基线？</a></li><li class="depth-3"><a href="#section-35">5.6 这个实验的证据边界</a></li><li class="depth-2"><a href="#section-36">六、评价指标：如何验收一个构建好的数据集？</a></li><li class="depth-3"><a href="#section-37">6.1 支持数：同时数记录、资产和组</a></li><li class="depth-3"><a href="#section-38">6.2 已知关系暴露率：写清分母</a></li><li class="depth-3"><a href="#section-39">6.3 分布差异：先选参照，再计算差距</a></li><li class="depth-3"><a href="#section-40">6.4 逐记录平均与逐资产平均回答不同问题</a></li><li class="depth-3"><a href="#section-41">6.5 平衡测试成绩，不能自动当作生产成绩</a></li><li class="depth-3"><a href="#section-42">6.6 不确定性要按依赖关系计算</a></li><li class="depth-3"><a href="#section-43">6.7 一个可以采用的发布验收表</a></li><li class="depth-2"><a href="#section-44">七、实际案例：构建“未见物体的部件分割”数据集</a></li><li class="depth-3"><a href="#section-45">7.1 先写任务卡</a></li><li class="depth-3"><a href="#section-46">7.2 先处理版本，再建立分组</a></li><li class="depth-3"><a href="#section-47">7.3 分开保留三种评测用途</a></li><li class="depth-3"><a href="#section-48">7.4 发布包至少包含什么？</a></li><li class="depth-2"><a href="#section-49">八、面试追问：从“会切数据”到“会解释证据”</a></li><li class="depth-3"><a href="#section-50">8.1 问：按 8:1:1 切分为什么还可能不可信？</a></li><li class="depth-3"><a href="#section-51">8.2 问：Stratification 和 Grouping 谁优先？</a></li><li class="depth-3"><a href="#section-52">8.3 问：已有 asset_id，为什么还要 family_id 或 leakage_group_id？</a></li><li class="depth-3"><a href="#section-53">8.4 问：预处理必须全部在切分后进行吗？</a></li><li class="depth-3"><a href="#section-54">8.5 问：长尾类别太少，应把测试集也过采样吗？</a></li><li class="depth-3"><a href="#section-55">8.6 问：某类别只有两个独立组，能保证 train、val、test 都有它吗？</a></li><li class="depth-3"><a href="#section-56">8.7 问：测试集一定只能运行一次吗？</a></li><li class="depth-3"><a href="#section-57">8.8 问：家族零重叠、测试高分，上线却很差，先查什么？</a></li><li class="depth-2"><a href="#section-58">九、小测：检验你是否能设计一份可信划分</a></li><li class="depth-3"><a href="#section-59">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-60">9.2 三道分析题</a></li><li class="depth-3"><a href="#section-61">9.3 动手作业</a></li><li class="depth-2"><a href="#section-62">本讲参考资料</a></li><li class="depth-2"><a href="#section-63">课程资料与维护记录</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 将「课后练习」和「最后考试」分开</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 8 张图随机分错，成绩可能只是识别熟人</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 产物变化会不会带来泄漏？</a></li><li class="depth-2"><a href="#section-1">训练数据集构建：控制分布、划分偏差和数据泄漏</a></li><li class="depth-2"><a href="#section-2">一、概念：数据集构建是在设计什么？</a></li><li class="depth-3"><a href="#section-3">1.1 它同时是一项训练设计和评估设计</a></li><li class="depth-3"><a href="#section-4">1.2 先写目标：你希望泛化到哪里？</a></li><li class="depth-3"><a href="#section-5">1.3 训练、验证、测试分别负责什么？</a></li><li class="depth-3"><a href="#section-6">1.4 文件、样本和独立单位不是同一件事</a></li><li class="depth-2"><a href="#section-7">二、原理：为什么“随机划分”仍可能错？</a></li><li class="depth-3"><a href="#section-8">2.1 评测估计的是某个分布下的风险</a></li><li class="depth-3"><a href="#section-9">2.2 没有泄漏，也可能没有代表性</a></li><li class="depth-3"><a href="#section-10">2.3 随机的是文件，不代表独立的是物体</a></li><li class="depth-3"><a href="#section-11">2.4 分组隔离是一个约束</a></li><li class="depth-3"><a href="#section-12">2.5 不只是重复文件：七种常见泄漏</a></li><li class="depth-3"><a href="#section-13">2.6 需要学习的预处理状态，只从训练部分取得</a></li><li class="depth-3"><a href="#section-14">2.7 先去重再划分，与先划分再拟合并不矛盾</a></li><li class="depth-2"><a href="#section-15">三、数据结构：一份可维护的数据集应该有哪些记录？</a></li><li class="depth-3"><a href="#section-16">3.1 每条样本至少回答四类问题</a></li><li class="depth-3"><a href="#section-17">3.2 划分规则和划分结果都要保存</a></li><li class="depth-3"><a href="#section-18">3.3 训练数据加载器要区分输入字段与审计字段</a></li><li class="depth-2"><a href="#section-19">四、算法：怎样构建可信的划分与训练流程？</a></li><li class="depth-3"><a href="#section-20">4.1 第一步：定义任务契约</a></li><li class="depth-3"><a href="#section-21">4.2 第二步：先建立不能拆开的组</a></li><li class="depth-3"><a href="#section-22">4.3 第三步：在整组隔离的前提下考虑分层</a></li><li class="depth-3"><a href="#section-23">4.4 第四步：选择适合任务的划分方式</a></li><li class="depth-3"><a href="#section-24">4.5 第五步：冻结划分，再拟合、采样和增强</a></li><li class="depth-3"><a href="#section-25">4.6 第六步：训练采样不必复制测试分布</a></li><li class="depth-3"><a href="#section-26">4.7 第七步：增强要继承来源，并正确变换标签</a></li><li class="depth-3"><a href="#section-27">4.8 第八步：比例服从样本支持与评测精度</a></li><li class="depth-3"><a href="#section-28">4.9 第九步：发现测试污染后，保存事实并修订评估</a></li><li class="depth-2"><a href="#section-29">五、工程实现：一个可以实际运行的构建实验</a></li><li class="depth-3"><a href="#section-30">5.1 实验要验证什么？</a></li><li class="depth-3"><a href="#section-31">5.2 相同比例，可以得到完全不同的评测协议</a></li><li class="depth-3"><a href="#section-32">5.3 预处理要检查实际成员，不能只信一个声明</a></li><li class="depth-3"><a href="#section-33">5.4 八种故障，必须明确失败</a></li><li class="depth-3"><a href="#section-34">5.5 为什么代码里还放了一个“身份查表”基线？</a></li><li class="depth-3"><a href="#section-35">5.6 这个实验的证据边界</a></li><li class="depth-2"><a href="#section-36">六、评价指标：如何验收一个构建好的数据集？</a></li><li class="depth-3"><a href="#section-37">6.1 支持数：同时数记录、资产和组</a></li><li class="depth-3"><a href="#section-38">6.2 已知关系暴露率：写清分母</a></li><li class="depth-3"><a href="#section-39">6.3 分布差异：先选参照，再计算差距</a></li><li class="depth-3"><a href="#section-40">6.4 逐记录平均与逐资产平均回答不同问题</a></li><li class="depth-3"><a href="#section-41">6.5 平衡测试成绩，不能自动当作生产成绩</a></li><li class="depth-3"><a href="#section-42">6.6 不确定性要按依赖关系计算</a></li><li class="depth-3"><a href="#section-43">6.7 一个可以采用的发布验收表</a></li><li class="depth-2"><a href="#section-44">七、实际案例：构建“未见物体的部件分割”数据集</a></li><li class="depth-3"><a href="#section-45">7.1 先写任务卡</a></li><li class="depth-3"><a href="#section-46">7.2 先处理版本，再建立分组</a></li><li class="depth-3"><a href="#section-47">7.3 分开保留三种评测用途</a></li><li class="depth-3"><a href="#section-48">7.4 发布包至少包含什么？</a></li><li class="depth-2"><a href="#section-49">八、面试追问：从“会切数据”到“会解释证据”</a></li><li class="depth-3"><a href="#section-50">8.1 问：按 8:1:1 切分为什么还可能不可信？</a></li><li class="depth-3"><a href="#section-51">8.2 问：Stratification 和 Grouping 谁优先？</a></li><li class="depth-3"><a href="#section-52">8.3 问：已有 asset_id，为什么还要 family_id 或 leakage_group_id？</a></li><li class="depth-3"><a href="#section-53">8.4 问：预处理必须全部在切分后进行吗？</a></li><li class="depth-3"><a href="#section-54">8.5 问：长尾类别太少，应把测试集也过采样吗？</a></li><li class="depth-3"><a href="#section-55">8.6 问：某类别只有两个独立组，能保证 train、val、test 都有它吗？</a></li><li class="depth-3"><a href="#section-56">8.7 问：测试集一定只能运行一次吗？</a></li><li class="depth-3"><a href="#section-57">8.8 问：家族零重叠、测试高分，上线却很差，先查什么？</a></li><li class="depth-2"><a href="#section-58">九、小测：检验你是否能设计一份可信划分</a></li><li class="depth-3"><a href="#section-59">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-60">9.2 三道分析题</a></li><li class="depth-3"><a href="#section-61">9.3 动手作业</a></li><li class="depth-2"><a href="#section-62">本讲参考资料</a></li><li class="depth-2"><a href="#section-63">课程资料与维护记录</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 22 讲导读</b></div><h2 id="foundation-entry">入门导览 · 将「课后练习」和「最后考试」分开</h2>
+<p>训练集用于让模型改参数，验证集用于挑模型和阈值，测试集用于指定最终评估。一个隐藏的共同来源是资产家族（family）：同一个角色换贴图、重拓扑、转视角或增加合成变体，模型仍可能认出早已见过的形状。**分组划分（group split）**确保每个家族只进一个集合。**分层（stratification）**则希望在允许家族隔离的前提下，各类样本的比例尽可能接近目标。</p>
+<p>先把划分单位写清。文件数是计算与存储量，独立家族数反映覆盖。评估标签、阈值、权重与预处理参数若借用了测试信息，也可能泄漏；教模型做的那些选择只应从协议允许的集合学习。</p>
+<h2 id="foundation-example">跟算示例 · 8 张图随机分错，成绩可能只是识别熟人</h2>
+<p>设一份教学数据有 8 张图。家族 A 为同一把木椅的 4 张图，B 为另一把木椅 2 张，C 为金属椅 1 张，D 为金属椅 1 张。不分组地把 A 的 3 张和 B 的 2 张给训练，A 的第 4 张和 C、D 给测试，看起来测试有 3 张，实际有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/3</span></span></span></span></span> 已出现过同一家族。一个靠记忆熟悉形状的模型这份成绩会受到污染。</p>
+<p>一种明确的分组是训练 A、C 共 5 张，测试 B、D 共 3 张。两集均有木与金属，但训练木椅图占 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>80</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">4/5=80\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">80%</span></span></span></span></span>，测试木椅图占 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>≈</mo><mn>66.7</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">2/3\approx66.7\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">66.7%</span></span></span></span></span>。按家族数，两集都是 1 个木、1 个金属。仅有四个家族时无法同时得到可信训练、验证和测试，并让两类在三个集合中都有独立家族。可以先扩大采集，或声明是小夹具演示；不能把同一家族变体重新拆开来制造一个形式完整的评估。</p>
+<h2 id="foundation-check">检查点 · 产物变化会不会带来泄漏？</h2>
+<ol>
+<li>新图由训练集已有角色换相机渲染，能放到这次测试集吗？</li>
+<li>全集平均高度算出来后，每个训练样本都要减去它。为什么要只用训练集估计均值？</li>
+</ol>
+<p><strong>解 1。</strong> 若任务的划分协议要求未见资产，新增视图仍同家族，只能随训练家族移动。只有协议专门评估已见资产的新视角时，才可设计另一套明确的划分和结论。</p>
+<p><strong>解 2。</strong> 全集均值用到了测试分布。改为只在训练数据拟合，并把同一均值用于验证与测试，模拟上线时只能使用训练历史的情况。</p>
+</section><article class="lesson-body"><h2 id="section-1">训练数据集构建：控制分布、划分偏差和数据泄漏</h2>
+<p>第 20 讲解决“哪些数据符合任务要求”，第 21 讲解决“这些数据的版本能否固定和追溯”。这一讲把它们组织成真正用于训练与评测的数据集。</p>
+<p>我们要回答的核心问题是：</p>
+<blockquote>
+<p><strong>模型的测试成绩，究竟能支持它在什么新数据上有效的结论？</strong></p>
+</blockquote>
+<p>如果你有 1,000 个原始模型，每个渲染 100 张图，文件数就有 10 万。但把这 10 万张图随机切分，并不一定能评估模型对“没见过的物体”的能力。</p>
+<p>这一讲按 <strong>概念 → 原理 → 数据结构 → 算法 → 工程实现 → 评价指标 → 实际案例 → 面试追问 → 小测</strong> 展开。除明确注明的本次合成实验结果，业务案例、比例与阈值均为教学设定。</p>
+<hr>
+<h2 id="section-2">一、概念：数据集构建是在设计什么？</h2>
+<h3 id="section-3">1.1 它同时是一项训练设计和评估设计</h3>
+<p>Training Dataset Construction（训练数据集构建）包括：</p>
+<ul>
+<li>确定任务、输入、输出与目标总体；</li>
+<li>明确采样单位和数据之间的依赖；</li>
+<li>选择候选数据、标签和质量规则；</li>
+<li>划分训练、验证、测试；</li>
+<li>组织训练采样、预处理与增强；</li>
+<li>验证划分和分布；</li>
+<li>冻结可复现的数据发布。</li>
+</ul>
+<p>因此，“把文件放进三个文件夹”只是最后的存储形式。</p>
+<p>真正需要设计的是：<strong>模型能使用什么信息，评测对哪些对象成立，以及哪些变化必须留给测试。</strong></p>
+<h3 id="section-4">1.2 先写目标：你希望泛化到哪里？</h3>
+<p>“泛化 Generalization”不能只写成“模型适应新数据”。必须说明哪些因素是新的。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务中的评估目标</th>
+<th>典型隔离单位</th>
+<th>可以支持的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新物体分类、部件分割</td>
+<td>原始物体及其派生家族</td>
+<td>对未见物体的表现</td>
+</tr>
+<tr>
+<td>新人物绑定、蒙皮或动作预测</td>
+<td>人物身份，必要时包括动作来源</td>
+<td>对未见人物的表现</td>
+</tr>
+<tr>
+<td>新建筑或新场景理解</td>
+<td>建筑、场景、采集区域</td>
+<td>对未见空间的表现</td>
+</tr>
+<tr>
+<td>新供应商、新设备输入</td>
+<td>来源域、设备或采集流程</td>
+<td>对指定新域的表现</td>
+</tr>
+<tr>
+<td>未来生产数据</td>
+<td>时间及必要的身份关系</td>
+<td>对较晚时段输入的表现</td>
+</tr>
+<tr>
+<td>已见场景的新视角合成</td>
+<td>视角及协议规定的观测</td>
+<td>对该场景未参与拟合视角的表现</td>
+</tr>
+</tbody>
+</table>
+</div><p>最后一行尤其重要。</p>
+<p>原始 NeRF 的逐场景设置，会用一个场景的部分视图优化该场景表示，再评估其他视图。因此，同一场景出现于训练和测试视图中，并不自动违反这种任务的协议；它不能据此声称对“完全没见过的场景”直接泛化。[R1]</p>
+<p>**隔离规则必须服务于你要验证的能力。**对新物体任务，换一个相机角度并不能把旧物体变成新物体。</p>
+<h3 id="section-5">1.3 训练、验证、测试分别负责什么？</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>集合</th>
+<th>主要职责</th>
+<th>可以影响哪些决策？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集 Training Set</td>
+<td>拟合模型及训练相关的预处理状态</td>
+<td>模型参数、训练统计量</td>
+</tr>
+<tr>
+<td>验证集 Validation Set</td>
+<td>比较候选方案和开发选择</td>
+<td>超参数、早停、结构、采样与阈值方案</td>
+</tr>
+<tr>
+<td>测试集 Test Set</td>
+<td>在方案冻结后评估预先声明的能力</td>
+<td>用于报告；不继续反馈到当前方案选择</td>
+</tr>
+<tr>
+<td>校准数据 Calibration Data</td>
+<td>拟合概率映射等后处理</td>
+<td>校准器及规定的后处理参数</td>
+</tr>
+</tbody>
+</table>
+</div><p>验证集也常叫开发集 Dev Set。</p>
+<p>校准数据不一定要求第四个永久文件夹。可以在开发数据内部进一步划分，也可以用正确的分组交叉验证或交叉拟合产生未参与基础模型拟合的预测。关键是记录哪些数据参与了什么决策。</p>
+<p>scikit-learn 的校准文档强调，拟合校准器时要处理好它与基础模型训练数据的分离。[R2]</p>
+<p>一个常见误区是：“没有在 test 上反向传播，所以 test 没被使用。”</p>
+<p>如果你根据 test 分数选择学习率、提示词、模型版本、筛选阈值或后处理，test 已经参与开发。scikit-learn 的模型选择说明也专门指出这种测试集过拟合风险。[R3]</p>
+<h3 id="section-6">1.4 文件、样本和独立单位不是同一件事</h3>
+<p>以一个椅子为例：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>可能包含什么？</th>
+<th>是否自动增加独立物体数量？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现实物体/逻辑资产</td>
+<td>一把具体椅子</td>
+<td>构成一个身份单位</td>
+</tr>
+<tr>
+<td>几何修订</td>
+<td>扫描版、修复版、重拓扑版</td>
+<td>不一定</td>
+</tr>
+<tr>
+<td>表示</td>
+<td>Mesh、点云、SDF、渲染图</td>
+<td>不一定</td>
+</tr>
+<tr>
+<td>派生记录</td>
+<td>视角、LOD、旋转、裁剪</td>
+<td>不一定</td>
+</tr>
+<tr>
+<td>训练样本</td>
+<td>一条输入—目标配对</td>
+<td>不一定</td>
+</tr>
+</tbody>
+</table>
+</div><p>应区分：</p>
+<ul>
+<li><strong>Sample</strong>：一次模型输入及其目标；</li>
+<li><strong>Group</strong>：划分时不能拆开的组；</li>
+<li><strong>Statistical Unit</strong>：分析泛化和不确定性时使用的独立单位。</li>
+</ul>
+<p>它们可以不同。例如一次输入是局部点云，group 是完整原始物体，统计时对每个物体先汇总多个局部预测。</p>
+<hr>
+<h2 id="section-7">二、原理：为什么“随机划分”仍可能错？</h2>
+<h3 id="section-8">2.1 评测估计的是某个分布下的风险</h3>
+<p>记 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span></span> 为部署时可以取得的输入，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span></span> 为参考目标，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span></span> 为已经确定的模型，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">ℓ</span></span></span></span></span> 为损失函数：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>∼</mo><mi>P</mi></mrow></msub><mo stretchy="false">[</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+R_P(f)=
+\mathbb{E}_{(x,y)\sim P}
+[\ell(f(x),y)]
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1052em;vertical-align:-0.3552em;"></span><span class="mord"><span class="mord mathbb">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight">x</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mclose mtight">)</span><span class="mrel mtight">∼</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">ℓ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)]</span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span> 是你关心的目标分布。例如：</p>
+<blockquote>
+<p>来自目标供应商、符合接入条件、但身份未在训练中出现过的家具模型。</p>
+</blockquote>
+<p>如果测试数据来自另一分布 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></span>，普通测试平均损失通常对应 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></span>，不能自动当成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span> 下的结果：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>R</mi><mo stretchy="true">^</mo></mover><mi>Q</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\widehat R_Q(f)=
+\frac{1}{n}
+\sum_{i=1}^{n}\ell(f(x_i),y_i)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2094em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9233em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span><span class="svg-align" style="width:calc(100% - 0.1667em);margin-left:0.1667em;top:-3.6833em;"><span class="pstrut" style="height:3em;"></span><span style="height:0.24em;"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="0.24em" viewbox="0 0 1062 239" preserveaspectratio="none"><path d="M529 0h5l519 115c5 1 9 5 9 10 0 1-1 2-1 3l-4 22
+c-1 5-5 9-11 9h-2L532 67 19 159h-2c-5 0-9-4-11-9l-5-22c-1-6 2-12 8-13z"></path></svg></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">Q</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.9291em;vertical-align:-1.2777em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6514em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2777em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">ℓ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 是测试记录数。分类的 0–1 损失没有单位；几何损失则必须说明单位、归一化、对齐与采样协议。</p>
+<p>这个表达隐含了评估协议足以支持相应统计解释。测试反馈已经影响模型选择时，即使数据分布相同，也会有额外的选择偏差。</p>
+<h3 id="section-9">2.2 没有泄漏，也可能没有代表性</h3>
+<p>区分三个概念：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>含义</th>
+<th>3D 例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据泄漏 Data Leakage</td>
+<td>使用了评估协议不允许进入开发或预测的信息</td>
+<td>训练有原网格，测试有它的简化版</td>
+</tr>
+<tr>
+<td>分布偏移 Distribution Shift</td>
+<td>开发/测试/部署的输入或目标分布不同</td>
+<td>训练是干净 CAD，部署是有遮挡扫描</td>
+</tr>
+<tr>
+<td>选择偏差 Selection Bias</td>
+<td>采集或筛选让进入数据集的对象偏离目标总体</td>
+<td>只留下易解析、高质量、常见类别</td>
+</tr>
+</tbody>
+</table>
+</div><p>三者可以同时出现，也可以分别出现。</p>
+<p>如果产品会收到低质量扫描，而测试集把这些扫描都过滤掉了，测试结果最多描述“通过该筛选条件的扫描”。还应报告拒收比例和完整流程的失败情况。</p>
+<p>第 20 讲的质量门禁可以定义准入范围，但<strong>不能用提高质量均分的方式，悄悄改变要评估的使用场景。</strong></p>
+<h3 id="section-10">2.3 随机的是文件，不代表独立的是物体</h3>
+<p>假设每个原始物体产生 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 条记录，每条记录独立地以概率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span> 分到训练集。</p>
+<p>给定一条记录已经在测试集，其余 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 条中至少有一条进入训练集的概率为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>同源进入训练</mtext><mo>∣</mo><mtext>该条在测试</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">
+P(\text{同源进入训练}\mid\text{该条在测试})
+=
+1-(1-r)^{m-1}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">同源进入训练</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord cjk_fallback">该条在测试</span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span></span></div><p>这是<strong>独立伯努利分配假设下的教学推导</strong>。固定各集合大小的划分不完全服从这个公式，但机制相同。</p>
+<p>例如 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.7</mn><mo separator="true">,</mo><mi>m</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">r=0.7,m=6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span>：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mn>0.3</mn><mn>5</mn></msup><mo>=</mo><mn>0.99757</mn></mrow><annotation encoding="application/x-tex">
+1-0.3^5=0.99757
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">3</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.99757</span></span></span></span></span></div><p>即约 <strong>99.757%</strong>。</p>
+<p>所以，一个物体只有六个派生记录，按行随机切分就很容易让测试记录与训练记录共享身份。</p>
+<p>这里没有证明模型一定记住了物体；它证明的是：这个评估设计几乎没有提供“未见身份”的测试条件。</p>
+<h3 id="section-11">2.4 分组隔离是一个约束</h3>
+<p>令 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span></span> 表示样本所属的泄漏组，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><mo separator="true">,</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi></mrow></msub><mo separator="true">,</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{\mathrm{tr}},G_{\mathrm{va}},G_{\mathrm{te}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">va</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">te</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 分别是三个集合的组标识集合。</p>
+<p>对“未见组”评估，要求：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>∩</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi></mrow></msub><mo>=</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>∩</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi></mrow></msub><mo>∩</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">∅</mi></mrow><annotation encoding="application/x-tex">
+G_{\mathrm{tr}}\cap G_{\mathrm{va}}
+=
+G_{\mathrm{tr}}\cap G_{\mathrm{te}}
+=
+G_{\mathrm{va}}\cap G_{\mathrm{te}}
+=
+\varnothing
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">va</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">te</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">va</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">te</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6633em;vertical-align:-0.0817em;"></span><span class="mord amsrm">∅</span></span></span></span></span></div><p>这项检查不同于 sample_id 互不重复。</p>
+<p>两个 sample_id 完全不同的记录，仍可能来自同一模型、同一人物或同一次扫描。</p>
+<p>scikit-learn 的分组划分正是用于处理这类组内依赖；而 <code>GroupShuffleSplit</code> 的比例参数针对<strong>组数</strong>，不是文件行数。[R4]</p>
+<p>如果一组有 1,000 行，另一组只有 10 行，保留 20% 的组，不意味着恰好保留 20% 的行。</p>
+<h3 id="section-12">2.5 不只是重复文件：七种常见泄漏</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>发生方式</th>
+<th>对应控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>精确重复</td>
+<td>同一文件以不同路径出现</td>
+<td>内容摘要核验</td>
+</tr>
+<tr>
+<td>身份/派生泄漏</td>
+<td>多视图、LOD、修复版跨集合</td>
+<td>来源、家族和派生关系分组</td>
+</tr>
+<tr>
+<td>预处理泄漏</td>
+<td>全量数据估计均值、PCA或特征筛选</td>
+<td>仅训练部分拟合</td>
+</tr>
+<tr>
+<td>目标信息泄漏</td>
+<td>输入含部署时拿不到的答案线索</td>
+<td>核对输入可获得性</td>
+</tr>
+<tr>
+<td>时间泄漏</td>
+<td>用未来信息预测过去</td>
+<td>时间顺序、信息可用时间及间隔</td>
+</tr>
+<tr>
+<td>选择反馈泄漏</td>
+<td>根据测试成绩反复调方案</td>
+<td>开发集与最终测试职责分离</td>
+</tr>
+<tr>
+<td>外部训练重叠</td>
+<td>基础模型曾使用评测资产</td>
+<td>记录基础模型与已知重叠，声明未知范围</td>
+</tr>
+</tbody>
+</table>
+</div><p>这张表是面向 3D 工作流的教学归纳。有关泄漏的研究也区分了预处理、重复数据、非法特征和评估设计等问题，不能把泄漏简化为“文件是否重名”。[R5]</p>
+<p>一个 3D 特有例子：</p>
+<blockquote>
+<p>点云补全时，输入只有残缺点云，却用完整 Ground Truth 网格的中心和尺度来归一化输入。</p>
+</blockquote>
+<p>如果完整网格在真实预测时不可得，这种处理可能把目标侧信息送给模型。即使它逐样本执行、没有调用 <code>fit</code>，也不能因此认为安全。</p>
+<p>评测时按协议对输出与 GT 做对齐，是另一个问题；不能把评测对齐悄悄变成模型的输入预处理。</p>
+<h3 id="section-13">2.6 需要学习的预处理状态，只从训练部分取得</h3>
+<p>以一个标量特征 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.044em;">z</span></span></span></span></span> 为例，例如包围盒对角线长度：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>N</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mrow></munder><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">
+\mu_{\mathrm{tr}}
+=
+\frac{1}{N_{\mathrm{tr}}}
+\sum_{i\in D_{\mathrm{tr}}}z_i
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.7159em;vertical-align:-1.3944em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>=</mo><msqrt><mrow><mfrac><mn>1</mn><msub><mi>N</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mrow></munder><mo stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{tr}}
+=
+\sqrt{
+\frac{1}{N_{\mathrm{tr}}}
+\sum_{i\in D_{\mathrm{tr}}}
+(z_i-\mu_{\mathrm{tr}})^2
+}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.04em;vertical-align:-1.4426em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5974em;"><span class="svg-align" style="top:-5em;"><span class="pstrut" style="height:5em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3944em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.5574em;"><span class="pstrut" style="height:5em;"></span><span class="hide-tail" style="min-width:1.02em;height:3.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="3.08em" viewbox="0 0 400000 3240" preserveaspectratio="xMinYMin slice"><path d="M473,2793
+c339.3,-1799.3,509.3,-2700,510,-2702 l0 -0
+c3.3,-7.3,9.3,-11,18,-11 H400000v40H1017.7
+s-90.5,478,-276.2,1466c-185.7,988,-279.5,1483,-281.5,1485c-2,6,-10,9,-24,9
+c-8,0,-12,-0.7,-12,-2c0,-1.3,-5.3,-32,-16,-92c-50.7,-293.3,-119.7,-693.3,-207,-1200
+c0,-1.3,-5.3,8.7,-16,30c-10.7,21.3,-21.3,42.7,-32,64s-16,33,-16,33s-26,-26,-26,-26
+s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,104,
+606zM1001 80h400000v40H1017.7z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4426em;"><span></span></span></span></span></span></span></span></span></span></div><p>之后对所有集合使用同一个变换：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>z</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><mfrac><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+z_i'=
+\frac{z_i-\mu_{\mathrm{tr}}}{\sigma_{\mathrm{tr}}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0489em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-2.453em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>这里采用总体式方差约定，分母为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">N_{\mathrm{tr}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tr</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>；标准化后的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>z</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow><annotation encoding="application/x-tex">z_i'</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0106em;vertical-align:-0.2587em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.044em;">z</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-2.4413em;margin-left:-0.044em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span></span></span></span></span> 无量纲。若标准差为 0，需按预先约定处理，例如保留零特征或使用固定保护规则，不能产生除零。</p>
+<p>均值、填补值、PCA、特征选择等都可能携带数据统计信息。scikit-learn 建议在训练集拟合这些变换，再用于其他集合；在交叉验证中应逐折拟合，Pipeline 可以减少误用。[R6]</p>
+<p>但这不表示所有处理都必须“学习”：</p>
+<ul>
+<li>固定的厘米转米，是预先确定的单位转换；</li>
+<li>用当前可见点云计算自身中心，是逐输入处理；</li>
+<li>用完整目标网格计算残缺输入的中心，则可能使用了不可得的信息。</li>
+</ul>
+<p>判断标准是<strong>它读取了什么信息，以及这些信息是否符合任务协议</strong>。</p>
+<h3 id="section-14">2.7 先去重再划分，与先划分再拟合并不矛盾</h3>
+<p>可以由数据策展者在候选全集上：</p>
+<ul>
+<li>检查精确重复；</li>
+<li>确认来源和身份；</li>
+<li>建立近重复关系；</li>
+<li>按预先约定的标签进行分层；</li>
+<li>审核跨集合冲突。</li>
+</ul>
+<p>这些活动用于建立数据集边界。</p>
+<p>与此同时，进入训练流程的标准化器、特征选择器、表示模型等，不能在通常的归纳学习协议下使用最终测试集拟合。</p>
+<p>如果项目采用允许利用未标注测试输入的转导学习或测试时适应，必须把它写成不同的协议，不能与完全隔离的未见数据评估混报。</p>
+<hr>
+<h2 id="section-15">三、数据结构：一份可维护的数据集应该有哪些记录？</h2>
+<h3 id="section-16">3.1 每条样本至少回答四类问题</h3>
+<ol>
+<li><strong>身份</strong>：它是谁，来自哪个原始资产？</li>
+<li><strong>依赖</strong>：输入、标签、几何修订和本体分别是哪份？</li>
+<li><strong>分布属性</strong>：类别、来源、时间、难度和质量如何？</li>
+<li><strong>划分依据</strong>：属于哪个泄漏组，为什么进入这个集合？</li>
+</ol>
+<p>下面是一个结构示例，摘要为占位符：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "sample_id": "chair-007/view-03/lod-01",
+  "asset_id": "chair-007",
+  "asset_family_id": "family-007",
+  "leakage_group_id": "component-042",
+  "parent_sample_ids": [],
+  "representation": "rendered_view",
+  "geometry_ref": "&lt;mesh digest&gt;",
+  "input_ref": "&lt;render digest&gt;",
+  "target_ref": "&lt;label digest&gt;",
+  "ontology_ref": "&lt;ontology digest&gt;",
+  "class_id": "chair",
+  "source_domain": "supplier-A",
+  "capture_session_id": "capture-018",
+  "event_time": "2026-10-01T09:00:00Z",
+  "available_at": "2026-10-03T09:00:00Z",
+  "quality_policy_ref": "&lt;policy digest&gt;",
+  "quality_decision": "accept",
+  "split": "train",
+  "split_spec_ref": "&lt;split specification digest&gt;"
+}
+</code></pre>
+</div><p>这里保留两个时间：</p>
+<ul>
+<li><code>event_time</code>：事件或采集发生时间；</li>
+<li><code>available_at</code>：这条信息实际进入系统、可供使用的时间。</li>
+</ul>
+<p>评估未来预测时，只看采集日期而忽略“当时是否已可获得”，仍可能用到未来信息。</p>
+<p><code>asset_family_id</code> 和 <code>leakage_group_id</code> 也不必相同。后者可能把多个相关家族进一步合并，例如同一人物的不同角色服装版本。</p>
+<h3 id="section-17">3.2 划分规则和划分结果都要保存</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件或记录</th>
+<th>保存什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task Card</td>
+<td>输入、目标、泛化范围、目标总体、允许共享的信息</td>
+</tr>
+<tr>
+<td>Candidate Manifest</td>
+<td>候选数据及版本、拒收/隔离状态</td>
+</tr>
+<tr>
+<td>Group Registry</td>
+<td>家族关系、近重复关系、最终组及其依据</td>
+</tr>
+<tr>
+<td>Split Specification</td>
+<td>硬约束、目标比例、分层字段、算法与随机性</td>
+</tr>
+<tr>
+<td>Split Manifest</td>
+<td>实际 sample_id → split 的完整对应</td>
+</tr>
+<tr>
+<td>Preprocessing Record</td>
+<td>拟合成员、参数、代码版本、统计量</td>
+</tr>
+<tr>
+<td>Sampling/Augmentation Recipe</td>
+<td>训练采样概率、增强参数、父样本关系</td>
+</tr>
+<tr>
+<td>Dataset Card / Datasheet</td>
+<td>数据构成、适用范围、限制、维护与变更说明</td>
+</tr>
+</tbody>
+</table>
+</div><p>Datasheets for Datasets 明确提出记录采样总体、实例关系、推荐划分及理由等信息。[R7]</p>
+<p>例如：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "task": "unseen-object-part-segmentation",
+  "split_unit": "leakage_group_id",
+  "ratios": {"train": 0.7, "validation": 0.15, "test": 0.15},
+  "hard_constraints": ["no_group_overlap"],
+  "stratify_by": ["class_id"],
+  "seed": 22,
+  "group_registry_ref": "&lt;group registry digest&gt;",
+  "candidate_snapshot_ref": "&lt;candidate digest&gt;",
+  "assignment_ref": "&lt;actual member assignment digest&gt;",
+  "test_role": "final_evaluation"
+}
+</code></pre>
+</div><p>这是设计示例，不代表 70/15/15 是通用最优比例。</p>
+<p>第 21 讲已经解释了为什么只记录随机种子不够。这里还要固定候选名单、排序、组关系、算法版本和最终分配。</p>
+<h3 id="section-18">3.3 训练数据加载器要区分输入字段与审计字段</h3>
+<p>即使清单中有 <code>class_id</code>、<code>quality_decision</code>、<code>source_domain</code>，也不能全部无差别喂给模型。</p>
+<p>例如：</p>
+<ul>
+<li>用类别名称命名的文件路径可能直接暴露答案；</li>
+<li>某个供应商只提供某一类物体，source_id 可能成为捷径；</li>
+<li>人工最终审核结果若在预测时不可得，就不能作为预测输入。</li>
+</ul>
+<p>推荐明确维护：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">model_input_fields
+target_fields
+audit_only_fields
+available_at_inference
+</code></pre>
+</div><p>有些来源信息确实在部署时可用，但是否让模型依赖它，仍要与泛化目标一致，并用来源分层或域外评估检查这种依赖。</p>
+<hr>
+<h2 id="section-19">四、算法：怎样构建可信的划分与训练流程？</h2>
+<h3 id="section-20">4.1 第一步：定义任务契约</h3>
+<p>先完成六个句子：</p>
+<ol>
+<li>模型输入是……</li>
+<li>输出或参考目标是……</li>
+<li>实际使用的数据来自……</li>
+<li>测试要覆盖的新因素是……</li>
+<li>不允许跨集合共享的关系是……</li>
+<li>结果按什么单位和权重汇总……</li>
+</ol>
+<p>例如：</p>
+<blockquote>
+<p>输入一个未见家具资产的局部点云，预测可见点的部件类别；训练与测试隔离原始物体及派生版本；按物体汇总后再按类别报告；部署输入不包含完整目标网格。</p>
+</blockquote>
+<p>这比“做一个高质量 3D 数据集”更能指导后续选择。</p>
+<h3 id="section-21">4.2 第二步：先建立不能拆开的组</h3>
+<p>当一个任务有多种硬隔离关系时，不能只选一个字段分组。</p>
+<p>假设：</p>
+<ul>
+<li>A、B 来自同一原始网格；</li>
+<li>B、C 是确认的近重复；</li>
+<li>这两种关系都被任务规定为必须同组。</li>
+</ul>
+<p>那么 A、B、C 都应进入同一个连通分量。</p>
+<p>可以用并查集（Union-Find）实现：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">为每条候选记录创建一个集合
+对每条已确认的“必须同组”关系：
+    合并两个集合
+把最终连通分量作为 leakage_group_id
+整个分量分配到一个 split
+</code></pre>
+</div><p>若有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个节点、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span> 条关系，带路径压缩和按秩合并的并查集总体开销近似线性，通常写为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>N</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo><mi>α</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O((N+E)\alpha(N))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">((</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">))</span></span></span></span></span>，其中 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span></span> 是增长极慢的反阿克曼函数。</p>
+<p>注意：</p>
+<ul>
+<li>“相似”不自动等于必须合并，要先确定关系阈值、证据与任务含义。</li>
+<li>普通公共纹理、通用背景或基础零件，不一定都属于硬隔离关系。</li>
+<li>错误关系可能把大量数据连成巨型组；需要审核桥接边。</li>
+<li>一旦某种关系被确定为硬约束，就不能为了凑比例任意拆开连通分量。</li>
+</ul>
+<h3 id="section-22">4.3 第三步：在整组隔离的前提下考虑分层</h3>
+<p>Stratification（分层）希望不同集合拥有适当的类别或属性分布。</p>
+<p>它与 Grouping（分组）解决不同问题：</p>
+<ul>
+<li>分组控制依赖关系；</li>
+<li>分层控制构成比例。</li>
+</ul>
+<p>可以把分配视为一个约束优化问题：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>min</mi><mo>⁡</mo><mi>J</mi><mo>=</mo><msub><mi>λ</mi><mi>N</mi></msub><munder><mo>∑</mo><mi>s</mi></munder><mrow><mo fence="true">∣</mo><mfrac><msub><mi>N</mi><mi>s</mi></msub><mi>N</mi></mfrac><mo>−</mo><msub><mi>r</mi><mi>s</mi></msub><mo fence="true">∣</mo></mrow><mo>+</mo><msub><mi>λ</mi><mi>C</mi></msub><munder><mo>∑</mo><mi>s</mi></munder><munder><mo>∑</mo><mi>c</mi></munder><mrow><mo fence="true">∣</mo><msub><mi>p</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>−</mo><msubsup><mi>p</mi><mi>s</mi><mo>∗</mo></msubsup><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo fence="true">∣</mo></mrow></mrow><annotation encoding="application/x-tex">
+\min J=
+\lambda_N\sum_s
+\left|\frac{N_s}{N}-r_s\right|
++
+\lambda_C\sum_s\sum_c
+\left|p_s(c)-p_s^*(c)\right|
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mop">min</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.7em;vertical-align:-1.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.333em;height:2.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="2.4em" viewbox="0 0 333 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.45em;"><span style="top:-3.45em;"><span class="pstrut" style="height:4.4em;"></span><span style="width:0.333em;height:2.4em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.333em" height="2.4em" viewbox="0 0 333 2400"><path d="M145 15 v585 v1200 v585 c2.667,10,9.667,15,21,15
+c10,0,16.667,-5,20,-15 v-585 v-1200 v-585 c-2.667,-10,-9.667,-15,-21,-15
+c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.95em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3em;vertical-align:-1.25em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.9em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">∣</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7387em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">∣</span></span></span></span></span></span></div><p>其中：</p>
+<ul>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 表示 train、validation、test；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mi mathvariant="normal">/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">N_s/N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 是记录数比例，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">r_s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是其目标值；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p_s(c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span> 是集合 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span></span> 的类别比例；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mi>s</mi><mo>∗</mo></msubsup><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p_s^*(c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span> 是为该集合规定的目标类别比例；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>N</mi></msub><mo separator="true">,</mo><msub><mi>λ</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_N,\lambda_C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">λ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是非负权重。</li>
+</ul>
+<p>约束是每个组只能进入一个集合。各集合还需满足非空、必要类别支持等要求。</p>
+<p>这是教学上的优化表达，不是某个库的原样目标函数。若优化对象是组数，需把 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mi mathvariant="normal">/</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">N_s/N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 换成组数比例；多标签属性也不能直接当互斥类别分布处理。</p>
+<p><code>StratifiedGroupKFold</code> 会在组不重叠的约束下尽量保持类别比例；官方文档也指出，少量大组可能使分层无法实现。[R8]</p>
+<p><strong>身份隔离是硬约束，精确比例通常是软目标。</strong></p>
+<p>如果某类别只有两个独立组，就无法在三个互不重叠的集合里各保留一组。换更多随机种子也不能解决这个数学限制。</p>
+<p>可以增加独立数据、调整评估方案或减少折数，并明确该类无法支持哪些结论。复制旧资产或拆开同源视角不构成补充独立数据。</p>
+<h3 id="section-23">4.4 第四步：选择适合任务的划分方式</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>适用前提或目的</th>
+<th>常见错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机按行划分</td>
+<td>行可合理视为独立，且要评估相同总体</td>
+<td>忽略同源、人物或场景依赖</td>
+</tr>
+<tr>
+<td>分层随机划分</td>
+<td>希望保留类别构成</td>
+<td>误以为分层自动防止家族泄漏</td>
+</tr>
+<tr>
+<td>分组划分</td>
+<td>评估未见组</td>
+<td>忽略每组大小和类别支持</td>
+</tr>
+<tr>
+<td>分组加分层</td>
+<td>同时兼顾隔离与构成</td>
+<td>强行要求所有比例精确一致</td>
+</tr>
+<tr>
+<td>时间划分</td>
+<td>评估后续时段</td>
+<td>未来标签/统计量进入过去</td>
+</tr>
+<tr>
+<td>域外划分 Domain Holdout</td>
+<td>评估未见来源或设备</td>
+<td>把类别变化与来源变化混成一个因素</td>
+</tr>
+</tbody>
+</table>
+</div><p>时间划分通常采用较早数据训练、之后验证、更晚测试；重叠窗口、延迟标签和重复身份可能还需要间隔或额外排除规则。</p>
+<p><code>TimeSeriesSplit</code> 提供时间顺序划分与 gap 参数，但 gap 的单位是样本数；该工具本身不会替你识别物体家族、业务时间窗口和信息可用时间。[R9]</p>
+<p>如果“新物体”和“未来数据”都是要求，就要同时满足时间与身份约束。处理跨时间家族的方式应预先定义，不能把未来记录挪到过去训练。</p>
+<h3 id="section-24">4.5 第五步：冻结划分，再拟合、采样和增强</h3>
+<p>以下流程强调信息的去向：</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-d43915c055c7b397.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-d43915c055c7b397.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-d43915c055c7b397.mmd">查看图示源文件</a></figcaption></figure><p>模型选择可以反复利用验证数据，但每一次交叉验证的预处理拟合都必须限定在相应训练折内。</p>
+<p>选择完成后，如果计划把 train 与 validation 合并重训，要提前规定重训方式、训练轮数等。最终校准和后处理仍需适当的数据隔离，最终 test 继续保持独立。</p>
+<p>不要在合并重训后，根据 test 分数重新挑训练轮数。</p>
+<h3 id="section-25">4.6 第六步：训练采样不必复制测试分布</h3>
+<p>训练分布可以为了优化而调整。例如稀有类别在自然数据中太少，可以：</p>
+<ul>
+<li>重采样；</li>
+<li>调整损失权重；</li>
+<li>限制单一资产的视角数；</li>
+<li>增加独立长尾资产；</li>
+<li>使用经验证的增强。</li>
+</ul>
+<p>但先区分两种随机抽样：</p>
+<p>**按行均匀抽样：**拥有更多视角的资产更频繁出现。</p>
+<p>**层级采样（Hierarchical Sampling）：**先选类别，再选家族，再选视图。</p>
+<p>若类别 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span> 被选中的概率为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">q_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，该类有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">G_c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 个家族，家族 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> 有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">n_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 条记录，并在后两层均匀抽样，则一条记录的概率为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>q</mi><mi>c</mi></msub><mrow><msub><mi>G</mi><mi>c</mi></msub><mtext> </mtext><msub><mi>n</mi><mi>g</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+P(i)=\frac{q_c}{G_c\,n_g}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0797em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>这里假设每个家族属于一个类别。多标签或混合类别组需要另行设计。</p>
+<p>这种采样可以控制大资产、多视图资产对训练的支配，但它不等于生成了更多独立物体。过采样与类别加权同时使用时，也要检查是否重复放大了某类的训练权重。</p>
+<p>测试集则应保持预先设计的分布与权重，不跟着每轮训练采样策略改变。</p>
+<h3 id="section-26">4.7 第七步：增强要继承来源，并正确变换标签</h3>
+<p>离线增强通常在划分之后，从训练源产生。新样本记录父样本、变换参数和种子，并继承训练归属。</p>
+<p>3D 中尤其要注意：</p>
+<ul>
+<li>旋转点云时同步旋转法线和相关方向量；</li>
+<li>镜像可能改变左右部件、手性或动作含义；</li>
+<li>简化、裁剪、重采样可能改变点/面标签对应；</li>
+<li>强遮挡可能移除目标部件，目标定义需一致；</li>
+<li>条件图像与目标几何的坐标和相机必须同步。</li>
+</ul>
+<p>测试可以按预先冻结的协议包含鲁棒性扰动或测试时增强，但这些测试变体不能倒流到训练，也不能按测试效果反复选择有利的变换。</p>
+<h3 id="section-27">4.8 第八步：比例服从样本支持与评测精度</h3>
+<p>80/10/10、70/15/15 都只是起点。</p>
+<p>应该问：</p>
+<ul>
+<li>每个关键类别有多少<strong>独立测试组</strong>？</li>
+<li>重要来源、难度和结构是否有足够支持？</li>
+<li>训练规模能否支持目标模型？</li>
+<li>验证集能否稳定比较候选方案？</li>
+<li>测试估计的不确定性有多大？</li>
+</ul>
+<p>对独立、同分布的二分类正确/错误结果，用正态近似规划准确率误差半宽 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span></span> 时：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>≈</mo><mfrac><mrow><msup><mn>1.96</mn><mn>2</mn></msup><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">
+n\approx
+\frac{1.96^2 p(1-p)}{\varepsilon^2}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4831em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1.9</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 是预估正确率，1.96 对应近似 95% 区间。取最保守的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">p=0.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span></span>，约需 385 个独立观察。</p>
+<p>这只是样本量规划的近似，不能直接套在成千上万条高度相关视图上，也不是对实际置信区间的替代。类别和域的分层结论还需要各自足够支持。</p>
+<h3 id="section-28">4.9 第九步：发现测试污染后，保存事实并修订评估</h3>
+<p>如果测试样本被反复用于调整模型：</p>
+<ol>
+<li>记录污染方式与受影响实验；</li>
+<li>保留原报告和限制说明；</li>
+<li>将相关集合视为已参与开发的数据；</li>
+<li>在条件允许时建立新的独立测试；</li>
+<li>后续结论说明新旧评测协议差异。</li>
+</ol>
+<p>不是“改一个 seed”或“重命名 test_v2”就能抹去已经获得的信息。</p>
+<p>重复跑一个事先冻结的测试程序，不必然构成泄漏；关键在于结果是否持续反馈到方案选择，以及结论是否考虑了这种适应性使用。</p>
+<hr>
+<h2 id="section-29">五、工程实现：一个可以实际运行的构建实验</h2>
+<h3 id="section-30">5.1 实验要验证什么？</h3>
+<p>我们使用 <strong>120 个合成资产家族、720 条元数据记录</strong>：</p>
+<ul>
+<li>chair、lamp、table 三个类别，各 40 个家族；</li>
+<li>每家族 3 个视角，每视角 2 个 LOD，共 6 条记录；</li>
+<li>目标是“已知类别中，未见资产家族的分类”；</li>
+<li>训练、验证、测试目标比例为 70% / 15% / 15%。</li>
+</ul>
+<p>本实验没有解析真实 Mesh，也没有训练神经网络。它验证的是<strong>划分与信息使用规则</strong>。</p>
+<p>完整代码：<a href="https://github.com/lucinwen/3d/blob/main/examples/lesson22/dataset_construction_lab.py">dataset_construction_lab.py</a>。</p>
+<p>在仓库根目录运行：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson22/dataset_construction_lab.py --output examples/lesson22/example-report.json
+</code></pre>
+</div><p>只需要 Python 3.10+ 标准库，无需第三方依赖或 GPU。本次实际运行使用 <strong>Python 3.12.14，退出码 0</strong>；保存的完整报告与标准输出逐字相等，独立复跑结果一致。</p>
+<h3 id="section-31">5.2 相同比例，可以得到完全不同的评测协议</h3>
+<p>第一种方法将所有记录随机打乱，再按行切分。</p>
+<p>第二种方法先按家族聚合，在每个类别内分配完整家族。</p>
+<p>本次实际结果：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th style="text-align:right">按行随机划分</th>
+<th style="text-align:right">按家族分组并类别分层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train / validation / test 记录数</td>
+<td style="text-align:right">504 / 108 / 108</td>
+<td style="text-align:right">504 / 108 / 108</td>
+</tr>
+<tr>
+<td>train / validation / test 家族数</td>
+<td style="text-align:right">120 / 69 / 78</td>
+<td style="text-align:right">84 / 18 / 18</td>
+</tr>
+<tr>
+<td>出现在多个集合的家族数</td>
+<td style="text-align:right">104</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>train 与 test 共享家族数</td>
+<td style="text-align:right">78</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>测试记录中，家族已在 train 出现</td>
+<td style="text-align:right">108 / 108</td>
+<td style="text-align:right">0 / 108</td>
+</tr>
+<tr>
+<td>测试记录家族暴露率</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">0%</td>
+</tr>
+</tbody>
+</table>
+</div><p>两者的记录数比例一模一样，但第一种方法没有保留任何完全未见过的测试家族。</p>
+<p>注意，第一列的家族数不能相加后当作总家族数：同一家族会被重复计入多个集合。</p>
+<p>正确方案中，每个类别都是：</p>
+<ul>
+<li>train：28 个家族、168 条记录；</li>
+<li>validation：6 个家族、36 条记录；</li>
+<li>test：6 个家族、36 条记录。</li>
+</ul>
+<p>这里各家族大小相同，所以家族数比例与记录数比例恰好相同。一般数据并不保证如此。</p>
+<h3 id="section-32">5.3 预处理要检查实际成员，不能只信一个声明</h3>
+<p>下面是完整脚本中的核心函数。它依赖同文件的校验器、摘要函数和导入，不是独立可运行程序：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">def fit_preprocessor(rows, assignment, fit_ids):
+    """Permit exactly the frozen training members, never validation/test rows."""
+    validate_assignment(rows, assignment)
+    if len(fit_ids) != len(set(fit_ids)) or set(fit_ids) != set(assignment["train"]):
+        raise ValueError("preprocessor_fit_scope_must_equal_train")
+    row_map = {row["sample_id"]: row for row in rows}
+    values = [row_map[i]["bbox_diagonal_mm"] for i in sorted(fit_ids)]
+    std = statistics.pstdev(values)
+    if std == 0:
+        raise ValueError("zero_variance_feature")
+    return {"feature": "bbox_diagonal_mm", "input_unit": "mm",
+            "fit_split": "train", "fit_count": len(fit_ids),
+            "fit_member_ids_sha256": digest(sorted(fit_ids)),
+            "mean": statistics.fmean(values), "population_std": std,
+            "output_unit": "dimensionless"}
+</code></pre>
+</div><p>本实验输入是一个合成标量特征 <code>bbox_diagonal_mm</code>，整体形状为 <code>(720, 1)</code>，单位毫米。它不是从真实网格测量的结果。</p>
+<p>训练集 504 条记录拟合得到：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>1160.857142857143</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">
+\mu_{\mathrm{train}}=1160.857142857143\ \mathrm{mm}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">train</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1160.857142857143</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></span></div><div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>σ</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>295.12685500343355</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">
+\sigma_{\mathrm{train}}=295.12685500343355\ \mathrm{mm}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">train</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">295.12685500343355</span><span class="mspace"> </span><span class="mord"><span class="mord mathrm">mm</span></span></span></span></span></span></div><p>随后，把所有验证和测试特征都增加 10,000 mm，再使用原训练成员重新拟合。</p>
+<p>这个扰动发生在临时副本中，不修改冻结的原始数据版本。</p>
+<p><strong>训练均值与标准差完全不变。</strong></p>
+<p>代码中，均值与标准差仅由冻结训练成员的特征计算；这次扰动检查确认，本例留出特征的变化没有改变这两个统计量。如果错误地改用全部数据计算均值，则会得到 4158.5 mm；这个反事实结果只用来展示污染，没有用于正式变换。</p>
+<p>这个函数要求“拟合成员恰好等于全部基础训练成员”，是本实验的约定。生产系统也可以使用预先声明的训练子集或加权统计，但必须记录真实成员和权重，且不能混入禁止使用的数据。</p>
+<h3 id="section-33">5.4 八种故障，必须明确失败</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>注入的错误</th>
+<th>实际拦截原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺少家族 ID</td>
+<td><code>missing_row_fields</code></td>
+</tr>
+<tr>
+<td>样本 ID 重复</td>
+<td><code>duplicate_sample_id</code></td>
+</tr>
+<tr>
+<td>有记录未分配到任何集合</td>
+<td><code>unassigned_sample</code></td>
+</tr>
+<tr>
+<td>同一记录跨集合分配</td>
+<td><code>duplicate_or_cross_assigned_sample</code></td>
+</tr>
+<tr>
+<td>同一家族跨集合</td>
+<td><code>family_split_leakage</code></td>
+</tr>
+<tr>
+<td>用全部数据拟合预处理</td>
+<td><code>preprocessor_fit_scope_must_equal_train</code></td>
+</tr>
+<tr>
+<td>从 test 父样本生成训练增强</td>
+<td><code>augmentation_parent_not_train</code></td>
+</tr>
+<tr>
+<td>某类只有两个家族，却要求覆盖三个集合</td>
+<td><code>infeasible_class_group_support:rare</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>八项在本次运行中全部按预期被拦截，正确 manifest 的摘要保持不变。将输入行顺序整体反转后，分组方案也得到相同的成员清单。</p>
+<p>报告还保留了三个训练增强元数据示例。它们仅将合成特征乘以 1.01，位于冻结的 720 条基础记录之外，没有参与上述均值、方差拟合。</p>
+<h3 id="section-34">5.5 为什么代码里还放了一个“身份查表”基线？</h3>
+<p>这个玩具基线只记住：</p>
+<blockquote>
+<p>family_id → 类别；遇到未知家族，就猜训练多数类。</p>
+</blockquote>
+<p>实际结果：</p>
+<ul>
+<li>按行划分：108 / 108 = 100%；</li>
+<li>按家族划分：36 / 108 = 1/3。</li>
+</ul>
+<p>它直接使用家族身份，因此只是用来演示捷径机制。<strong>它没有学习几何，不是 3D 模型成绩，也不意味着真实模型在分组测试上只能得到 1/3。</strong></p>
+<p>真正的价值是：一个完全不会理解形状的查表程序，也可以在错误协议下获得满分。</p>
+<h3 id="section-35">5.6 这个实验的证据边界</h3>
+<p>它证明了代码对<strong>已知家族关系与规定的信息流</strong>实施了这些检查。</p>
+<p>它没有完成：</p>
+<ul>
+<li>真实近重复发现或多关系连通分量构建；</li>
+<li>组内多类别、组大小悬殊情况下的通用优化；</li>
+<li>时间外、来源外或类别外泛化评估；</li>
+<li>真实三维增强、模型训练和置信区间估计。</li>
+</ul>
+<p>“已知家族重叠为 0”不等于“所有潜在泄漏都为 0”。</p>
+<hr>
+<h2 id="section-36">六、评价指标：如何验收一个构建好的数据集？</h2>
+<p>数据集验收至少要回答：<strong>有没有违规共享、有没有足够支持、代表什么分布、能否支持目标结论。</strong></p>
+<h3 id="section-37">6.1 支持数：同时数记录、资产和组</h3>
+<p>每份集合至少报告：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>统计项</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>记录数</td>
+<td>估计读取、训练和存储规模</td>
+</tr>
+<tr>
+<td>原始资产数</td>
+<td>判断真正覆盖了多少对象</td>
+</tr>
+<tr>
+<td>最终隔离组数</td>
+<td>判断泛化测试有多少组级支持</td>
+</tr>
+<tr>
+<td>每类、每来源的组数</td>
+<td>发现长尾和来源覆盖缺口</td>
+</tr>
+<tr>
+<td>每组记录数分布</td>
+<td>发现少数资产产生大量视图的问题</td>
+</tr>
+<tr>
+<td>类别 × 来源 × 难度的交叉支持</td>
+<td>发现单看各维统计无法看到的混杂</td>
+</tr>
+</tbody>
+</table>
+</div><p>例如“椅子 10 万条记录”可能来自 20 把椅子；“来源 A、B 都有数据”可能实际上是 A 只有椅子，B 只有桌子。</p>
+<p>这里的组数仍以分组规则正确为前提。如果家族登记遗漏了同源关系，统计表会高估独立支持。</p>
+<h3 id="section-38">6.2 已知关系暴露率：写清分母</h3>
+<p>定义测试记录家族暴露率：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow><mo>←</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow></munder><mn mathvariant="bold">1</mn><mtext> ⁣</mtext><mrow><mo fence="true">[</mo><mi>g</mi><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>∈</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo fence="true">]</mo></mrow></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>D</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+E_{\mathrm{test}\leftarrow\mathrm{train}}
+=
+\frac{
+\sum_{i\in D_{\mathrm{test}}}
+\mathbf{1}\!\left[g(i)\in G_{\mathrm{train}}\right]
+}{
+|D_{\mathrm{test}}|
+}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">test</span></span><span class="mrel mtight">←</span><span class="mord mtight"><span class="mord mathrm mtight">train</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4758em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5398em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">test</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.7898em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1786em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:-0.0278em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">test</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3998em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">1</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">[</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">train</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">]</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>其中：</p>
+<ul>
+<li><code>g(i)</code>：测试记录所属的隔离组；</li>
+<li><code>G_train</code>：训练组集合；</li>
+<li>分母是测试记录数；</li>
+<li>指标无单位，取值 0～1；</li>
+<li>测试集为空时应报告无定义并拒绝验收，不能填成 0。</li>
+</ul>
+<p>同时报告组交集数量：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>∩</mo><msub><mi>G</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">
+|G_{\mathrm{train}}\cap G_{\mathrm{test}}|
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">train</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">G</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">test</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span></span></div><p>这是“共享组有多少”，与上面的“多少测试记录暴露于已见组”是不同统计。</p>
+<p>对本讲的新家族任务，两项都应为 0；但还要单独审计验证集、增强谱系、目标信息和人工反馈。</p>
+<h3 id="section-39">6.3 分布差异：先选参照，再计算差距</h3>
+<p>对于互斥且穷尽的类别，可以用总变差距离 Total Variation：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munderover><mo>∑</mo><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><mi>C</mi></munderover><mi mathvariant="normal">∣</mi><msub><mi>p</mi><mi>c</mi></msub><mo>−</mo><msub><mi>q</mi><mi>c</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{TV}(p,q)
+=
+\frac{1}{2}\sum_{c=1}^{C}|p_c-q_c|
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm" style="margin-right:0.0139em;">TV</span></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.0954em;vertical-align:-1.2671em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.2671em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span></span></span></div><p><code>p</code>、<code>q</code> 是在同一类别定义、同一计数单位下的概率分布，取值范围为 0～1。</p>
+<p>如果一个分布按“记录数”算，另一个按“资产数”算，直接比较会混入权重差异。</p>
+<p>更关键的是参照对象：</p>
+<ul>
+<li>代表生产输入的测试集，应与目标生产总体比较；</li>
+<li>类别均衡测试集，应与声明的均衡目标比较；</li>
+<li>域外挑战集，本来就可能刻意偏离训练分布。</li>
+</ul>
+<p>因此，“train 与 test 分布越接近越好”不是通用验收标准。域外评估需要的是清楚、可复现的偏移定义。</p>
+<p>TV 也只能检查选定分类维度，无法证明几何、纹理、采集条件等完整联合分布一致。</p>
+<h3 id="section-40">6.4 逐记录平均与逐资产平均回答不同问题</h3>
+<p>设测试集有 <code>G</code> 个资产，第 <code>g</code> 个资产有 <code>n_g</code> 条记录，损失为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mrow><mi>g</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\ell_{gj}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>，总记录数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><msub><mo>∑</mo><mi>g</mi></msub><msub><mi>n</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">N=\sum_g n_g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1858em;vertical-align:-0.4358em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>。</p>
+<p>逐记录平均：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mi>g</mi></msub></munderover><msub><mi mathvariant="normal">ℓ</mi><mrow><mi>g</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{record}}
+=
+\frac{1}{N}
+\sum_{g=1}^{G}\sum_{j=1}^{n_g}\ell_{gj}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">record</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2421em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4032em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.7597em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.4083em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div><p>逐资产等权平均：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>G</mi></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>n</mi><mi>g</mi></msub></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>n</mi><mi>g</mi></msub></munderover><msub><mi mathvariant="normal">ℓ</mi><mrow><mi>g</mi><mi>j</mi></mrow></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{asset}}
+=
+\frac{1}{G}
+\sum_{g=1}^{G}
+\left(
+\frac{1}{n_g}\sum_{j=1}^{n_g}\ell_{gj}
+\right)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">asset</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2421em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">G</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4032em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.7597em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.4083em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1645em;"><span style="top:-2.357em;margin-left:0em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2819em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">ℓ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span></span></span></span></span></div><p>前者让视图更多的资产权重更高；后者先计算资产内部平均，再让每个资产等权。</p>
+<p>如果每个资产记录数相同，两者一致；不同时，可能明显不同。</p>
+<p>对点级分割还有类似问题：</p>
+<ul>
+<li>把所有点混在一起统计，会让大点云权重更高；</li>
+<li>先逐物体计算，再做物体平均，回答的是另一种问题；</li>
+<li>类别、部件缺失和 IoU 分母为零时怎样处理，也必须提前规定。</li>
+</ul>
+<p>一张分数表应写出<strong>单位、聚合顺序和权重</strong>，而不只写一个“mIoU”。</p>
+<h3 id="section-41">6.5 平衡测试成绩，不能自动当作生产成绩</h3>
+<p>假设一个分类器在两类中的准确率分别为：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th style="text-align:right">类内准确率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">90%</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">60%</td>
+</tr>
+</tbody>
+</table>
+</div><p>在两类等权的测试协议下：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.90</mn><mo>+</mo><mn>0.5</mn><mo>×</mo><mn>0.60</mn><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">
+0.5\times 0.90+0.5\times 0.60=0.75
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.90</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.60</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.75</span></span></span></span></span></div><p>若目标生产总体中 A 占 90%、B 占 10%，且两类内部的准确率仍适用：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.9</mn><mo>×</mo><mn>0.90</mn><mo>+</mo><mn>0.1</mn><mo>×</mo><mn>0.60</mn><mo>=</mo><mn>0.87</mn></mrow><annotation encoding="application/x-tex">
+0.9\times 0.90+0.1\times 0.60=0.87
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.90</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.60</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.87</span></span></span></span></span></div><p>75% 与 87% 可以同时正确，它们对应不同权重。</p>
+<p>但是，这里明确假设：目标总体的<strong>类内条件与表现没有额外改变</strong>。如果生产中的 B 更模糊、更残缺，仅改类别权重不能修复偏差。</p>
+<p>这种线性计算适用于准确率或可逐样本平均的损失，不能直接照搬为 F1 等非线性指标的总体计算。</p>
+<h3 id="section-42">6.6 不确定性要按依赖关系计算</h3>
+<p>如果一个物体有 100 张高度相关的视图，把这 100 张图当成 100 个独立物体，会夸大证据量。</p>
+<p>对以新资产为目标的评测，一种工程方案是：</p>
+<ol>
+<li>先冻结逐记录、逐资产等权或其他聚合方式；</li>
+<li>从测试资产组中有放回抽样；</li>
+<li>每次抽中某组时，携带它的全部相关记录；</li>
+<li>重算同一指标，形成重采样分布。</li>
+</ol>
+<p>这称为组级/簇级 Bootstrap。它仍依赖组间可合理视作独立、组数足够、采样协议与目标总体相符等条件。</p>
+<p>如果真正的依赖单位是建筑，就不能只按建筑中的单个房间重采样；如果目标是未见来源，来源只有两个，不能靠给每个来源增加几千张图获得充分的来源级证据。</p>
+<p>交叉验证各折的分数标准差也不自动等于正式的置信区间。</p>
+<p>本讲代码没有计算这些区间。它们属于真实模型实验阶段需要另行实现和解释的内容。</p>
+<h3 id="section-43">6.7 一个可以采用的发布验收表</h3>
+<p>以下为工程建议，不是行业统一阈值：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>验收要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成员完整性</td>
+<td>每条候选记录有明确去向；排除记录保留理由</td>
+</tr>
+<tr>
+<td>行级互斥</td>
+<td>同一记录不跨集合</td>
+</tr>
+<tr>
+<td>任务规定的组级互斥</td>
+<td>禁止共享的组交集为 0</td>
+</tr>
+<tr>
+<td>预处理与增强</td>
+<td>拟合成员、父样本和信息来源可核验</td>
+</tr>
+<tr>
+<td>类别与域支持</td>
+<td>达到预先声明的最低独立组支持；不足项明确失败或限定结论</td>
+</tr>
+<tr>
+<td>分布说明</td>
+<td>目标分布、实际分布、权重与偏差可解释</td>
+</tr>
+<tr>
+<td>发布复现</td>
+<td>实际成员、候选版本、代码、配置及标签版本冻结</td>
+</tr>
+<tr>
+<td>测试使用记录</td>
+<td>能说明测试是否参与过开发决策</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="section-44">七、实际案例：构建“未见物体的部件分割”数据集</h2>
+<p>这是一个<strong>教学设计案例</strong>，不冒充已经完成的真实业务实验。</p>
+<h3 id="section-45">7.1 先写任务卡</h3>
+<p>假设产品接收用户上传的局部点云，输出每个输入点的部件类别。</p>
+<p>任务约定：</p>
+<ul>
+<li>输入：上传时实际可见的点、颜色及允许使用的传感信息；</li>
+<li>输出：这些可见点的部件标签；</li>
+<li>目标：已知物体类别中的新物体；</li>
+<li>隔离：同一原始资产、重拓扑版、LOD、扫描修复版及确认的近重复属于同一隔离组；</li>
+<li>指标：按协议定义的逐物体分割指标，并报告每类、每来源和困难子群；</li>
+<li>输入归一化：只使用部署时可得的信息，不能使用隐藏完整 GT 的中心与尺度。</li>
+</ul>
+<p>最后一条很容易被忽略：即使完整网格只用于“帮忙归一化”，它仍可能告诉模型本来需要预测的几何范围。</p>
+<h3 id="section-46">7.2 先处理版本，再建立分组</h3>
+<p>从前两讲承接：</p>
+<ol>
+<li>固定几何、标签本体和质量策略版本；</li>
+<li>保存被筛掉的记录及原因；</li>
+<li>建立来源、派生、修复和近重复关系；</li>
+<li>根据本任务的硬隔离关系生成最终组；</li>
+<li>检查类别与来源的交叉覆盖，再分配集合。</li>
+</ol>
+<p>如果“椅子全部来自来源 A，桌子全部来自来源 B”，模型可能把来源特征当成类别线索。</p>
+<p>这时，单纯做类别分层不会解决问题；直接留出来源 B 又会同时留出全部桌子，难以区分“新来源”与“新类别”的影响。</p>
+<p>应优先补充交叉覆盖，例如两个来源都具有椅子与桌子；暂时补不到，就明确承认现有数据不能单独验证来源泛化。</p>
+<h3 id="section-47">7.3 分开保留三种评测用途</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>评测轨道</th>
+<th>构造方式</th>
+<th>支持的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代表性测试</td>
+<td>从目标总体采样，隔离未见资产</td>
+<td>对所声明生产总体的表现</td>
+</tr>
+<tr>
+<td>困难挑战集</td>
+<td>预先定义遮挡、薄结构、细小部件等条件</td>
+<td>对指定困难条件的表现</td>
+</tr>
+<tr>
+<td>来源外测试</td>
+<td>留出指定来源，并处理相关身份关系</td>
+<td>对该来源变化的表现</td>
+</tr>
+</tbody>
+</table>
+</div><p>三者可以互补，但不要随意混成一个总分，再称为“总体生产效果”。</p>
+<p>如果产品明确会拒绝某些输入，应同时报告拒绝率、接收覆盖率和已接收输入上的性能。只报告通过筛选后的高分，会隐藏实际服务覆盖范围。</p>
+<h3 id="section-48">7.4 发布包至少包含什么？</h3>
+<p>一个可维护的版本，应能回答：</p>
+<ul>
+<li>哪批候选资产与标签进入了构建；</li>
+<li>哪些数据因何被排除；</li>
+<li>最终分组由什么关系和版本得到；</li>
+<li>每个 sample_id 实际属于哪个集合；</li>
+<li>预处理在哪些训练成员上拟合；</li>
+<li>增强从哪些父样本产生；</li>
+<li>模型选择用了哪些开发数据；</li>
+<li>测试的采样协议、聚合方法与使用记录是什么。</li>
+</ul>
+<p>下一讲做困难样本挖掘时，优先从训练和开发失败池中选样。</p>
+<p>如果把密封测试集的失败样本加入训练，那么它已参与下一轮开发；后续需要相应调整评估数据和结论，不能继续把原测试分数当作未受反馈影响的证据。</p>
+<hr>
+<h2 id="section-49">八、面试追问：从“会切数据”到“会解释证据”</h2>
+<h3 id="section-50">8.1 问：按 8:1:1 切分为什么还可能不可信？</h3>
+<p>**答：**比例只描述数量，没说明目标总体、独立单位和信息使用方式。同源资产、多视角、LOD 或未来信息跨集合，都会让成绩偏离宣称的泛化任务。先定义新对象、新来源还是未来数据，再决定分组、时间或域外协议。</p>
+<p><strong>追问：文件 SHA-256 都不同，能证明没有泄漏吗？</strong></p>
+<p>不能。不同序列化、重拓扑、渲染或轻微变形可产生不同字节，却仍来自同一物体。文件去重只能检查其中一层关系。</p>
+<h3 id="section-51">8.2 问：Stratification 和 Grouping 谁优先？</h3>
+<p>**答：**任务禁止共享的关系是硬约束；类别比例通常是优化目标。应在不拆组的前提下尽量匹配分布，再报告实际偏差。</p>
+<p><strong>追问：拆开一个大组就能达到完美比例，为什么不拆？</strong></p>
+<p>因为你会改变被验证的泛化问题。若约束不可行，应补数据、调整比例或公开修改协议，不能静默破坏隔离。</p>
+<h3 id="section-52">8.3 问：已有 asset_id，为什么还要 family_id 或 leakage_group_id？</h3>
+<p>**答：**asset_id 可能只标识某次上传或某个文件。多个 asset_id 可能对应同一源资产的不同版本，也可能受其他必须隔离的身份关系连接。最终 group 应覆盖本任务全部禁止共享的关系。</p>
+<p><strong>追问：共享同一套通用材质，就必须并组吗？</strong></p>
+<p>不一定。先判断材质共享是否违反目标能力的隔离要求。把所有通用资源都当硬关系，可能导致没有意义的巨型组。</p>
+<h3 id="section-53">8.4 问：预处理必须全部在切分后进行吗？</h3>
+<p>**答：**需要区分操作。全局去重、关系登记和按已定规则分层属于数据策展；会进入模型的数据估计状态，应在允许的训练数据内拟合。确定性操作也要检查是否偷偷读取了部署时不可得的目标信息。</p>
+<p><strong>追问：仅把完整 GT 的包围盒用于输入归一化，可以吗？</strong></p>
+<p>若部署时拿不到完整 GT，这可能泄漏。应使用实际输入可得的尺度信息，或明确把额外尺度信息定义为任务输入。</p>
+<h3 id="section-54">8.5 问：长尾类别太少，应把测试集也过采样吗？</h3>
+<p>**答：**先明确测试目的。需要类别均衡诊断时，可以设计均衡测试和宏平均；需要生产总体估计时，应保持对应的采样与权重。复制同一测试资产不会增加独立支持。</p>
+<p><strong>追问：训练过采样是否增加有效物体多样性？</strong></p>
+<p>它改变训练频率，不会把一个物体变成多个独立物体。增加独立长尾资产与重复看旧资产，解决的是不同问题。</p>
+<h3 id="section-55">8.6 问：某类别只有两个独立组，能保证 train、val、test 都有它吗？</h3>
+<p>**答：**在三份集合互斥且都要求该类非空时，不能。可增加独立数据、改用可行的分组评估、减少集合或折数，或限定该类别的结论。</p>
+<p><strong>追问：把其中一个组增强成一千份呢？</strong></p>
+<p>仍然只有两个独立组。增强不能突破这个可行性限制。</p>
+<h3 id="section-56">8.7 问：测试集一定只能运行一次吗？</h3>
+<p>**答：**应防止测试结果进入自适应开发决策。重复执行冻结程序做复现，与根据分数反复换模型，是不同情形。实践中限制访问有助于执行，但“次数”本身不是完整定义。</p>
+<p><strong>追问：已经根据测试失败修改了模型，怎么办？</strong></p>
+<p>记录事实，将受影响的数据视为参与过开发，建立适当的新测试或在报告中明确限制。改名和换 seed 不能删除开发者已经知道的信息。</p>
+<h3 id="section-57">8.8 问：家族零重叠、测试高分，上线却很差，先查什么？</h3>
+<p>**答：**按证据链检查：目标总体是否一致，来源与类别是否混杂，输入可用性是否一致，质量筛选是否遗漏真实困难输入，标签定义是否一致，训练和部署预处理是否一致，以及是否有未登记的同源或预训练重叠。</p>
+<p><strong>追问：能马上断定是过拟合吗？</strong></p>
+<p>不能。也可能是分布偏移、覆盖不足、标签口径变化或部署工程错误。先定位差异，再决定补数据、改采样、修实现还是改模型。</p>
+<hr>
+<h2 id="section-58">九、小测：检验你是否能设计一份可信划分</h2>
+<p>建议先作答，再看答案。以下是教学自测，尚未记录你的个人完成或掌握状态。</p>
+<h3 id="section-59">9.1 十道客观题</h3>
+<p>每题 4 分，共 40 分。</p>
+<ol>
+<li>为评估新物体能力，把同一物体的不同渲染视角随机分到 train 与 test，是否满足资产隔离？</li>
+<li><code>GroupShuffleSplit(test_size=0.2)</code> 是否保证测试记录恰好占总记录数的 20%？</li>
+<li>在切分前，用全部候选数据拟合 PCA，再只在 train 上训练分类器，是否满足通常的归纳评估协议？</li>
+<li>策展者在划分前用全局文件摘要去重，是否必然构成模型信息泄漏？</li>
+<li>某类别只有两个独立家族，要求三个互斥集合都出现该类别，是否可行？</li>
+<li>在原始 NeRF 的逐场景新视角协议中，同一场景的训练和测试视图，是否必然构成违规共享？</li>
+<li>测试有 100 条记录，其中 30 条属于训练中出现过的组；本讲定义的测试记录家族暴露率是多少？</li>
+<li>如果部署输入只有局部点云，使用完整 GT 的包围盒归一化输入，是否可能泄漏？</li>
+<li>已知 group 交集为 0，是否证明未知近重复和预训练数据重叠也为 0？</li>
+<li>类别 A、B 的类内准确率为 90%、60%，两类等权平均是多少？</li>
+</ol>
+<p><strong>答案与解释：</strong></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>不满足</td>
+<td>不同视角仍对应同一目标物体，不能支持未见物体结论。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>不保证</td>
+<td>参数针对组；组大小不同，记录数比例可不同。[R4]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>不满足</td>
+<td>PCA 的拟合状态已经使用了留出数据的信息。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>不必然</td>
+<td>全局去重是建立候选集与划分关系的策展步骤；还需检查其用途和信息流。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>不可行</td>
+<td>两个组无法在保持互斥时覆盖三个非空集合。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>不必然</td>
+<td>该协议评估已见场景的新视角；不能由此声称未见场景泛化。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>30%</td>
+<td>分母是 100 条测试记录，分子为 30。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>可能</td>
+<td>完整目标几何包含部署时不可得的信息。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>不能</td>
+<td>检查只覆盖已知、已登记的关系。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>75%</td>
+<td><code>(0.90 + 0.60) / 2 = 0.75</code>。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-60">9.2 三道分析题</h3>
+<p>每题 20 分，共 60 分。</p>
+<p><strong>题一：1,000 个原始资产，每个有 12 个视图。目标是评估新资产，按 70% / 15% / 15% 分组划分。应该得到多少资产和记录？若其中一个类别只有两个家族，如何处理？</strong></p>
+<p>参考答案：</p>
+<ul>
+<li>总计 12,000 条记录；</li>
+<li>train：700 个资产、8,400 条记录；</li>
+<li>validation：150 个资产、1,800 条记录；</li>
+<li>test：150 个资产、1,800 条记录；</li>
+<li>上述精确数量假设每个资产是独立组、没有跨资产合并关系、每组恰好 12 条记录，且未施加其他导致比例不可行的约束；</li>
+<li>只有两个家族的类别，无法同时覆盖三份互斥集合。应补充独立家族，或调整并公开评测协议，不能拆组或复制视图凑数。</li>
+</ul>
+<p>评分：数量计算 8 分；假设与隔离单位 6 分；稀有类别处置 6 分。</p>
+<p><strong>题二：等类权测试准确率为 75%，有人说“线上 A 占 90%，所以线上准确率必然是 87%”。这句话有什么问题？</strong></p>
+<p>参考答案：</p>
+<p>若 A、B 的类内准确率分别为 90%、60%，且这些类内表现适用于目标生产总体，则加权值为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.9</mn><mo>×</mo><mn>0.9</mn><mo>+</mo><mn>0.1</mn><mo>×</mo><mn>0.6</mn><mo>=</mo><mn>0.87</mn></mrow><annotation encoding="application/x-tex">
+0.9\times 0.9+0.1\times 0.6=0.87
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.87</span></span></span></span></span></div><p>但仅知道总体 75%，不足以唯一推导两类准确率；还必须知道类别条件表现。</p>
+<p>即使已知两类准确率，生产中的来源、难度、输入处理或标签定义发生变化，也会使条件不成立。因此 87% 是带假设的计算结果，不能替代实际部署代表性评估。</p>
+<p>评分：正确计算 6 分；指出必须知道类内表现 6 分；指出条件变化与外推限制 8 分。</p>
+<p><strong>题三：来源 A 只有椅子，来源 B 只有桌子。项目想报告“对新来源的泛化”。你会怎样设计数据和验收？</strong></p>
+<p>参考答案：</p>
+<ol>
+<li>先指出来源与类别完全混杂，现有数据不能单独区分两者影响。</li>
+<li>优先补充交叉覆盖，让不同来源具有可比较的类别与难度；仍不足时限定结论。</li>
+<li>按任务建立资产家族与必要的跨来源关系，保证需要隔离的身份不跨集合。</li>
+<li>设计代表性测试与明确的来源外测试，并分别报告。</li>
+<li>预处理仅在允许的训练成员内拟合，训练增强继承训练父样本。</li>
+<li>冻结实际成员和分布统计，报告每类、每来源的独立组支持，避免只给一个总体分数。</li>
+</ol>
+<p>评分：识别混杂 6 分；采集与划分方案 6 分；信息流控制 4 分；指标与结论边界 4 分。</p>
+<h3 id="section-61">9.3 动手作业</h3>
+<p>运行本讲脚本后，完成四件事：</p>
+<ol>
+<li>找到报告中的 78 个 train/test 共享家族计数与 108 条暴露记录计数，解释为什么它们不同。</li>
+<li>修改合成器，让不同家族有不同数量的视图，观察“组数比例正确”时记录数比例是否仍正确。</li>
+<li>解释为什么给验证、测试特征加上 10,000 mm，训练拟合统计应该不变。</li>
+<li>写一页任务卡，选择“新物体”“新来源”或“未来数据”中的一个目标，说明分组规则、测试分布、最低支持与不可行时的处理。</li>
+</ol>
+<p>这项作业的验收重点，是你能否解释<strong>每一个成绩允许支持的结论</strong>，而不仅是脚本是否运行结束。</p>
+<hr>
+<h2 id="section-62">本讲参考资料</h2>
+<p>以下为核对概念与工具行为的一手资料。本文中的 3D 数据结构、验收表和教学实验属于本课程的工程设计。</p>
+<ul>
+<li><a href="https://arxiv.org/html/2003.08934v2">R1：NeRF 原论文</a>：逐场景训练及新视角评估。</li>
+<li><a href="https://scikit-learn.org/stable/modules/calibration.html">R2：scikit-learn — Probability calibration</a>：基础模型与校准拟合的关系。</li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">R3：scikit-learn — Cross-validation</a>：验证、测试、分组和模型选择。</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html">R4：scikit-learn — GroupShuffleSplit</a>：组比例参数及划分行为。</li>
+<li><a href="https://arxiv.org/html/2207.07048v1">R5：Leakage and the Reproducibility Crisis in ML-based Science</a>：泄漏类型与研究有效性。</li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html">R6：scikit-learn — Common pitfalls</a>：预处理拟合、Pipeline 与信息泄漏。</li>
+<li><a href="https://arxiv.org/html/1803.09010v8">R7：Datasheets for Datasets</a>：数据来源、代表性、关系和划分说明。</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html">R8：scikit-learn — StratifiedGroupKFold</a>：分组前提下尽量保持类别比例及其限制。</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">R9：scikit-learn — TimeSeriesSplit</a>：时间顺序划分与 gap 的语义。</li>
+</ul>
+<h2 id="section-63">课程资料与维护记录</h2>
+<p>本讲全文、公式、流程图源码、面试问答、小测答案、可运行代码及实际执行结果，已同步到课程仓库并完成远程内容回读核对：</p>
+<ul>
+<li><a href="https://github.com/lucinwen/3d/blob/main/lessons/lesson-22-training-dataset-construction.md">第 22 讲完整正文</a></li>
+<li><a href="https://github.com/lucinwen/3d/tree/main/examples/lesson22">实验说明、代码与完整报告</a></li>
+<li><a href="https://github.com/lucinwen/3d/tree/main/archive/lessons/22">本次回复源稿与资料归档</a></li>
+<li><a href="https://github.com/lucinwen/3d/blob/main/archive/lessons/22/delivery-verification.json">发布与回读核验记录</a></li>
+</ul>
+<p>归档保留本次回复的完整撰写源稿；这与从聊天界面独立导出的历史记录是不同的证据。课程进度和 AI 接续说明也已更新，学习状态记录为“已授课、未个人验收”。</p>
+<p>下一讲：<strong>第 23 讲，Hard Sample Mining——困难样本挖掘：怎样从开发失败中找到值得补充的数据，同时避免反复适应测试集。</strong></p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-21.html"><span>上一讲</span><strong>第 21 讲 · Data Versioning &amp; Data Lineage</strong></a><a href="lesson-23.html"><span>下一讲</span><strong>第 23 讲 · Hard Sample Mining</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="cv-figure" id="visual-22-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-22-1.svg" data-cv-zoom aria-label="查看大图 · 8 个文件怎样把同一把椅子泄漏到测试集"><img src="assets/course-visual/visual-22-1.svg" alt="8 张椅子示意缩略图。按文件拆分时 A1 至 A3 在训练、A4 在测试。按家族分组后 A 和 C 全部进入训练，B 和 D 全部进入测试。" loading="lazy" decoding="async" width="780" height="510"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">8 个文件怎样把同一把椅子泄漏到测试集</strong><p>A 的四个视角属于同一资产家族。两种拆分都是训练 5 张、测试 3 张，测试中已见家族分别占 1/3 和 0。图是跟算中的八张合成示例。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-22-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/foundations/22.md · 8 张图跟算</span></details></div></figcaption></figure><figure class="course-motion" id="motion-split-groups" aria-labelledby="motion-title-split-groups">
+  <figcaption id="motion-title-split-groups">划分比例相同，哪些测试对象其实见过？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="划分比例相同，哪些测试对象其实见过？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>六条记录</strong> · A、B、C 各是一件资产，每件各有两个视图。字母标出独立单位。</li><li><strong>按文件拆</strong> · 训练 4 条、测试 2 条。A 和 C 既出现在训练也出现在测试，红线标出身份泄漏。</li><li><strong>按资产分组</strong> · 训练和测试仍是 4 比 2。现在训练看 A、B，测试独立考 C。真实数据还要单独审计类别分布。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-train-only-fit" aria-labelledby="motion-title-train-only-fit">
+  <figcaption id="motion-title-train-only-fit">标准化的最小值和最大值从谁身上学？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="标准化的最小值和最大值从谁身上学？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>固定划分</strong> · 示意训练值为 2 和 4，测试值为 10。橙色样本一直留在测试部分。</li><li><strong>全量拟合</strong> · 把训练和测试一起算，范围为 2–10，训练的 4 被映射成 0.25。测试数据改变了训练变换。</li><li><strong>仅训练拟合</strong> · 冻结训练范围 2–4 后，训练映射到 0、1，测试 10 则得到 4。这条测试值超出了训练拟合范围。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-22-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-22-2.svg" data-cv-zoom aria-label="查看大图 · 相同的 504/108/108 划分比例，经不起相同的独立性审计"><img src="assets/course-visual/visual-22-2.svg" alt="实验表中两种方法的训练、验证、测试行数都为 504、108、108。按行随机切分时训练与测试共享 78 个家族，测试中 108 行曝光。按组分层时两者为零，标准化器只从 504 条训练记录拟合。" loading="lazy" decoding="async" width="780" height="455"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">相同的 504/108/108 划分比例，经不起相同的独立性审计</strong><p>本讲合成实验有 720 行、120 个家族。用品类与集合交叉覆盖来查隔离，用拟合成员摘要来复核标准化只看过训练集。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-22-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson22/example-report.json · row_random、grouped_stratified、fitted_preprocessor</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

@@ -1,0 +1,39 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 30,
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "Python standard library only",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson30/blinded_review_lab.py --self-test",
+  "status": "local-run-passed",
+  "checks": [
+    "The self-test passed twice and normalized stdout matches the retained UTF-8 JSON exactly.",
+    "Roster eligibility, per-asset left/right quota and reversed-probe separation were checked.",
+    "The public schedule schema contains no decoded model assignment, and the lab rejects unknown or invalid responses.",
+    "Changing the toy seed changes the schedule digest.",
+    "Formal observation denominators and separate probe logic were exercised.",
+    "Nine sections, ten objective questions, three open questions, original diagram source and exact authored copy were checked."
+  ],
+  "summary": {
+    "formal_trials": 16,
+    "formal_counts": {
+      "candidate": 7,
+      "baseline": 4,
+      "tie": 3,
+      "not_judgeable": 1,
+      "timeout": 1
+    },
+    "reversed_probes": {
+      "scheduled": 4,
+      "comparable": 4,
+      "same_decoded_vote": 3
+    }
+  },
+  "report_sha256": "c85a9120790ce177939417616041eb5e158405e27f618b6c93b8735dd156f5e9",
+  "limitations": [
+    "Synthetic votes and thresholds only; no actual human observers, 3D asset evaluation or production blinding access controls.",
+    "Illustrates descriptive calculations, not statistical significance or model performance."
+  ]
+}

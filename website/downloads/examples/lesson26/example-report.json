@@ -1,0 +1,571 @@
+{
+  "equal_family_mean_known_pass_rate_delta": 0.08333333333333333,
+  "interpretation": "Unmeasured geometry prevents a conclusive quality comparison; the known-pass view is a lower bound.",
+  "models": {
+    "baseline": {
+      "by_family": {
+        "family-chair": {
+          "eligible_geometry": 4,
+          "geometry_states": {
+            "pass": 4
+          },
+          "known_geometry_passes": 4,
+          "mean_measured_error_mm": 3.0,
+          "measured_geometry": 4,
+          "planned": 4,
+          "run_outcomes": {
+            "valid": 4
+          },
+          "valid_outputs": 4
+        },
+        "family-field": {
+          "eligible_geometry": 0,
+          "geometry_states": {
+            "not_applicable": 2
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": null,
+          "measured_geometry": 0,
+          "planned": 2,
+          "run_outcomes": {
+            "invalid_output": 1,
+            "valid": 1
+          },
+          "valid_outputs": 1
+        },
+        "family-reflective": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "no_valid_output": 1,
+            "pass": 1
+          },
+          "known_geometry_passes": 1,
+          "mean_measured_error_mm": 3.0,
+          "measured_geometry": 1,
+          "planned": 2,
+          "run_outcomes": {
+            "timeout": 1,
+            "valid": 1
+          },
+          "valid_outputs": 1
+        },
+        "family-thin": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "fail": 2
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": 6.5,
+          "measured_geometry": 2,
+          "planned": 2,
+          "run_outcomes": {
+            "valid": 2
+          },
+          "valid_outputs": 2
+        }
+      },
+      "by_slice": {
+        "field-no-gt": {
+          "eligible_geometry": 0,
+          "geometry_states": {
+            "not_applicable": 2
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": null,
+          "measured_geometry": 0,
+          "planned": 2,
+          "run_outcomes": {
+            "invalid_output": 1,
+            "valid": 1
+          },
+          "valid_outputs": 1
+        },
+        "ordinary": {
+          "eligible_geometry": 4,
+          "geometry_states": {
+            "pass": 4
+          },
+          "known_geometry_passes": 4,
+          "mean_measured_error_mm": 3.0,
+          "measured_geometry": 4,
+          "planned": 4,
+          "run_outcomes": {
+            "valid": 4
+          },
+          "valid_outputs": 4
+        },
+        "reflective": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "no_valid_output": 1,
+            "pass": 1
+          },
+          "known_geometry_passes": 1,
+          "mean_measured_error_mm": 3.0,
+          "measured_geometry": 1,
+          "planned": 2,
+          "run_outcomes": {
+            "timeout": 1,
+            "valid": 1
+          },
+          "valid_outputs": 1
+        },
+        "thin": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "fail": 2
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": 6.5,
+          "measured_geometry": 2,
+          "planned": 2,
+          "run_outcomes": {
+            "valid": 2
+          },
+          "valid_outputs": 2
+        }
+      },
+      "overall": {
+        "eligible_geometry": 8,
+        "geometry_states": {
+          "fail": 2,
+          "no_valid_output": 1,
+          "not_applicable": 2,
+          "pass": 5
+        },
+        "known_geometry_passes": 5,
+        "mean_measured_error_mm": 4.0,
+        "measured_geometry": 7,
+        "planned": 10,
+        "run_outcomes": {
+          "invalid_output": 1,
+          "timeout": 1,
+          "valid": 8
+        },
+        "valid_outputs": 8
+      },
+      "rows": [
+        {
+          "case_id": "chair-front",
+          "family": "family-chair",
+          "geometry_error_mm": 2,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "chair-front",
+          "family": "family-chair",
+          "geometry_error_mm": 3,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 17,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "chair-side",
+          "family": "family-chair",
+          "geometry_error_mm": 3,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "chair-side",
+          "family": "family-chair",
+          "geometry_error_mm": 4,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 17,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "field-photo",
+          "family": "family-field",
+          "geometry_error_mm": null,
+          "geometry_state": "not_applicable",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "field-no-gt",
+          "valid_output": true
+        },
+        {
+          "case_id": "field-photo",
+          "family": "family-field",
+          "geometry_error_mm": null,
+          "geometry_state": "not_applicable",
+          "outcome": "invalid_output",
+          "seed": 17,
+          "slice": "field-no-gt",
+          "valid_output": false
+        },
+        {
+          "case_id": "reflective",
+          "family": "family-reflective",
+          "geometry_error_mm": 3,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "reflective",
+          "valid_output": true
+        },
+        {
+          "case_id": "reflective",
+          "family": "family-reflective",
+          "geometry_error_mm": null,
+          "geometry_state": "no_valid_output",
+          "outcome": "timeout",
+          "seed": 17,
+          "slice": "reflective",
+          "valid_output": false
+        },
+        {
+          "case_id": "thin-frame",
+          "family": "family-thin",
+          "geometry_error_mm": 6,
+          "geometry_state": "fail",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "thin",
+          "valid_output": true
+        },
+        {
+          "case_id": "thin-frame",
+          "family": "family-thin",
+          "geometry_error_mm": 7,
+          "geometry_state": "fail",
+          "outcome": "valid",
+          "seed": 17,
+          "slice": "thin",
+          "valid_output": true
+        }
+      ]
+    },
+    "candidate": {
+      "by_family": {
+        "family-chair": {
+          "eligible_geometry": 4,
+          "geometry_states": {
+            "no_valid_output": 1,
+            "pass": 3
+          },
+          "known_geometry_passes": 3,
+          "mean_measured_error_mm": 1.6666666666666667,
+          "measured_geometry": 3,
+          "planned": 4,
+          "run_outcomes": {
+            "timeout": 1,
+            "valid": 3
+          },
+          "valid_outputs": 3
+        },
+        "family-field": {
+          "eligible_geometry": 0,
+          "geometry_states": {
+            "not_applicable": 2
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": null,
+          "measured_geometry": 0,
+          "planned": 2,
+          "run_outcomes": {
+            "missing": 1,
+            "valid": 1
+          },
+          "valid_outputs": 1
+        },
+        "family-reflective": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "fail": 1,
+            "unmeasured": 1
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": 6.0,
+          "measured_geometry": 1,
+          "planned": 2,
+          "run_outcomes": {
+            "evaluator_error": 1,
+            "valid": 1
+          },
+          "valid_outputs": 2
+        },
+        "family-thin": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "pass": 2
+          },
+          "known_geometry_passes": 2,
+          "mean_measured_error_mm": 3.5,
+          "measured_geometry": 2,
+          "planned": 2,
+          "run_outcomes": {
+            "valid": 2
+          },
+          "valid_outputs": 2
+        }
+      },
+      "by_slice": {
+        "field-no-gt": {
+          "eligible_geometry": 0,
+          "geometry_states": {
+            "not_applicable": 2
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": null,
+          "measured_geometry": 0,
+          "planned": 2,
+          "run_outcomes": {
+            "missing": 1,
+            "valid": 1
+          },
+          "valid_outputs": 1
+        },
+        "ordinary": {
+          "eligible_geometry": 4,
+          "geometry_states": {
+            "no_valid_output": 1,
+            "pass": 3
+          },
+          "known_geometry_passes": 3,
+          "mean_measured_error_mm": 1.6666666666666667,
+          "measured_geometry": 3,
+          "planned": 4,
+          "run_outcomes": {
+            "timeout": 1,
+            "valid": 3
+          },
+          "valid_outputs": 3
+        },
+        "reflective": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "fail": 1,
+            "unmeasured": 1
+          },
+          "known_geometry_passes": 0,
+          "mean_measured_error_mm": 6.0,
+          "measured_geometry": 1,
+          "planned": 2,
+          "run_outcomes": {
+            "evaluator_error": 1,
+            "valid": 1
+          },
+          "valid_outputs": 2
+        },
+        "thin": {
+          "eligible_geometry": 2,
+          "geometry_states": {
+            "pass": 2
+          },
+          "known_geometry_passes": 2,
+          "mean_measured_error_mm": 3.5,
+          "measured_geometry": 2,
+          "planned": 2,
+          "run_outcomes": {
+            "valid": 2
+          },
+          "valid_outputs": 2
+        }
+      },
+      "overall": {
+        "eligible_geometry": 8,
+        "geometry_states": {
+          "fail": 1,
+          "no_valid_output": 1,
+          "not_applicable": 2,
+          "pass": 5,
+          "unmeasured": 1
+        },
+        "known_geometry_passes": 5,
+        "mean_measured_error_mm": 3.0,
+        "measured_geometry": 6,
+        "planned": 10,
+        "run_outcomes": {
+          "evaluator_error": 1,
+          "missing": 1,
+          "timeout": 1,
+          "valid": 7
+        },
+        "valid_outputs": 8
+      },
+      "rows": [
+        {
+          "case_id": "chair-front",
+          "family": "family-chair",
+          "geometry_error_mm": 1,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "chair-front",
+          "family": "family-chair",
+          "geometry_error_mm": 2,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 17,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "chair-side",
+          "family": "family-chair",
+          "geometry_error_mm": 2,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "ordinary",
+          "valid_output": true
+        },
+        {
+          "case_id": "chair-side",
+          "family": "family-chair",
+          "geometry_error_mm": null,
+          "geometry_state": "no_valid_output",
+          "outcome": "timeout",
+          "seed": 17,
+          "slice": "ordinary",
+          "valid_output": false
+        },
+        {
+          "case_id": "field-photo",
+          "family": "family-field",
+          "geometry_error_mm": null,
+          "geometry_state": "not_applicable",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "field-no-gt",
+          "valid_output": true
+        },
+        {
+          "case_id": "field-photo",
+          "family": "family-field",
+          "geometry_error_mm": null,
+          "geometry_state": "not_applicable",
+          "outcome": "missing",
+          "seed": 17,
+          "slice": "field-no-gt",
+          "valid_output": false
+        },
+        {
+          "case_id": "reflective",
+          "family": "family-reflective",
+          "geometry_error_mm": null,
+          "geometry_state": "unmeasured",
+          "outcome": "evaluator_error",
+          "seed": 7,
+          "slice": "reflective",
+          "valid_output": true
+        },
+        {
+          "case_id": "reflective",
+          "family": "family-reflective",
+          "geometry_error_mm": 6,
+          "geometry_state": "fail",
+          "outcome": "valid",
+          "seed": 17,
+          "slice": "reflective",
+          "valid_output": true
+        },
+        {
+          "case_id": "thin-frame",
+          "family": "family-thin",
+          "geometry_error_mm": 3,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 7,
+          "slice": "thin",
+          "valid_output": true
+        },
+        {
+          "case_id": "thin-frame",
+          "family": "family-thin",
+          "geometry_error_mm": 4,
+          "geometry_state": "pass",
+          "outcome": "valid",
+          "seed": 17,
+          "slice": "thin",
+          "valid_output": true
+        }
+      ]
+    }
+  },
+  "paired_family_known_pass_rate_delta": {
+    "family-chair": -0.25,
+    "family-reflective": -0.5,
+    "family-thin": 1.0
+  },
+  "protocol": {
+    "aggregation": "per-attempt plus per-family equal weighting, separate GT and no-GT",
+    "alignment": "known calibration transform only; no per-model post-hoc alignment",
+    "frozen_cases": [
+      {
+        "case_id": "chair-front",
+        "family": "family-chair",
+        "has_geometry_gt": true,
+        "slice_id": "ordinary",
+        "split": "test"
+      },
+      {
+        "case_id": "chair-side",
+        "family": "family-chair",
+        "has_geometry_gt": true,
+        "slice_id": "ordinary",
+        "split": "test"
+      },
+      {
+        "case_id": "field-photo",
+        "family": "family-field",
+        "has_geometry_gt": false,
+        "slice_id": "field-no-gt",
+        "split": "test"
+      },
+      {
+        "case_id": "reflective",
+        "family": "family-reflective",
+        "has_geometry_gt": true,
+        "slice_id": "reflective",
+        "split": "test"
+      },
+      {
+        "case_id": "thin-frame",
+        "family": "family-thin",
+        "has_geometry_gt": true,
+        "slice_id": "thin",
+        "split": "test"
+      },
+      {
+        "case_id": "training-stand",
+        "family": "family-train",
+        "has_geometry_gt": true,
+        "slice_id": "ordinary",
+        "split": "train"
+      }
+    ],
+    "geometry_coordinate_system": "right-handed, +Z up, +Y forward, metres",
+    "geometry_gate": {
+      "operator": "<=",
+      "threshold_mm": 4.0
+    },
+    "max_attempts": 1,
+    "protocol_version": "toy-object-reconstruction/1",
+    "seed_schedule": [
+      7,
+      17
+    ],
+    "selection_rule": "single output per scheduled seed",
+    "timeout_seconds": 60
+  },
+  "protocol_sha256": "2b54afc6f170bcfec2e0bee55c6a3a7d1429c1f7ecc7ddfb77549faece775a30",
+  "schema_version": "benchmark-lab/1",
+  "synthetic": true
+}

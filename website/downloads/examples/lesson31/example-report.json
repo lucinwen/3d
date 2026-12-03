@@ -1,0 +1,180 @@
+{
+  "scope": "synthetic teaching fixtures only; no real reviewers, models, or learner submission",
+  "cohen_hand_example": {
+    "observed": 0.7,
+    "expected": 0.5,
+    "kappa": 0.3999999999999999,
+    "exact_agreement": 0.7,
+    "pairs": 10,
+    "counts": [
+      [
+        4,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "a_marginal": [
+      0.5,
+      0.5
+    ],
+    "b_marginal": [
+      0.6,
+      0.4
+    ],
+    "status": "estimated"
+  },
+  "cohen_balanced_94_percent": {
+    "observed": 0.94,
+    "expected": 0.5,
+    "kappa": 0.8799999999999999,
+    "exact_agreement": 0.94,
+    "pairs": 100,
+    "counts": [
+      [
+        47,
+        3
+      ],
+      [
+        3,
+        47
+      ]
+    ],
+    "a_marginal": [
+      0.5,
+      0.5
+    ],
+    "b_marginal": [
+      0.5,
+      0.5
+    ],
+    "status": "estimated"
+  },
+  "cohen_rare_94_percent": {
+    "observed": 0.9400000000000001,
+    "expected": 0.9049999999999999,
+    "kappa": 0.3684210526315801,
+    "exact_agreement": 0.94,
+    "pairs": 100,
+    "counts": [
+      [
+        92,
+        3
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "a_marginal": [
+      0.95,
+      0.05
+    ],
+    "b_marginal": [
+      0.95,
+      0.05
+    ],
+    "status": "estimated"
+  },
+  "cohen_quadratic_ordinal": {
+    "observed": 0.875,
+    "expected": 0.7083333333333333,
+    "kappa": 0.5714285714285715,
+    "exact_agreement": 0.5,
+    "pairs": 6,
+    "counts": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "a_marginal": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "b_marginal": [
+      0.3333333333333333,
+      0.5,
+      0.16666666666666666
+    ],
+    "status": "estimated"
+  },
+  "fleiss_hand_example": {
+    "votes_per_unit": 3,
+    "per_unit_agreement": [
+      1.0,
+      0.3333333333333333,
+      0.3333333333333333,
+      1.0
+    ],
+    "pooled_marginal": [
+      0.5,
+      0.5
+    ],
+    "observed": 0.6666666666666666,
+    "expected": 0.5,
+    "kappa": 0.33333333333333326,
+    "status": "estimated"
+  },
+  "icc_perfect": {
+    "assets": 5,
+    "raters": 3,
+    "model_input": "complete balanced asset-by-rater matrix",
+    "mean_squares": {
+      "asset": 273.0,
+      "rater": 0.0,
+      "residual": 0.0,
+      "within": 0.0
+    },
+    "one_way_single": 1.0,
+    "one_way_mean": 1.0,
+    "two_way_absolute_single": 1.0,
+    "two_way_absolute_mean": 1.0,
+    "two_way_consistency_single": 1.0,
+    "two_way_consistency_mean": 1.0,
+    "rater_mean_range_score_units": 0.0
+  },
+  "icc_systematic_offset": {
+    "assets": 5,
+    "raters": 3,
+    "model_input": "complete balanced asset-by-rater matrix",
+    "mean_squares": {
+      "asset": 273.0,
+      "rater": 125.0,
+      "residual": 0.0,
+      "within": 25.0
+    },
+    "one_way_single": 0.7678018575851393,
+    "one_way_mean": 0.9084249084249084,
+    "two_way_absolute_single": 0.7844827586206896,
+    "two_way_absolute_mean": 0.9161073825503355,
+    "two_way_consistency_single": 1.0,
+    "two_way_consistency_mean": 1.0,
+    "rater_mean_range_score_units": 10.0
+  },
+  "family_bootstrap_pair_fixed": {
+    "families": 6,
+    "resamples": 500,
+    "defined_resamples": 500,
+    "undefined_resamples": 0,
+    "seed": 1843,
+    "illustrative_95_percentile": [
+      0.0,
+      0.8333333333333335
+    ]
+  }
+}

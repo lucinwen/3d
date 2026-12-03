@@ -1,0 +1,17 @@
+flowchart TD
+  accTitle: 白银渲染 V2 的三条数据路径
+  map[Map_Show · 关卡里的角色、灯光和蓝图]
+  bp[蓝图 · 更新共享参数和捕获配置]
+  mat[角色材质 · 读取贴图、光向、法线和切线]
+  ue[UE 绘制 · 产生场景颜色和深度缓冲]
+  plugin[CCTRRender · 从渲染缓冲取样]
+  rt[Render Target · 写入颜色、深度或遮挡掩码]
+  consumers[材质的屏幕纹理输入 · 脸部掩码与头发场景色]
+  map --> bp
+  map --> mat
+  bp --> mat
+  bp --> plugin
+  mat --> ue
+  ue --> plugin
+  plugin --> rt
+  rt --> consumers

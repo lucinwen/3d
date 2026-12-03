@@ -1,0 +1,543 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 42 讲 · 技术美术验收 TA Acceptance · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="42" data-lesson-title="TA 质量与生产验收" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="5"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-5">游戏技术美术</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html" selected>第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 42 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg>技术美术验收</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>资产规范、性能、自动化工具、缺陷归因和跨团队协作。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-character-to-engine"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从角色骨架与形变到引擎验收</a><a class="motion-jump" href="#motion-frame-timing-overlap"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>同一段时间里，三个线程阶段可以重叠</a><a class="motion-jump" href="#motion-retest-dependencies"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>只调纹理压缩，哪些证据需要重测？</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson42/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson42.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-42-ta-acceptance.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（14）</summary><ul><li><a href="math-lab.html#uv-texel-density">UV 拉伸与纹素密度</a></li><li><a href="math-lab.html#quality-score">归一化、加权质量分与硬门禁</a></li><li><a href="math-lab.html#production-delivery-metrics">生产指标：交付率、单位成本和尾延迟</a></li><li><a href="math-lab.html#joint-hierarchy">父子骨骼与挂点矩阵</a></li><li><a href="math-lab.html#two-bone-ik">双骨 IK、余弦定理与可达范围</a></li><li><a href="math-lab.html#linear-blend-skinning">线性混合蒙皮：顶点听哪根骨</a></li><li><a href="math-lab.html#keyframe-interpolation">关键帧插值：同一终点可以有不同速度</a></li><li><a href="math-lab.html#blendshape-deltas">BlendShape：把表情增量一层层加上去</a></li><li><a href="math-lab.html#spring-damping">弹簧与阻尼：头发为什么来回摆</a></li><li><a href="math-lab.html#unit-budget">单位换算、引擎尺度与屏幕大小</a></li><li><a href="math-lab.html#spatial-constraints">散布半径、门洞净宽与坐标距离</a></li><li><a href="math-lab.html#logic-gates">布尔条件、审批与三态验收</a></li><li><a href="math-lab.html#maximum-error">最大误差、允许偏差与验收证据</a></li><li><a href="math-lab.html#audit-weight">逆概率加权与分层人工抽检</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、验收规则与发布决定</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">在签字之前，把三张纸认清楚</a></li><li><a href="#section-2">1.1 规范管什么，签核又管什么</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、性能预算、覆盖与门禁</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：低端包缺证和确有超线的不同结论</a></li><li><a href="#section-4">2.1 一帧为什么不能把 Game、Render、GPU 直接相加？</a></li><li><a href="#section-5">2.2 硬门禁与软分数如何在同一产品里共存</a></li><li><a href="#section-6">2.3 用一段披风找出时间采样的视觉盲区</a></li></ol></details></li><li><a href="#section-7" data-ce-chapter="section-7">三、版本、规则和证据记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-8">3.1 让同事能从一行指标还原这个测试</a></li></ol></details></li><li><a href="#section-9" data-ce-chapter="section-9">四、证据绑定与复验范围</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-10">4.1 重测要从依赖往下走</a></li><li><a href="#section-11">4.2 用决策表决定先做哪种工单</a></li><li><a href="#section-13">4.3 复验范围比重跑所有记录更讲究</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">五、留档报告与帧时观测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">5.1 把一次最小测试拆成三个真实工件</a></li><li><a href="#section-16">5.2 从报告推导处置，再核对留档答案</a></li><li><a href="#section-17">5.3 在真实工程里交出一份可重放的帧时和动作报告</a></li><li><a href="#section-18">5.4 核两组长帧：分位和均值一样，时间位置不同</a></li></ol></details></li><li><a href="#section-19" data-ce-chapter="section-19">六、质量、执行成本和风险</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-20">6.1 一条性能改进怎样在数字上自证</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">七、斗篷签核案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">7.1 带着签核权的人面临三种决定</a></li><li><a href="#section-23">7.2 把同一个违规现象写成有负责人和复验动作的单</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">八、面试追问</a></li><li><a href="#section-25" data-ce-chapter="section-25">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-26">情境选择题 11–12</a></li><li><a href="#section-27">9.1 两个练习，分别练证据绑定和瓶颈定位</a></li><li><a href="#foundation-check">选哪份证据才改得动签核</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、验收规则与发布决定</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">在签字之前，把三张纸认清楚</a></li><li><a href="#section-2">1.1 规范管什么，签核又管什么</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、性能预算、覆盖与门禁</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：低端包缺证和确有超线的不同结论</a></li><li><a href="#section-4">2.1 一帧为什么不能把 Game、Render、GPU 直接相加？</a></li><li><a href="#section-5">2.2 硬门禁与软分数如何在同一产品里共存</a></li><li><a href="#section-6">2.3 用一段披风找出时间采样的视觉盲区</a></li></ol></details></li><li><a href="#section-7" data-ce-chapter="section-7">三、版本、规则和证据记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-8">3.1 让同事能从一行指标还原这个测试</a></li></ol></details></li><li><a href="#section-9" data-ce-chapter="section-9">四、证据绑定与复验范围</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-10">4.1 重测要从依赖往下走</a></li><li><a href="#section-11">4.2 用决策表决定先做哪种工单</a></li><li><a href="#section-13">4.3 复验范围比重跑所有记录更讲究</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">五、留档报告与帧时观测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">5.1 把一次最小测试拆成三个真实工件</a></li><li><a href="#section-16">5.2 从报告推导处置，再核对留档答案</a></li><li><a href="#section-17">5.3 在真实工程里交出一份可重放的帧时和动作报告</a></li><li><a href="#section-18">5.4 核两组长帧：分位和均值一样，时间位置不同</a></li></ol></details></li><li><a href="#section-19" data-ce-chapter="section-19">六、质量、执行成本和风险</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-20">6.1 一条性能改进怎样在数字上自证</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">七、斗篷签核案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">7.1 带着签核权的人面临三种决定</a></li><li><a href="#section-23">7.2 把同一个违规现象写成有负责人和复验动作的单</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">八、面试追问</a></li><li><a href="#section-25" data-ce-chapter="section-25">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-26">情境选择题 11–12</a></li><li><a href="#section-27">9.1 两个练习，分别练证据绑定和瓶颈定位</a></li><li><a href="#foundation-check">选哪份证据才改得动签核</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>技术美术验收要回答当前版本是否适合当前目标环境。一个毫秒值必须连到资产、包、场景和测试规程，才能用于签收。未取得证据和已经测出违规，会引出不同的交付动作。</p>
+<p>本讲以留档中标为 over 的合成资产为主线。完整证据快照给出 19.8 ms 的帧时间 P95，另一张快照只查到 3 个非法蒙皮顶点。二者引用相同资产摘要，留下的是两种独立失败原因。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、验收规则与发布决定</h2>
+<div class="ce-case"><p>验收合同里的硬规则直接决定是否允许发布。这个合成目标需要依赖无断链、蒙皮无非法点、动作检查无失败、P95 不超 16.7 ms，另列材质槽数为建议项。通过应来自受检资产的逐项证据。</p>
+<p>over 的两张快照都能阻塞发布，但它们的证据覆盖不同。完整快照把问题归到运行时帧时，稀缺快照只证实资产层蒙皮违规。这决定了下一份工单由谁处理、后续哪些项目仍要补测。</p>
+</div>
+
+<h3 id="foundation-entry">在签字之前，把三张纸认清楚</h3>
+<figure class="depth-intro-preview" data-motion-preview="frame-timing-overlap">
+  <div class="motion-stage" hidden></div>
+  <figcaption>同一段时间里，三个线程阶段可以重叠 <a href="#motion-frame-timing-overlap">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>先给斗篷写一张<strong>合同（acceptance contract）</strong>。它说明谁要用、用在哪、必须经受哪些检查。</p><p data-ce-break>比如“低端设备固定画质，竞技场满载时，斗篷不穿过身体，P95 帧时最多 16.7 毫秒”。这是一项可以验证的声明。画得好看是目标描述，等它变成可复核条件才进合同。</p>
+<p>给现在的候选圈出一个<strong>版本身份</strong>。资产摘要通常由约定的文件字节计算，更换贴图或相关依赖后，应该得到能区分新旧的标识。</p><p data-ce-break>然后拿第三张纸记<strong>证据</strong>，把采样、工具、目标构建和实测值拴在这版候选上。一张签核只告诉下游：在这个范围里，已获授权的人按这份合同作了决定。签字不会替某个尚未运行的测试生出数据。</p>
+<p>为什么要分静态、导入和运行时？静态观察能看到权重不合规、LOD 范围和依赖清单；导入观察能看到目标导入器是否重映射骨骼或丢材质；只有运行中的目标场景能告诉你一串真实帧、动作碰撞和峰值内存。</p><p data-ce-break>一份静态绿灯无法回答目标动作。反过来，一个流畅片段也可能绕过只在极限动作出现的穿插。准备资产源头可回顾<a href="lesson-39.html">第 39 讲引擎资产管线</a>，场景查询证据见<a href="lesson-41.html">第 41 讲</a>。</p>
+<p>形成决定前，先打印你会看到的四种词。<strong>PASS</strong> 表示确实量过且符合；<strong>FAIL</strong> 表示可用证据已经超过硬线；<strong>UNMEASURED</strong> 表示合同需要这一证据但缺失或绑定不匹配；<strong>WARN</strong> 表示记录了一项约定为建议、超过软线的观察。</p><p data-ce-break>有些规则 <strong>N/A</strong> 不适用，如对没有布料的替身运行布料专用测试。这必须由合同写清，不能谎称测过，也不能把应做的检查改成 N/A 来绕过。</p>
+<h3 id="section-2">1.1 规范管什么，签核又管什么</h3>
+<p>技术美术验收（Technical Art Acceptance）负责把资产外观、热路径上的性能、制作可重用性和版本证据变成发布决定。</p><p data-ce-break>规范越详细不代表越可信。写“斗篷穿插 ≤2 mm”还需要定义在哪些动作、相机、帧窗口、部件和设备上测；自动检查发现 0 个异常前，要看它是否覆盖工作中最可能坏的姿态。同一数字落在不同设备或不同资产上，不能互相替用。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>负责的工作</th>
+<th>最少留证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应该做成什么样</td>
+<td>定义用途、门禁和制作约定</td>
+<td>项目 spec，规则、阈值和各档适用条件</td>
+</tr>
+<tr>
+<td>这份交付真的符合吗</td>
+<td>运行 DCC 验证、引擎构建、目标运行测试</td>
+<td>可回放的包、配置和原始证据</td>
+</tr>
+<tr>
+<td>如果不符合，哪里先坏</td>
+<td>重现、隔离和分派给责任人</td>
+<td>第一处失败、复现输入和反证</td>
+</tr>
+<tr>
+<td>是否准发、影响范围多大</td>
+<td>由对该范围负责的人决定</td>
+<td>被签版本、平台、理由和失效条款</td>
+</tr>
+</tbody>
+</table>
+</div><p>课程 5 到这里对照同一个角色。Rigging 确定骨和参考姿势，Skinning 确定变形，BlendShape 确定局部形变接口，Physics 提供二级运动。</p><p data-ce-break>资产导入把这些能力和平台转换串入工程。验收先识别输入是刚改过骨、LOD、材质还是流送，再将门禁绑给受影响层。没有时间全面重测时，哪些证据可复用也需要可检查的关联。</p>
+<p>例如把源 DCC 文件存过，并不能说明实际游戏包正在用它。先让工具报作业摘要、Cook 包、实际加载角色和测试轨迹，再把其与合同要求的对象连接。</p><p data-ce-break>签核记录写“移动档在夜场 50 NPC 的构建中，通过开场首露、跨门和实机预算”，比“资产质量 96，已确认”更能让下游决定怎么部署。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、性能预算、覆盖与门禁</h2>
+<div class="ce-case"><p>P95 是所选帧时间样本的分位。over 的教学读数为 19.8 ms，超出 16.7 ms 约 3.1 ms。60 Hz 的每帧周期约 16.67 ms，可以解释该阈值为何有意义。报告仍要明确这是整个受测目标的帧时口径，以及用哪一段样本得出。</p>
+<p>如果出现来自编辑器预览的更低读数，它不能替代目标包证据。先确认测量对象和环境，随后才比较限值。对持续卡顿，同一个 P95 也可能来自零散峰值或连续长帧，两者需要回看时间序列才能定位帧段。</p>
+</div>
+
+<h3 id="foundation-example">算例：低端包缺证和确有超线的不同结论</h3>
+<p>课堂小合同：候选 C7 必须在桌面 D 与低端 M 两种包通过；动态分辨率锁定。四条硬规则每台都要有证据，软规则只给提示。两台设备的动作脚本和帧时间窗口分别冻结，数值并非生产建议。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>桌面 D 同版证据</th>
+<th>低端 M 现有证据</th>
+<th>合同</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖缺项数量</td>
+<td>0</td>
+<td>0</td>
+<td>必须为 0</td>
+</tr>
+<tr>
+<td>非法蒙皮顶点数</td>
+<td>0</td>
+<td>0</td>
+<td>必须为 0</td>
+</tr>
+<tr>
+<td>规定动作失败数</td>
+<td>0</td>
+<td>0</td>
+<td>必须为 0</td>
+</tr>
+<tr>
+<td>P95 帧时间</td>
+<td>15.3 ms</td>
+<td>15.8 ms，来自编辑器预览</td>
+<td>≤16.7 ms，目标包实测</td>
+</tr>
+<tr>
+<td>材质槽数量</td>
+<td>4</td>
+<td>5</td>
+<td>建议 ≤4</td>
+</tr>
+</tbody>
+</table>
+</div><p>同一份发布合同可能先收到证据不匹配的读数，再收到目标包上的真实读数。缺证以及证实超线是两个时点上的不同事实，都会影响整批结论。</p>
+<div class="ce-solution"><p class="ce-conclusion"><strong>目标包缺证暂待核查，有效结果超线则阻止上线</strong></p>
+<p>预览不是 M 的目标包证据，即使 15.8 小于 16.7，M 这条也是 UNMEASURED。材质槽 5 是 WARN，不能补掉硬证据缺口。</p><p data-ce-break>桌面可单独作出当前合同下的 PASS，整批要等待低端。收到同版有效的 19.8 后，已经有确定硬失败。</p><p data-ce-break>动作集待重测仍登记，但整批先 BLOCK，因为补齐资料也不会消除已证实的 3.1 ms 超出。这样做保留了最早可行动的诊断，不用把已有的故障吞进“测试中”。</p>
+</div>
+<p>现在给“组合”作一个可检查的写法。设 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span> 为某个目标配置下适用的必做检查集合，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 表示第 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span> 项有匹配证据并已失败，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 表示缺少匹配证据，两者不会同时为真：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">K</mi></mrow><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">∃</mi><mi>i</mi><mo>∈</mo><mi>I</mi><mo>:</mo><mtext> </mtext><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">V</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">E</mi><mi mathvariant="normal">W</mi></mrow><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">∀</mi><mi>i</mi><mo>∈</mo><mi>I</mi><mo>:</mo><mtext> </mtext><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>∧</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∃</mi><mi>i</mi><mo>∈</mo><mi>I</mi><mo>:</mo><mtext> </mtext><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi></mrow><mo separator="true">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">∀</mi><mi>i</mi><mo>∈</mo><mi>I</mi><mo>:</mo><mtext> </mtext><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mn>0.</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+D =
+\begin{cases}
+\mathrm{BLOCK}, &amp; \exists i\in I:\ f_i=1,\\
+\mathrm{REVIEW}, &amp; (\forall i\in I:\ f_i=0)\land(\exists i\in I:\ u_i=1),\\
+\mathrm{PASS}, &amp; \forall i\in I:\ f_i=u_i=0.
+\end{cases}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">BLOCK</span></span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathrm" style="margin-right:0.0139em;">REVIEW</span></span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">PASS</span></span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">∃</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mpunct">,</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mopen">(</span><span class="mord">∀</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">∃</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mpunct">,</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">∀</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>符号 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∃</mi></mrow><annotation encoding="application/x-tex">\exists</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span></span> 表示至少一项，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi></mrow><annotation encoding="application/x-tex">\forall</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span></span> 表示每一项。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_i,u_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是布尔值，无单位。最后一行隐含每条适用规则已通过；空合同不能作为真实发布依据，须先验证最低证据集和范围。</p><p data-ce-break>这和测量聚合不同：V 项适用硬规则中已观察出结论的有 K 项，覆盖是 K/V；其中失败项也计入 K。通过率得另算。第 33 讲的生产面板可以用这些数做报告，但不能用覆盖而非判定决定发布。</p>
+<p><strong>帧时手算。</strong> 每帧截取一个经过约定的耗时观察值，单位 ms。如果刷新目标是 60 Hz，每秒 1000 ms 除以 60，预算约 16.667 ms。</p><p data-ce-break>课内门限 16.7 是例值，正式项目要写清舍入和统计窗口。用 nearest-rank 求第 95 百分位时，把 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个耗时从小到大排，取第 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mn>0.95</mn><mi>N</mi><mo stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil0.95N\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord">0.95</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">⌉</span></span></span></span></span> 个（起始下标为 1）。</p><p data-ce-break>例如 20 帧中 18 帧为 10 ms、1 帧为 25 ms、1 帧为 50 ms，排序第 19 个是 25，平均却为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>180</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>50</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>12.75</mn></mrow><annotation encoding="application/x-tex">(180+25+50)/20=12.75</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">180</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mclose">)</span><span class="mord">/20</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12.75</span></span></span></span></span> ms。</p><p data-ce-break>反过来，100 帧中 96 帧 12 ms、4 帧 42 ms，P95 是 12 ms，每条长帧仍会卡。指定目标若还需冷启动可交互时间和内存高水位，另写门禁。不要通过降低分辨率来偷偷把受测内容换成另一目标。</p>
+<p><strong>你要观察哪条时间线？</strong> CPU 从主线程到渲染线程可能重叠，GPU 又可能异步执行。帧时间可来自端到端观察，不总是某个工具显示的 Game＋Render＋GPU。</p><p data-ce-break>区分加载时延、首次可交互、固定窗口端到端帧时与隔帧的抖动。标注热身、缓存、暖重测、场景负载、分辨率和同步设置。</p><p data-ce-break>实际帧时诊断可参考 <a href="https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine">Epic · Performance Profiling and Configuration</a>。</p>
+<h3 id="section-4">2.1 一帧为什么不能把 Game、Render、GPU 直接相加？</h3>
+<p>在桌面把一组帧测成 Game 8 ms、Render 10 ms、GPU 12 ms，玩家感觉帧周期约 16 ms。不能计算成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">8+10+12=30</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">30</span></span></span></span></span> ms 就宣布超预算。引擎各阶段可能流水执行，不同帧上的 CPU 工作和 GPU 工作会重叠；同步、等待或显示节拍则可能让总帧时间高于任何单项。先用端到端帧时间回答是否达到节奏，再看线程与 GPU 事件走时找瓶颈。相信“最大单项必定等于帧时”也会漏掉输入排队、同步或帧 pacing。测量报告应写采集工具、指标定义和时钟范围，明确 GPU 探针值属于哪个事件和帧。 <a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine">Epic · Unreal Insights</a></p>
+<figure class="course-motion" id="motion-frame-timing-overlap" data-motion-anchor="section-4" aria-labelledby="motion-title-frame-timing-overlap">
+  <figcaption id="motion-title-frame-timing-overlap">同一段时间里，三个线程阶段可以重叠</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="同一段时间里，三个线程阶段可以重叠的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>串起来的假设</strong> · 三项工作都标 F1。严格串行时，总跨度是 8＋10＋12＝30 ms。</li><li><strong>观察流水重叠</strong> · 复用上述时长作为例子。Game 在算 F3、Render 在提交 F2，同时 GPU 可执行 F1。</li><li><strong>用帧周期核验</strong> · 橙线是本讲另行量得的约 16 ms 呈现周期。实际验收时应保存测量条件和连续帧时序。</li></ol></noscript>
+</figure>
+
+<p>让两组数据说话：冷启动首入遗迹需要加载与着色器准备，不能让热运行数据代替冷启动；稳态绕斗篷移动时，应在同目标地图、相同画质与预热约定下重复。</p><p data-ce-break>找出一条 80 ms 卡顿，标识它发生在换场、转身还是出现斗篷的那一帧。把时间记到整场，比较同一系统状态，而不是给单个资产不加测量地归责。</p>
+<h3 id="section-5">2.2 硬门禁与软分数如何在同一产品里共存</h3>
+<p>设有两版斗篷。A 的美术评分 95，走动时有 3 个必测姿势穿入膝盖。B 评分 86，必测姿势全部通过。若把美术 90%、动作 10%加权后选择，就可能让素材美观掩盖已约定不能发布的故障。</p><p data-ce-break>先写必测门禁，再用风格、返工成本和美术偏好在可行候选之间排序。另有一些软告警适合转为后台改造，例如名称与推荐风格不同但路径仍稳定；它不必与交互阻塞用统一优先级。</p>
+<p>订阈值的顺序是业务目标、测量口径、可用预算、观察窗口和复验方案。60 Hz 的 16.67 ms 属于端到端节奏的算术参考。</p><p data-ce-break>项目可能给一个角色的动画子预算 0.5 ms，也可能定义 50 个同屏总 3 ms，由平台组确认分配及工具口径。</p><p data-ce-break>性能预算不能既给每个系统满额，又假定系统都在不同时间执行。若单帧真实预算为 16.67 ms，某一串行阶段已明确花 12 ms，那么同关键路径其他部分合计至多 4.67 ms；和另一线程重叠的 5 ms 不直接相加。先用 trace 认出串行、重叠和等待，才拟拆预算。</p>
+<h3 id="section-6">2.3 用一段披风找出时间采样的视觉盲区</h3>
+<p>角色以 60 FPS 播放时，手臂扫过斗篷时穿插持续 50 ms，约 3 帧。只在站立和动作峰值两张截图检查，可能避开这 3 帧。</p><p data-ce-break>加一组规定采样点，包含转身、动作接缝、方向切换和突变帧。一个相机角度完全被身体挡住，从侧面却清楚可见。</p><p data-ce-break>工具能量的是近似交叉、穿入深度或告警部位；美术看到的是 silhouette 跳变和明显穿插。将判据绑到部件、时段、相机以及目标 LOD，要求判据的置信界与误检边界，例如表面接触允许但超过示例的 2 mm 连续 3 帧是明确需复核。无有效表面和量测协议时，报告为人工视觉观察。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-7">
+<h2 id="section-7">三、版本、规则和证据记录</h2>
+<div class="ce-case"><p>两张 over 记录共享资产摘要前缀 5fb6a47e 和同一教学目标配置。每个度量还需要跟随实际来源和所属层。静态权重、导入依赖与运行时帧耗的执行环境有各自的绑定条件，不能用一张渲染截图交代全套。</p>
+<p>报告中的 value 为空表示当前规则没有得到相符证据。若读数为 0，则它是一次确实测到零的观察。资产摘要、目标配置和 rule state 要一起读，候选修订后旧读数能否保留取决于变化影响的是哪条证据链。</p>
+</div>
+
+<p>将合同中的“关卡正常”拆成记录。规则 ID 指一条稳定要求，规则修订追踪阈值、解释或统计法。制品的摘要告诉评审签的是哪件资产。</p><p data-ce-break>目标配置包括引擎构建、平台设备、分辨率档和场景解释。记录单位和观测工具，免得将 60 FPS 当成 60 ms，或将源 FBX 的 cm 当作引擎里已验证的 m。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>最少字段</th>
+<th>写进报告的具体值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>候选</td>
+<td>asset_digest、根依赖清单、构建号、源修订</td>
+<td>C7、贴图树摘要、预发布包 r52</td>
+</tr>
+<tr>
+<td>规则</td>
+<td>rule_id、rule_rev、layer、单位、范围、门限、硬软性</td>
+<td>frame_p95、r3、runtime、ms、目标 M、16.7、hard</td>
+</tr>
+<tr>
+<td>证据</td>
+<td>规则、候选、目标配置、观测者、采样版本、实测、原始记录</td>
+<td>M 包锁分辨率，按 nearest-rank，生帧日志另存</td>
+</tr>
+<tr>
+<td>处置</td>
+<td>rule_state、决定、未测理由、复验请求、签核者</td>
+<td>UNMEASURED，预览记录不能供 M</td>
+</tr>
+<tr>
+<td>重测计划</td>
+<td>改变的字段、受影响规则、复测范围、保留证据</td>
+<td>仅修改流送，复测加载、帧时和内存</td>
+</tr>
+</tbody>
+</table>
+</div><p>证据连接至少按「同资产、同目标、同规则修订」查找。也可以替规则定义允许替代的配置，但必须事前写清等效性标准。</p><p data-ce-break>依赖中一张 normal 贴图改了，即使源网格摘要未变，运行中的材质结果可能已变。部署应确认包清单和导入路径，而非只读美术导出名。</p><p data-ce-break>验收记录不含人物或私密场景时可缩小证据体积，日志中的相机或资产对象仍用稳定引用。</p>
+<h3 id="section-8">3.1 让同事能从一行指标还原这个测试</h3>
+<p>一个交付包包含不同角色部件、纹理和 Skeleton 的版本图。每条证据还应保存独立的测试合同修订、脚本修订、是否同版打包、使用的统计法和原始数据地址。</p><p data-ce-break>时间是 UTC 或带偏移的时间戳，单位字段可防接入脚本直接比错。建议每条规则输出枚举状态与原因码，保留具体 observed/threshold，比起把“未跑”和“没超过”都写成 false 更容易出清晰的统计。</p>
+<p>以下 JSON 表达一次教学帧时观测，样本数和数值仅用于理解。目标构建摘要是示例标识，生产系统保存可复查的不可变身份。规则修订和目标档变了，需要依据正式等效条件验证以前的 trace 有无资格重用。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  &quot;candidate&quot;: &quot;cape-r23&quot;,
+  &quot;target_build&quot;: &quot;android-prodlike-b171&quot;,
+  &quot;target_device_profile&quot;: &quot;low-mobile&quot;,
+  &quot;rule&quot;: {&quot;id&quot;: &quot;arena-steady-p95&quot;, &quot;rev&quot;: &quot;3&quot;, &quot;unit&quot;: &quot;ms&quot;},
+  &quot;probe&quot;: {&quot;scene&quot;: &quot;Arena50&quot;, &quot;warmup_s&quot;: 30, &quot;window_s&quot;: 45},
+  &quot;observation&quot;: {&quot;p95&quot;: 15.9, &quot;max&quot;: 50.0, &quot;frames&quot;: 2730},
+  &quot;raw_trace&quot;: &quot;trace://arena/run-008&quot;
+}
+</code></pre>
+</div><p><strong>从卡顿帧回查设置。</strong> 若 trace 来自移动版，必须查 UE Build、地图、GPU 分辨率、画质和帧率设置是否真在目标档。</p><p data-ce-break>刷新目标、VSync 或热状态不固定，输入路径相同也可能出现时间的系统性变化。控制背景负载、设备功耗档和充电条件，将长时间玩到降频和冷启动分作不同测试。</p><p data-ce-break>贴图内存还需定义是预算池、resident 峰值、设备进程工作集还是系统工具值；单位相同但口径不同时不直接比较。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-9">
+<h2 id="section-9">四、证据绑定与复验范围</h2>
+<div class="ce-case"><p>判定程序先校验测量身份，再查对应的规则范围与阈值。已测到的硬违规使结论进入 BLOCK，未测的硬项在没有已知失败时使结论为 REVIEW。所需证据齐全且所有硬约束合格才能 PASS，软告警可以随结论交付。</p>
+<p>over 的完整快照四个硬项都可验证，帧时 19.8 ms 单项挡住出货。仅有蒙皮的快照里，非法顶点为 3，另外三项未测，仍为 BLOCK。补齐缺失记录可以让缺口消失，但想变为 PASS 还要消除已确认违规。</p>
+</div>
+
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-e6a2212807b1ddab.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-e6a2212807b1ddab.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-e6a2212807b1ddab.mmd">查看图示源文件</a></figcaption></figure><p>从合同中取得适用硬规则。每来一条新证据，先确认资产和运行范围。匹配后检查值是否可用，例如浮点必须有限，量值合法且有观测者，单位满足规定。</p><p data-ce-break>最后才比较门限。汇总时先标记已知失败，再查证据缺口，最后才给 PASS。软告警需要答复，但它的严重程度由合同决定，不能事后为了让结果好看变更。</p>
+<p>复测可以从修改倒推。只改壁灯位置，影响相应流送触发、显示和帧时的规则。不动角色权重时，独立的静态权重判定可按版本策略复用。</p><p data-ce-break>换蒙皮文件时，动作与动态碰撞属于受影响层。用一张依赖图维护「改动→数据/构建→规则」。没有记录的依赖不应假定影响为空。</p><p data-ce-break>给同行复测的最短路径是：打开同版包，走到具体地点，载入指定动作，按同窗口记录，记录不经过的分支。这样低端结果恶化时能先锁定输入而非换一台机器猜。</p>
+<p>报告提交还应有决策责任。QA 给证据、TA 给改造成果、拥有发布职责的人作范围决定。严重失败只治疗症状而不复跑对应证据时，仍保留阻塞。</p><p data-ce-break>对软规则允许的临时放行写风险、受影响人、期限与回撤条件。写入新规则需改变修订值，以免“这次过了”被后面误读成遵守上一规则。</p>
+<h3 id="section-10">4.1 重测要从依赖往下走</h3>
+<p>画四张卡：斗篷网格、导入制品、LOD/碰撞报告、设备上的帧时和截图。网格更新后，同一提交的材质或动画并不必然变化；但导入网格、由它生成的 LOD、碰撞和实机所在构建均需要查实际依赖。只调一张纹理的压缩质量时，面数规则可复用的前提是其输入和计数工具没变；设备的纹理内存和渲染报告仍可能失效。把每项证据记录自己的依赖指纹，一次改动就从受影响节点向下找，不合格的旧记录继续留档。依赖关系不明时，写出待查项并扩大重跑范围。</p>
+<figure class="course-motion" id="motion-retest-dependencies" data-motion-anchor="section-10" aria-labelledby="motion-title-retest-dependencies">
+  <figcaption id="motion-title-retest-dependencies">只调纹理压缩，哪些证据需要重测？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="只调纹理压缩，哪些证据需要重测？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>核对旧依赖</strong> · 面数报告来自网格和其计数规则。帧时绑定实机构建，纹理内存还依赖实际加载的纹理。</li><li><strong>定位受影响项</strong> · 纹理压缩一改，设备构建和相关帧时、内存证据不能沿用。网格和计数规则一致时，面数报告可复用。</li><li><strong>回读新证据</strong> · 保留旧证据与修订号。用目标设备复测经变更的项，明确每条报告对应的制品。</li></ol></noscript>
+</figure>
+
+<p>设四项 Android 硬规则是导入、纹理预算、帧时、观察到的布料穿插。改了纹理且重新构建后，独立静态导入证据取自同制品及同规则才可沿用。</p><p data-ce-break>纹理预算重测；帧时重测；若布料穿插所用网格、骨架和引擎运行制品确实没变，可按政策校验复用，无法证实时继续待测。</p><p data-ce-break>和美术同步每项由谁测、提交哪种记录、何时到期。签字人可以确认一个已登记的例外，却不能使缺证据自动出现。</p>
+<h3 id="section-11">4.2 用决策表决定先做哪种工单</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据状态</th>
+<th>技术美术可以作出的行动</th>
+<th>交接给谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>与合同匹配，确定硬失败</td>
+<td>阻塞该范围；保留原始值和最先失败姿态</td>
+<td>最接近根因的资产、引擎或平台负责人</td>
+</tr>
+<tr>
+<td>只有过期、错误配置或不可解码的记录</td>
+<td>补同身份的新观测，先定位过期原因</td>
+<td>负责工具和运行的人，必要时请 QA 校对</td>
+</tr>
+<tr>
+<td>软告警且其他硬项通过</td>
+<td>登记并排序，按职责评估发布范围</td>
+<td>美术或性能负责人，写复验期限</td>
+</tr>
+<tr>
+<td>多条相互矛盾的匹配记录</td>
+<td>检查采样、运行窗口和测量波动，决定重跑</td>
+<td>QA、平台和规则所有者同时确认</td>
+</tr>
+<tr>
+<td>豁免申请</td>
+<td>检查是否有规则授权、实际用途、条件、期限和追踪单</td>
+<td>拥有发布授权的人签，保留真实失败值</td>
+</tr>
+</tbody>
+</table>
+</div><p>遇到两个真机运行冲突，例如相同地图第二次 15.8 ms、第一次 19.8 ms，先核一个是否是冷启动、另一是否稳态，仪器采样窗口是否一样。</p><p data-ce-break>若合同要求稳态多次运行，应保留每次结果和可重复的异常条件，不能选好看的一次做最终结论。统计方法和失败级别来自预设合同。</p><p data-ce-break>缺确定稳定证据时，结果给成待复验，并保持硬失败证据被记录，依事前规则处理是否阻断。</p>
+<h4 id="section-12">用三种结果决定候选是否能进入发布</h4>
+<p>图中的二次检查核对库里是否有参加签核的证据。判为未测的条目可以在另一设备上已经跑过，只因身份或目标范围不符，不能移植到本页。每条路径都写出规则状态以及独立的发布动作，已有失败要留到复测后。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-681856718d99a898.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-681856718d99a898.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-681856718d99a898.mmd">查看图示源文件</a></figcaption></figure><p>举例，移动规则 4 条，其中 1 条明知超内存、3 条没跑。判定 BLOCK，已核覆盖 25%，已确认不合格至少 1 条。</p><p data-ce-break>改纹理后，如果性能和动作仍无目标包证据，可能从 BLOCK 变成 REVIEW；只有补齐全部必要证据才到 PASS。把决定理解成证据集合随改版变化，会比只盯红灯转绿更接近工程实际。</p>
+<h3 id="section-13">4.3 复验范围比重跑所有记录更讲究</h3>
+<p>设路径为贴图→材质编译→运行包→真机帧时，网格→碰撞代理→角色移动。两条路径在运行包汇合。只改贴图时，静态碰撞代理若完全可证仍可使用旧结构报告。</p><p data-ce-break>但运行包变了，要求绑定到完整候选的真机结果仍须重跑；若项目事前证明碰撞测试只依赖某个未改变的可核组件，才可引用。</p><p data-ce-break>复验不是把旧文件复制一份重新命名，必须指出复用证据所覆盖的确切依赖边界。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-14">
+<h2 id="section-14">五、留档报告与帧时观测</h2>
+<div class="ce-case"><p>acceptance_lab.py 的输入由人工构造，用来验证证据绑定和决策优先级。留档中的同一资产两张快照都实际经过判定器，一张验证硬项 4/4，另一张 1/4；二者均阻塞，后续仍应保留原始原因和未测列表。</p>
+<p>若采集真实帧时，产物应是带候选摘要和设备配置的样本窗与动作日志，允许别人重复同一镜头、同一动作。练习数据 19.8 ms 来自合成证据文件，实际硬件上的上下文需要目标包回放和性能采样建立。</p>
+</div>
+
+<p>下面是合成证据评估器的标准库入口。省略 <code>--output</code> 时只写终端。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson42/acceptance_lab.py --self-test
+</code></pre>
+</div><p>真实的本地结果有五行。运行前把上一节的判断压成一句预测：硬失败与缺证据同现，应保持 FAIL 的行动优先级。检查下面的每一项状态与覆盖，输出不会凭“脚本运行成功”自动通过候选。 <a href="downloads/examples/lesson42/README.md">实验说明</a> · <a href="downloads/examples/lesson42/example-report.json">留存 JSON</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报告键</th>
+<th>实际处置</th>
+<th style="text-align:right">已核硬规则</th>
+<th>复算要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>normal</td>
+<td>PASS</td>
+<td style="text-align:right">4/4</td>
+<td>四条硬证据匹配，帧时 15.8 ms</td>
+</tr>
+<tr>
+<td>blocks_runtime_over_budget</td>
+<td>BLOCK</td>
+<td style="text-align:right">4/4</td>
+<td>有效目标帧时 19.8 ms 超线</td>
+</tr>
+<tr>
+<td>wrong_environment_is_evidence_gap</td>
+<td>REVIEW</td>
+<td style="text-align:right">2/4</td>
+<td>两条运行时证据来自预览，目标值为 null</td>
+</tr>
+<tr>
+<td>warning_only</td>
+<td>PASS</td>
+<td style="text-align:right">4/4</td>
+<td>材质槽 5 触发软告警，但硬项均通过</td>
+</tr>
+<tr>
+<td>known_failure_with_other_evidence_missing</td>
+<td>BLOCK</td>
+<td style="text-align:right">1/4</td>
+<td>非法蒙皮顶点为 3，另三项未测</td>
+</tr>
+</tbody>
+</table>
+</div><p>另两个脚本断言分别检查旧资产摘要不能复用及 NaN 被拒作测量。这套示例并未运行 Unreal、角色、目标设备或分析器。</p><p data-ce-break>它校验的是<strong>证据怎么进决策</strong>。若试验环境可用，在一份受控项目里跑静态规则并保存输出，再独立打目标包实测冷/暖窗口。</p><p data-ce-break>Epic 文档提供 <code>UnrealEditor-Cmd.exe &lt;PROJECT_NAME&gt;.uproject -run=DataValidation</code> 入口，其运行的校验类型受项目设置和实现影响。</p><p data-ce-break>读取命令输出及测试清单确认覆盖，不能以命令退出码替代各项实测。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation-in-unreal-engine">Epic · Data Validation</a> · <a href="https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine">Epic · Unreal Insights</a></p>
+<p>实训可以照下列步骤分析一次工作：选一项透过截图看不出的失效；在同版包只改一处设置，录下对照的原始帧；把排序、门限与受影响签核算清；让另一人凭相同包复验。若没有机器，仅用上述 JSON 重算即可，不把模拟数字标为真机数据。</p>
+<h3 id="section-15">5.1 把一次最小测试拆成三个真实工件</h3>
+<p>导入时做确定性验证，例如单位、命名、材质槽、重复引用或缺失文件。把待测资产列表、引擎版本和 Data Validation 输出放在同一组证据。</p><p data-ce-break>引擎或构建机可以复跑这一层，但在设备上确认使用目标画质、渲染 API 与构建才有运行性能证据。第三组收部位、相机距离、动画姿势相同的原始短视频或截图用于复核穿插。</p><p data-ce-break>机器给出规则结果，负责签核的人说明发布目标和例外。只上传最终一张绿色总表，去掉了推导所需的前置证据。 <a href="https://dev.epicgames.com/documentation/unreal-engine/data-validation-in-unreal-engine">Epic · Data Validation</a></p>
+<p>运行 P95 的最小独立核算：准备 100 帧，前 95 帧各 12 ms，后 5 帧各 50 ms。按 nearest-rank 则排序后的第 95 项为 12 ms，最大值 50 ms，超过 33.3 ms 的帧有 5 项（5%）。</p><p data-ce-break>若最慢五帧连续出现，可能形成约 250 ms 明显卡顿；把五帧打散到不同转场，即便分位表相同，感知可能不同。</p><p data-ce-break>所以还要看时间序列、长帧比例与连续段，复现稳定节奏和内容切换。举例是手算数据，现有保留验收夹具不测真实引擎。</p>
+<h3 id="section-16">5.2 从报告推导处置，再核对留档答案</h3>
+<p>把覆盖当作“确认通过或确认失败”，先保留每条硬规则的状态。对报告内定义的布置，先判断硬失败，之后判断尚有未测，最终才放行。</p><p data-ce-break>以下脚本不调用原判定函数，用同一证据的独立简化实现复算。若日后加入合约允许的豁免档，应先把其适用条件和各类输入判定明示。</p><figure class="cv-figure" id="visual-42-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-42-1.svg" data-cv-zoom aria-label="查看大图 · 同一目标，三种证据结论"><img src="assets/course-visual/visual-42-1.svg" alt="帧耗超硬限阻塞，测量环境错配需要复核，全部必需证据通过才给出通过。" loading="lazy" decoding="async" width="760" height="206"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">同一目标，三种证据结论</strong><p>三种结果读取自合成 TA 规则夹具，同一目标为 teaching-target/arena/v4/locked-resolution。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-42-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson42/example-report.json</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import json
+from pathlib import Path
+
+path = Path(&quot;examples/lesson42/example-report.json&quot;)
+scenarios = json.loads(path.read_bytes())[&quot;scenarios&quot;]
+for name, scenario in scenarios.items():
+    states = {key: row[&quot;state&quot;] for key, row in scenario[&quot;rules&quot;].items()
+              if row[&quot;required&quot;]}
+    failed = [key for key, value in states.items() if value == &quot;FAIL&quot;]
+    uncertain = [key for key, value in states.items() if value == &quot;UNMEASURED&quot;]
+    disposition = &quot;BLOCK&quot; if failed else &quot;REVIEW&quot; if uncertain else &quot;PASS&quot;
+    verified = len(states) - len(uncertain)
+    assert verified == scenario[&quot;hard_rules_verified&quot;]
+    assert disposition == scenario[&quot;disposition&quot;]
+    print(name, disposition, failed, uncertain)
+</code></pre>
+</div><p>两张报告都写 <code>REVIEW</code> 时仍可能分别缺运行记录和版本一致的记录。输出中的缺口列表比终态文字更能帮助排队。算法所需覆盖根据合同；正好四条是此夹具的安排。</p>
+<p>对照<a href="downloads/archive/lessons/42/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-17">5.3 在真实工程里交出一份可重放的帧时和动作报告</h3>
+<p>把受测关卡和一只角色复制到独立验收图。按批准方案固定所有 NPC 的位置及动画触发，设置一条覆盖开场、经过门柱、快速转身和放大的相机路线。</p><p data-ce-break>单独维护目标低档和桌面档。对每个设备记录同一组时序，但各自使用规定的画质，不把桌面默认画质硬改来模拟手机。</p><p data-ce-break>以下为实训流程，课程留存 JSON 本身没有执行这些真机流程。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/data-validation-in-unreal-engine">Epic 数据验证</a> · <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine">Unreal Insights</a></p>
+<ol>
+<li><strong>先固定清单。</strong> 记构建、测试设备、目标档、窗口，以及资产钻取范围、实际材质与 LOD。留空场基线和载入角色版本；如目标帧受上限限制，记录该设置，别把帧率封顶误当作没有 GPU 回退。</li>
+<li><strong>运行 DCC 和导入规则。</strong> 冻结输入素材及依赖，跑已启用 Data Validation 和内容侧工具。导出验证清单；验证一次故意缺纹理、失效 Skeleton 或无效标注的夹具，使警告和失败能抓住。</li>
+<li><strong>跑目标机。</strong> 按同一输入路线捕获冷入场和持续稳定负载，重复隔离缓存影响。在可用环境中用 Insights 收集 CPU/GPU、加载和内存证据，记录 tracing channel 与工具开销。设备热状态明显偏离时，按合约把该次归入热应力层。</li>
+<li><strong>标记动作。</strong> 让角色在同一帧号触发三个姿态，审视最初约定碰撞体、角度和 LOD。保存角色外观、穿插区和局部帧号；同一小段收含穿插与正常的两个样本，给人和程序交叉查。</li>
+<li><strong>给失败派单。</strong> 指明最小可重现范围与尚未测项。更改纹理后拿同构建复测帧时和内存；更改模拟碰撞后同动作重拍，连真实移动和关联的性能复测。</li>
+<li><strong>建立结论索引。</strong> 规则列表对齐每个原始工件。别人应能只拿一条规则找到真正的包、平台、脚本修订、采样方法和值，从而重算 PASS/REVIEW/BLOCK。</li>
+</ol>
+<p><strong>做两组物理对照。</strong> 第一组保持网格、材质，只换模拟开关，判断布料确实参与走时和画面。第二组保持模拟设置，只换纹理或阴影，用时间线观察帧耗与加载。</p><p data-ce-break>改动同时发生时即使真机变快，也无法分辨哪项贡献。实训可以用一项固定负控，验证自己的取证管线对已知穿插和明显超时都有响应，而不是全绿。</p>
+<h3 id="section-18">5.4 核两组长帧：分位和均值一样，时间位置不同</h3>
+<p>以下 Python 3.10+ 示例不采引擎数据。两个合成数组包含完全相同的帧时样本。唯一变化是四个长帧是否连续。</p><p data-ce-break>打印 P95、超过 33.3 ms 的帧数量和最长连续段，运行前先预测哪些指标会一样。33.3 ms 是示例阈值，项目应按平台及体验合同确定。</p><figure class="cv-figure" id="visual-42-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-42-2.svg" data-cv-zoom aria-label="查看大图 · 长帧是否聚簇改变动作体验"><img src="assets/course-visual/visual-42-2.svg" alt="两个合成数组有相同P95与四个长帧。分散时最长一帧50毫秒，聚簇时连续四帧200毫秒。" loading="lazy" decoding="async" width="760" height="306"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">长帧是否聚簇改变动作体验</strong><p>每份数组有 100 帧。图按样本次序排列，33.3 ms 仅是教学判据。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-42-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-42-ta-acceptance.md，第五节长帧聚簇算例。</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from itertools import groupby
+from math import ceil
+
+def summarize(frames_ms, cutoff_ms):
+    if not frames_ms:
+        raise ValueError(&quot;no observations&quot;)
+    p95 = sorted(frames_ms)[ceil(0.95 * len(frames_ms)) - 1]
+    bursts = [
+        list(group)
+        for long_frame, group in groupby(frames_ms, key=lambda ms: ms &gt; cutoff_ms)
+        if long_frame
+    ]
+    return (
+        p95,
+        sum(map(len, bursts)),
+        max(map(len, bursts), default=0),
+        max(map(sum, bursts), default=0),
+    )
+
+separated = [12] * 100
+for index in (20, 40, 60, 80):
+    separated[index] = 50
+clustered = [12] * 40 + [50] * 4 + [12] * 56
+assert summarize(separated, 33.3) == (12, 4, 1, 50)
+assert summarize(clustered, 33.3) == (12, 4, 4, 200)
+for frames in (separated, clustered):
+    print(summarize(frames, 33.3))
+</code></pre>
+</div><p>两组 P95 都是 12 ms，平均和长帧数也一样。相邻四帧各 50 ms 合计 200 ms，可能集中在转身或整批角色出现。</p><p data-ce-break>分散的四次峰值可能是不同动作触发。这个示例只能手算统计，实际体验要从同镜头复测。真机上把峰值与角色动作、LOD、材质准备、资源加载和输入事件对齐。</p><p data-ce-break>动画理论帧与运行帧并不必然对应，以同时间原点、引擎事件或可复验刺激关联。内存峰、首次角色可见与首次可以交互也分别保留，以防只优化一条时间线后造成新的等待。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-19">
+<h2 id="section-19">六、质量、执行成本和风险</h2>
+<div class="ce-case"><p>覆盖按已取得且匹配所需证据的硬项数除以四计算。因此 over 完整快照覆盖 100%，另一张为 25%。覆盖只说明可做多少判断，验收结果仍取决于这些证据的读值。</p>
+<p>改进报告同时列出通过门槛、超限值、知道多少、采集了多久。若帧时从 19.8 ms 降到门槛以内，确认可比的采样时间窗、画质和场景负荷后，才能把改变归因给当前修订。蒙皮故障则需要重新查看实际不合规点及动作结果。</p>
+</div>
+
+<p>规则覆盖率的分母是所签目标范围的全部适用硬门禁。若合约四项，报告有两项匹配，覆盖 50%；这不是「只有一半通过」。</p><p data-ce-break>有一项失败、三项未知的报告仍能证明至少一项硬失败。批量发布统计要以计划任务或资产—平台对为单位。</p><p data-ce-break>例如应验 80 对，60 对有匹配证据，54 对全过，则已测通过 54/60＝90%，覆盖 60/80＝75%，全量已证实至少 54/80＝67.5%。未知 20 对不能放入失败，也不能移出分母而不说明。</p>
+<p>性能报告要给同条件下的分位数和原始计数。可附对照的帧时改进、内存变化与视觉质量保持。低端机 P95 优化可能把首帧加载搞慢，一条曲线无法替另一条。</p><p data-ce-break>工程指标可以同时记录复验费时、总测试覆盖、缺陷首检命中和发布后回归。用“工具运行成功率”评估测试系统稳定性，用“候选通过率”评估资产，两条线分别诊断：设备不可用和斗篷穿模需要找不同的人。</p>
+<h3 id="section-20">6.1 一条性能改进怎样在数字上自证</h3>
+<p>假设战斗路径 3 次独立复跑，基线每次 P95 为 20.1、19.9、20.3 ms，新版本为 15.9、16.2、15.8 ms。</p><p data-ce-break>中位的运行分位从 20.1 到 15.9，差 4.2 ms，约 20.9%。这是“各次 P95 的中位变化”。除非重新合并同口径原始帧后排序，不能称为所有采样帧的联合 P95。</p><p data-ce-break>阈值如果要求每次 ≤16.7，则这组数支持稳态项；若同一记录峰值内存超界、动作变形或发热后累计卡顿，其他项仍须独立评估。</p>
+<p>还可为测试工程报“第一次跑到有效失败要多久”“一个候选需要多少真机分钟”“规则变更在历史缺陷中的召回率”。</p><p data-ce-break>它们用于改善验收成本，不能代替玩家体验。将人工判为缺陷的一组帧当作局部参照时，注明标注一致度和覆盖姿态，自动工具应能解释 false positive 和漏掉最严重的 false negative。预算紧时按平台和风险场景分层，保留计划、实际和无法测出的数量。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-21">
+<h2 id="section-21">七、斗篷签核案例</h2>
+<div class="ce-case"><p>签核单把候选 over 的两个问题分别写给负责人。非法蒙皮顶点由资产侧追踪编号、影响骨和修复后读回。P95 超限由运行侧追踪场景、时间窗与有效负荷。规则已经确认的失败不必在等别的报告时失去支持。</p>
+<p>发布前把修订与新的全套硬规则证据绑定。相关的软告警继续保留，遇到确有理由放行的例外则单独记录适用版本和时限。判定器已验证样例编排，生产签字取决于真实制品与目标环境。</p>
+</div>
+
+<p>练习项目 C7 在 50 名 NPC 的竞技场实测 19.8 ms。第一件事是确认两端使用相同画质、动作窗口和包版本。</p><p data-ce-break>假设真机追踪显示同帧还有资源首次加载，先可提出一个可证伪的措施：在此前一段过场预载纹理。旧方案与新方案各保存冷启动、峰值内存、P95、短帧停顿与画质。</p><p data-ce-break>若新方案 P95 由 19.8 降到 15.9 但内存从 600 MB 到 760 MB，合同 700 MB，则 P95 这条过了，新构建仍不可发布。</p>
+<p>第二次想减网格密度来换预算。只要网格摘要变更，斗篷穿入、边缘视觉和绑定一致性的证据都要重算。可以先固定动作轨外形，并设最坏帧和最坏部位检查，避免只看角色站立与跑动平均。</p><p data-ce-break>同事交来截图和一句“应该没穿”。请把失败工单写到别人能重复，包含场景、技能名称、开始帧、资产构建、碰撞条件、触发持续时间、复测指派。签核时把低端有无通过、何时回退及旧包是否可部署都写给下游。</p>
+<h3 id="section-22">7.1 带着签核权的人面临三种决定</h3>
+<p>遗迹发布经理看见台式机 P95 通过，提议签掉两平台：低端移动玩家仍没有绑定这一构建的证据。技术美术也可退回整批重测，代价是将无输入变化的静态检查重复排队。</p><p data-ce-break>第三个行动是先把旧包证据封存，明示移动端剩余硬规则和责任人，在目标设备补测确实失效的项，再判断何时恢复发布。</p><p data-ce-break>若上线日期允许桌面先发，应用平台范围独立的发布动作与通过包，不用桌面的结果给移动端填格子。随后再到缺陷单写复现路线、观察证据、目标构建与恢复验证方案，让一张退回记录可以推进到下一次签核。</p>
+<h3 id="section-23">7.2 把同一个违规现象写成有负责人和复验动作的单</h3>
+<p><strong>教学工单。</strong> Android low 移动目标、构建 B171、资产 C7、竞技场 50 名角色。跑第 3 条相机路线，第二次快速左转时，动画区间 1.4–1.48 s 观察到腰部连续穿插，镜头附近使用 LOD 1。</p><p data-ce-break>相同时间段的 LOD 0 对照不穿，静态权重规则通过。第一轮指派给 LOD/绑定负责者，因为问题在切级后首次出现。</p><p data-ce-break>另设置复验“从阈值上下来回切级”和同步用同一时间相机测 P95，以防修复提高几何成本。将资产路径和目标录像与工单绑定，由测试同事复跑两条正负控制。</p>
+<p>优化建议 A 减布料采样，建议 B 修低级 LOD 的绑定权重。前者快，但会改变摆动频率或穿插表现；后者可能增加活跃骨骼或权重，影响同屏成本。</p><p data-ce-break>分别在相同输入和真机上记录视觉窗口、帧时、内存和时间序列，不能因为高配版本无问题就代签。若未测最低机型且发布范围可拆，应保留已通过的独立构建决策；填足低配证据后再单独签它。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-24">
+<h2 id="section-24">八、面试追问</h2>
+<p><strong>问：平均帧时间小于 16.7，为什么不给通过？</strong></p><details class="interview-answer" data-interview-question="问：平均帧时间小于 16.7，为什么不给通过？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会按验收协议定义统计量、窗口和场景。16.7 ms 约是 60 FPS 的单帧预算，平均值满足只说明总体帧时间的中心水平。按最近秩定义排序后的第 ⌈0.95×20⌉=19 个值就是 P95，讲义示例里均值 12.75 ms，P95 仍有 25 ms。</p><p>用目标设备固定路线和画质档，分别记录冷启动、预热和压力场景。除 P95 外，还可以根据合同提供 P99、超预算帧占比、最长连续超预算和故障帧轨迹；百分位样本量与定义要写清。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>合同可能要 P95、冷启动或最坏窗口。20 帧教学取样的平均 12.75 但 P95 25。按冻结窗口和真实目标报告，并解释 P95 对极罕见峰值的限制。</p></details></div></details>
+<p><strong>问：把 Runtime Rule 都改成 WARN 可以继续吗？</strong></p><details class="interview-answer" data-interview-question="问：把 Runtime Rule 都改成 WARN 可以继续吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>只有合同授权的负责人可按变更流程重新分类风险，并发布有版本的新规则或有明确适用边界的例外。执行期间把硬失败统一改成警告会让报告失去可比性，也会掩盖平台不可运行、碰撞或性能等关键缺陷。</p><p>原始结果和裁决都保留；若批准例外，记录对象、平台、构建、失效日期、缓解措施和复验条件。变更新规则后对受影响范围重新评估。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>可由负责者以事前规则定义硬软风险，执行者不得为了放行更换合同。必须改变修订并重新评估，旧决定仍按旧目标解释。</p></details></div></details>
+<p><strong>问：从哪里判断隔壁同事的重测可用？</strong></p><details class="interview-answer" data-interview-question="问：从哪里判断隔壁同事的重测可用？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会把重测证据映射到正在签核的候选。查制品摘要、依赖和目标包、构建与规则版本、设备/画质、测试窗口和用例，以及日志指向的实际运行对象。多个同名资产或相同文件路径可以指向不同版本。</p><p>一致且有效的证据可复用，受影响项重新运行。比如规则改变或引擎着色器重新编译会影响运行结果，即使源网格摘要没变。缺证据写待补，已有确定失败仍记录并跟踪。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>核对候选、依赖/包、规则、目标和采样环境。若路径和名称相同但版本不同，先判不同使用上下文。将“无匹配证据”返回评审，继续保留已有确定故障。</p></details></div></details>
+<p><strong>问：怎样快一点？</strong></p><details class="interview-answer" data-interview-question="问：怎样快一点？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先测耗时分布和排队瓶颈。用快速静态门禁筛文件结构、依赖和预算，对通过的候选按依赖血缘与目标平台分配昂贵测试。复用证据时键入候选和依赖摘要、规则、场景及执行环境，限制只重跑受影响部分。</p><p>必测的平台硬门继续覆盖，抽样只用于合同允许的风险层。用同一真实故障库和回归样本比较周期、漏检、误报、未测与覆盖变化，避免只因少跑测试而缩短交付时间。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先跑便宜静态规则拦已知坏物，再用受影响范围限制真机重测。把昂贵测试按平台风险和合同决定抽样或全跑，汇总覆盖与未测。优化周期时用同一失败库判断漏检无回归。</p></details></div></details>
+<p><strong>问：为何五十人看起来都一样，还要分别测 1、10、50？</strong> 单个角色的素材与动画成本可定位基础开销，同屏量变化会触发动画预算、批次、剔除、阴影或者内存阈值。</p><p data-ce-break>固定相机路径，记录规模对运行的曲线和每档样本；看到陡变后，单开一个系统做隔离，并复回真实配置。</p>
+<p><strong>问：艺术判断和机器冲突时听谁？</strong> 先核两者是不是在测同一部位、帧和目标。程序可指出穿插 proxy 或超预算，人工能确认画面是否影响所需任务，合同定义两者各自何时决定硬失败。</p><p data-ce-break>发生争议保留原始帧与引擎记录，通过有权修改规则的人复核统计法和容差，不能通过删除异常取得一致。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-25">
+<h2 id="section-25">九、小测</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>判断题</th>
+<th>反馈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 从目标包得到 16.7 ms，规则是 ≤16.7，应通过吗？</td>
+<td>若身份和精度匹配则通过；保留全精度比较方式。</td>
+</tr>
+<tr>
+<td>2. 预览测到 13.0 ms，目标尚无观测，写 PASS？</td>
+<td>写 UNMEASURED；同一资产不足以替代目标环境。</td>
+</tr>
+<tr>
+<td>3. 已测硬项失败，另一项没跑，最终 REVIEW？</td>
+<td>BLOCK，同时列出未测清单。</td>
+</tr>
+<tr>
+<td>4. WARN 能为未测硬项提供证据吗？</td>
+<td>不能。两者属于不同规则与责任。</td>
+</tr>
+<tr>
+<td>5. 80 个中 60 个有证据、54 个通过，按全部已确认比例？</td>
+<td>54/80；54/60 是条件通过。</td>
+</tr>
+<tr>
+<td>6. 19.8 比 16.7 大多少？</td>
+<td>3.1 ms，约多 18.6%；时间可能来自帧的多个阶段。</td>
+</tr>
+<tr>
+<td>7. 平滑的录屏能保证内存低于预算吗？</td>
+<td>不能。需目标设备内存观测。</td>
+</tr>
+<tr>
+<td>8. 仅改导入器、原网格不变，运行通过证明能直接复用？</td>
+<td>先查依赖和转换。运行对象可能已经不同。</td>
+</tr>
+<tr>
+<td>9. 帧时工具日志成功，动作都通过吗？</td>
+<td>二者独立。按规定动作的实证确定。</td>
+</tr>
+<tr>
+<td>10. 四项硬规则中，一项为有证据的失败，已核数量算它吗？</td>
+<td>算。核验覆盖和通过率不同。</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-26">情境选择题 11–12</h3>
+<ol start="11">
+<li>Android 报告来自旧包，PC 报告确实对应新包。移动端发布人应选什么？ A. 两平台都签 B. 用新包移动测试补足确实失效的硬规则 C. 把 PC 性能折算到 Android D. 两平台硬规则一律记为失败。</li>
+<li>使用 nearest-rank，100 帧里 95 帧是 12 ms，5 帧是 50 ms。哪项是准确的交付描述？ A. P95 是 50 ms B. P95 是 12 ms，没有长帧 C. 平均低于门槛，尾部无需留证 D. P95 是 12 ms，另报告有 5% 超 33.3 ms 并核对其出现位置。</li>
+</ol>
+<details>
+<summary>展开选项反馈</summary>
+<p>11 选 B。正确版本是证据生效的先决条件。A 假设移动已有新证据，C 假设性能在平台间可换算，D 将尚未核验与实测失败混在一起且丢掉桌面结果。</p>
+<p>12 选 D。排序第 95 位仍是 12 ms，尾部真实出现。A 把最大当分位数，B 忽略 P95 之后的样本，C 用平均掩盖时间分布和卡顿位置。</p>
+</details>
+<h3 id="section-27">9.1 两个练习，分别练证据绑定和瓶颈定位</h3>
+<p><strong>练习 A。</strong> 确认新 Android 包的要求是 P95 ≤16.7 ms、内存峰 ≤700 MB。旧包稳态 P95 15.8 ms，新包实测峰值内存 715 MB。桌面新包 P95 14.9 ms。写三条规则的状态以及新安卓版处置。</p>
+<details>
+<summary>查看练习 A 的推理</summary>
+<p>新 Android 帧时缺合法证据，记 UNMEASURED；新 Android 内存有确定硬失败，记 FAIL；桌面 P95 是桌面独立规则的通过。新安卓版应阻塞，优先定位内存并补同包帧时。答题以正确绑定、覆盖解释、规则优先级各计 1 项。</p>
+</details>
+<p><strong>练习 B。</strong> 新方案的 GPU 平均降 2 ms，但 50 NPC 转身时仍有三帧 50 ms。你要一份怎样的最小 trace 请求？</p>
+<details>
+<summary>查看练习 B 的推理</summary>
+<p>锁同候选、目标、相机、角色数量和缓存条件，记录三帧所在的 CPU/GPU/加载事件，找同步或首次触发，相同路径至少重跑一次。保存基准与方案的时间序列、长帧所在时间和画质。平均下降支持特定统计变化，是否缓解真实卡顿要看那三帧的成因。</p>
+</details>
+<h3 id="foundation-check">选哪份证据才改得动签核</h3>
+<p><strong>开放题 1：用两台设备重做报告。</strong> 已知桌面四项过；低端三项过且 P95 来自先前构建。拆成桌面 PASS、低端 REVIEW、总发布暂缓。补低端同版帧证据；若超线，改为 BLOCK 而保留桌面通过与补证记录。评分看身份、覆盖率、范围决策、下一步四点。</p>
+<p><strong>开放题 2：如何验证预载改动没有转移故障？</strong> 在旧、同资产新包固定相同地图、画质和人群。先跑同一冷启动窗口，再跑稳定路径。</p><p data-ce-break>比较加载时长、首次可交互、内存峰值、P95 与极长帧数量，同时回查画质和资产依赖。达到帧阈值但超内存即保留 BLOCK；附原始采样供重算。把“感觉更流畅”当假设，不能当判定。</p>
+<p><strong>开放题 3：替一个会漏穿的姿势设计负控。</strong> 把场景、时域、目标骨与测量容差固定。定义一个已知正交“不会穿”的对照，再将布料顶点或碰撞代理改动至已知穿入，检查工具能否检测；检查目标运行与静态结果分开保存。新网格改变时更新证据绑定，不能将上次录像当本版验证。</p>
+<p>你现在可以先关掉课程页，拿一份新报告识别「有值」、「有效」、「合格」三种状态。后续 Agent 工具需要把这三种证据从工具接到工作流里，而不是从字符串猜。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">给角色斗篷的发布决定留下一条证据链</h2>
+      <p class="depth-lead">同一件斗篷在两台设备的外观和帧时记录不同，把预算与实际测量逐条对上以后再签。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>绑定候选与目标合同</strong>
+        <span>候选构建摘要和分设备门槛表</span></summary><p>把候选版本、设备档位、测试关卡、动作和预算写在同一份合同，区分硬门槛、允许复核项和覆盖条件。</p></details></li>
+      <li><details><summary><strong>采集对应场景的证据</strong>
+        <span>连续帧时序与变形检查记录</span></summary><p>在固定动作中保存完整帧时序及长帧，截出衣角穿插的异常姿势，标明每条记录的设备和构建。</p></details></li>
+      <li><details><summary><strong>逐条匹配规则</strong>
+        <span>通过、硬失败、待补证据的门禁结果</span></summary><p>把同条件的证据绑到相应规则，缺少目标设备测量时保留待补状态。已有的硬失败仍决定修复优先级。</p></details></li>
+      <li><details><summary><strong>从变更影响推导复测</strong>
+        <span>退回项、影响范围与签核记录</span></summary><p>修改碰撞代理后重跑受影响的姿势和帧时项目，重新绑定改版资产和证据，再按合同记录签收或复核。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-39.html#flow-character-to-engine-stage-6">同一个持剑角色，从绑定到引擎验收 · 生产验收</a></nav>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-41.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 41 讲 · 场景空间理解</strong></a><a href="lesson-43.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 43 讲 · Tool Calling</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":42,"id":"frame-timing-overlap","anchor":"section-4","title":"同一段时间里，三个线程阶段可以重叠","frames":[{"label":"串起来的假设","note":"三项工作都标 F1。严格串行时，总跨度是 8＋10＋12＝30 ms。","marks":[{"kind":"line","id":"grid-0","geometry":[118,45,118,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[118,230],"tone":"ink","text":"0","align":"middle"},{"kind":"line","id":"grid-8","geometry":[230,45,230,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-8","geometry":[230,230],"tone":"ink","text":"8","align":"middle"},{"kind":"line","id":"grid-16","geometry":[342,45,342,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-16","geometry":[342,230],"tone":"ink","text":"16","align":"middle"},{"kind":"line","id":"grid-24","geometry":[454,45,454,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-24","geometry":[454,230],"tone":"ink","text":"24","align":"middle"},{"kind":"line","id":"grid-32","geometry":[566,45,566,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-32","geometry":[566,230],"tone":"ink","text":"32","align":"middle"},{"kind":"label","id":"units","geometry":[596,230],"tone":"ink","text":"ms","align":"middle"},{"kind":"label","id":"game-label","geometry":[99,69],"tone":"ink","text":"Game","align":"end"},{"kind":"label","id":"render-label","geometry":[99,113],"tone":"ink","text":"Render","align":"end"},{"kind":"label","id":"gpu-label","geometry":[99,157],"tone":"ink","text":"GPU","align":"end"},{"kind":"rect","id":"game","geometry":[118,48,112,30],"tone":"teal","text":"F1 · 8 ms","align":"middle"},{"kind":"rect","id":"render","geometry":[230,92,140,30],"tone":"blue","text":"F1 · 10 ms","align":"middle"},{"kind":"rect","id":"gpu","geometry":[370,136,168,30],"tone":"purple","text":"F1 · 12 ms","align":"middle"},{"kind":"label","id":"setup","geometry":[310,29],"tone":"ink","text":"同一帧串行推进","align":"middle"}]},{"label":"观察流水重叠","note":"复用上述时长作为例子。Game 在算 F3、Render 在提交 F2，同时 GPU 可执行 F1。","marks":[{"kind":"line","id":"grid-0","geometry":[118,45,118,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[118,230],"tone":"ink","text":"0","align":"middle"},{"kind":"line","id":"grid-8","geometry":[230,45,230,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-8","geometry":[230,230],"tone":"ink","text":"8","align":"middle"},{"kind":"line","id":"grid-16","geometry":[342,45,342,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-16","geometry":[342,230],"tone":"ink","text":"16","align":"middle"},{"kind":"line","id":"grid-24","geometry":[454,45,454,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-24","geometry":[454,230],"tone":"ink","text":"24","align":"middle"},{"kind":"line","id":"grid-32","geometry":[566,45,566,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-32","geometry":[566,230],"tone":"ink","text":"32","align":"middle"},{"kind":"label","id":"units","geometry":[596,230],"tone":"ink","text":"ms","align":"middle"},{"kind":"label","id":"game-label","geometry":[99,69],"tone":"ink","text":"Game","align":"end"},{"kind":"label","id":"render-label","geometry":[99,113],"tone":"ink","text":"Render","align":"end"},{"kind":"label","id":"gpu-label","geometry":[99,157],"tone":"ink","text":"GPU","align":"end"},{"kind":"rect","id":"game","geometry":[118,48,112,30],"tone":"teal","text":"F3 · 8 ms","align":"middle"},{"kind":"rect","id":"render","geometry":[146,92,140,30],"tone":"blue","text":"F2 · 10 ms","align":"middle"},{"kind":"rect","id":"gpu","geometry":[174,136,168,30],"tone":"purple","text":"F1 · 12 ms","align":"middle"},{"kind":"label","id":"setup","geometry":[310,29],"tone":"ink","text":"三个不同帧并行推进","align":"middle"}]},{"label":"用帧周期核验","note":"橙线是本讲另行量得的约 16 ms 呈现周期。实际验收时应保存测量条件和连续帧时序。","marks":[{"kind":"line","id":"grid-0","geometry":[118,45,118,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[118,230],"tone":"ink","text":"0","align":"middle"},{"kind":"line","id":"grid-8","geometry":[230,45,230,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-8","geometry":[230,230],"tone":"ink","text":"8","align":"middle"},{"kind":"line","id":"grid-16","geometry":[342,45,342,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-16","geometry":[342,230],"tone":"ink","text":"16","align":"middle"},{"kind":"line","id":"grid-24","geometry":[454,45,454,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-24","geometry":[454,230],"tone":"ink","text":"24","align":"middle"},{"kind":"line","id":"grid-32","geometry":[566,45,566,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-32","geometry":[566,230],"tone":"ink","text":"32","align":"middle"},{"kind":"label","id":"units","geometry":[596,230],"tone":"ink","text":"ms","align":"middle"},{"kind":"label","id":"game-label","geometry":[99,69],"tone":"ink","text":"Game","align":"end"},{"kind":"label","id":"render-label","geometry":[99,113],"tone":"ink","text":"Render","align":"end"},{"kind":"label","id":"gpu-label","geometry":[99,157],"tone":"ink","text":"GPU","align":"end"},{"kind":"rect","id":"game","geometry":[118,48,112,30],"tone":"teal","text":"F3 · 8 ms","align":"middle"},{"kind":"rect","id":"render","geometry":[146,92,140,30],"tone":"blue","text":"F2 · 10 ms","align":"middle"},{"kind":"rect","id":"gpu","geometry":[174,136,168,30],"tone":"purple","text":"F1 · 12 ms","align":"middle"},{"kind":"label","id":"setup","geometry":[310,29],"tone":"ink","text":"三个不同帧并行推进","align":"middle"},{"kind":"label","id":"present-label","geometry":[99,198],"tone":"ink","text":"呈现采样","align":"end"},{"kind":"arrow","id":"period","geometry":[118,192,342,192],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"period-value","geometry":[386,198],"tone":"orange","text":"约 16 ms","align":"middle"}]}]},{"lesson":42,"id":"retest-dependencies","anchor":"section-10","title":"只调纹理压缩，哪些证据需要重测？","frames":[{"label":"核对旧依赖","note":"面数报告来自网格和其计数规则。帧时绑定实机构建，纹理内存还依赖实际加载的纹理。","marks":[{"kind":"poly","id":"mesh","geometry":[57,84,60,54,85,44,115,56,120,84,85,94],"tone":"blue","text":"","align":"middle"},{"kind":"path","id":"mesh-tri","geometry":[57,84,86,66,85,44,115,56,86,66,120,84,85,94,86,66,60,54],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"mesh-label","geometry":[87,119],"tone":"ink","text":"网格 M","align":"middle"},{"kind":"rect","id":"tile-0","geometry":[65,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-1","geometry":[79,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-2","geometry":[93,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-3","geometry":[65,163,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-4","geometry":[79,163,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-5","geometry":[93,163,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-6","geometry":[65,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-7","geometry":[79,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-8","geometry":[93,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tex-label","geometry":[84,215],"tone":"muted","text":"纹理 T₁","align":"middle"},{"kind":"arrow","id":"mesh-face","geometry":[127,61,257,61],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"mesh-build","geometry":[123,86,260,142],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"tex-build","geometry":[115,169,258,169],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"tex-memory","geometry":[119,190,422,190],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"build-frame","geometry":[348,146,431,89],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"face-report","geometry":[270,38,67,49],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"face-row-a","geometry":[285,53,321,53],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"face-row-b","geometry":[285,68,315,68],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"face-caption","geometry":[304,111],"tone":"blue","text":"面数凭据 M","align":"middle"},{"kind":"rect","id":"device-build","geometry":[273,134,62,45],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"foot","geometry":[291,180,319,180],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"build-caption","geometry":[305,225],"tone":"muted","text":"设备构建 B₁","align":"middle"},{"kind":"line","id":"trace-axis-x","geometry":[433,102,562,102],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"trace-axis-y","geometry":[433,102,433,61],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"trace","geometry":[440,88,463,90,480,79,500,73,519,86,539,80,557,89],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"memory-report","geometry":[439,169,106,12],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"frame-caption","geometry":[502,126],"tone":"muted","text":"帧时 B₁","align":"middle"},{"kind":"label","id":"memory-caption","geometry":[500,210],"tone":"muted","text":"显存 B₁","align":"middle"}]},{"label":"定位受影响项","note":"纹理压缩一改，设备构建和相关帧时、内存证据不能沿用。网格和计数规则一致时，面数报告可复用。","marks":[{"kind":"poly","id":"mesh","geometry":[57,84,60,54,85,44,115,56,120,84,85,94],"tone":"blue","text":"","align":"middle"},{"kind":"path","id":"mesh-tri","geometry":[57,84,86,66,85,44,115,56,86,66,120,84,85,94,86,66,60,54],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"mesh-label","geometry":[87,119],"tone":"ink","text":"网格 M","align":"middle"},{"kind":"rect","id":"tile-0","geometry":[65,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-1","geometry":[79,149,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-2","geometry":[93,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-3","geometry":[65,163,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-4","geometry":[79,163,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-5","geometry":[93,163,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-6","geometry":[65,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-7","geometry":[79,177,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-8","geometry":[93,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tex-label","geometry":[84,215],"tone":"orange","text":"纹理 T₂","align":"middle"},{"kind":"arrow","id":"mesh-face","geometry":[127,61,257,61],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"mesh-build","geometry":[123,86,260,142],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"tex-build","geometry":[115,169,258,169],"tone":"orange","text":"","align":"middle"},{"kind":"arrow","id":"tex-memory","geometry":[119,190,422,190],"tone":"orange","text":"","align":"middle"},{"kind":"arrow","id":"build-frame","geometry":[348,146,431,89],"tone":"red","text":"","align":"middle"},{"kind":"rect","id":"face-report","geometry":[270,38,67,49],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"face-row-a","geometry":[285,53,321,53],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"face-row-b","geometry":[285,68,315,68],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"face-caption","geometry":[304,111],"tone":"blue","text":"面数凭据 M","align":"middle"},{"kind":"rect","id":"device-build","geometry":[273,134,62,45],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"foot","geometry":[291,180,319,180],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"build-caption","geometry":[305,225],"tone":"orange","text":"设备构建 B₂","align":"middle"},{"kind":"line","id":"trace-axis-x","geometry":[433,102,562,102],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"trace-axis-y","geometry":[433,102,433,61],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"trace","geometry":[440,88,463,90,480,79,500,73,519,86,539,80,557,89],"tone":"red","text":"","align":"middle"},{"kind":"rect","id":"memory-report","geometry":[439,169,106,12],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"frame-caption","geometry":[502,126],"tone":"red","text":"帧时需重测","align":"middle"},{"kind":"label","id":"memory-caption","geometry":[500,210],"tone":"red","text":"显存需重测","align":"middle"},{"kind":"line","id":"x-frame-a","geometry":[570,76,584,90],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"x-frame-b","geometry":[570,90,584,76],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"x-memory-a","geometry":[570,168,584,182],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"x-memory-b","geometry":[570,182,584,168],"tone":"red","text":"","align":"middle"}]},{"label":"回读新证据","note":"保留旧证据与修订号。用目标设备复测经变更的项，明确每条报告对应的制品。","marks":[{"kind":"poly","id":"mesh","geometry":[57,84,60,54,85,44,115,56,120,84,85,94],"tone":"blue","text":"","align":"middle"},{"kind":"path","id":"mesh-tri","geometry":[57,84,86,66,85,44,115,56,86,66,120,84,85,94,86,66,60,54],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"mesh-label","geometry":[87,119],"tone":"ink","text":"网格 M","align":"middle"},{"kind":"rect","id":"tile-0","geometry":[65,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-1","geometry":[79,149,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-2","geometry":[93,149,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-3","geometry":[65,163,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-4","geometry":[79,163,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-5","geometry":[93,163,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-6","geometry":[65,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"rect","id":"tile-7","geometry":[79,177,12,12],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"tile-8","geometry":[93,177,12,12],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tex-label","geometry":[84,215],"tone":"orange","text":"纹理 T₂","align":"middle"},{"kind":"arrow","id":"mesh-face","geometry":[127,61,257,61],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"mesh-build","geometry":[123,86,260,142],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"tex-build","geometry":[115,169,258,169],"tone":"orange","text":"","align":"middle"},{"kind":"arrow","id":"tex-memory","geometry":[119,190,422,190],"tone":"orange","text":"","align":"middle"},{"kind":"arrow","id":"build-frame","geometry":[348,146,431,89],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"face-report","geometry":[270,38,67,49],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"face-row-a","geometry":[285,53,321,53],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"face-row-b","geometry":[285,68,315,68],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"face-caption","geometry":[304,111],"tone":"blue","text":"面数凭据 M","align":"middle"},{"kind":"rect","id":"device-build","geometry":[273,134,62,45],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"foot","geometry":[291,180,319,180],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"build-caption","geometry":[305,225],"tone":"orange","text":"设备构建 B₂","align":"middle"},{"kind":"line","id":"trace-axis-x","geometry":[433,102,562,102],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"trace-axis-y","geometry":[433,102,433,61],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"trace","geometry":[440,88,463,90,480,79,500,82,519,86,539,80,557,89],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"memory-report","geometry":[439,169,70,12],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"frame-caption","geometry":[502,126],"tone":"teal","text":"帧时 B₂","align":"middle"},{"kind":"label","id":"memory-caption","geometry":[500,210],"tone":"teal","text":"显存 B₂","align":"middle"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

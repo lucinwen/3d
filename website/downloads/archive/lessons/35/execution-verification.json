@@ -1,0 +1,38 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 35,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson35/skinning_lab.py --self-test --output examples/lesson35/example-report.json",
+  "checks": [
+    "raw audit flags off-sum, over-budget and cross-part influences by vertex ID",
+    "deterministic joint ID tie-breaking and normalized legal repaired rows",
+    "rejects all-zero, fully filtered, negative, NaN, infinite and unknown-joint weight rows",
+    "nonidentity mesh placement with common world translation applied once",
+    "both normalized branches reconstruct bind pose",
+    "one-joint and blended vertex analytical positions after a 90-degree bend",
+    "one-meter other-hand probe moves the sleeve 0.2 m before semantic repair and 0.0 m after",
+    "repaired equal-weight LBS cross-section radius ratio is 0.5 under a 120-degree twist",
+    "optimized-Python self-test and stdout replay match retained report bytes after stdout newline normalization"
+  ],
+  "report_sha256": "f38f129d55db726e6507a8033f23db4800474f87a19a68fd3280d32a8401b46d",
+  "limitations": [
+    "fixed, synthetic three-joint and five-point fixture",
+    "analytical checks exercise LBS positions and known semantic masks",
+    "no mesh-file parsing, DQS evaluation, collision, animation runtime or learner assessment"
+  ],
+  "native_blender": {
+    "runtime": "Blender 4.4.3 (802179c51ccc)",
+    "file": "examples/lesson35/elbow-skinning.blend",
+    "report": "examples/lesson35/blender-elbow-report.json",
+    "checks": [
+      "0, 90, 150 degree frames",
+      "analytic point and LBS width",
+      "Preserve Volume and hard split controls"
+    ]
+  }
+}

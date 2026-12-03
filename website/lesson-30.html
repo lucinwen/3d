@@ -1,0 +1,579 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 30 讲 · 人工盲测：让同一个资产上的两票说同一件事 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="30" data-lesson-title="人工盲测" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="4"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-4">模型评测</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html" selected>第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 30 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="chart-no-axes-combined" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16v5" /> <path d="M16 14.639V21" /> <path d="M20 10.656V21" /> <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /> <path d="M4 18.463V21" /> <path d="M8 14.656V21" /></svg>人工盲测与偏好评估</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>评分量表、随机化、盲法、专家校准、偏差控制。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-evaluation-evidence"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从单项指标到可解释的评测结论</a><a class="motion-jump" href="#motion-blind-side-swap"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>左右对调后，两次点左代表什么</a><a class="motion-jump" href="#motion-blind-decode"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>匿名原始票如何回到结果表</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson30/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson30.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-30-blinded-human-evaluation.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（8）</summary><ul><li><a href="math-lab.html#read-symbols">分数、百分比、平均与权重</a></li><li><a href="math-lab.html#blinded-rates">盲测：胜率、覆盖率和平票</a></li><li><a href="math-lab.html#cohen-kappa">Cohen κ：高一致率里有多少超出基线</a></li><li><a href="math-lab.html#rater-icc">ICC：打分顺序一致，分值也够接近吗</a></li><li><a href="math-lab.html#rater-disagreement-variants">加权 κ 和 Fleiss κ：档差与多评审</a></li><li><a href="math-lab.html#paired-uncertainty">配对均值、效应量和置信区间</a></li><li><a href="math-lab.html#paired-sample-size">配对样本量：想分辨的差越小，要测得越多</a></li><li><a href="math-lab.html#audit-weight">逆概率加权与分层人工抽检</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、观察任务与盲态评审</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">从一张贴好标签的储物盒开始</a></li><li><a href="#foundation-example">算例：从 16 张盲测票得到三个分母</a></li><li><a href="#foundation-check">能读出匿名状态的局限</a></li><li><a href="#section-2">给角色草模的评委两种不同的工单</a></li><li><a href="#section-3">先定清楚谁在什么情况下做决策</a></li></ol></details></li><li><a href="#section-4" data-ce-chapter="section-4">二、配对、随机化和校准</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-5">何时请人选一边，何时给一份输出打档</a></li><li><a href="#section-6">先固定观察任务，再设计量表</a></li><li><a href="#section-7">手算：同样偏好的模型如何被错误排成胜者？</a></li><li><a href="#section-8">怎样校准靠近边界的档位？</a></li><li><a href="#section-9">随机一百次，左右仍然需要在切片内核查</a></li><li><a href="#section-10">怎样理解翻转重复的真实用途</a></li></ol></details></li><li><a href="#section-11" data-ce-chapter="section-11">三、排程、投票与解盲记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-12">从协议到解盲需要保留哪些表？</a></li><li><a href="#section-13">一次超时在四份记录里分别长什么样</a></li><li><a href="#section-14">看图 · 从盲态选择到解盲统计</a></li></ol></details></li><li><a href="#section-15" data-ce-chapter="section-15">四、从校准到结果冻结</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-16">验证公开端是否泄露身份</a></li><li><a href="#section-17">校准会的脚本写成一轮能复做的演练</a></li></ol></details></li><li><a href="#section-18" data-ce-chapter="section-18">五、盲测合成实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-19">从 16 条计划复核强制选左右的反例</a></li><li><a href="#section-20">从一行冻结票复算两个比率</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">六、偏好、平票与证据覆盖</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">同样 30 张票，为什么两种均值都可能成立？</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">七、低光资产的评审案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">加练 · 一个只有左右键的页面会改变结论吗？</a></li><li><a href="#section-25">把体验偏好和绑定资格交给两套评审</a></li><li><a href="#section-26">给试验交付写一条签字结论和两条条件</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">八、人工评估常见追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">追问展开：评委都打完才发现实验设计有问题</a></li><li><a href="#section-29">追问：评审猜出模型，怎样区分界面泄露与作品风格？</a></li></ol></details></li><li><a href="#section-30" data-ce-chapter="section-30">九、复核胜率与未完成票</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-31">逐题复核与补课</a></li><li><a href="#section-32">综合练习 · 把加载失败和真正偏好拆开</a></li><li><a href="#section-33">参考资料</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、观察任务与盲态评审</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">从一张贴好标签的储物盒开始</a></li><li><a href="#foundation-example">算例：从 16 张盲测票得到三个分母</a></li><li><a href="#foundation-check">能读出匿名状态的局限</a></li><li><a href="#section-2">给角色草模的评委两种不同的工单</a></li><li><a href="#section-3">先定清楚谁在什么情况下做决策</a></li></ol></details></li><li><a href="#section-4" data-ce-chapter="section-4">二、配对、随机化和校准</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-5">何时请人选一边，何时给一份输出打档</a></li><li><a href="#section-6">先固定观察任务，再设计量表</a></li><li><a href="#section-7">手算：同样偏好的模型如何被错误排成胜者？</a></li><li><a href="#section-8">怎样校准靠近边界的档位？</a></li><li><a href="#section-9">随机一百次，左右仍然需要在切片内核查</a></li><li><a href="#section-10">怎样理解翻转重复的真实用途</a></li></ol></details></li><li><a href="#section-11" data-ce-chapter="section-11">三、排程、投票与解盲记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-12">从协议到解盲需要保留哪些表？</a></li><li><a href="#section-13">一次超时在四份记录里分别长什么样</a></li><li><a href="#section-14">看图 · 从盲态选择到解盲统计</a></li></ol></details></li><li><a href="#section-15" data-ce-chapter="section-15">四、从校准到结果冻结</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-16">验证公开端是否泄露身份</a></li><li><a href="#section-17">校准会的脚本写成一轮能复做的演练</a></li></ol></details></li><li><a href="#section-18" data-ce-chapter="section-18">五、盲测合成实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-19">从 16 条计划复核强制选左右的反例</a></li><li><a href="#section-20">从一行冻结票复算两个比率</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">六、偏好、平票与证据覆盖</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">同样 30 张票，为什么两种均值都可能成立？</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">七、低光资产的评审案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">加练 · 一个只有左右键的页面会改变结论吗？</a></li><li><a href="#section-25">把体验偏好和绑定资格交给两套评审</a></li><li><a href="#section-26">给试验交付写一条签字结论和两条条件</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">八、人工评估常见追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">追问展开：评委都打完才发现实验设计有问题</a></li><li><a href="#section-29">追问：评审猜出模型，怎样区分界面泄露与作品风格？</a></li></ol></details></li><li><a href="#section-30" data-ce-chapter="section-30">九、复核胜率与未完成票</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-31">逐题复核与补课</a></li><li><a href="#section-32">综合练习 · 把加载失败和真正偏好拆开</a></li><li><a href="#section-33">参考资料</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>一张盲测票先记评审选了左、右、平票，或无法比较。候选和基线的身份在另一张表里，冻结后才揭晓。这样才有可能区分偏爱某个版本与总点页面左边。</p>
+<p>仓库合成批次 3017 中，prop-01 在四名入组虚拟评审之间各有两次候选居左和居右。跟着这组配对票能读到排程、公平呈现、解盲、分母与上线判断。它验证统计流程，样票均由程序指定。</p>
+</div>
+<details class="extra-diagram"><summary>课程流程图</summary><figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-09cf5f0222c6d558.svg" alt="本讲工程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-09cf5f0222c6d558.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-09cf5f0222c6d558.mmd">查看图示源文件</a></figcaption></figure></details>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、观察任务与盲态评审</h2>
+<div class="ce-case"><p>prop-01 两侧来自同一输入资产。配对固定物件难度，让两版共同面对视角和照明。盲态再隐藏身份，使看见什么与产品版本的声誉脱钩。评审规范先约定比较任务，一张偏好票刻画综合选择。</p>
+<p>若产品关心一项门槛，例如深色标签可辨，应让评审对它单独记录条件与结果。偏好与门槛是两种测量，二者落回同一试次才容易理解候选为什么虽然受欢迎仍应补证。</p>
+</div>
+
+<h3 id="foundation-entry">从一张贴好标签的储物盒开始</h3>
+<figure class="depth-intro-preview" data-motion-preview="blind-side-swap">
+  <div class="motion-stage" hidden></div>
+  <figcaption>左右对调后，两次点左代表什么 <a href="#motion-blind-side-swap">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>把同一只储物盒的旧版和候选版并排。你要当场回答：在同样的灯光和视距下，哪一边可直接用作上线资产？</p><p data-ce-break>建议先确认标签是否可辨，再看边缘是否有接缝，最后允许总体偏好。把顺序写进评审手册，能减少有人把颜色漂亮当首要目标、有人把易读当首要目标的冲突。若业务想单独知道文字可读性，就给它一个单独字段。</p>
+<p>工程师想把候选放在右侧，再提醒大家候选版本专门优化了接缝。这样方便审查特定修复，说明却会把背景知识带入判断。</p><p data-ce-break>另一个同事说去掉模型名就够了，然而页面一直把清晰样例放左、急单放在最后；后续票里会混入位置和疲劳。</p><p data-ce-break>让评审在提交前看不到版本对应关系，并把位置与顺序系统地平衡，分别处理这两个问题。</p>
+<p>盲测中的“盲”指参与者看不到<strong>与决策无关的分组信息</strong>。常见是评审不知道候选身份。若负责发题和调解的人员也可能影响结果，要明确他们能看到什么、何时解盲；盲性来自实际权限和流程。</p><p data-ce-break>画面不同本是比较对象。画面上的带版本水印、独有加载徽标、文件名和缓存顺序却可能让人先猜出身份。一张公用的候选渲染模板会把各种线索一起泄露。</p>
+<h3 id="foundation-example">算例：从 16 张盲测票得到三个分母</h3>
+<p>候选有 7 胜、4 负、3 平、1 个不可判断、1 个超时。真正比较过两版、并给出有效判断的是 14 票。平局表示两个版本在本题条件下相当，不可判断表示缺少支持判断的信息。</p>
+<div class="ce-solution"><p class="ce-conclusion"><strong>有效票、决胜票和计划试次数各有用途</strong></p>
+<p>全体有效票的候选胜出比例是 7/14，正好一半。若关心最终分出胜负的人更偏好哪版，就只剩 11 票，7/11 约 63.6%。两者回答的是两个问题，平票较多时尤其需要一起交代。超时也在覆盖率的分母，它代表一个真实分派过的试次。</p>
+</div>
+<p>把 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo separator="true">,</mo><mi>L</mi><mo separator="true">,</mo><mi>T</mi><mo separator="true">,</mo><mi>U</mi><mo separator="true">,</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">W,L,T,U,X</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">L</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span></span></span> 依次记为候选赢、输、平、不可判断和超时，则有效覆盖率、条件胜率，以及业务需要时的平局半分得分为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>+</mo><mi>L</mi><mo>+</mo><mi>T</mi></mrow><mrow><mi>W</mi><mo>+</mo><mi>L</mi><mo>+</mo><mi>T</mi><mo>+</mo><mi>U</mi><mo>+</mo><mi>X</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>p</mi><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><mfrac><mi>W</mi><mrow><mi>W</mi><mo>+</mo><mi>L</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>s</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>+</mo><mi>T</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><mrow><mi>W</mi><mo>+</mo><mi>L</mi><mo>+</mo><mi>T</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+c=\frac{W+L+T}{W+L+T+U+X}, \qquad
+p_{\mathrm{dec}}=\frac{W}{W+L}, \qquad
+s=\frac{W+T/2}{W+L+T}.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">dec</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">L</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1963em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">W</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord">/2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div><p>代入 7、4、3、1、1，得到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>87.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">14/16=87.5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">14/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">87.5%</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>11</mn><mo>≈</mo><mn>63.6</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/11\approx63.6\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/11</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">63.6%</span></span></span></span></span> 和 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mi mathvariant="normal">/</mi><mn>14</mn><mo>≈</mo><mn>60.7</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">8.5/14\approx60.7\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">8.5/14</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">60.7%</span></span></span></span></span>。</p><p data-ce-break>最后一式是预先定义的一种计分约定。若有效项全是平票，得分是 0.5，条件胜率无定义。这种情况应该显示未估计和分母。</p>
+<h3 id="foundation-check">理解要点：能读出匿名状态的局限</h3>
+<p>给你一组只有 11 个胜负的汇总，先问这轮共派出多少题、平了多少、失败了多少，再问每一票对应的评审、资产族和展示条件。能用具体字段回答这三问，便能从匿名页面继续追查实际证据。</p>
+<h3 id="section-2">给角色草模的评委两种不同的工单</h3>
+<p>假设刚收到两套「多层斗篷的单图角色草模」。美术评审在找袖口、肩甲和披风是否从各个角度都能辨认。绑定审核在找披风有没有错误穿过手臂，能不能在指定骨架上完成基本动作。</p><p data-ce-break>前者以固定转台中的可见轮廓、结构和整体偏好打分，后者加载原始制品与标准动画并按规范报缺陷。美术觉得 A 更顺眼和绑定拒收 A 可以同时成立。</p>
+<p>写观察任务时让评审可以说出观察证据。示例「在规定角度下，比较哪一套更好保留肩甲与躯干间的可见分离，以及披风、袖子和手部的结构」，随后依协议选「左」「右」「有效平局」「不可判断」。</p><p data-ce-break>如果只是「更高质量」，评委可能有人按纹理、有人按面数、有人按个人喜好填写同一列。后续同意率低时，无法分清评委立场差异和任务歧义。</p>
+<h3 id="section-3">先定清楚谁在什么情况下做决策</h3>
+<p>同一份角色草模可以给三种评审不同的任务。游戏玩家在规定视距下要认出装备，技术美术用转台查手臂与袖口的穿插，技术负责人则要决定导入结构是否满足门槛。</p><p data-ce-break>三种人看到的信息不同，意见可以同时有效。把目标人群、实际能看见的证据和要做的动作写在出票前，才知道应该招谁来评。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>适合的呈现</th>
+<th>要补的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同输入哪套结果更易辨认</td>
+<td>匿名配对，平衡左右与先后</td>
+<td>平、不可判断和位置偏好</td>
+</tr>
+<tr>
+<td>某个成品单独拿到手是否够交付</td>
+<td>独立呈现，按锚点分档</td>
+<td>原档位、关键缺陷与工程验证</td>
+</tr>
+<tr>
+<td>用户能否在日常视角找到部件</td>
+<td>等价交互及受控视距</td>
+<td>实际经过的机位、时间、动作完成</td>
+</tr>
+<tr>
+<td>低光问题来自材料还是页面</td>
+<td>固定设备与光条件的独立预试</td>
+<td>表现日志、资源内容和渲染配方</td>
+</tr>
+</tbody>
+</table>
+</div><p>同一位评审先学习档位、然后独立校准、最后进入主试次，这三个数据片段有不同用途。训练例可以解释流程；校准例测试理解；主试次测比较。校准示例应与后续正式采样相隔离。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-4">
+<h2 id="section-4">二、配对、随机化和校准</h2>
+<p>我们并排呈现同一个储物盒的两版。这样两版共享资产难度。若让一组评审看较容易的储物盒，另一组看难处理的布包，版本差异会和资产差异混在一起。并排仍会产生偏好：有人总先认真看左侧，有人卡在某项后看最后几题变快。左右均衡控制总体暴露，分块均衡尽量让每种资产、每类评审都收到两种方向。顺序随机化让内容和第几题弱相关，也便于诊断前后段差异。</p>
+<figure class="course-motion" id="motion-blind-side-swap" data-motion-anchor="section-4" aria-labelledby="motion-title-blind-side-swap">
+  <figcaption id="motion-title-blind-side-swap">左右对调后，两次点左代表什么</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="左右对调后，两次点左代表什么的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>第一次看左边</strong> · 同一资产的两版匿名呈现，评审选左。此时左边恰好是候选版。</li><li><strong>反向复测</strong> · 候选与基线的位置交换。评审再次点左，原始票的字符串仍为 LEFT。</li><li><strong>用映射解盲</strong> · 两次点左实际选了不同对象。复测票可诊断位置偏好，主分析按预先规定选用。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>prop-01 在四名评审间左右各放两次，控制页面位置。分块还要让重要类别与不同评审群得到平衡暴露，随机顺序用于分散练习、疲劳和前一题对后一题的影响。</p>
+<p>反转复测提供同一评审的内部对照。同一双结果换边后，若实际偏好不变，选中的物理一侧应变。复测来自同一人和内容，所以它用于诊断稳定性，不加入主试次数充当额外独立票。</p>
+</div>
+
+
+<p>可以列四位评审与四项资产的候选位置。用 L 表候选位于页面左侧，R 表候选位于右侧：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>评审</th>
+<th>A 储物盒</th>
+<th>B 纸管</th>
+<th>C 工具包</th>
+<th>D 量杯</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>L</td>
+<td>R</td>
+<td>L</td>
+<td>R</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>R</td>
+<td>L</td>
+<td>L</td>
+<td>R</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>L</td>
+<td>R</td>
+<td>R</td>
+<td>L</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>R</td>
+<td>L</td>
+<td>R</td>
+<td>L</td>
+</tr>
+</tbody>
+</table>
+</div><p>每一列有 2 L 和 2 R，每一行也有 2 L 和 2 R。下一步为每行独立安排题序并检查早段、晚段各位置和类别数量。这张矩阵只确定方向。把甲的页面题序定为 D、B、A、C，会出现先两个 R 再两个 L；在 4 人的小实验里，很容易检到失衡并重新生成。</p>
+<p>跨评审重复用来估计同一个证据被不同人读成什么，单人反向复测用来问同一个人两次是否给出同一对象。若甲第一次 A 的候选在左，甲提交左；复测候选移到右，甲仍提交左。</p><p data-ce-break>页面按钮相同，解盲后的对象从候选变成基线。复测推荐离开首题一段时间并打散，依然可能被识别。复测的一致性可反馈规则是否清楚，但两次同资产同人的结果相关，主比较只保留预先指定的一次。</p>
+<p>评分量表也要和题目一致。总体平局、没有完成题目、给了高置信度是三个独立概念。高置信度表示评审觉得证据清楚；四人都高度自信仍有可能误解公用说明。</p><p data-ce-break>若评审只看到远处标签，透明量杯内壁根本没出现在任何视角，记录“不可判断”，并标注缺少视角，临时猜一边会把展示缺陷伪装成质量差异。</p>
+<h3 id="section-5">何时请人选一边，何时给一份输出打档</h3>
+<p>两个版本在同条件下只差一点时，成对比较省去量表的部分麻烦。若出库要求每个输出应独立达到业务线，可用单刺激类别评级，例如 1＝已经证实不可用、2＝可返修、3＝直接交付，另单列证据不足。即使只有一个版本，问题仍成立。需要测两版时可问同一评审，并平衡顺序。</p>
+<p>某评审给旧版 1、候选 2，另一位从 2 改到 3。两次都升一档，第二次才从返修跨到直接交付。档位编码没承诺这两步业务价值相等。</p><p data-ce-break>保留各档频数、中位档、转移表和越线计数。用平均意见得分 MOS 时写明固定编码和人数，把分布放在均分旁。<a href="https://www.itu.int/rec/T-REC-P.910-202310-S/en">ITU-T P.910 评估协议</a></p>
+<h3 id="section-6">先固定观察任务，再设计量表</h3>
+<p><strong>评分量表（rating rubric）</strong>把可观察证据映射为有限类别。以“指定多视角下的轮廓与显著形体完整性”为例，先锁定参考、镜头、标志性结构和审查范围，再用同一批观察样例教会评委评分。</p><figure class="cv-figure" id="visual-30-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-30-1.svg" data-cv-zoom aria-label="查看大图 · 匿名评审卡先固定观察任务，再记录选择"><img src="assets/course-visual/visual-30-1.svg" alt="两张匿名椅图A、B使用同机位。卡面有选A、选B、平局、无法判断。超时另记系统状态。没有公开模型名称。" loading="lazy" decoding="async" width="780" height="484"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">匿名评审卡先固定观察任务，再记录选择</strong><p>本讲盲审题面示意。按同一灯光、相机、材质呈现任务范围，匿名素材身份只保留在解盲表。平局、无法判断和系统超时可用三个独立字段记录。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-30-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-30-blinded-human-evaluation.md · 先固定观察任务，再设计量表</span></details></div></figcaption></figure>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>分值（有序、无量纲）</th>
+<th>操作定义</th>
+<th>教学校准锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>所有规定视图的核心结构和轮廓均清楚，可见偏差对任务无影响</td>
+<td>前后左右均保留规定的椅腿、靠背和连接点</td>
+</tr>
+<tr>
+<td>4</td>
+<td>核心结构齐全，存在局部可见偏差</td>
+<td>靠背边缘略不平，四条腿及其连接都清楚</td>
+</tr>
+<tr>
+<td>3</td>
+<td>一处显著结构有偏差，但根据规定视图仍可辨认整体</td>
+<td>一条腿明显过细，其他支撑正常</td>
+</tr>
+<tr>
+<td>2</td>
+<td>多处关键结构缺损或位置异常，影响预期用途</td>
+<td>靠背连错位置，侧视下两条腿粘连</td>
+</tr>
+<tr>
+<td>1</td>
+<td>主体不可辨认，或关键结构整体缺失</td>
+<td>输出可打开，但只剩一小块无法识别的几何</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>不可判断（not judgeable）</strong>单独记录并附原因。例如侧视文件缺失，观察者没有看到必要证据。</p><p data-ce-break>若协议把“生成无结果”定义为任务失败，可在交付成功率中计失败，同时将该案例保持为无感知评分。对于具有真实参考的任务，参考仅支持其已观测范围。</p><p data-ce-break>对开放式生成，量表可改为输入约束满足度和可观察缺陷，都须给出可重复的证据条件。1 到 5 是有序档位，同样差 1 级并不建立相等的感知距离。若报告均分，注明编码、解释边界并同时保留分布。</p>
+<h3 id="section-7">手算：同样偏好的模型如何被错误排成胜者？</h3>
+<p>假设一对刺激在任务维度上同样可取，但评审在被迫二选一时有 75% 的概率选左。这个数字用于教学。若候选有 80% 的机会在左，预期候选胜率为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo stretchy="false">(</mo><mn>0.75</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.2</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.65</mn></mrow><annotation encoding="application/x-tex">0.8(0.75)+0.2(0.25)=0.65</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.8</span><span class="mopen">(</span><span class="mord">0.75</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.2</span><span class="mopen">(</span><span class="mord">0.25</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.65</span></span></span></span></span>。</p><p data-ce-break>候选和基线左右各一半时，对称假设下预期胜率成为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo stretchy="false">(</mo><mn>0.75</mn><mo stretchy="false">)</mo><mo>+</mo><mn>0.5</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">0.5(0.75)+0.5(0.25)=0.50</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.5</span><span class="mopen">(</span><span class="mord">0.75</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.5</span><span class="mopen">(</span><span class="mord">0.25</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.50</span></span></span></span></span>，模型与位置不再被设计系统性绑定。</p><p data-ce-break>反平衡只作用于所设计的分配。若高质量屏上候选放左，低质量屏上候选放右，仍需按设备形成区组、轮换并检查实际曝光。</p>
+<p>设两名评审做翻转复测。第一次候选在左，评审 X 选左；复测候选在右，X 选右，说明两次都选了候选。评审 Y 两次均选左，界面按钮一样，实际模型选择从候选变成基线。</p><p data-ce-break>若把左右按钮直接比较，两名评审的一致性恰好被判反了。按私有表把左右选择解码后，才数同一模型、稳定平局及不可比较复测。</p>
+<h3 id="section-8">怎样校准靠近边界的档位？</h3>
+<p>用独立来源的三件夹具讨论披风、手臂和肩甲。第一件薄披风折叠但无明显缺件，边缘轻微失真，标档 4。第二件披风在背后少一块但主体仍可识别，以固定角度能看到，标档 3。</p><p data-ce-break>第三件手肘大范围穿出侧披风、另一侧缺件，达到使用风险，标档 2。给评审原始观察角度，不把打分答案嵌进文件名。</p>
+<p>校准时先收每个人的分值与缺陷定位，再给出理由讨论。若主要争议来自观察尺度，把放大次数和转台角度纳入测试协议。</p><p data-ce-break>有两名评审对 3 到 4 的边界仍持续分歧，可换一组独立边界例复检。正式票继续独立收集，某件资产的争议裁决另开一条工单，并保留原票。这样才能分别追溯「量表能否复用」和「这件资产最终怎么处理」。</p>
+<h3 id="section-9">随机一百次，左右仍然需要在切片内核查</h3>
+<p>沿用前面的 75% 左选倾向。如果随机排程在某个切片里恰有 70% 的候选出现在左，表面胜率期望仍有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.7</mn><mo>×</mo><mn>0.75</mn><mo>+</mo><mn>0.3</mn><mo>×</mo><mn>0.25</mn><mo>=</mo><mn>60</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.7\times0.75+0.3\times0.25=60\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.75</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">60%</span></span></span></span></span>。平衡的是实际曝光；给每题独立抛硬币并不保证切片内恰好各半。</p>
+<p>总表左右各 20 次，并不保证反光层的 10 次也平分。若该层全将候选放右，层内差值仍被位置影响。重要切片内安排左右反平衡，题目顺序再独立打散。</p><p data-ce-break>顺序呈现时，还要记录实际载入的先后。一个观看者即使电脑收到两张都一样大的文件，也可能因为提前缓存只先看一边，页面事件能够验证。</p>
+<h3 id="section-10">怎样理解翻转重复的真实用途</h3>
+<p>同一评审两次看到同一资产，第二次左右互换且间隔足够试次。假设 10 对中有 5 对保持作品偏好，3 对总点相同物理侧，2 对有一边不可判。</p><p data-ce-break>可评配对的一致为 5/8，同时记下技术侧缺证 2/10。总点左可能是位置习惯，也可能是同一套交互误导，需要按设备、响应时间和内容查。复测单列可以保护主试次一票一观察的含义。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-11">
+<h2 id="section-11">三、排程、投票与解盲记录</h2>
+<div class="ce-case"><p>prop-01 的公开行只需保存题号、顺序和不透明左右资源。私密表记录候选究竟在哪侧。评审行另保存试次 ID、可视状态和左或右的原始选择。若页面左右文件名前缀可辨，盲态在评分前就已受到影响。</p>
+<p>主票、反转复测和校准票的 role 必须明确。改判追加版本保留初票。解盲时左票与私有位置相连，再生成候选胜或基线胜。即使两张表行数相同，连接键错位仍可能让偏好方向整体翻转。</p>
+</div>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>表或日志</th>
+<th>关键字段</th>
+<th>谁在什么时候需要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本表</td>
+<td>asset_id、family_id、分层、候选与基线版本指纹、渲染配置、镜头与距离</td>
+<td>实验负责人冻结和复现刺激</td>
+</tr>
+<tr>
+<td>公开题面</td>
+<td>run_id、schedule_version、trial_id、reviewer_id、显示次序、左右牌号</td>
+<td>评审客户端出题</td>
+</tr>
+<tr>
+<td>私有位置表</td>
+<td>run_id、trial_id、候选侧、题型、复测所指的首题</td>
+<td>授权分析员在锁票后解盲</td>
+</tr>
+<tr>
+<td>原始票</td>
+<td>trial_id、评审号、状态、页面选择、提交时刻、可选置信度及短理由</td>
+<td>客户端追加，审核员诊断覆盖</td>
+</tr>
+<tr>
+<td>解盲明细</td>
+<td>trial_id、资产族、层、解盲状态、投票分类、排除原因、使用的规则版本</td>
+<td>统计与审计</td>
+</tr>
+</tbody>
+</table>
+</div><p>对一条实际记录做连线。“R17，先显示，选择 LEFT”与私有表“R17，候选在右”一对一连接，得到基线胜。</p><p data-ce-break>如果有人在复测后编辑首票，原投票表保留原版和更正时间，并依计划选择适用版本。对未知 trial_id、重复赋值、一人冒交他人的题、票进入了错误 run 的情况先停表排查。一个错位的连接有时总票数完全对得上，只是含义反了。</p>
+<p>保存约定的状态机。SUBMITTED 带 LEFT、RIGHT、TIE 或 CANNOT_JUDGE；TIMED_OUT 由系统依据出题与截止时间产生；尚未到截止的题保持 PENDING。</p><p data-ce-break>撤回、技术加载失败与重新派题可以各设显式状态和尝试号。汇总时发布这几类数目，便能区分“评审做了合理弃权”和“图没有加载成功”。</p><p data-ce-break>用工号去标志身份会给反馈渠道带来不必要的公开信息，授权的反查信息与匿名投票分开存放。</p>
+<h3 id="section-12">从协议到解盲需要保留哪些表？</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>关键字段示例</th>
+<th>校验与访问</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验协议</td>
+<td>protocol_id、rubric_rev、task、target_population、primary_estimand、allocation_rule、exclusion_rule、view_recipe_digest</td>
+<td>排程前冻结，保留版本和哈希</td>
+</tr>
+<tr>
+<td>资产与刺激</td>
+<td>family_id、input_id、candidate_artifact_sha256、baseline_artifact_sha256、render_digest、camera、units、evidence_views</td>
+<td>工程侧保留两个生成版本及完整血缘</td>
+</tr>
+<tr>
+<td>公开展示卡</td>
+<td>trial_id、assessor_pseudonym、sequence、opaque_left_tile、opaque_right_tile</td>
+<td>文件名、缓存键、DOM 属性、下载内容没有模型标签</td>
+</tr>
+<tr>
+<td>私有分组表</td>
+<td>trial_id、input_id、stratum、candidate_side、kind、assessor_pseudonym</td>
+<td>与投票分开受控保存，kind 区分正式和盲重复测</td>
+</tr>
+<tr>
+<td>投票事件</td>
+<td>trial_id、reviewer_id、seen_view_ids、decision、reason_codes、elapsed_ms、rubric_rev</td>
+<td>主键唯一，重试与撤回另存。未完成和不可判断有不同原因码</td>
+</tr>
+<tr>
+<td>冻结与报告</td>
+<td>vote_snapshot_hash、frozen_at、decision_rule_rev、unblind_event、analysis_rev、planned/valid/decisive counts</td>
+<td>记录谁何时解盲、使用哪份脚本及何种排除</td>
+</tr>
+</tbody>
+</table>
+</div><p>工程侧的转台例子可以约定右手系、Z 向上、米为长度单位，保存相机朝向、镜头视场角、方位角（度）、距离尺度、物体对齐策略和修订。</p><p data-ce-break>盲测 UI 只显示完成任务所需的视图和工具。视图使用固定位置、同照明、背景、色彩与观看时长。若主体绝对尺寸就是判断条件，统一缩放可能抹去待测错误，协议需保留尺度参考。</p><p data-ce-break>在判断材质或引擎交付时增加有证据的独立观察通道，避免把额外工具能力误当成视频评分。</p>
+<h3 id="section-13">一次超时在四份记录里分别长什么样</h3>
+<p>编一条教学事件。公开端收到随机试次号和受控资源，缺少模型标签。实际加载右侧耗时 3200 ms，系统截止 3000 ms。</p><p data-ce-break>原始系统事件记录右资源未载入，投票表状态为 <code>TIMED_OUT</code>；私有映射在解盲前已冻结。分析表以计划为左表，超时仍在预定试次分母。三天后重加载做新的技术复核，上一条也有可见记录。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{&quot;trial_id&quot;:&quot;tr-f021&quot;,&quot;event&quot;:&quot;stimulus_deadline&quot;,&quot;elapsed_ms&quot;:3000,
+ &quot;left_ready&quot;:true,&quot;right_ready&quot;:false,&quot;seen_view_ids&quot;:[&quot;left-front&quot;],
+ &quot;vote_state&quot;:&quot;TIMED_OUT&quot;,&quot;reason&quot;:&quot;RIGHT_NOT_READY&quot;,&quot;rubric&quot;:&quot;r3&quot;}
+</code></pre>
+</div><p>主动不可判断来自评审，例如所问部件在两侧都看不见。超时由时钟和系统状态推出。尚未到截止、退出重开、用户撤回也各需处理语义。</p><p data-ce-break>申诉改票新增事件，在规则允许的前提下使用明确的快照修订。验证客户端时，用评审身份核对实际接口、资源元数据和无障碍标签。</p>
+<h3 id="section-14">看图 · 从盲态选择到解盲统计</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-026590443c81804a.svg" alt="从盲态选择到解盲统计" loading="lazy"></div><figcaption><a href="assets/diagram-026590443c81804a.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-026590443c81804a.mmd">查看图示源文件</a></figcaption></figure><p>评审看见的物理方向只在解盲时与模型身份合并。把这两个事实保存在不同表，后续才能同时算物理左选率和真正的候选胜率。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-15">
+<h2 id="section-15">四、从校准到结果冻结</h2>
+<figure class="course-motion" id="motion-blind-decode" data-motion-anchor="section-15" aria-labelledby="motion-title-blind-decode">
+  <figcaption id="motion-title-blind-decode">匿名原始票如何回到结果表</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="匿名原始票如何回到结果表的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>冻结原始票</strong> · 先保存匿名题号、左右选择和未判断状态。</li><li><strong>连接隐藏键</strong> · 票面冻结后，用题号连接左右位置与版本映射。</li><li><strong>得到结果</strong> · LEFT 可解为候选胜，平局和证据不足分别保留，并按预定分母报告。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>批次 3017 在排程前冻结资产、评审筛选、手册和随机种子。先用带锚点题检查评分规范，再通过身份隐藏的界面呈现。有加载失败就留证，保存原始状态后按计划确定有效票。</p>
+<p>排程验收可先确认每项资产左右各两次，并对比页面与私密键。再警惕可恢复身份的文件名、自报模型、加载差异和响应偏差。冻结了原票，配对规则变更时才可以重算而保留旧版结果。</p>
+</div>
+
+
+<ol>
+<li>固定比较问题和资产抽样。把典型室内、低光、反光等层定义清楚。确定本轮上线目标占比、主指标、主分析范围、失败处理和停止时间。</li>
+<li>抽取资产族与评审，先发与正式样本分离的锚点题。锚点覆盖明显缺陷与接近的边界案例，按预先规则予以校准或入组，留存达到与未达条件的数目和原因。</li>
+<li>根据各层配额排表，检查左右、早晚位置、每人题量和每项评审数。固定伪随机种子、排序和算法版本。另建少量复测题，改匿名牌号并反转屏幕位置，记录足够间隔。</li>
+<li>执行、记录状态、在指定时点冻结。调解员可解决“光线太暗、手册读不懂”等流程问题；若统一改规则，保存变更前后批次，按预先或明确补充的口径重跑相应题。</li>
+<li>检查一对一连接与结果。用已知例题确认 LEFT 的两种分支、RIGHT 的两种分支、TIE 与两个缺测状态，检查分层表按对应权重加总。完成主表后再看位置效应、耗时、复测和分歧理由。</li>
+</ol>
+<p>锚定训练可以提高规则可理解性，也会改变参与者构成。若待决策的是普通玩家的识别，筛掉通常看不清标签的人会删除目标人群。</p><p data-ce-break>涉及业务须预先区分“能够评估工艺的认证评审”和“产品用户的可用性”，让两种样本回答各自问题。发现正式期偏离锚点时先查看漂移、刺激失效或某处说明歧义，按方案记录敏感性结果。</p>
+<h3 id="section-16">验证公开端是否泄露身份</h3>
+<p>准备两种人工植入的线索和一组稳定控件。把真实模型标识放进一份练习图块的文件名和替代文本，通过评审账号查看可下载内容、DOM、网络请求返回、错误提示以及按键后请求路径。</p><p data-ce-break>修复后用同样步骤确认标识退出可见侧，仅保留受控映射。两件完全相同的匿名资产交换左右后应允许平局；对候选保留真实缺陷但删除无关水印，不应用修图去抹掉缺陷。</p>
+<p>浏览器发出重复票时，由 <code>trial_id + assessor_id</code> 找回先前提交记录，再按异议流程写修订事件。</p><p data-ce-break>客户端上报最后看见的视图 ID、完成时间和设备错误，以便区分「某资产没有有效侧视」与「某评审没有完成操作」。</p><p data-ce-break>测试截止前按操作者角色分别验证评审只见匿名对、盲态分析只见匿名标签、保管人能核对映射。控制台只记录非敏感试次号。揭盲后留存揭盲时间、代码版本和冻结票的摘要。</p>
+<h3 id="section-17">校准会的脚本写成一轮能复做的演练</h3>
+<p>先找有可靠证据的相邻档位，例如经过多个机位确认的轻微贴缝、明显断开和遮挡未知。让评审先学训练集，再独自做校准集，分析最常错的一对档位。</p><p data-ce-break>若两名评审把「设置里可打开背面」理解成「当前可以判背面」，在下一个量表修订补上可见性的语义。季度锚点次序变化后要保留修订历史，让之前的分析仍然可以按原版运行。</p>
+<p>桌面与较慢设备分别做一次预试。在同一组资产中测透明边缘、动态预览播放时钟与真实加载时序。将侧位、先后与屏幕设置分开检查。通常先在汇总读计划数、有效数和各组弃权，再看胜负。若事后选出团队最关心的理由，它适合作为新一轮主分析的输入。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-18">
+<h2 id="section-18">五、盲测合成实验</h2>
+<div class="ce-case"><p>夹具为 prop-01 指定候选胜、基线胜、平票、不可判断各一次。prop-02 有另一次超时，不该填进 prop-01 的不可判断理由。合成负例可分别验证外部可见证据不足和技术超时的报表分支。</p>
+<p>全批次是 16 条计划、14 张有效票。报告同时保存逐资产左右平衡和种子 3017，可对照身份映射与总计。反转探针四条可比、三条解盲结果一致，也只说明这组预设票的统计路径。</p>
+</div>
+
+<p>在仓库根目录执行：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson30/blinded_review_lab.py --self-test
+</code></pre>
+</div><p>本地夹具筛过 5 名虚拟评审里的 4 名。每名入组评审比较 4 项主试次，共 16 题；4 项资产各被放到候选左两次、候选右两次。</p><p data-ce-break>种子 3017 的结果是 7 胜、4 负、3 平、1 不可判断、1 超时。每人有一项左右翻转复测，和首次至少间开两题。</p><p data-ce-break>四项可比的复测中三项解盲后保持判断。看 <a href="downloads/examples/lesson30/README.md">实验说明</a> 和 <a href="downloads/examples/lesson30/example-report.json">保留输出</a> 时，可以逐条对照 main 与 repeat 类型。这些是虚拟评审和合成投票，实验实际验证的是排程、连接与计数。</p>
+<p>接入真实评审界面，使用浏览器发送给客户端的所有实际数据做一次盲性审查，包括静态资源的地址、包头、图片元数据、预载失败消息、缓存加载耗时、辅助文本和无障碍标签。</p><p data-ce-break>左右两侧位于同一个渲染配置，动态资产的帧与时钟同步。键盘与图形操作都走同一状态机，网络重发对同一提交标识幂等；重复发包和响应丢失不可让已有票被覆盖。</p><p data-ce-break>锁票后保存快照哈希、两份关联表、实验代码与渲染版本，在有权限的场合用来复跑。</p>
+<p>带现场变化时再补一次小试。四种出题模式（桌面、低光、大视距、侧视）里任选一个状态切换，故意让一侧加载失败，看是否有效继续识别并保留弃权原因。这样测试能防止生产页面把空白卡片自动当作候选输。</p>
+<p>对照<a href="downloads/archive/lessons/30/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-19">从 16 条计划复核强制选左右的反例</h3>
+<p>主实验的有效数为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">7+4+3=14</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">14</span></span></span></span></span>。把不可判断和超时均错误解释为「平局」，则平局计半分变为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mo>+</mo><mn>2.5</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>59.375</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">(7+2.5)/16=59.375\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2.5</span><span class="mclose">)</span><span class="mord">/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">59.375%</span></span></span></span></span>，与正确使用有效观察的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mi mathvariant="normal">/</mi><mn>14</mn><mo>≈</mo><mn>60.714</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">8.5/14\approx60.714\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">8.5/14</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">60.714%</span></span></span></span></span> 含义不同。</p><p data-ce-break>若 UI 强制左右，评审可能随意把这些未知票分给一方，结果随响应行为变化。应在预试中提交一次「并无高低」和一次「右图没加载」，检查两条票的状态和分母，保证分析能区别。</p><figure class="cv-figure" id="visual-30-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-30-2.svg" data-cv-zoom aria-label="查看大图 · 同样 7 张候选票，怎样读出三种比率"><img src="assets/course-visual/visual-30-2.svg" alt="原计划16张，包含1张无法判断、1张超时、3张平局、7张候选和4张基线。有效14张，明确偏好11张，分别用14、11或16作为分母。" loading="lazy" decoding="async" width="780" height="449"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">同样 7 张候选票，怎样读出三种比率</strong><p>本讲脚本合成评审工单的留档结果。有效率 14/16，候选占有效票 7/14，决定性票中候选 7/11。选择哪个分母取决于要报告的问题。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-30-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson30/example-report.json · primary_planned、primary_counts、valid_rate、candidate_win_all_valid、candidate_win_decisive</span></details></div></figcaption></figure>
+<p>复测用四对可判断结果，留档中的匹配数为 3。手工抽一对左右翻转，核对其试次牌号、评审、间隔和映射。</p><p data-ce-break>不要把新增的四条复测票加进 16 条正式计划，复测对象已经在原试次出现。观察实录可用以下命令，Python 3.10+ 标准库，依现有夹具和固定种子重做。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-powershell">$reviewReplay = Join-Path ([IO.Path]::GetTempPath()) 'academy-lesson30-replay.json'
+python -B examples/lesson30/blinded_review_lab.py --self-test --output $reviewReplay
+$reviewReport = Get-Content $reviewReplay -Raw | ConvertFrom-Json
+$reviewReport | Get-Member -MemberType NoteProperty
+</code></pre>
+</div><p>如果另用一个整数种子，显示顺序和候选所在一侧可改变。对当前人为预设票，主试次的解盲频数保持一致。团队可用这点查排程到解盲之间是否错误地按显示按钮聚合。参见原实验的参数说明。</p>
+<h3 id="section-20">从一行冻结票复算两个比率</h3>
+<p>夹具中 LEFT、RIGHT 通过私有位置表得出胜负，TIE、CANNOT_JUDGE 与超时各自保留。</p><p data-ce-break>运行所得 7/4/3/1/1 适合做一次反事实。把其中一个平局改成候选胜，严格胜率变成 8/14，决胜率变成 8/12；原记录按 7/14 和 7/11 读取。</p><p data-ce-break>若把超时重新呈现后合法补测且结果为平，覆盖 15/16，半分偏好从 8.5/14 变为 9/15。观察改变来源比四舍五入的百分点更重要。</p>
+<p>生产接入应检查提交回执可重复使用。浏览器重复发送同一试次同一票时，归档保留一次有效提交和相应尝试。回放实际冻结票据并关联客户端加载事件，找清是某些设备的公共问题，还是一侧资源特有。如果损坏改变了比较目标，应根据冻结规则决定补测范围。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-21">
+<h2 id="section-21">六、偏好、平票与证据覆盖</h2>
+<div class="ce-case"><p>在 prop-01 的三张有效票里，候选胜 1/3。去除平票只看有明确胜负的两票，候选胜 1/2。把不可判断留在计划数，证据覆盖是 3/4，这三个比率分别回答偏好、决胜与可测性。</p>
+<p>整个批次候选有效票胜率是 7/14，决胜票胜率是 7/11。类别分层能看见角色和道具各自的票况，批次总体仍受实际业务权重影响。独立性通常先按资产和评审结构处理，不能只按 16 张票盲目扩大置信度。</p>
+</div>
+
+<p>报告至少包括覆盖率、有效胜/负/平、各类弃权、主要估计、统计单位、呈现条件，并给原始计数。最直观的一行是第 1 节的 7/4/3/1/1。如果换成“候选 64%”，读者很容易把 11 个决胜票当成全部 16 个试次，也看不到评审遇到什么失败。</p>
+<p>更细一些，为每个层列同样的计数并按目标使用情景加权。例：室内普通储物盒有 8 个有效票、6 个胜，低光反光有 4 个有效票、1 个胜。</p><p data-ce-break>合并是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>12</mn><mo>≈</mo><mn>58.3</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/12\approx58.3\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/12</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">58.3%</span></span></span></span></span>。若产品的两个场景各占一半，目标胜率是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>50</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">(6/8+1/4)/2=50\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">6/8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/4</span><span class="mclose">)</span><span class="mord">/2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">50%</span></span></span></span></span>。</p><p data-ce-break>这一段使用“有效票之中赢的比例”，如要看只在决胜票中的胜率，就要重新获取各层决胜票数量再按定义聚合。上线目标与测试配额不同，是比较常见的设计。</p>
+<p>单看解盲后的候选胜率会漏掉物理侧偏好。补报所有有胜负的票里有多少点了 LEFT，并按候选在哪侧拆分。</p><p data-ce-break>举例每侧 20 次，其中候选居左赢 15、居右赢 7；点左有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>+</mo><mo stretchy="false">(</mo><mn>20</mn><mo>−</mo><mn>7</mn><mo stretchy="false">)</mo><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">15+(20-7)=28</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">15</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">28</span></span></span></span></span> 次，所以 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>28</mn><mi mathvariant="normal">/</mi><mn>40</mn><mo>=</mo><mn>70</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">28/40=70\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">28/40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">70%</span></span></span></span></span>。</p><p data-ce-break>第二个括号是候选居右时的基线胜票。把两侧分开检查，可避免把“候选胜”与“点左”搞混。位置和顺序同时异常时检查交叉分布，单次小样本可能也会波动。</p>
+<p>同一评审和同一资产族经过多次重复，原始票因此相关。若要给区间，可以按独立资产族配对重抽；如果目标还要泛化到新的评审，可用多层模型处理评审与资产的交叉随机效应，或在支持的设计下做相应群组重抽。</p><p data-ce-break>独立层级过少就清楚报告限制和分歧方向。只把票数当作样本量，通常会过于自信。第 31 讲会接着检查评审彼此如何分歧，第 32 讲再处理对总体的推断。</p>
+<h3 id="section-22">同样 30 张票，为什么两种均值都可能成立？</h3>
+<p>资产甲有 20 张有效票，16 胜。资产乙有 10 张，3 胜。逐票严格胜率为 19/30≈63.3%，资产等权为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.8</mn><mo>+</mo><mn>0.3</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>55</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">(0.8+0.3)/2=55\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.3</span><span class="mclose">)</span><span class="mord">/2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">55%</span></span></span></span></span>。</p><p data-ce-break>第一种描述一次有效观察，第二种描述典型资产。若乙的复杂加载丢掉很多计划票，先查缺失原因，再判断该结果代表哪类人或资产。把计划、有效票和独立族数同时写在结果页。</p>
+<p>为了推广到普通用户，抽样涉及资产族和评审人两个层级。同一个熟手给十张高度相似的票会让票相关，同一组草模的十个变体也类似。</p><p data-ce-break>样本充分时可采用合适的交叉统计模型，教学报告至少交代重复结构和各层独立支撑。对严重缺陷，把确证、未知和处理决定放在胜率旁。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">七、低光资产的评审案例</h2>
+<div class="ce-case"><p>prop-01 还有一张不可判断票，需要查清缺证的原因再进入验收。若目标视角不足，应复核问题文本与画面。若是超时，应先修呈现链，按冻结规则保留原试次。</p>
+<p>真正上线评估应按新鲜独立样本复测，同时报告同类可见场景、试次覆盖和关键缺陷。偏好票可以支持方案选择，最终验收还要逐项验证交付约定。</p>
+</div>
+
+<p>你发现低光组的两条“不可判断”集中在深色储物盒。短理由有一条“字太小”，一条“打开画面左侧总晚一秒”。</p><p data-ce-break>这两种记录导向不同操作。前者可能是产品条件本来就难判断，需要有场景依据的摆放与视距来确认。后者提示呈现破坏了公平预览，应当对照加载事件和页面记录。先按试次做技术排查。把必要的补测和重新排程另起批次，阶段结果保留。</p>
+<p>有两个诱人的临时方案。第一，删掉这两条，直接在全员会上汇报有效票优势。短期可得到清楚的百分数，错失的恰恰可能是产品低光环境最常遇到的失败。</p><p data-ce-break>第二，宣布低光候选都输。这个方案容易向负责人交代，也会把网慢归给资产渲染本身。更准确的处理是把技术损坏与真实无法判断分别查清，按冻结的策略处置，报告原始态与复测态，并评估低光目标人群是否仍有足够证据。</p>
+<p>若典型室内胜、低光风险待证，可以把结论写成“在相机与灯光 X、有效投票 Y 的典型室内比较中候选表现较好；低光与反光层去向待同条件测量”。业务据场景决定上线范围，并保留复检条件。合成交付中的 16 票只适合练这个分析过程。</p>
+<h3 id="section-24">加练 · 一个只有左右键的页面会改变结论吗？</h3>
+<p>用夹具的 7/4/3/1/1 来看。若强制三平、一个无证据、一个超时都分配左右，极端情形下候选表面胜率落在 7/16 到 12/16。</p><p data-ce-break>如果都按平局，半分法变为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mo>+</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>59.375</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">(7+5/2)/16=59.375\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">5/2</span><span class="mclose">)</span><span class="mord">/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">59.375%</span></span></span></span></span>，原来有效票的半分法是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.5</mn><mi mathvariant="normal">/</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">8.5/14</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">8.5/14</span></span></span></span></span>。</p><p data-ce-break>预试中测试提交真实平局、因证据不足弃权、退出后超时三个路径。超时由时钟日志生成，系统没有收到评判时不用替人补票。</p><p data-ce-break>实验成员缺席使原来的偶数配额失衡时，另报实际曝光，按冻结方案补齐并保存原排程。</p>
+<h3 id="section-25">把体验偏好和绑定资格交给两套评审</h3>
+<p>这是示范方案，不使用腾讯混元内部数据。设技术美术需要决定是否让新方法替换角色草模基线。评审目标是“多视角下结构完整性的偏好”，生产负责人另测“可进入自动绑定”的硬门禁。</p><p data-ce-break>按服装层数和遮挡程度分层，每个输入仅作为一个样本。统一渲染正侧背及转台，保留版权可用的同一输入参照，给同一评审两套匿名输出。</p><p data-ce-break>背部若无参考，只能主观判断是否合理及是否与其余视图自洽，不能判断与真实背面的距离。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>现场信号</th>
+<th>可以提出的解释</th>
+<th>后续动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新方法对多层服装看起来更好，但少数资产无法进入绑定</td>
+<td>感知改善与交付稳定性可能分离</td>
+<td>联查门禁与失败资产，单独报告通过率</td>
+</tr>
+<tr>
+<td>左侧选择明显偏多，后半段投票完成率下降</td>
+<td>可能有定位习惯、视觉差异或疲劳</td>
+<td>查设备、试次顺序及左右配额，对照前后半段与预试记录</td>
+</tr>
+<tr>
+<td>专家偏好基线，普通评审偏好候选</td>
+<td>量表理解或两类人关心的目标可能不同</td>
+<td>保留目标人群切片及原因码，结合各自预注册目标决策</td>
+</tr>
+<tr>
+<td>学过模板的评审高分，陌生风格集中不可判断</td>
+<td>校准覆盖与任务输入分布可能不匹配</td>
+<td>将补充锚点留到下一次独立评测，明确当前覆盖边界</td>
+</tr>
+</tbody>
+</table>
+</div><p>现场应保存输入、渲染配方、匿名票、运行日志和解盲审计。生产故障重跑需要保存原事件及替换理由，避免把坏体验发生后无声更换成更顺利的结果。多轮寻找“赢家”消耗正式测试集的独立性，后续优化回到开发样本。</p>
+<h3 id="section-26">给试验交付写一条签字结论和两条条件</h3>
+<p>条件例：候选在正常灯光下的有效偏好较好，暗光层有两个加载不齐、另有遮挡导致的集中弃权。最大可支持结论限定在预设正常灯光和有效票口径，低光需求等待等价呈现的独立验证。</p><p data-ce-break>若生产必须在低光看见背部标签，低光缺证会暂缓该交付。技术美术的绑定检查出具另行可追溯的原因码。</p>
+<p>重新设置展示协议涉及刺激变化。新一轮分配应平衡低光与日光、保留历史结果，并用预试确定故障是否消失。修一侧图可能将组别与版本绑定，最好让两侧按同一新配方生成并开启标明用途的独立轮次。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-27">
+<h2 id="section-27">八、人工评估常见追问</h2>
+<p><strong>模型输出有明显风格，评审可能识别出候选怎么办？</strong></p><details class="interview-answer" data-interview-question="模型输出有明显风格，评审可能识别出候选怎么办？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先尽量保护身份盲法，统一展示器、分辨率、相机、观看时长和文件标签，清除水印与版本元数据，随机平衡候选左右位置或先后顺序。若风格本身是待评属性，保留该视觉差异；在主要评分提交并锁定后独立询问组别猜测和信心，减少问题提示对主评分的影响。</p><p>报告盲法可猜程度，按预设方案在同风格子集或不同呈现策略复验，并同时保留全样本结果。由结果后筛出猜错的人可能改变比较对象，应把这种分析清楚标为敏感性结果。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先堵去除版本水印、文件名与状态徽标等非内容泄露。对于任务本身的风格线索，预先测“猜到组别吗”为独立题，记录猜测时点与正确率；必要时按匹配子样本或另一种刺激呈现做敏感性比较。仍可报告身份可猜带来的限制。</p></details></div></details>
+<p><strong>若眼动、质量分和偏好互相冲突？</strong></p><details class="interview-answer" data-interview-question="若眼动、质量分和偏好互相冲突？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>三者回答不同问题。眼动是注意力和搜索过程的代理，质量分反映量表定义的分项判断，偏好反映评审在给定呈现下的相对选择。先回看应优化的实际用户任务与预先定义的主指标，再核对这些数据是否来自同一资产、人群和观看条件。</p><p>例如产品标签找得更快，却更常读错关键数字，先用读错率守住任务风险，保留搜索时间、偏好和区间作为诊断。下一轮用受控对比检验冲突来自局部缺陷、视觉吸引力还是展示顺序。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>它们分别是过程、组件判断与决策。先从任务定义回查核心依据并带上不确定性。例如找标签更快但关键文字识别错误更多，阅读时间再短也不能覆盖关键任务风险。可以把错误率作为约束、偏好作为次指标。</p></details></div></details>
+<p><strong>并排和先后各有何影响？</strong></p><details class="interview-answer" data-interview-question="并排和先后各有何影响？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>并排呈现适合在同一视角找细微差异，可能放大实际单独使用时不容易注意的缺陷，还会受左右位置和展示尺寸影响。先后呈现更接近独立使用，但会引入记忆衰减、顺序和疲劳效应。</p><p>局部对照可用匿名配对、左右平衡与随机化；真实工作任务可用平衡的先后顺序、统一时长和观察动作。两种呈现要回答各自预设的问题，结果分别报告。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>并排便于局部反差，也会把真实使用时不会同见的信息堆在一起。先后容易受记忆衰减与先入为主影响；可平衡顺序、固定观看时间与场景任务，根据观察目的决定设计。</p></details></div></details>
+<p><strong>每项只分给两名且分歧严重，重开会统一投票吗？</strong></p><details class="interview-answer" data-interview-question="每项只分给两名且分歧严重，重开会统一投票吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我会保留独立原始评分、原因和证据，先检查分歧集中在哪些类别、是否因证据缺失、量表阈值含糊或分配失衡。按事先约定的规则请第三方独立补评，或者让专家用更完整的独立证据仲裁。</p><p>原始两票用于计算主试次表现和一致性，仲裁结果用于业务标签，记录补评规则、人员和依据。如果样本尚不足以可靠区分问题来源，用新样本和更新后的量表独立复验。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>原始票保留，先看不同类别的分歧，然后按预先规则独立补评或仲裁。仲裁是形成可用最终标签的流程，要能与原始一致性和主试次统计各自追溯。“开会统一”的票无法替代初始独立记录。</p></details></div></details>
+<h3 id="section-28">追问展开：评委都打完才发现实验设计有问题</h3>
+<p><strong>面试官：</strong>「一位评审给候选低分，你会剔除吗？」先按预先指定的资格、技术错误和缺答规则处理。严厉不是排除依据，绝对量表的用户本来就可能有不同评分基线。</p><p data-ce-break>看这位评审的校准档位、盲复测和可重复缺陷说明，同时可报告去掉该人后结论的敏感性，明确它是结果之后的分析。</p><p data-ce-break><strong>继续追问：</strong> 若证实某设备没正常播放右侧模型，按错误试次而非喜好作处理，并披露修复后重新排程的规则。</p>
+<p><strong>面试官：</strong>「评委可能认出版本，是否完全不能收结论？」把辨识线索拆开。隐藏的模型名是界面缺陷，可修复后独立重跑。</p><p data-ce-break>若模型擅长一种用户要比较的风格，输出相似性本身可能提供线索，不能修改资产来消除。记录可能破盲的场景，对影响较大的切片安排统一观察方式与独立复核，并把外推限制写进报告。</p>
+<h3 id="section-29">追问：评审猜出模型，怎样区分界面泄露与作品风格？</h3>
+<p>检查题面资源、界面文本和授权接口，先排除版本标签与人名。再考虑记录可选的组别猜测，注明出现在主任务之前还是之后；前置能暗示评审，后置会受到刚投什么的影响。</p><p data-ce-break>明显风格是产品属性时保留其真实效果，可用另一项受控试验细分其贡献。只有设计中的技术事件才能按约定决定某轮是否需要重跑，票是否符合期望与此无关。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-30">
+<h2 id="section-30">九、复核胜率与未完成票</h2>
+<ol>
+<li>候选在右且点 LEFT，有效票解盲后是谁赢？<strong>解答：</strong> 基线赢。按钮表达物理侧，分析要通过私有表转换。</li>
+<li>有 6 赢、2 输、2 平、1 超时。决胜票胜率是 60% 还是 75%？<strong>解答：</strong> 75%（6/8）。60% 是全部有效票中候选赢的比例，超时另计。</li>
+<li>两侧都看清楚但效果一样，应填不可判断吗？<strong>解答：</strong> 填平局。不可判断保留给欠缺判断条件的情况。</li>
+<li>关掉界面的版本徽标，足够保证隐藏分组吗？<strong>解答：</strong> 还要检查文件地址、缓存行为、图元数据、错误状态等实际客户端线索。</li>
+<li>相同评审首次点右、交换后点左，两次评价必然矛盾？<strong>解答：</strong> 反转后点对侧恰好可能选的是同一版本，检查位置表。</li>
+<li>已实现每项候选左右各半，能否直接宣称疲劳效应已控制？<strong>解答：</strong> 需要另查早晚段、题量与资产聚集。左右配额是另一维度。</li>
+<li>差评理由都写“文字不清”，可以据此断定候选纹理质量下降吗？<strong>解答：</strong> 检查图是否已加载、镜头视距和显示分辨率，并区分版本差与同场景共同困难。</li>
+<li>想比较新品玩家可用性，剔除戴眼镜的所有评审会怎样？<strong>解答：</strong> 目标人群被改变。这类限制需要与预先定义的目标人群一致并报告。</li>
+<li>24 位评审各看同一资产十次，统计独立资产族数是多少？<strong>解答：</strong> 一个。重复可提供该资产内部信息，无法独自支撑跨资产泛化。</li>
+<li>典型权重 0.25、低光权重 0.75，分层有效胜出占比分别 60%、40%，目标是多少？<strong>解答：</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo>×</mo><mn>0.60</mn><mo>+</mo><mn>0.75</mn><mo>×</mo><mn>0.40</mn><mo>=</mo><mn>45</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.25\times0.60+0.75\times0.40=45\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.75</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.40</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">45%</span></span></span></span></span>。适用前提是指标定义和目标权重已确定。</li>
+<li><strong>开放题。</strong> 为两室内资产、两低光资产和四位评审排首轮，复测怎样插？<strong>参考解法：</strong> 用第 2 节的按行、按列均衡位置表，独立改每人次序并检查两类样本在早晚段分布。按人挑一个预先确定的首题反转，在至少间隔两题后呈现。试次类型入私表，统一规则解盲；主表和复测分别计数。</li>
+<li><strong>开放题。</strong> 两轮结果方向相反，第二轮中候选比之前更常在右，应先查什么？<strong>参考解法：</strong> 核对同类样本、渲染版本、评审组成和冻结规则，分候选左/右列点左率及真实胜率，再按轮与类别交叉查。若轮和位置完全绑定，原数据无法分离二者，应新增平衡批次。明示原轮范围和缺失。</li>
+<li><strong>开放题。</strong> 老板只问“可以上线吗”，你拿到第 1 节计数怎样回答？<strong>参考解法：</strong> 先列目标场景、7/4/3/1/1、有效覆盖率、主要胜率和弃权原因，按目标权重查看各层与不确定性。检查真实识别要求与低光约束是否满足。没预先定门槛时先给证据强弱，不用临时挑 63.6% 作单一放行依据。</li>
+</ol>
+<h3 id="section-31">逐题复核与补课</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>为什么</th>
+<th>回错后的动手验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>文件名只是潜在线索之一，缓存键或渲染设置也可能暴露身份。</td>
+<td>按「验证公开端是否泄露身份」用评审账号看媒体请求和错误提示。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>同一输入的配对让评审在相同条件下作方向判断。</td>
+<td>为同一角色设计两套可比视图；再解释绝对通过为何还需档位。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>随机抛八次不保证恰好四左四右。</td>
+<td>先写四份左、四份右的标签，再洗牌并查计数。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>有效低档位表示已经观察到严重缺陷，缺图的证据状态不同。</td>
+<td>写两个事件和两个不同原因码。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>决胜率只在有胜负时定义。</td>
+<td>从 7、4、3 手算三个偏好统计并给名称。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>多角度共享同一资产，只扩大同一次判断的可见域。</td>
+<td>给输入、相机和评委各用一列 ID，重新计独立单位。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>翻转复测是同一评审的稳定性资料。</td>
+<td>按「怎样理解翻转重复的真实用途」把两组左右按钮解盲成方法名。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>看过结果才剔除有选择性风险。</td>
+<td>写一份与结果无关的设备异常和资格规则。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>量表顺序不保证档位距离相等。</td>
+<td>用三件独立锚点标出只涉及位阶的中位数与转移表。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>可见偏好与绑定门禁是不同观察任务。</td>
+<td>加固定骨架和转身动作，再关联原始制品哈希。</td>
+</tr>
+</tbody>
+</table>
+</div><div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rubric · 评分量表</td>
+<td>将可观察证据映射为固定档位和原因码</td>
+</tr>
+<tr>
+<td>Anchor · 锚点</td>
+<td>说明典型档位边界的独立校准刺激</td>
+</tr>
+<tr>
+<td>Counterbalancing · 反平衡</td>
+<td>控制位置或顺序与版本绑定的分配</td>
+</tr>
+<tr>
+<td>Unblinding · 解盲</td>
+<td>在冻结票据后按既定权限关联方法身份</td>
+</tr>
+</tbody>
+</table>
+</div><p>本讲学习者验收待提交。合格交付包括一份可回放的排程和一份能沿私有映射手工重算的匿名票快照。</p>
+<h3 id="section-32">综合练习 · 把加载失败和真正偏好拆开</h3>
+<p>有 24 项主试次，9 胜、7 负、4 平、3 项不可判断、1 次显示失败。算严格胜率、决胜率和覆盖。显示失败修复后补测为平，再算严格胜率和覆盖，给出新旧报告并存的方式。</p>
+<details>
+<summary>核对分母和补测边界</summary>
+<p>有效 20/24，严格胜率 9/20=45%，决胜率 9/16=56.25%。若原协议允许在相同条件补测，形成另一版冻结快照后有效为 21/24，严格胜率 9/21≈42.9%，决胜率仍是 9/16。原显示失败事件继续保留，关联补测授权和同样适用条件。三项不可判断仍按原可见性政策处理。</p>
+</details>
+<h3 id="section-33">参考资料</h3>
+<ul>
+<li><a href="https://www.itu.int/rec/T-REC-P.910-202310-S/en">ITU-T P.910 主观视频质量评估方法</a></li>
+<li><a href="https://www.itu.int/rec/R-REC-BT.500-15-202305-I/en">ITU-R BT.500-15 主观图像质量评估方法</a></li>
+<li><a href="https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm">NIST 随机区组设计</a></li>
+</ul>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">同一张匿名比较票，怎样回答哪版更值得送审</h2>
+      <p class="depth-lead">评审员比较同一储物盒需求的两版输出。跟着一张票从题面走到解盲报告。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>定义评审任务与票面</strong>
+        <span>量表、原因码和无法判断选项</span></summary><p>规定比较结构可用性，列出结构缺失的判断条件，支持左优、右优、平局和证据不足。</p></details></li>
+      <li><details><summary><strong>匿名排程与呈现</strong>
+        <span>配对题、左右映射和随机排程</span></summary><p>将同一物件的两版输出匿名成对，随机或均衡左右顺序。两版用一致相机和交互条件。</p></details></li>
+      <li><details><summary><strong>冻结原始判决</strong>
+        <span>含原因、帧证据和原始侧别的票据</span></summary><p>评审提交决定和具体缺陷依据。收完后先冻结票据与排除规则，再揭开左右映射。</p></details></li>
+      <li><details><summary><strong>按物件解盲与汇总</strong>
+        <span>配对胜负、平局、缺证据和异议报告</span></summary><p>映射回模型身份并给出不同口径的分母。可从报告回查有争议的盒盖证据而不丢原始票。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-26.html#flow-benchmark-to-decision-stage-4">同一批模型输出，从评测到上线决策 · 盲测复核</a></nav>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-29.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 29 讲 · 相机/重建指标</strong></a><a href="lesson-31.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 31 讲 · 一致性统计</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":30,"id":"blind-side-swap","anchor":"section-4","title":"左右对调后，两次点左代表什么","frames":[{"label":"第一次看左边","note":"同一资产的两版匿名呈现，评审选左。此时左边恰好是候选版。","marks":[{"kind":"label","id":"rep","geometry":[310,26],"tone":"muted","text":"首轮","align":"middle"},{"kind":"line","id":"baseline-rear-left","geometry":[393,103,393,151],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-rear-right","geometry":[467,109,467,157],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"baseline-backrest","geometry":[393,98,393,55,467,68,467,111],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-0","geometry":[410,67,410,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-1","geometry":[431,67,431,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-2","geometry":[452,67,452,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-front-left","geometry":[375,116,375,159],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-front-right","geometry":[447,128,447,170],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"baseline-seat","geometry":[393,97,467,110,447,129,375,116],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"candidate-rear-left","geometry":[174,103,174,151],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-rear-right","geometry":[248,109,248,157],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"candidate-backrest","geometry":[174,98,174,43,248,56,248,111],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-0","geometry":[191,55,191,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-1","geometry":[212,55,212,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-2","geometry":[233,55,233,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-front-left","geometry":[156,116,156,159],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-front-right","geometry":[228,128,228,170],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"candidate-seat","geometry":[174,97,248,110,228,129,156,116],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"candidate-brace","geometry":[156,146,228,157],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"baseline-id","geometry":[420,184],"tone":"ink","text":"B14","align":"middle"},{"kind":"label","id":"candidate-id","geometry":[201,184],"tone":"ink","text":"A17","align":"middle"},{"kind":"path","id":"selection","geometry":[143,193,143,201,259,201,259,193],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"selection-name","geometry":[201,229],"tone":"orange","text":"LEFT","align":"middle"}]},{"label":"反向复测","note":"候选与基线的位置交换。评审再次点左，原始票的字符串仍为 LEFT。","marks":[{"kind":"label","id":"rep","geometry":[310,26],"tone":"muted","text":"复测","align":"middle"},{"kind":"line","id":"baseline-rear-left","geometry":[174,103,174,151],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-rear-right","geometry":[248,109,248,157],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"baseline-backrest","geometry":[174,98,174,55,248,68,248,111],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-0","geometry":[191,67,191,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-1","geometry":[212,67,212,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-2","geometry":[233,67,233,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-front-left","geometry":[156,116,156,159],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-front-right","geometry":[228,128,228,170],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"baseline-seat","geometry":[174,97,248,110,228,129,156,116],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"candidate-rear-left","geometry":[393,103,393,151],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-rear-right","geometry":[467,109,467,157],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"candidate-backrest","geometry":[393,98,393,43,467,56,467,111],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-0","geometry":[410,55,410,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-1","geometry":[431,55,431,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-2","geometry":[452,55,452,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-front-left","geometry":[375,116,375,159],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-front-right","geometry":[447,128,447,170],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"candidate-seat","geometry":[393,97,467,110,447,129,375,116],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"candidate-brace","geometry":[375,146,447,157],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"baseline-id","geometry":[201,184],"tone":"ink","text":"Q15","align":"middle"},{"kind":"label","id":"candidate-id","geometry":[420,184],"tone":"ink","text":"P30","align":"middle"},{"kind":"path","id":"selection","geometry":[143,193,143,201,259,201,259,193],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"selection-name","geometry":[201,229],"tone":"orange","text":"LEFT","align":"middle"}]},{"label":"用映射解盲","note":"两次点左实际选了不同对象。复测票可诊断位置偏好，主分析按预先规定选用。","marks":[{"kind":"label","id":"rep","geometry":[310,26],"tone":"muted","text":"解盲","align":"middle"},{"kind":"line","id":"baseline-rear-left","geometry":[174,103,174,151],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-rear-right","geometry":[248,109,248,157],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"baseline-backrest","geometry":[174,98,174,55,248,68,248,111],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-0","geometry":[191,67,191,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-1","geometry":[212,67,212,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-back-rule-2","geometry":[233,67,233,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-front-left","geometry":[156,116,156,159],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"baseline-front-right","geometry":[228,128,228,170],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"baseline-seat","geometry":[174,97,248,110,228,129,156,116],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"candidate-rear-left","geometry":[393,103,393,151],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-rear-right","geometry":[467,109,467,157],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"candidate-backrest","geometry":[393,98,393,43,467,56,467,111],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-0","geometry":[410,55,410,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-1","geometry":[431,55,431,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-back-rule-2","geometry":[452,55,452,94],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-front-left","geometry":[375,116,375,159],"tone":"ink","text":"","align":"middle"},{"kind":"line","id":"candidate-front-right","geometry":[447,128,447,170],"tone":"ink","text":"","align":"middle"},{"kind":"poly","id":"candidate-seat","geometry":[393,97,467,110,447,129,375,116],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"candidate-brace","geometry":[375,146,447,157],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"baseline-id","geometry":[201,184],"tone":"blue","text":"基线","align":"middle"},{"kind":"label","id":"candidate-id","geometry":[420,184],"tone":"teal","text":"候选","align":"middle"},{"kind":"path","id":"selection","geometry":[143,193,143,201,259,201,259,193],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"selection-name","geometry":[201,229],"tone":"orange","text":"LEFT","align":"middle"},{"kind":"label","id":"vote","geometry":[364,230],"tone":"ink","text":"首轮：候选　复测：基线","align":"middle"}]}]},{"lesson":30,"id":"blind-decode","anchor":"section-15","title":"匿名原始票如何回到结果表","frames":[{"label":"冻结原始票","note":"先保存匿名题号、左右选择和未判断状态。","marks":[{"kind":"label","id":"head-0","geometry":[62,51],"tone":"ink","text":"题号","align":"start"},{"kind":"label","id":"head-1","geometry":[217,51],"tone":"ink","text":"冻结原票","align":"start"},{"kind":"label","id":"head-2","geometry":[410,51],"tone":"ink","text":"位置映射","align":"start"},{"kind":"line","id":"rule","geometry":[62,64,548,64],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"value-0-0","geometry":[62,97],"tone":"blue","text":"017","align":"start"},{"kind":"label","id":"value-0-1","geometry":[217,97],"tone":"muted","text":"LEFT","align":"start"},{"kind":"label","id":"value-0-2","geometry":[410,97],"tone":"muted","text":"•••","align":"start"},{"kind":"line","id":"row-0","geometry":[62,113,548,113],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"value-1-0","geometry":[62,143],"tone":"blue","text":"023","align":"start"},{"kind":"label","id":"value-1-1","geometry":[217,143],"tone":"muted","text":"TIE","align":"start"},{"kind":"label","id":"value-1-2","geometry":[410,143],"tone":"muted","text":"•••","align":"start"},{"kind":"line","id":"row-1","geometry":[62,159,548,159],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"value-2-0","geometry":[62,189],"tone":"blue","text":"051","align":"start"},{"kind":"label","id":"value-2-1","geometry":[217,189],"tone":"muted","text":"无法判断","align":"start"},{"kind":"label","id":"value-2-2","geometry":[410,189],"tone":"muted","text":"•••","align":"start"},{"kind":"line","id":"row-2","geometry":[62,205,548,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"summary","geometry":[62,231],"tone":"ink","text":"保留原票与题号","align":"start"}]},{"label":"连接隐藏键","note":"票面冻结后，用题号连接左右位置与版本映射。","marks":[{"kind":"label","id":"head-0","geometry":[62,51],"tone":"ink","text":"题号","align":"start"},{"kind":"label","id":"head-1","geometry":[217,51],"tone":"ink","text":"冻结原票","align":"start"},{"kind":"label","id":"head-2","geometry":[410,51],"tone":"ink","text":"位置映射","align":"start"},{"kind":"line","id":"rule","geometry":[62,64,548,64],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"value-0-0","geometry":[62,97],"tone":"blue","text":"017","align":"start"},{"kind":"label","id":"value-0-1","geometry":[217,97],"tone":"muted","text":"LEFT","align":"start"},{"kind":"label","id":"value-0-2","geometry":[410,97],"tone":"muted","text":"左 = 候选","align":"start"},{"kind":"line","id":"row-0","geometry":[62,113,548,113],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"link-0","geometry":[318,91,394,91],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-1-0","geometry":[62,143],"tone":"blue","text":"023","align":"start"},{"kind":"label","id":"value-1-1","geometry":[217,143],"tone":"muted","text":"TIE","align":"start"},{"kind":"label","id":"value-1-2","geometry":[410,143],"tone":"muted","text":"左 = 基线","align":"start"},{"kind":"line","id":"row-1","geometry":[62,159,548,159],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"link-1","geometry":[318,137,394,137],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-2-0","geometry":[62,189],"tone":"blue","text":"051","align":"start"},{"kind":"label","id":"value-2-1","geometry":[217,189],"tone":"muted","text":"无法判断","align":"start"},{"kind":"label","id":"value-2-2","geometry":[410,189],"tone":"muted","text":"左 = 候选","align":"start"},{"kind":"line","id":"row-2","geometry":[62,205,548,205],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"link-2","geometry":[318,183,394,183],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"summary","geometry":[62,231],"tone":"ink","text":"通过题号查隐藏映射","align":"start"}]},{"label":"得到结果","note":"LEFT 可解为候选胜，平局和证据不足分别保留，并按预定分母报告。","marks":[{"kind":"label","id":"head-0","geometry":[62,51],"tone":"ink","text":"题号","align":"start"},{"kind":"label","id":"head-1","geometry":[217,51],"tone":"ink","text":"冻结原票","align":"start"},{"kind":"label","id":"head-2","geometry":[410,51],"tone":"ink","text":"结果","align":"start"},{"kind":"line","id":"rule","geometry":[62,64,548,64],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"value-0-0","geometry":[62,97],"tone":"blue","text":"017","align":"start"},{"kind":"label","id":"value-0-1","geometry":[217,97],"tone":"muted","text":"LEFT","align":"start"},{"kind":"label","id":"value-0-2","geometry":[410,97],"tone":"teal","text":"候选胜","align":"start"},{"kind":"line","id":"row-0","geometry":[62,113,548,113],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"value-1-0","geometry":[62,143],"tone":"blue","text":"023","align":"start"},{"kind":"label","id":"value-1-1","geometry":[217,143],"tone":"muted","text":"TIE","align":"start"},{"kind":"label","id":"value-1-2","geometry":[410,143],"tone":"ink","text":"平局","align":"start"},{"kind":"line","id":"row-1","geometry":[62,159,548,159],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"value-2-0","geometry":[62,189],"tone":"blue","text":"051","align":"start"},{"kind":"label","id":"value-2-1","geometry":[217,189],"tone":"muted","text":"无法判断","align":"start"},{"kind":"label","id":"value-2-2","geometry":[410,189],"tone":"orange","text":"缺少证据","align":"start"},{"kind":"line","id":"row-2","geometry":[62,205,548,205],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"summary","geometry":[62,231],"tone":"ink","text":"三种结果分别计数","align":"start"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

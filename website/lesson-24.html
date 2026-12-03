@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第二十四讲：Synthetic Data &amp; Data Augmentation · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="24" data-lesson-title="Synthetic Data &amp; Data Augmentation"><header class="lesson-hero" data-course="3"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-3">数据生产与 QA</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html" selected>第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 24 讲 <span aria-hidden="true">/</span> 51</p><h1>第二十四讲：Synthetic Data &amp; Data Augmentation</h1><p>合成数据、几何/外观增强、标签同步、分布差异和效果验证</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/examples/lesson24/README.md">工程实验</a><a href="downloads/lessons/lesson-24-synthetic-data-and-augmentation.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（10）</summary><ul><li><a href="math-lab.html#unit-circle">正弦、余弦与角度单位</a></li><li><a href="math-lab.html#matrix-transform">矩阵复合与逆转置法线</a></li><li><a href="math-lab.html#toon-bands">卡通着色与分档门槛</a></li><li><a href="math-lab.html#gaussian-splat">高斯斑点为什么会变成椭圆？</a></li><li><a href="math-lab.html#group-leakage">同源样本泄漏概率</a></li><li><a href="math-lab.html#stratified-sampling">分层比例、总变差与目标分布</a></li><li><a href="math-lab.html#standard-score">均值方差、z-score、MAD 与异常值</a></li><li><a href="math-lab.html#occupation-iou">IoU：重叠面积占了多少</a></li><li><a href="math-lab.html#unit-budget">单位换算、引擎尺度与屏幕大小</a></li><li><a href="math-lab.html#maximum-error">最大误差、允许偏差与验收证据</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 给一把椅子“换视角”和“换设计”需要两套动作</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 将像素水平翻转，标签和主点要去哪？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 数据和标签什么时候一起变？</a></li><li class="depth-2"><a href="#section-1">合成数据与数据增强：怎样扩充数据多样性，同时保证几何、语义和标签一致性</a></li><li class="depth-2"><a href="#section-2">一、概念：合成数据与数据增强究竟有什么不同？</a></li><li class="depth-3"><a href="#section-3">1.1 Data Augmentation</a></li><li class="depth-3"><a href="#section-4">1.2 Synthetic Data Generation</a></li><li class="depth-3"><a href="#section-5">1.3 两者的关系</a></li><li class="depth-3"><a href="#section-6">1.4 3D 数据的四种层级</a></li><li class="depth-3"><a href="#section-7">1.5 先确定任务不变性</a></li><li class="depth-2"><a href="#section-8">二、原理：几何变换如何影响点、法线、面和标签？</a></li><li class="depth-3"><a href="#section-9">2.1 坐标与变换约定</a></li><li class="depth-3"><a href="#section-10">2.2 刚体变换 Rigid Transformation</a></li><li class="depth-3"><a href="#section-11">2.3 均匀缩放 Uniform Scaling</a></li><li class="depth-3"><a href="#section-12">2.4 非均匀缩放与法线变换</a></li><li class="depth-3"><a href="#section-13">2.5 镜像 Reflection：最容易忽略的标签问题</a></li><li class="depth-3"><a href="#section-14">2.6 点云采样、Dropout 与遮挡</a></li><li class="depth-3"><a href="#section-15">2.7 Jitter 与局部形变</a></li><li class="depth-3"><a href="#section-16">2.8 纹理、材质和光照增强</a></li><li class="depth-3"><a href="#section-17">2.9 相机与多模态监督必须同步</a></li><li class="depth-3"><a href="#section-18">2.10 SDF 与 3D Gaussian 的增强注意事项</a></li><li class="depth-2"><a href="#section-19">三、数据结构：如何把增强做成可追溯的数据产品？</a></li><li class="depth-3"><a href="#section-20">3.1 Augmentation Record</a></li><li class="depth-3"><a href="#section-21">3.2 合成数据记录</a></li><li class="depth-3"><a href="#section-22">3.3 渲染输出的多模态 schema</a></li><li class="depth-2"><a href="#section-23">四、算法：怎样设计安全的数据增强与合成生成流水线？</a></li><li class="depth-3"><a href="#section-24">4.1 总体流程</a></li><li class="depth-3"><a href="#section-25">4.2 变换选择矩阵</a></li><li class="depth-3"><a href="#section-26">4.3 参数范围不能凭感觉设定</a></li><li class="depth-3"><a href="#section-27">4.4 合成资产生成策略</a></li><li class="depth-3"><a href="#section-28">4.5 Domain Randomization 与 Structured Domain Randomization</a></li><li class="depth-3"><a href="#section-29">4.6 合成数据准入</a></li><li class="depth-3"><a href="#section-30">4.7 数据划分规则</a></li><li class="depth-2"><a href="#section-31">五、工程实现：运行几何与标签一致性实验</a></li><li class="depth-3"><a href="#section-32">5.1 实验目标</a></li><li class="depth-3"><a href="#section-33">5.2 运行</a></li><li class="depth-3"><a href="#section-34">5.3 核心变换代码</a></li><li class="depth-3"><a href="#section-35">5.4 本次实际执行结果</a></li><li class="depth-3"><a href="#section-36">5.5 实验边界</a></li><li class="depth-2"><a href="#section-37">六、评价指标：怎样证明合成数据和增强数据有效？</a></li><li class="depth-3"><a href="#section-38">6.1 Label Consistency Rate</a></li><li class="depth-3"><a href="#section-39">6.2 Geometry Validity Rate</a></li><li class="depth-3"><a href="#section-40">6.3 Augmentation Acceptance Rate</a></li><li class="depth-3"><a href="#section-41">6.4 Diversity</a></li><li class="depth-3"><a href="#section-42">6.5 Synthetic-to-Real Gap</a></li><li class="depth-3"><a href="#section-43">6.6 Downstream Benefit</a></li><li class="depth-2"><a href="#section-44">七、实际案例：混元 3D 生成模型的数据扩充设计</a></li><li class="depth-3"><a href="#section-45">7.1 目标</a></li><li class="depth-3"><a href="#section-46">7.2 先判断缺的是哪种数据</a></li><li class="depth-3"><a href="#section-47">7.3 推荐流水线</a></li><li class="depth-3"><a href="#section-48">7.4 一个关键产品判断</a></li><li class="depth-2"><a href="#section-49">八、面试追问：从增强操作到完整数据体系</a></li><li class="depth-3"><a href="#section-50">Q1：Synthetic Data 和 Data Augmentation 有什么区别？</a></li><li class="depth-3"><a href="#section-51">Q2：为什么镜像后要交换 left/right 标签？</a></li><li class="depth-3"><a href="#section-52">Q3：非均匀缩放为什么不能直接变换法线？</a></li><li class="depth-3"><a href="#section-53">Q4：怎样保证点云增强后标签不乱？</a></li><li class="depth-3"><a href="#section-54">Q5：Domain Randomization 是不是越随机越好？</a></li><li class="depth-3"><a href="#section-55">Q6：自动渲染的 Semantic Mask 能直接当 Ground Truth 吗？</a></li><li class="depth-3"><a href="#section-56">Q7：如何证明合成数据真的提高了模型表现？</a></li><li class="depth-3"><a href="#section-57">Q8：怎样防止增强数据造成数据泄漏？</a></li><li class="depth-3"><a href="#section-58">Q9：合成数据和第 23 讲困难样本挖掘怎样结合？</a></li><li class="depth-2"><a href="#section-59">九、小测：检验几何、语义和标签一致性</a></li><li class="depth-3"><a href="#section-60">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-61">9.2 三道开放题</a></li><li class="depth-3"><a href="#section-62">9.3 实践作业</a></li><li class="depth-2"><a href="#section-63">术语表</a></li><li class="depth-2"><a href="#section-64">参考资料</a></li><li class="depth-2"><a href="#section-65">本讲资料与学习状态</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 给一把椅子“换视角”和“换设计”需要两套动作</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 将像素水平翻转，标签和主点要去哪？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 数据和标签什么时候一起变？</a></li><li class="depth-2"><a href="#section-1">合成数据与数据增强：怎样扩充数据多样性，同时保证几何、语义和标签一致性</a></li><li class="depth-2"><a href="#section-2">一、概念：合成数据与数据增强究竟有什么不同？</a></li><li class="depth-3"><a href="#section-3">1.1 Data Augmentation</a></li><li class="depth-3"><a href="#section-4">1.2 Synthetic Data Generation</a></li><li class="depth-3"><a href="#section-5">1.3 两者的关系</a></li><li class="depth-3"><a href="#section-6">1.4 3D 数据的四种层级</a></li><li class="depth-3"><a href="#section-7">1.5 先确定任务不变性</a></li><li class="depth-2"><a href="#section-8">二、原理：几何变换如何影响点、法线、面和标签？</a></li><li class="depth-3"><a href="#section-9">2.1 坐标与变换约定</a></li><li class="depth-3"><a href="#section-10">2.2 刚体变换 Rigid Transformation</a></li><li class="depth-3"><a href="#section-11">2.3 均匀缩放 Uniform Scaling</a></li><li class="depth-3"><a href="#section-12">2.4 非均匀缩放与法线变换</a></li><li class="depth-3"><a href="#section-13">2.5 镜像 Reflection：最容易忽略的标签问题</a></li><li class="depth-3"><a href="#section-14">2.6 点云采样、Dropout 与遮挡</a></li><li class="depth-3"><a href="#section-15">2.7 Jitter 与局部形变</a></li><li class="depth-3"><a href="#section-16">2.8 纹理、材质和光照增强</a></li><li class="depth-3"><a href="#section-17">2.9 相机与多模态监督必须同步</a></li><li class="depth-3"><a href="#section-18">2.10 SDF 与 3D Gaussian 的增强注意事项</a></li><li class="depth-2"><a href="#section-19">三、数据结构：如何把增强做成可追溯的数据产品？</a></li><li class="depth-3"><a href="#section-20">3.1 Augmentation Record</a></li><li class="depth-3"><a href="#section-21">3.2 合成数据记录</a></li><li class="depth-3"><a href="#section-22">3.3 渲染输出的多模态 schema</a></li><li class="depth-2"><a href="#section-23">四、算法：怎样设计安全的数据增强与合成生成流水线？</a></li><li class="depth-3"><a href="#section-24">4.1 总体流程</a></li><li class="depth-3"><a href="#section-25">4.2 变换选择矩阵</a></li><li class="depth-3"><a href="#section-26">4.3 参数范围不能凭感觉设定</a></li><li class="depth-3"><a href="#section-27">4.4 合成资产生成策略</a></li><li class="depth-3"><a href="#section-28">4.5 Domain Randomization 与 Structured Domain Randomization</a></li><li class="depth-3"><a href="#section-29">4.6 合成数据准入</a></li><li class="depth-3"><a href="#section-30">4.7 数据划分规则</a></li><li class="depth-2"><a href="#section-31">五、工程实现：运行几何与标签一致性实验</a></li><li class="depth-3"><a href="#section-32">5.1 实验目标</a></li><li class="depth-3"><a href="#section-33">5.2 运行</a></li><li class="depth-3"><a href="#section-34">5.3 核心变换代码</a></li><li class="depth-3"><a href="#section-35">5.4 本次实际执行结果</a></li><li class="depth-3"><a href="#section-36">5.5 实验边界</a></li><li class="depth-2"><a href="#section-37">六、评价指标：怎样证明合成数据和增强数据有效？</a></li><li class="depth-3"><a href="#section-38">6.1 Label Consistency Rate</a></li><li class="depth-3"><a href="#section-39">6.2 Geometry Validity Rate</a></li><li class="depth-3"><a href="#section-40">6.3 Augmentation Acceptance Rate</a></li><li class="depth-3"><a href="#section-41">6.4 Diversity</a></li><li class="depth-3"><a href="#section-42">6.5 Synthetic-to-Real Gap</a></li><li class="depth-3"><a href="#section-43">6.6 Downstream Benefit</a></li><li class="depth-2"><a href="#section-44">七、实际案例：混元 3D 生成模型的数据扩充设计</a></li><li class="depth-3"><a href="#section-45">7.1 目标</a></li><li class="depth-3"><a href="#section-46">7.2 先判断缺的是哪种数据</a></li><li class="depth-3"><a href="#section-47">7.3 推荐流水线</a></li><li class="depth-3"><a href="#section-48">7.4 一个关键产品判断</a></li><li class="depth-2"><a href="#section-49">八、面试追问：从增强操作到完整数据体系</a></li><li class="depth-3"><a href="#section-50">Q1：Synthetic Data 和 Data Augmentation 有什么区别？</a></li><li class="depth-3"><a href="#section-51">Q2：为什么镜像后要交换 left/right 标签？</a></li><li class="depth-3"><a href="#section-52">Q3：非均匀缩放为什么不能直接变换法线？</a></li><li class="depth-3"><a href="#section-53">Q4：怎样保证点云增强后标签不乱？</a></li><li class="depth-3"><a href="#section-54">Q5：Domain Randomization 是不是越随机越好？</a></li><li class="depth-3"><a href="#section-55">Q6：自动渲染的 Semantic Mask 能直接当 Ground Truth 吗？</a></li><li class="depth-3"><a href="#section-56">Q7：如何证明合成数据真的提高了模型表现？</a></li><li class="depth-3"><a href="#section-57">Q8：怎样防止增强数据造成数据泄漏？</a></li><li class="depth-3"><a href="#section-58">Q9：合成数据和第 23 讲困难样本挖掘怎样结合？</a></li><li class="depth-2"><a href="#section-59">九、小测：检验几何、语义和标签一致性</a></li><li class="depth-3"><a href="#section-60">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-61">9.2 三道开放题</a></li><li class="depth-3"><a href="#section-62">9.3 实践作业</a></li><li class="depth-2"><a href="#section-63">术语表</a></li><li class="depth-2"><a href="#section-64">参考资料</a></li><li class="depth-2"><a href="#section-65">本讲资料与学习状态</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 24 讲导读</b></div><h2 id="foundation-entry">入门导览 · 给一把椅子“换视角”和“换设计”需要两套动作</h2>
+<p>数据增强（augmentation）从已有样本出发做有合同的变化。改变曝光、加传感器噪声或把已有椅子从另一个视角渲染，增加的是观测覆盖。合成数据（synthetic data）可由程序布局或资产规则生成新的房间和椅子结构。15 张新视图不一定补到 15 种新几何。先把任务欠缺的是结构、相机、光照还是传感器说出来，才知道要做哪类变化。</p>
+<p>监督是训练或评估使用的参考答案，包括分割标签、点深度、法线和相机姿态。像素位置用 px，场景长度用 m，掩码中的数字是类别 ID。图像怎么换位，像素对齐的标签就要一起换位；亮度调节可能不改变像素对应。新坐标要保留父子制品和配方，不同派生样本也要沿源家族隔离。</p>
+<h2 id="foundation-example">跟算示例 · 将像素水平翻转，标签和主点要去哪？</h2>
+<p>假设图像宽 640 像素。这次只做<strong>后处理中的水平翻转</strong>，零基像素列的范围为 0 到 639。原来椅腿中心在第 100 列，深度为 2 m，整数分割标记为 7。翻转后列号 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>639</mn><mo>−</mo><mn>100</mn><mo>=</mo><mn>539</mn></mrow><annotation encoding="application/x-tex">639-100=539</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">639</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">100</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">539</span></span></span></span></span>。第 539 列的新图像与分割、深度图相同移动，类别仍编码 7，物面深度仍是 2 m。若颜色翻转但深度继续在第 100 列，源数据虽各自可打开，RGB 和深度监督已经错位。</p>
+<p>针孔投影的简化形式是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>f</mi><mi>x</mi></msub><mi>X</mi><mi mathvariant="normal">/</mi><mi>Z</mi><mo>+</mo><msub><mi>c</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">u=f_x X/Z+c_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo separator="true">,</mo><msub><mi>c</mi><mi>x</mi></msub><mo separator="true">,</mo><msub><mi>f</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">u,c_x,f_x</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">u</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 以 px 计，相机坐标 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X,Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></span> 以 m 计，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Z&gt;0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7224em;vertical-align:-0.0391em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>。把原投影式整体翻转得 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mo>−</mo><msub><mi>f</mi><mi>x</mi></msub><mi>X</mi><mi mathvariant="normal">/</mi><mi>Z</mi><mo>+</mo><mo stretchy="false">(</mo><mn>639</mn><mo>−</mo><msub><mi>c</mi><mi>x</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u'=-f_x X/Z+(639-c_x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">X</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">639</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>。原主点为 320，成像主点移到 319，水平项符号翻转。保留这个像素变换比只改主点安全，因为具体相机工具可能要求正焦距和特定坐标手性。视角渲染时相机换了位置或方向，则按新几何重新生成监督，不能把这个二维翻转式拿去代替重渲染。</p>
+<h2 id="foundation-check">检查点 · 数据和标签什么时候一起变？</h2>
+<ol>
+<li>图像只加曝光而没有裁剪和移动像素，分割位置通常要跟着移动吗？哪种任务仍可能需调整监督？</li>
+<li>将四类分割 ID 由线性插值缩小后，两个边缘像素的输入 ID 分别为 1 和 3，平均为 2。为什么 2 在这里可疑？</li>
+</ol>
+<p><strong>解 1。</strong> 同一时刻同一像素的几何对应没有变，分割位置通常不动。若目标本身与光照或成像有关，例如材质／曝光参数估计，需要根据任务重新声明目标。高光截断也可能使可用监督变少。</p>
+<p><strong>解 2。</strong> 2 是类别编号，平均值并不表示真的出现第三个类别。可依合同使用最近邻、面积占比或保留软分布，并记录缩放前后边界的参照。</p>
+</section><article class="lesson-body"><h2 id="section-1">合成数据与数据增强：怎样扩充数据多样性，同时保证几何、语义和标签一致性</h2>
+<p>本讲承接第 20–23 讲：质量门禁、版本血缘、训练集构建和困难样本挖掘。核心问题是：如何在不无限增加真实采集成本的情况下，扩展 3D 训练数据的覆盖，同时不制造错误几何、错误标签或不真实的训练分布？</p>
+<p>本讲严格区分：</p>
+<ul>
+<li><strong>Data Augmentation（数据增强）</strong>：从已有样本出发，通过受控变换生成训练视图或派生样本。</li>
+<li><strong>Synthetic Data Generation（合成数据生成）</strong>：通过程序化建模、仿真、渲染或生成模型，创建新的资产、场景或观测。</li>
+<li><strong>Data Annotation（数据标注）</strong>：为输入建立目标标签；合成数据可以自动产生部分标签，但自动产生不等于标签必然正确。</li>
+</ul>
+<p>每个变换都必须回答四件事：变了什么、什么必须保持、标签如何同步、如何验证变换仍符合任务。以下示例数值均为教学示例；工程实验使用小型合成点/面数据，不代表真实模型训练成绩。</p>
+<hr>
+<h2 id="section-2">一、概念：合成数据与数据增强究竟有什么不同？</h2>
+<h3 id="section-3">1.1 Data Augmentation</h3>
+<p>数据增强是对已有样本应用一组变换，生成新的训练实例或训练时视图。典型例子：</p>
+<ul>
+<li>点云绕竖直轴旋转；</li>
+<li>网格做小幅尺度变化；</li>
+<li>图像改变曝光、颜色或背景；</li>
+<li>点云随机采样或模拟遮挡；</li>
+<li>对角色施加受控姿态变化。</li>
+</ul>
+<p>它的核心前提是：<strong>变换后的输入和监督目标仍然描述一个符合任务定义的样本。</strong></p>
+<p>增强不一定创造新的现实身份。把一把椅子旋转 90 度，不会让它变成另一把独立椅子；新样本仍应继承原资产家族和数据划分约束。</p>
+<h3 id="section-4">1.2 Synthetic Data Generation</h3>
+<p>合成数据生成从参数化资产、场景、仿真状态或生成模型出发，创建新的内容或观测。例如：</p>
+<ul>
+<li>参数化生成不同尺寸的桌椅；</li>
+<li>在 Blender / Unreal 中组合物体、灯光、相机和背景；</li>
+<li>渲染 RGB、Depth、Normal、Instance ID、Semantic ID；</li>
+<li>在物理仿真中生成不同接触、碰撞和运动状态；</li>
+<li>使用生成模型创建 Mesh、点云或多视图，再经过质量审核。</li>
+</ul>
+<p>合成资产可以拥有新的逻辑资产 ID，但如果它由某个源资产修改而来，仍需记录 parent / source lineage，不能仅因文件不同就视为独立真实样本。</p>
+<h3 id="section-5">1.3 两者的关系</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th>数据增强</th>
+<th>合成数据生成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起点</td>
+<td>已有样本</td>
+<td>参数、规则、场景、仿真或生成模型</td>
+</tr>
+<tr>
+<td>主要目标</td>
+<td>增强模型对输入变化的鲁棒性</td>
+<td>扩大内容、场景或观测覆盖</td>
+</tr>
+<tr>
+<td>新资产身份</td>
+<td>通常继承源家族</td>
+<td>可创建新身份，但必须记录来源与生成配方</td>
+</tr>
+<tr>
+<td>标签来源</td>
+<td>从原标签变换或同步</td>
+<td>可由场景图、几何和渲染器自动生成，再验证</td>
+</tr>
+<tr>
+<td>典型风险</td>
+<td>标签不再保持、几何被破坏</td>
+<td>分布不真实、生成偏差、自动标签错误</td>
+</tr>
+<tr>
+<td>主要验证</td>
+<td>变换不变量与标签一致性</td>
+<td>资产质量、标签正确性、分布与真实域差异</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-6">1.4 3D 数据的四种层级</h3>
+<ol>
+<li><strong>几何层</strong>：Mesh、Point Cloud、Voxel、SDF、Gaussian。</li>
+<li><strong>外观层</strong>：Material、Texture、Lighting、Color、BRDF 参数。</li>
+<li><strong>观测层</strong>：Camera、Viewpoint、Occlusion、Sensor Noise、Depth Range。</li>
+<li><strong>语义层</strong>：Object Class、Part Label、Instance ID、Pose、Spatial Relation、Action Label。</li>
+</ol>
+<p>只改变其中一层，不代表其他层可以不管。例如改变相机姿态会改变图像、深度和法线图的像素位置；改变几何可能影响部件标签和碰撞关系。</p>
+<h3 id="section-7">1.5 先确定任务不变性</h3>
+<p>同一个变换，在一个任务里是合法增强，在另一个任务里可能改变标签。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>旋转 90°</th>
+<th>镜像</th>
+<th>颜色变化</th>
+<th>点云裁剪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物体类别分类</td>
+<td>视任务方向约定而定</td>
+<td>通常可保持类别</td>
+<td>通常可保持类别</td>
+<td>可能改变可识别性</td>
+</tr>
+<tr>
+<td>左/右部件分割</td>
+<td>标签通常不变</td>
+<td>必须交换左右语义</td>
+<td>可能影响材质相关标签</td>
+<td>被删除点的标签同步删除</td>
+</tr>
+<tr>
+<td>重力方向估计</td>
+<td>会改变目标方向</td>
+<td>可能改变方向目标</td>
+<td>通常不改变</td>
+<td>可能丢失关键结构</td>
+</tr>
+<tr>
+<td>材质分类</td>
+<td>通常不变</td>
+<td>通常不变</td>
+<td>可能直接改变目标</td>
+<td>视任务而定</td>
+</tr>
+<tr>
+<td>6D Pose Estimation</td>
+<td>必须同步变换 Pose</td>
+<td>必须处理手性和坐标约定</td>
+<td>通常不变</td>
+<td>可能影响可观测性</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>不要先选增强库，再问它适合什么任务。应该先定义任务的标签不变性，再选择变换。</strong></p>
+<hr>
+<h2 id="section-8">二、原理：几何变换如何影响点、法线、面和标签？</h2>
+<h3 id="section-9">2.1 坐标与变换约定</h3>
+<p>本讲统一使用：</p>
+<ul>
+<li>右手坐标系（Right-handed）；</li>
+<li>Z 轴向上（Z-up）；</li>
+<li>长度单位为米（m）；</li>
+<li>点使用列向量表示；</li>
+<li>仿射变换写为 p' = A p + t。</li>
+</ul>
+<p>其中 p、p'、t 是三维位置向量，单位 m；A 是 3×3 线性变换矩阵，无量纲。</p>
+<h3 id="section-10">2.2 刚体变换 Rigid Transformation</h3>
+<p>刚体变换只包含旋转和平移：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>R</mi><mi>p</mi><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">
+p'=Rp+t
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span></div><p>其中 R 满足：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>R</mi><mi>T</mi></msup><mi>R</mi><mo>=</mo><mi>I</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mo>=</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
+R^TR=I,\qquad \det(R)=+1
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8913em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">det</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">1</span></span></span></span></span></div><p>R 不改变长度和夹角，t 只改变位置。对于纯刚体变换，点间距离保持：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><msubsup><mi>p</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>−</mo><msubsup><mi>p</mi><mi>j</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo>=</mo><mi mathvariant="normal">∥</mi><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">
+\|p_i'-p_j'\|_2=\|p_i-p_j\|_2
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0519em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.185em;vertical-align:-0.3831em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3831em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div><p>法线只旋转，不加平移：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>R</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">
+n'=Rn
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">n</span></span></span></span></span></div><p>如果输入法线已归一化，数值计算后仍建议重新归一化。</p>
+<p>绕 Z 轴旋转角度 θ：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>z</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>sin</mi><mo>⁡</mo><mi>θ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_z(\theta)=
+\begin{bmatrix}
+\cos\theta&amp;-\sin\theta&amp;0\\
+\sin\theta&amp;\cos\theta&amp;0\\
+0&amp;0&amp;1
+\end{bmatrix}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.6em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.6em" viewbox="0 0 667 3600"><path d="M403 1759 V84 H666 V0 H319 V1759 v0 v1759 v84 h347 v-84
+H403z M403 1759 V0 H319 V1759 v0 v1759 v84 h84z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.6em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.6em" viewbox="0 0 667 3600"><path d="M347 1759 V0 H0 V84 H263 V1759 v0 v1759 H0 v84 H347z
+M347 1759 V0 H263 V1759 v0 v1759 h84z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><p>θ 使用弧度。旋转 90° 时 θ = π/2。</p>
+<h3 id="section-11">2.3 均匀缩放 Uniform Scaling</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>s</mi><mi>R</mi><mi>p</mi><mo>+</mo><mi>t</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+p'=sRp+t,\quad s&gt;0
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span></div><p>所有长度变为原来的 s 倍，面积变为 s² 倍，体积变为 s³ 倍。法线方向仍按 R 旋转并归一化。</p>
+<p>如果任务预测真实尺寸、物理重量或尺度相关属性，随机缩放可能直接改变标签，不能当成默认合法增强。</p>
+<h3 id="section-12">2.4 非均匀缩放与法线变换</h3>
+<p>对于一般线性变换 A，法线不能简单使用 A n。正确的方向变换为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi mathvariant="normal">normalize</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>A</mi><mrow><mo>−</mo><mi>T</mi></mrow></msup><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+n'=\operatorname{normalize}(A^{-T}n)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1413em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">normalize</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></div><p>这是因为法线必须保持与变换后的切向量正交。若 A 不可逆，则该公式不成立，变换本身也可能退化几何。</p>
+<p>例如沿 X 轴放大、Y 轴压缩，会改变表面法线方向。只变换顶点而不更新法线，会导致光照错误；只变换法线而不检查面朝向，也可能产生渲染问题。</p>
+<h3 id="section-13">2.5 镜像 Reflection：最容易忽略的标签问题</h3>
+<p>以 X 轴镜像为例：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>det</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">
+A=
+\begin{bmatrix}
+-1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;1
+\end{bmatrix},
+\qquad \det(A)=-1
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.6em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.6em" viewbox="0 0 667 3600"><path d="M403 1759 V84 H666 V0 H319 V1759 v0 v1759 v84 h347 v-84
+H403z M403 1759 V0 H319 V1759 v0 v1759 v84 h84z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">−</span><span class="mord">1</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.6em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.6em" viewbox="0 0 667 3600"><path d="M347 1759 V0 H0 V84 H263 V1759 v0 v1759 H0 v84 H347z
+M347 1759 V0 H263 V1759 v0 v1759 h84z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">det</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></span></div><p>它改变坐标系手性。对三角面，若要保持正面朝向约定，通常需要反转三角形顶点绕序；法线也需按逆转置变换并重新归一化。</p>
+<p>更重要的是语义：</p>
+<ul>
+<li>left_leg → right_leg；</li>
+<li>right_leg → left_leg；</li>
+<li>center / seat / back 等不变标签保持原映射。</li>
+</ul>
+<p>如果只镜像几何、不交换左右标签，得到的就是错误监督数据。</p>
+<p>镜像还可能影响：</p>
+<ul>
+<li>左右手骨骼和动作；</li>
+<li>切线空间 handedness；</li>
+<li>关节轴、局部坐标系；</li>
+<li>纹理文字、Logo 和非对称设计；</li>
+<li>相机外参和位姿标签。</li>
+</ul>
+<p>因此镜像不是“免费增强”，而是需要语义重映射的操作。</p>
+<h3 id="section-14">2.6 点云采样、Dropout 与遮挡</h3>
+<p>点云随机下采样：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>P</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mo stretchy="false">{</mo><msub><mi>p</mi><mi>i</mi></msub><mo>∣</mo><mi>i</mi><mo>∈</mo><mi>I</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">
+P'=\{p_i\mid i\in I\}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mclose">}</span></span></span></span></span></div><p>I 是保留点的索引集合。点级标签必须同步：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mo stretchy="false">{</mo><msub><mi>L</mi><mi>i</mi></msub><mo>∣</mo><mi>i</mi><mo>∈</mo><mi>I</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">
+L'=\{L_i\mid i\in I\}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8019em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mclose">}</span></span></span></span></span></div><p>法线、颜色、置信度、实例 ID 等逐点属性也必须使用相同索引。</p>
+<p>若把 Mesh 顶点随意删除，原有面索引可能失效。因此，点云 dropout 的输出不应继续伪装成原始完整 Mesh；如果要保留 Mesh 拓扑，需要重新三角化或采用明确的网格裁剪算法，并重新验证拓扑。</p>
+<p>模拟遮挡与随机删点也不同：遮挡应尽量符合相机视线、深度和物体遮挡关系。随机删除点可能制造不真实的孔洞分布。</p>
+<h3 id="section-15">2.7 Jitter 与局部形变</h3>
+<p>点级抖动：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>p</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ϵ</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>ϵ</mi><mi>i</mi></msub><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+p_i'=p_i+\epsilon_i,\qquad
+\epsilon_i\sim\mathcal{N}(0,\sigma^2I)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0489em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">ϵ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.1474em;">N</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mclose">)</span></span></span></span></span></div><p>σ 的单位与坐标一致，例如米。它模拟小幅测量噪声，但可能造成：</p>
+<ul>
+<li>点穿过部件边界；</li>
+<li>薄结构断裂；</li>
+<li>局部自交或表面折叠；</li>
+<li>法线与曲率估计不稳定。</li>
+</ul>
+<p>若标签是点级语义，抖动后标签通常仍附着于原点的语义身份，但当位移跨过真实语义边界时，这个假设不再成立。</p>
+<p>局部形变可以通过控制点、局部权重或连续位移场实现。必须限制变形幅度、空间平滑性和局部 Jacobian；对希望保持拓扑的连续变换，理想情况下要求映射在区域内可逆且足够光滑。有限离散网格仍需做自交、面翻转和退化检查。</p>
+<h3 id="section-16">2.8 纹理、材质和光照增强</h3>
+<p>外观增强包括：</p>
+<ul>
+<li>Base Color / Albedo 变化；</li>
+<li>Roughness、Metallic 调整；</li>
+<li>光照方向、强度和色温；</li>
+<li>环境贴图；</li>
+<li>背景与地面；</li>
+<li>曝光、白平衡和传感器噪声。</li>
+</ul>
+<p>必须先确认任务：</p>
+<ul>
+<li>若预测几何类别，合理外观变化通常可以提高鲁棒性；</li>
+<li>若预测材质类别，随机替换材质会改变目标；</li>
+<li>若从 RGB 估计物理材质，过度颜色抖动可能破坏输入与标签关系。</li>
+</ul>
+<p>PBR 参数也不是任意 RGB 数字。Base Color、Roughness、Metallic、Normal 等贴图具有不同语义、色彩空间和数值范围，增强要遵循对应材质模型。</p>
+<h3 id="section-17">2.9 相机与多模态监督必须同步</h3>
+<p>在渲染数据中，常见输出包括：</p>
+<ul>
+<li>RGB；</li>
+<li>Depth；</li>
+<li>Surface Normal；</li>
+<li>Semantic Mask；</li>
+<li>Instance Mask；</li>
+<li>2D Bounding Box；</li>
+<li>2D Keypoints；</li>
+<li>Camera Intrinsics / Extrinsics。</li>
+</ul>
+<p>改变相机内参或外参后，所有依赖投影的标签都要重新计算或同步变换。不能只旋转 RGB 图，而保留旧 Depth 和旧 Mask。</p>
+<p>相机内参可写为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>f</mi><mi>x</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>c</mi><mi>x</mi></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>f</mi><mi>y</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>c</mi><mi>y</mi></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+K=
+\begin{bmatrix}
+f_x&amp;0&amp;c_x\\
+0&amp;f_y&amp;c_y\\
+0&amp;0&amp;1
+\end{bmatrix}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.6em;vertical-align:-1.55em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.6em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.6em" viewbox="0 0 667 3600"><path d="M403 1759 V84 H666 V0 H319 V1759 v0 v1759 v84 h347 v-84
+H403z M403 1759 V0 H319 V1759 v0 v1759 v84 h84z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.21em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-1.81em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.05em;"><span style="top:-4.05em;"><span class="pstrut" style="height:5.6em;"></span><span style="width:0.667em;height:3.6em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.667em" height="3.6em" viewbox="0 0 667 3600"><path d="M347 1759 V0 H0 V84 H263 V1759 v0 v1759 H0 v84 H347z
+M347 1759 V0 H263 V1759 v0 v1759 h84z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.55em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><p>f_x、f_y、c_x、c_y 的单位是像素。若图像被缩放或裁剪，K 也要按同一图像坐标变换更新。</p>
+<h3 id="section-18">2.10 SDF 与 3D Gaussian 的增强注意事项</h3>
+<p>**SDF：**有符号距离场的数值表示距离。均匀缩放后，距离值也要按尺度变化；非均匀缩放后，简单对坐标做缩放并不能保证原 SDF 仍是精确欧氏距离场，通常需要重新计算或采用正确的距离变换。</p>
+<p>**3D Gaussian Splatting：**若高斯均值为 μ、协方差为 Σ，施加线性变换 A 和平移 t：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>μ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>A</mi><mi>μ</mi><mo>+</mo><mi>t</mi><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi mathvariant="normal">Σ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>A</mi><mi mathvariant="normal">Σ</mi><msup><mi>A</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">
+\mu'=A\mu+t,\qquad
+\Sigma'=A\Sigma A^T
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">μ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">Σ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8913em;"></span><span class="mord mathnormal">A</span><span class="mord">Σ</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span></span></span></span></span></span></span></span></span></div><p>若还包含球谐外观系数、相机和场景坐标约定，必须同步处理其方向变换。只变换 Gaussian 均值而不变换协方差，会改变高斯形状和投影。</p>
+<hr>
+<h2 id="section-19">三、数据结构：如何把增强做成可追溯的数据产品？</h2>
+<h3 id="section-20">3.1 Augmentation Record</h3>
+<p>每个派生样本应记录：</p>
+<ul>
+<li>sample_id；</li>
+<li>parent_sample_id；</li>
+<li>asset_family_id / leakage_group_id；</li>
+<li>source_dataset_release；</li>
+<li>transform_name；</li>
+<li>transform_parameters；</li>
+<li>random_seed；</li>
+<li>input / output artifact hashes；</li>
+<li>geometry revision；</li>
+<li>annotation revision；</li>
+<li>coordinate_system / unit；</li>
+<li>label_remapping_version；</li>
+<li>validation_results；</li>
+<li>split inheritance；</li>
+<li>augmentation policy version。</li>
+</ul>
+<p>示例：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "sample_id": "chair-007/aug-mirror-x-001",
+  "parent_sample_id": "chair-007/source",
+  "asset_id": "chair-007",
+  "asset_family_id": "family-007",
+  "leakage_group_id": "family-007",
+  "representation": "mesh_with_point_labels",
+  "coordinate_system": "right-handed Z-up",
+  "unit": "m",
+  "transform": {
+    "type": "mirror_x",
+    "matrix": [
+      [-1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1]
+    ],
+    "determinant": -1
+  },
+  "label_remapping_ref": "left-right-ontology-v2",
+  "face_winding_reversed": true,
+  "parent_geometry_ref": "&lt;mesh digest&gt;",
+  "output_geometry_ref": "&lt;new mesh digest&gt;",
+  "parent_annotation_ref": "&lt;label digest&gt;",
+  "output_annotation_ref": "&lt;new label digest&gt;",
+  "split": "train",
+  "augmentation_policy_version": "chair-aug-v1",
+  "validation_status": "pending"
+}
+</code></pre>
+</div><p>这是结构示例，摘要值为占位符。镜像后的派生样本仍继承原资产家族和 split，不能被拆进 test 来假装是独立新物体。</p>
+<h3 id="section-21">3.2 合成数据记录</h3>
+<p>合成数据还要保存：</p>
+<ul>
+<li>generator_name / version；</li>
+<li>procedural parameters；</li>
+<li>source assets and licenses；</li>
+<li>scene graph；</li>
+<li>random seed；</li>
+<li>renderer / engine version；</li>
+<li>camera parameters；</li>
+<li>lighting / material configuration；</li>
+<li>physics simulation parameters（若有）；</li>
+<li>ground-truth generation method；</li>
+<li>output modalities；</li>
+<li>validation and rejection reasons。</li>
+</ul>
+<h3 id="section-22">3.3 渲染输出的多模态 schema</h3>
+<p>对一帧合成场景，建议把以下输出作为同一 render event 的关联对象：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "render_id": "scene-014-camera-003-frame-0007",
+  "scene_ref": "&lt;scene graph digest&gt;",
+  "camera_ref": "&lt;camera config digest&gt;",
+  "renderer": "Blender",
+  "renderer_version": "&lt;pinned version&gt;",
+  "outputs": {
+    "rgb": "&lt;rgb digest&gt;",
+    "depth": "&lt;depth digest&gt;",
+    "normal": "&lt;normal digest&gt;",
+    "semantic_mask": "&lt;semantic mask digest&gt;",
+    "instance_mask": "&lt;instance mask digest&gt;",
+    "object_pose": "&lt;pose labels digest&gt;"
+  },
+  "label_conventions": {
+    "depth_unit": "m",
+    "normal_space": "camera",
+    "mask_encoding": "integer IDs",
+    "pose_convention": "documented per task"
+  }
+}
+</code></pre>
+</div><p>Normal 是 camera space 还是 world space、Depth 是沿相机 Z 轴还是沿射线距离，都必须写清楚；不声明这些约定，数值看起来正常也可能无法正确训练。</p>
+<hr>
+<h2 id="section-23">四、算法：怎样设计安全的数据增强与合成生成流水线？</h2>
+<h3 id="section-24">4.1 总体流程</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-f96fa0c7fb83c726.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-f96fa0c7fb83c726.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-f96fa0c7fb83c726.mmd">查看图示源文件</a></figcaption></figure><h3 id="section-25">4.2 变换选择矩阵</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>变换</th>
+<th>适用表示</th>
+<th>必须同步</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rigid Rotation</td>
+<td>Mesh / Point Cloud / Pose</td>
+<td>法线、Pose、相机/坐标</td>
+<td>重力方向标签改变</td>
+</tr>
+<tr>
+<td>Uniform Scale</td>
+<td>Mesh / Point Cloud / SDF</td>
+<td>距离、尺度属性、相机尺度</td>
+<td>物理尺寸标签失真</td>
+</tr>
+<tr>
+<td>Non-uniform Scale</td>
+<td>Mesh / Point Cloud</td>
+<td>法线逆转置、切线、包围盒</td>
+<td>面形变与法线错误</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td>Mesh / Point Cloud / Skeleton</td>
+<td>左右标签、面绕序、骨骼映射</td>
+<td>手性和非对称语义</td>
+</tr>
+<tr>
+<td>Point Dropout</td>
+<td>Point Cloud</td>
+<td>点标签、法线、颜色、实例 ID</td>
+<td>结构信息丢失</td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td>Point Cloud</td>
+<td>法线/局部几何必要时重算</td>
+<td>跨语义边界、薄结构破坏</td>
+</tr>
+<tr>
+<td>Local Deformation</td>
+<td>Mesh / Point Cloud</td>
+<td>相关几何标签、法线、碰撞</td>
+<td>自交、拓扑失真</td>
+</tr>
+<tr>
+<td>Texture / Lighting</td>
+<td>Rendered Images</td>
+<td>RGB 与材质任务标签协议</td>
+<td>改变材质目标</td>
+</tr>
+<tr>
+<td>Camera Perturbation</td>
+<td>Rendered Images</td>
+<td>K、Extrinsics、Depth、Mask、Pose</td>
+<td>多模态错位</td>
+</tr>
+<tr>
+<td>Procedural Generation</td>
+<td>Parametric Assets / Scenes</td>
+<td>所有自动标签和来源参数</td>
+<td>生成分布偏差</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-26">4.3 参数范围不能凭感觉设定</h3>
+<p>每种变换都应有：</p>
+<ul>
+<li>适用任务；</li>
+<li>参数分布；</li>
+<li>上下限；</li>
+<li>组合顺序；</li>
+<li>是否可逆；</li>
+<li>标签同步规则；</li>
+<li>质量验收；</li>
+<li>拒绝条件。</li>
+</ul>
+<p>例如椅子绕 Z 轴随机旋转，对于不关心朝向的分类任务可以较宽；对于预测世界坐标朝向、重力或相机位姿的任务，则必须同步目标或限制旋转。</p>
+<h3 id="section-27">4.4 合成资产生成策略</h3>
+<p>参数化生成可以先定义结构变量：</p>
+<ul>
+<li>座面宽度、深度、厚度；</li>
+<li>椅腿数量、截面、倾角；</li>
+<li>靠背高度、弧度；</li>
+<li>部件连接方式；</li>
+<li>材质与表面粗糙度。</li>
+</ul>
+<p>但参数不能独立无约束采样。例如：</p>
+<ul>
+<li>椅腿长度必须能接触地面；</li>
+<li>椅面必须与支撑结构连接；</li>
+<li>部件不能产生不合理穿插；</li>
+<li>靠背与座面连接必须符合设计约束。</li>
+</ul>
+<p>更好的方法是用参数约束、结构模板、规则图或条件生成器，而不是随机生成一堆不成立的部件组合。</p>
+<h3 id="section-28">4.5 Domain Randomization 与 Structured Domain Randomization</h3>
+<p>Domain Randomization（域随机化）通过改变纹理、光照、背景、相机、物体位置等因素，使模型学习对观测变化更稳健的特征。</p>
+<p>但随机范围过大可能让数据脱离真实目标分布。</p>
+<p>Structured Domain Randomization 则保留现实约束与参数关联，例如：</p>
+<ul>
+<li>光源强度与曝光联动；</li>
+<li>相机高度与可见区域相关；</li>
+<li>材质反射率与粗糙度符合合理范围；</li>
+<li>物体尺寸与场景尺度一致。</li>
+</ul>
+<p>Tobin 等人的 2017 年工作展示了通过随机化模拟渲染变化训练真实世界视觉定位器的可行性；这不是“随机越多越好”的证明。[R3]</p>
+<h3 id="section-29">4.6 合成数据准入</h3>
+<p>合成数据不能因为标签自动生成就跳过质量审核。</p>
+<p>建议至少检查：</p>
+<ol>
+<li>几何是否满足任务约束；</li>
+<li>标签是否和当前几何版本绑定；</li>
+<li>坐标系、单位和相机约定是否一致；</li>
+<li>渲染输出与场景图是否一致；</li>
+<li>语义类别和实例 ID 是否完整；</li>
+<li>生成资产是否高度重复；</li>
+<li>与真实目标分布的差异是否可接受；</li>
+<li>来源资产许可与生成模型使用条款是否允许目标用途。</li>
+</ol>
+<h3 id="section-30">4.7 数据划分规则</h3>
+<p>合成样本继承父样本身份约束。</p>
+<p>如果一个真实资产被生成了 1,000 个不同光照、材质和相机版本，这些版本通常仍属于同一个 family。不能把它们随机分到 train 和 test 来宣称“未见物体泛化”。</p>
+<p>程序化生成的新资产可以有新的资产 ID，但若它们共享同一模板、参数实例或基础几何，是否必须分组取决于评估目标。若要评估对未见生成模板的泛化，应按模板或生成规则留出。</p>
+<hr>
+<h2 id="section-31">五、工程实现：运行几何与标签一致性实验</h2>
+<h3 id="section-32">5.1 实验目标</h3>
+<p>配套脚本使用 Python 3.10+ 标准库，不依赖 Blender、NumPy、PyTorch 或 GPU。</p>
+<p>它构造一个极小的教学椅子：</p>
+<ul>
+<li>10 个点；</li>
+<li>6 个三角面；</li>
+<li>4 种语义标签：seat、left_leg、right_leg、back；</li>
+<li>右手 Z-up 坐标系；</li>
+<li>长度单位米。</li>
+</ul>
+<p>脚本演示：</p>
+<ol>
+<li>绕 Z 轴旋转和平移；</li>
+<li>均匀缩放；</li>
+<li>X 轴镜像与左右标签映射；</li>
+<li>点云 dropout 与标签同步；</li>
+<li>参数化生成一个不同尺寸的程序化椅子。</li>
+</ol>
+<h3 id="section-33">5.2 运行</h3>
+<p>在仓库根目录执行：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson24/synthetic_data_augmentation_lab.py --output examples/lesson24/example-report.json
+</code></pre>
+</div><h3 id="section-34">5.3 核心变换代码</h3>
+<p>以下是脚本中的关键逻辑，完整实现见仓库代码：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">def mirror_x(data):
+    out = {**data}
+    out["points"] = [(-p[0], p[1], p[2]) for p in data["points"]]
+    out["normals"] = [normalize((-n[0], n[1], n[2])) for n in data["normals"]]
+    out["labels"] = [MIRROR_LABEL[x] for x in data["labels"]]
+    # Reflection determinant is negative: reverse triangle winding.
+    out["faces"] = [tuple(reversed(face)) for face in data["faces"]]
+    return out
+</code></pre>
+</div><p>为什么不能只做第一行点变换？</p>
+<p>因为 X 镜像会改变手性；如果标签仍保留 left_leg / right_leg，监督就与几何相矛盾。三角面绕序也需要处理，否则正反面与法线可能不一致。</p>
+<h3 id="section-35">5.4 本次实际执行结果</h3>
+<p>执行环境：Python 3.13.5，退出码 0。标准输出与保存的 JSON 报告逐字一致。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th>实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>刚体变换保持点间距离</td>
+<td>通过，最大绝对误差小于 1e-9 m</td>
+</tr>
+<tr>
+<td>均匀缩放按比例改变距离</td>
+<td>通过，最大绝对误差小于 1e-9 m</td>
+</tr>
+<tr>
+<td>镜像交换左右部件标签</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>镜像反转面绕序</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>Dropout 同步保留点、标签、法线</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>Dropout 不冒充原 Mesh 拓扑</td>
+<td>通过，输出明确转为 point cloud</td>
+</tr>
+<tr>
+<td>程序化资产创建独立资产标识</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-36">5.5 实验边界</h3>
+<p>这个实验只验证基本的几何与标签不变量：</p>
+<ul>
+<li>没有真实 Mesh 解析；</li>
+<li>没有自相交、流形、碰撞或 UV 检测；</li>
+<li>没有真实渲染和相机同步；</li>
+<li>没有训练模型；</li>
+<li>没有测量 Sim2Real 或泛化提升。</li>
+</ul>
+<p>脚本中的 Dropout 明确丢弃原面拓扑，避免把不完整点云误称为合法原始网格。</p>
+<hr>
+<h2 id="section-37">六、评价指标：怎样证明合成数据和增强数据有效？</h2>
+<h3 id="section-38">6.1 Label Consistency Rate</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>l</mi><mi>a</mi><mi>b</mi><mi>e</mi><mi>l</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>v</mi><mi>a</mi><mi>l</mi><mi>i</mi><mi>d</mi><mtext> </mtext><mi>l</mi><mi>a</mi><mi>b</mi><mi>e</mi><mi>l</mi><mi>s</mi></mrow></msub><msub><mi>N</mi><mrow><mi>c</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>k</mi><mi>e</mi><mi>d</mi><mtext> </mtext><mi>l</mi><mi>a</mi><mi>b</mi><mi>e</mi><mi>l</mi><mi>s</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+R_{label}=\frac{N_{valid\ labels}}{N_{checked\ labels}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">ec</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">d</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">ab</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>必须定义什么叫 valid：标签值域、几何绑定、语义映射、元素数量和人工抽检是否都纳入。仅仅标签数组长度一致，不代表标签语义正确。</p>
+<h3 id="section-39">6.2 Geometry Validity Rate</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>g</mi><mi>e</mi><mi>o</mi><mi>m</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>a</mi><mi>s</mi><mi>s</mi><mi>e</mi><mi>t</mi><mi>s</mi><mtext> </mtext><mi>p</mi><mi>a</mi><mi>s</mi><mi>s</mi><mi>i</mi><mi>n</mi><mi>g</mi><mtext> </mtext><mi>g</mi><mi>e</mi><mi>o</mi><mi>m</mi><mi>e</mi><mi>t</mi><mi>r</mi><mi>y</mi><mtext> </mtext><mi>c</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>k</mi><mi>s</mi></mrow></msub><msub><mi>N</mi><mrow><mi>a</mi><mi>s</mi><mi>s</mi><mi>e</mi><mi>t</mi><mi>s</mi><mtext> </mtext><mi>c</mi><mi>h</mi><mi>e</mi><mi>c</mi><mi>k</mi><mi>e</mi><mi>d</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+R_{geom}=\frac{N_{assets\ passing\ geometry\ checks}}{N_{assets\ checked}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">eo</span><span class="mord mathnormal mtight">m</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">sse</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">s</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">ec</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">sse</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">s</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">ss</span><span class="mord mathnormal mtight">in</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">eo</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">h</span><span class="mord mathnormal mtight">ec</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>检查项可以包括非法坐标、退化面、非流形、面翻转、自交、组件断裂和任务特定约束。不是所有开放曲面或多组件都属于错误，阈值必须按任务定义。</p>
+<h3 id="section-40">6.3 Augmentation Acceptance Rate</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>p</mi><mi>t</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>p</mi><mi>t</mi><mi>e</mi><mi>d</mi><mtext> </mtext><mi>a</mi><mi>u</mi><mi>g</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub><msub><mi>N</mi><mrow><mi>g</mi><mi>e</mi><mi>n</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>t</mi><mi>e</mi><mi>d</mi><mtext> </mtext><mi>a</mi><mi>u</mi><mi>g</mi><mi>m</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi><mi>d</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+R_{accept}=\frac{N_{accepted\ augmented}}{N_{generated\ augmented}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">cce</span><span class="mord mathnormal mtight">pt</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">er</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">cce</span><span class="mord mathnormal mtight">pt</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mspace mtight"><span class="mtight"> </span></span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">ug</span><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>接受率过低可能说明增强策略无效或参数范围过激；接受率极高也不自动代表增强有价值，因为生成结果可能几乎没有变化。</p>
+<h3 id="section-41">6.4 Diversity</h3>
+<p>可以按：</p>
+<ul>
+<li>几何特征分布；</li>
+<li>类别/部件组合；</li>
+<li>视角与遮挡；</li>
+<li>材质与光照；</li>
+<li>来源和模板；</li>
+<li>Embedding 覆盖；</li>
+<li>family 独立数量；</li>
+</ul>
+<p>进行统计。</p>
+<p>不要只用生成文件数量衡量多样性。同一资产的 10,000 个微小颜色变化并不等于 10,000 个独立几何样本。</p>
+<h3 id="section-42">6.5 Synthetic-to-Real Gap</h3>
+<p>需要明确对齐的对象：</p>
+<ul>
+<li>RGB 外观分布；</li>
+<li>几何形状和尺度；</li>
+<li>相机、噪声和遮挡；</li>
+<li>类别与实例组成；</li>
+<li>语义标签定义。</li>
+</ul>
+<p>可用分层统计、特征分布距离、域分类器、人工对照和真实测试集评估。FID 等图像特征指标不能单独证明三维几何、标签或任务行为一致。</p>
+<h3 id="section-43">6.6 Downstream Benefit</h3>
+<p>真正的价值要看下游：</p>
+<ul>
+<li>真实目标测试集表现；</li>
+<li>预定义困难切片表现；</li>
+<li>长尾类别覆盖；</li>
+<li>生成/导入成功率；</li>
+<li>生产通过率；</li>
+<li>人工返工成本；</li>
+<li>训练与生成成本。</li>
+</ul>
+<p>对照至少包括：</p>
+<ul>
+<li>Real-only；</li>
+<li>Synthetic-only；</li>
+<li>Real + Synthetic；</li>
+<li>Real + Random Augmentation；</li>
+<li>Real + Task-aware Augmentation。</li>
+</ul>
+<p>固定训练预算和评测协议，必要时多随机种子重复。不要只比较训练损失。</p>
+<hr>
+<h2 id="section-44">七、实际案例：混元 3D 生成模型的数据扩充设计</h2>
+<p>这是面向 3D AI Data 岗位的方案案例，不代表腾讯内部真实数据流程或实验结果。</p>
+<h3 id="section-45">7.1 目标</h3>
+<p>改善模型在以下条件下的表现：</p>
+<ul>
+<li>薄结构；</li>
+<li>多部件连接；</li>
+<li>少见几何形态；</li>
+<li>特定材质；</li>
+<li>复杂视角；</li>
+<li>不同扫描与渲染条件。</li>
+</ul>
+<h3 id="section-46">7.2 先判断缺的是哪种数据</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>优先考虑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实资产种类太少</td>
+<td>新采集或程序化生成独立资产</td>
+</tr>
+<tr>
+<td>视角覆盖不足</td>
+<td>相机重采样与多视角渲染</td>
+</tr>
+<tr>
+<td>材质变化不足</td>
+<td>受约束的材质与光照随机化</td>
+</tr>
+<tr>
+<td>观测噪声不足</td>
+<td>模拟传感器噪声、遮挡和稀疏度</td>
+</tr>
+<tr>
+<td>薄结构缺少</td>
+<td>有约束的参数化生成与真实样本补充</td>
+</tr>
+<tr>
+<td>标签不可靠</td>
+<td>修复本体、重标和 QA，而不是继续增强错误标签</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-47">7.3 推荐流水线</h3>
+<ol>
+<li>从第 23 讲得到经过审核的失败切片。</li>
+<li>判断应补真实资产、程序化资产、仿真场景还是增强已有数据。</li>
+<li>建立参数空间和约束，不允许无意义随机组合。</li>
+<li>生成 Mesh / Point Cloud / Rendered Views。</li>
+<li>同步导出几何、法线、深度、Mask、Pose 和部件标签。</li>
+<li>执行几何、拓扑、语义和多模态一致性检查。</li>
+<li>做近重复、家族和生成模板分组。</li>
+<li>创建新的数据版本并分配合法 split。</li>
+<li>训练对照模型，使用独立真实评估验证收益。</li>
+</ol>
+<h3 id="section-48">7.4 一个关键产品判断</h3>
+<p>如果模型生成了很多看起来漂亮的椅子，但椅腿经常悬空、座面与支撑结构断开、标签与 Mesh 错配，那么这批数据并没有真正解决训练问题。</p>
+<p><strong>Synthetic Data 的价值不是“生成得多”，而是“可控地覆盖目标分布，并且监督信息可信”。</strong></p>
+<hr>
+<h2 id="section-49">八、面试追问：从增强操作到完整数据体系</h2>
+<h3 id="section-50">Q1：Synthetic Data 和 Data Augmentation 有什么区别？</h3>
+<p>参考回答：增强通常从已有样本出发生成派生视图；合成数据可以从参数、场景或生成模型创建新内容。两者都需要质量检查和血缘记录，但资产身份、标签生成和分布验证的重点不同。</p>
+<p>追问：旋转一个 Mesh 算不算新资产？</p>
+<p>通常算派生样本，不是新的独立现实资产；是否分组要看评估目标。</p>
+<h3 id="section-51">Q2：为什么镜像后要交换 left/right 标签？</h3>
+<p>参考回答：镜像改变空间手性和左右语义，几何与标签必须使用同一变换语义。还需检查面绕序、法线、骨骼和相机约定。</p>
+<p>追问：所有类别都需要改标签吗？</p>
+<p>不是。center、seat 等可能保持不变，必须依据本体定义映射。</p>
+<h3 id="section-52">Q3：非均匀缩放为什么不能直接变换法线？</h3>
+<p>参考回答：法线是表面切平面的正交方向，正确变换是线性变换的逆转置，再归一化。直接乘 A 可能破坏与变换后切向量的正交关系。</p>
+<p>追问：如果 A 不可逆呢？</p>
+<p>变换退化，逆转置不存在；应拒绝该变换或采用有明确定义的重新建模方法。</p>
+<h3 id="section-53">Q4：怎样保证点云增强后标签不乱？</h3>
+<p>参考回答：所有点级属性使用相同索引变换；若有重采样、裁剪或局部形变，需记录点映射或重新计算标签。检查长度一致只是最低要求，还要检查语义边界和类别值域。</p>
+<p>追问：随机 Dropout 后原 Mesh 面还能用吗？</p>
+<p>不能直接沿用。面索引可能失效；应输出点云表示，或执行经过验证的网格重建。</p>
+<h3 id="section-54">Q5：Domain Randomization 是不是越随机越好？</h3>
+<p>参考回答：不是。随机范围必须覆盖真实目标变化，同时遵守物理、几何和相机约束。过宽会生成不属于目标任务的样本，过窄则覆盖不足。应采用结构化随机化和真实域验证。</p>
+<p>追问：怎么判断随机范围？</p>
+<p>根据真实数据统计、设备规格、场景约束、专家知识和独立开发集消融确定，不能通过最终 Test 反复调参。</p>
+<h3 id="section-55">Q6：自动渲染的 Semantic Mask 能直接当 Ground Truth 吗？</h3>
+<p>参考回答：只能在场景图、对象 ID、材质/几何和渲染器标签通路正确时，作为该合成场景的标签。仍要验证遮挡、透明、抗锯齿边界、实例 ID 和坐标约定。</p>
+<p>追问：半透明物体怎么标？</p>
+<p>需要先定义标签协议，例如可见表面、物体完整轮廓或材质区域；不同目标对应不同 Mask 语义，不能用一个自动输出替代所有定义。</p>
+<h3 id="section-56">Q7：如何证明合成数据真的提高了模型表现？</h3>
+<p>参考回答：固定真实测试集和训练预算，比较 Real-only、Synthetic-only、Real+Synthetic、Random Augmentation 和 Task-aware Augmentation，报告总体、困难切片、长尾、成本和置信区间。</p>
+<p>追问：合成测试集表现提高，够不够？</p>
+<p>不够。若目标是现实生产能力，必须使用符合目标分布的真实评估数据。</p>
+<h3 id="section-57">Q8：怎样防止增强数据造成数据泄漏？</h3>
+<p>参考回答：增强样本继承父样本 family 和 split；在划分之前或之后的流程中明确生成时机与用途。测试资产不能产生训练增强；生成模板泛化评估则应按模板/生成规则隔离。</p>
+<p>追问：不同 seed 生成的同一模板算不同独立资产吗？</p>
+<p>不一定。应依据参数结构、共享基础资产和目标评估能力建立分组规则。</p>
+<h3 id="section-58">Q9：合成数据和第 23 讲困难样本挖掘怎样结合？</h3>
+<p>参考回答：先通过训练/验证失败切片定位欠覆盖因素，再判断应该补真实样本还是合成样本。合成策略应针对这个因素，同时保留随机代表性对照；新样本通过 QA、去重、版本和独立评估。</p>
+<p>追问：合成数据能否替代真实长尾数据？</p>
+<p>通常不能完全替代。它可以补充覆盖，但真实材质、制造误差、扫描噪声和复杂语义仍需要真实数据验证。</p>
+<hr>
+<h2 id="section-59">九、小测：检验几何、语义和标签一致性</h2>
+<h3 id="section-60">9.1 十道客观题</h3>
+<p>每题 4 分，共 40 分。</p>
+<ol>
+<li>将一把椅子旋转 90° 后，是否自动成为新的独立资产？</li>
+<li>X 轴镜像后，left_leg 和 right_leg 是否通常需要交换？</li>
+<li>对一般可逆仿射变换，法线是否直接乘 A？</li>
+<li>Point Cloud Dropout 后，是否必须同步删除对应点的标签、法线和其他逐点属性？</li>
+<li>随机删除 Mesh 顶点后，是否可以默认沿用旧面索引？</li>
+<li>材质分类任务中，随机替换 Base Color 是否一定保持标签不变？</li>
+<li>相机改变后，Depth、Normal、Mask 和 Pose 是否需要同步更新或重新生成？</li>
+<li>Domain Randomization 是否应该无限扩大参数范围？</li>
+<li>合成渲染器自动输出的语义 Mask 是否不需要任何 QA？</li>
+<li>同一父资产生成的增强版本，是否应保留父资产家族和 split 约束？</li>
+</ol>
+<p>答案：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>否</td>
+<td>通常是同一资产的派生视图</td>
+</tr>
+<tr>
+<td>2</td>
+<td>是，通常需要</td>
+<td>依赖本体的左右语义映射</td>
+</tr>
+<tr>
+<td>3</td>
+<td>否</td>
+<td>应使用逆转置并归一化</td>
+</tr>
+<tr>
+<td>4</td>
+<td>是</td>
+<td>必须保持逐点属性对齐</td>
+</tr>
+<tr>
+<td>5</td>
+<td>否</td>
+<td>索引与拓扑可能失效</td>
+</tr>
+<tr>
+<td>6</td>
+<td>不一定</td>
+<td>材质可能就是预测目标</td>
+</tr>
+<tr>
+<td>7</td>
+<td>是</td>
+<td>所有依赖投影/坐标的标签要同步</td>
+</tr>
+<tr>
+<td>8</td>
+<td>否</td>
+<td>可能脱离真实目标分布</td>
+</tr>
+<tr>
+<td>9</td>
+<td>否</td>
+<td>仍需验证渲染与标注通路</td>
+</tr>
+<tr>
+<td>10</td>
+<td>是</td>
+<td>防止身份与划分泄漏</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-61">9.2 三道开放题</h3>
+<p>每题 20 分，共 60 分。</p>
+<p><strong>题一：一个角色 Mesh 做 X 轴镜像增强。请完整列出必须同步更新的内容。</strong></p>
+<p>参考答案：</p>
+<ul>
+<li>顶点坐标；</li>
+<li>法线；</li>
+<li>三角面绕序；</li>
+<li>左右部件标签；</li>
+<li>骨骼左右映射；</li>
+<li>蒙皮权重和关节对应；</li>
+<li>Pose/局部坐标约定；</li>
+<li>Tangent handedness；</li>
+<li>必要的纹理镜像和文字/Logo 检查；</li>
+<li>新几何与标注版本及父样本血缘。</li>
+</ul>
+<p>评分：几何与法线 5 分；语义与骨骼 6 分；拓扑/材质 4 分；版本与验证 5 分。</p>
+<p><strong>题二：设计一个面向 3D 部件分割的合成数据生成器。</strong></p>
+<p>参考答案应包括：</p>
+<ul>
+<li>参数化资产结构；</li>
+<li>合法参数范围与约束；</li>
+<li>视角、灯光、材质和遮挡配置；</li>
+<li>RGB、Depth、Normal、Instance Mask、Semantic Mask 导出；</li>
+<li>坐标、单位和标签约定；</li>
+<li>自动几何与标签验证；</li>
+<li>去重、模板分组与数据划分；</li>
+<li>真实域对照和困难切片评估。</li>
+</ul>
+<p>评分：生成器结构 5 分；多模态标签 5 分；质量约束 4 分；数据版本/划分 3 分；评估方案 3 分。</p>
+<p><strong>题三：合成数据训练后，合成验证集提升 10%，真实测试集下降 3%。你如何排查？</strong></p>
+<p>参考答案：</p>
+<ol>
+<li>核对训练与测试是否使用同一标签协议和任务定义；</li>
+<li>检查合成数据的外观差距与内容差距；</li>
+<li>按几何、材质、来源、相机和遮挡切片定位；</li>
+<li>检查合成标签是否存在系统偏差；</li>
+<li>对比 Real-only、Synthetic-only、混合训练与不同合成比例；</li>
+<li>检查合成数据是否压制真实数据分布；</li>
+<li>只使用开发数据调整合成策略；</li>
+<li>保持最终真实测试集独立，重新建立新的数据版本与评估记录。</li>
+</ol>
+<p>评分：问题归因 6 分；消融设计 6 分；标签与分布检查 4 分；测试集保护 4 分。</p>
+<h3 id="section-62">9.3 实践作业</h3>
+<p>运行本讲脚本，完成：</p>
+<ol>
+<li>解释刚体变换为什么保持点间距离。</li>
+<li>修改镜像标签映射，故意不交换左右标签，说明语义检查应该如何发现问题。</li>
+<li>修改 Dropout 索引，验证点、标签、法线仍然一一对应。</li>
+<li>增加一个参数化家具资产，说明它与增强派生样本的身份差别。</li>
+<li>为一项真实任务制定增强矩阵：任务、变换、参数范围、同步字段、拒绝条件和验收指标。</li>
+<li>设计 Real-only 与 Real+Synthetic 的对照实验。</li>
+</ol>
+<hr>
+<h2 id="section-63">术语表</h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthetic Data</td>
+<td>合成数据</td>
+</tr>
+<tr>
+<td>Data Augmentation</td>
+<td>数据增强</td>
+</tr>
+<tr>
+<td>Procedural Generation</td>
+<td>程序化生成</td>
+</tr>
+<tr>
+<td>Domain Randomization</td>
+<td>域随机化</td>
+</tr>
+<tr>
+<td>Sim-to-Real Gap</td>
+<td>仿真到现实差距</td>
+</tr>
+<tr>
+<td>Rigid Transformation</td>
+<td>刚体变换</td>
+</tr>
+<tr>
+<td>Affine Transformation</td>
+<td>仿射变换</td>
+</tr>
+<tr>
+<td>Reflection</td>
+<td>镜像/反射</td>
+</tr>
+<tr>
+<td>Normal Transform</td>
+<td>法线变换</td>
+</tr>
+<tr>
+<td>Label Invariance</td>
+<td>标签不变性</td>
+</tr>
+<tr>
+<td>Point Dropout</td>
+<td>点云随机丢弃</td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td>抖动</td>
+</tr>
+<tr>
+<td>Local Deformation</td>
+<td>局部形变</td>
+</tr>
+<tr>
+<td>Structured Domain Randomization</td>
+<td>结构化域随机化</td>
+</tr>
+<tr>
+<td>Data Lineage</td>
+<td>数据血缘</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="section-64">参考资料</h2>
+<ol>
+<li>Li et al., 2020, <a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Li_PointAugment_An_Auto-Augmentation_Framework_for_Point_Cloud_Classification_CVPR_2020_paper.html">PointAugment: An Auto-Augmentation Framework for Point Cloud Classification, CVPR</a>。提出 sample-aware 的点云自动增强框架，结合 shape-wise transformation 与 point-wise displacement。</li>
+<li>Kim et al., 2021, <a href="https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Point_Cloud_Augmentation_With_Weighted_Local_Transformations_ICCV_2021_paper.html">Point Cloud Augmentation With Weighted Local Transformations, ICCV</a>。PointWOLF 通过多个 anchor 的局部加权变换生成平滑形变。</li>
+<li>Chen et al., 2020, <a href="https://arxiv.org/abs/2008.06374">PointMixup: Data Augmentation for Point Clouds, ECCV</a>。针对点云缺少一一对应点的问题，使用最优分配定义插值路径。</li>
+<li>Tobin et al., 2017, <a href="https://arxiv.org/abs/1703.06907">Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World</a>。模拟渲染随机化与 sim-to-real。</li>
+<li>Schieber et al., 2024, <a href="https://doi.org/10.1016/j.cviu.2023.103907">Indoor Synthetic Data Generation: A Systematic Review</a>。室内合成数据、域随机化和 sim-to-real 系统综述。</li>
+<li>DLR, <a href="https://www.dlr.de/en/rm/research/publications-and-downloads/software/blenderproc">BlenderProc</a>。基于 Blender 的程序化合成数据生成工具，支持颜色、深度、类别和法线等输出。</li>
+<li>Bi et al., 2026, <a href="https://ojs.aaai.org/index.php/AAAI/article/view/39052">Shaping Without Tearing: Controllable Diffeomorphic Deformations for Topology-Preserving 3D Point Cloud Augmentation, AAAI</a>。讨论通过可微同胚形变约束拓扑一致性；论文方法的适用性仍需按任务、表示和离散实现验证。</li>
+</ol>
+<p>论文中的方法和结果不能直接视为本课程实验结果。尤其 PointAugment、PointWOLF、PointMixup 的任务设定并不等同于所有 Mesh、角色或 3D 生成数据任务。</p>
+<h2 id="section-65">本讲资料与学习状态</h2>
+<p>本讲教学源、实验脚本、报告、流程图源码、问答和小测应一并保留。来源状态为 authored-current-turn，不声称是独立导出的聊天 UI 原始记录。维护者运行脚本不代表学习者已经完成实践或掌握知识。</p>
+<p>下一讲：<strong>第二十五讲 3D Data Pipeline &amp; Automated QA——从数据接入、解析、标准化、检测、标注、版本到发布的端到端自动化数据管线。</strong></p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-23.html"><span>上一讲</span><strong>第 23 讲 · Hard Sample Mining</strong></a><a href="lesson-25.html"><span>下一讲</span><strong>第 25 讲 · 3D Data Pipeline &amp; Automated QA</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="cv-figure" id="visual-24-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-24-1.svg" data-cv-zoom aria-label="查看大图 · 增强得到来源资产的变体，生成产生新身份"><img src="assets/course-visual/visual-24-1.svg" alt="原始源椅、刚体旋转和平移后的椅、统一放大1.2倍的椅沿用相同来源。程序椅使用新ID和单独参数。" loading="lazy" decoding="async" width="780" height="476"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">增强得到来源资产的变体，生成产生新身份</strong><p>示意小图配本讲点和三角面夹具的参数。刚体保持点间距离，统一缩放让距离乘 1.2，程序生成写入新的资产 ID。示意轮廓是便于阅读的绘制。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-24-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson24/example-report.json · source_asset、augmentation_cases、procedural_generation</span></details></div></figcaption></figure><figure class="course-motion" id="motion-transform-normals" aria-labelledby="motion-title-transform-normals">
+  <figcaption id="motion-title-transform-normals">水平拉伸两倍后，哪根法线还与切向垂直？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="水平拉伸两倍后，哪根法线还与切向垂直？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>缩放前</strong> · 切向 (1,1) 与法线 (−1,1) 的点积为 0。二维截面用未归一化向量，便于跟算。</li><li><strong>直接缩放法线</strong> · x 变两倍后，切向是 (2,1)。如果也把法线 x 乘两倍，就得到 (−2,1)，点积变成 −3。</li><li><strong>逆转置后归一化</strong> · 法线用逆转置得到 (−0.5,1)，再归一化。它与变换后的切向点积仍为 0。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-mirror-winding" aria-labelledby="motion-title-mirror-winding">
+  <figcaption id="motion-title-mirror-winding">镜像移动了顶点，也翻转了绕序</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="镜像移动了顶点，也翻转了绕序的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>原始三角面</strong> · 在通常的 y 向上坐标中，A→B→C 为逆时针。此任务的方位标签表示图中左右。</li><li><strong>左右镜像</strong> · 三个顶点的位置关于中线反射。仍使用 A→B→C 时，绕序变为顺时针，旧方位标签也留在错误侧。</li><li><strong>同步修正</strong> · 交换一对顶点顺序使绕序恢复。任务如果标注图中方位，还要同步更新到图中右侧。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-24-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-24-2.svg" data-cv-zoom aria-label="查看大图 · 点丢失时用同一组索引筛选点、标签与法线"><img src="assets/course-visual/visual-24-2.svg" alt="10个三维点中保留原索引0、1、4、5、8。保留下的五行表格分别列标签和方向法线，面拓扑清空，输出为点云。" loading="lazy" decoding="async" width="780" height="584"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">点丢失时用同一组索引筛选点、标签与法线</strong><p>真实脚本以同一组索引筛选点、标签和法线，输出保留原索引 0、1、4、5、8。任意删点之后不继承原网格面，表示类型明确为点云。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-24-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson24/example-report.json · augmentation_cases.point_dropout · synthetic_data_augmentation_lab.py · make_chair、dropout</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

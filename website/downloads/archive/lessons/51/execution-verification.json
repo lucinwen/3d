@@ -1,0 +1,42 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 51,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson51/workbench_lab.py --self-test --output examples/lesson51/example-report.json",
+  "checks": [
+    "independent JSON reports are byte-identical",
+    "deserialize checkpoint after failed validation",
+    "retain original events, repair once and revalidate",
+    "replay yields same release without a second registration",
+    "degenerate mesh and changed release pointer both escalate",
+    "reject accidental checkpoint data change"
+  ],
+  "report_sha256": "de18f51783cd5eccae64712c23153f49b392dde82a35cf2b38a3e049fba56775",
+  "limitations": [
+    "fixed planar synthetic fixture",
+    "in-memory index and untrusted-digest model are not distributed or authenticated",
+    "no model, DCC, engine, actual release or user skills tested"
+  ],
+  "commands": [
+    "python examples/lesson51/durable_bow_lab.py --output bow-report.json"
+  ],
+  "capstone_obj": {
+    "status": "local-run-passed",
+    "report": "examples/lesson51/capstone-report.json",
+    "report_sha256": "264bcec03355347a304c4d67c2deee815f39aea20b6c9d7bc1752aaba5eafc5f",
+    "checks": [
+      "checked native OBJ records, 20 vertices and 36 oriented triangles",
+      "measured grip error 19 mm to 0.7 mm, unchanged 1.3 m tip span",
+      "wrong-version approval rejected before pointer commit",
+      "child exits 75 immediately after SQLite commit and before client acknowledgement",
+      "cold restart recovers exactly one receipt, rejects alternate candidate with stale epoch and reads pointer at epoch 1",
+      "separate runs with default temporary workspace and retained evidence produce byte-identical report"
+    ],
+    "limitations": "position/index OBJ fixture, local database, simulated approval, no DCC, engine, live deployment or distributed transaction"
+  }
+}

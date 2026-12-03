@@ -1,0 +1,90 @@
+[data-course-explained] {
+  --ce-measure: 42rem;
+  --ce-accent: #164e63;
+  --ce-border: #d5e2e9;
+  --ce-wash: #f2f7fa;
+}
+#lecture-body { scroll-margin-block-start: 1rem; }
+[data-course-explained] article.lesson-body {
+  font-size: clamp(1rem, .97rem + .18vw, 1.08rem);
+  line-height: 1.92;
+  line-break: strict;
+}
+.ce-chapter { display: flow-root; min-width: 0; }
+[data-course-explained] article.lesson-body :is(
+  .ce-chapter > p, .ce-chapter > ul, .ce-chapter > ol, .ce-chapter > blockquote,
+  .ce-chapter > h2, .ce-chapter > h3, .ce-chapter > h4,
+  .ce-opening, .ce-case, .ce-evidence, .ce-solution > p, .ce-solution > ul, .ce-solution > ol
+) {
+  max-width: var(--ce-measure);
+  margin-inline: auto;
+}
+.ce-opening {
+  margin-block: .05em 1.45em;
+  padding-block-end: .5em;
+  border-block-end: 1px solid var(--ce-border);
+}
+.ce-opening p { margin-block: 0 .68em; }
+[data-course-explained] article.lesson-body .ce-chapter > h2 {
+  margin-block: 1.7em .65em;
+  padding-block-start: .6em;
+  border-block-start: 2px solid var(--ce-border);
+  color: #1e374a;
+  font-size: clamp(1.35rem, 1.13rem + .72vw, 1.8rem);
+  line-height: 1.4;
+}
+[data-course-explained] article.lesson-body :is(.ce-chapter > h3, .ce-evidence h3) {
+  margin-block: 1.45em .42em;
+  color: var(--ce-accent);
+  font-size: clamp(1.09rem, 1rem + .33vw, 1.3rem);
+  line-height: 1.42;
+}
+[data-course-explained] article.lesson-body :is(h2, h3, h4) {
+  text-wrap: pretty;
+  scroll-margin-block-start: .65rem;
+}
+[data-course-explained] article.lesson-body :is(.ce-chapter > p, .ce-case p, .ce-evidence p, .ce-solution > p) {
+  margin-block: .52em .78em;
+}
+.ce-case { margin-block: .7em 1.07em; }
+.ce-evidence { margin-block: 1.45em 1.55em; }
+.ce-solution {
+  max-width: 49rem;
+  margin: 1.12rem auto;
+  padding: .66rem clamp(.7rem, 2vw, 1.35rem);
+  border: 1px solid var(--ce-border);
+  border-inline-start: 3px solid #36758a;
+  border-radius: .45rem;
+  background: var(--ce-wash);
+}
+.ce-conclusion { color: #17495a; }
+[data-course-explained] article.lesson-body .ce-chapter > .depth-intro-preview {
+  max-width: var(--ce-measure);
+  margin-inline: auto;
+}
+[data-course-explained] article.lesson-body .ce-chapter > :is(.table-scroll, .code-frame, .lesson-diagram) {
+  max-width: 51rem;
+  margin: 1.05rem auto;
+}
+[data-course-explained] article.lesson-body .ce-chapter > .math-scroll {
+  margin: .63rem auto 1rem;
+}
+.ce-outline > ol > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .3rem;
+  padding: .26rem 0;
+  border-block-end: 1px solid var(--ce-border);
+}
+.ce-outline [data-ce-chapter] { font-weight: 650; }
+.ce-outline .ce-subnav { font-size: .86em; color: var(--ce-accent); }
+.ce-subnav[open] { grid-column: 1 / -1; }
+.ce-subnav summary { cursor: pointer; min-height: 1.55rem; }
+.ce-outline .ce-subnav ol { padding-inline-start: .75rem; margin-block: .3rem; }
+.ce-outline [aria-current="location"] { font-weight: 740; }
+@media (max-width: 47rem) {
+  [data-course-explained] article.lesson-body { line-height: 1.84; }
+  .mobile-toc .ce-outline { overflow-y: auto; max-height: min(60vh, 30rem); }
+  .mobile-toc .ce-outline a { display: block; padding: .15rem .2rem; }
+}

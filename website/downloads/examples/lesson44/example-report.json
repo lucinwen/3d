@@ -1,0 +1,547 @@
+{
+  "fixture": "synthetic asset manifest",
+  "protocol_profile": "2026-07-28",
+  "reviewer_trace": [
+    {
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "server/discover",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          }
+        }
+      },
+      "response": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "capabilities": {
+            "prompts": {},
+            "resources": {},
+            "tools": {}
+          },
+          "resultType": "complete",
+          "supportedVersions": [
+            "2026-07-28"
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "resources/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          }
+        }
+      },
+      "response": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "resources": [
+            {
+              "mimeType": "application/json",
+              "name": "crate-v3",
+              "uri": "assetqa://manifest/crate-v3"
+            }
+          ],
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "uri": "assetqa://manifest/crate-v3"
+        }
+      },
+      "response": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "contents": [
+            {
+              "mimeType": "application/json",
+              "text": "{\"asset_id\": \"crate-v3\", \"policy_revision\": \"toy-budget-1\", \"revision\": \"fixture-3\", \"triangle_budget\": 1000, \"triangle_count\": 1200}",
+              "uri": "assetqa://manifest/crate-v3"
+            }
+          ],
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          }
+        }
+      },
+      "response": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "resultType": "complete",
+          "tools": [
+            {
+              "annotations": {
+                "readOnlyHint": true
+              },
+              "description": "Compare the stored triangle count with the stored budget.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "asset_id": {
+                    "pattern": "^[a-z0-9-]{1,32}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "asset_id"
+                ],
+                "type": "object"
+              },
+              "name": "check_triangle_budget"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "arguments": {
+            "asset_id": "crate-v3"
+          },
+          "name": "check_triangle_budget"
+        }
+      },
+      "response": {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "content": [
+            {
+              "text": "{\"asset_id\": \"crate-v3\", \"policy_revision\": \"toy-budget-1\", \"revision\": \"fixture-3\", \"triangle_budget\": 1000, \"triangle_count\": 1200, \"within_budget\": false}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "resultType": "complete",
+          "structuredContent": {
+            "asset_id": "crate-v3",
+            "policy_revision": "toy-budget-1",
+            "revision": "fixture-3",
+            "triangle_budget": 1000,
+            "triangle_count": 1200,
+            "within_budget": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "arguments": {
+            "asset_id": 7
+          },
+          "name": "check_triangle_budget"
+        }
+      },
+      "response": {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "content": [
+            {
+              "text": "Use a single valid asset_id",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 7,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "arguments": [],
+          "name": "check_triangle_budget"
+        }
+      },
+      "response": {
+        "error": {
+          "code": -32602,
+          "message": "Tool arguments must be an object"
+        },
+        "id": 7,
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "request": {
+        "id": 8,
+        "jsonrpc": "2.0",
+        "method": "prompts/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          }
+        }
+      },
+      "response": {
+        "id": 8,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "prompts": [
+            {
+              "arguments": [
+                {
+                  "name": "asset_id",
+                  "required": true
+                }
+              ],
+              "description": "Prepare a review of stored QA evidence.",
+              "name": "review_asset_qa"
+            }
+          ],
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 9,
+        "jsonrpc": "2.0",
+        "method": "prompts/get",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "arguments": {
+            "asset_id": "crate-v3"
+          },
+          "name": "review_asset_qa"
+        }
+      },
+      "response": {
+        "id": 9,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "messages": [
+            {
+              "content": {
+                "text": "Summarize the recorded QA evidence for crate-v3. List checks that lack evidence.",
+                "type": "text"
+              },
+              "role": "user"
+            }
+          ],
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 10,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "1900-01-01"
+          }
+        }
+      },
+      "response": {
+        "error": {
+          "code": -32022,
+          "data": {
+            "requested": "1900-01-01",
+            "supported": [
+              "2026-07-28"
+            ]
+          },
+          "message": "Unsupported protocol version"
+        },
+        "id": 10,
+        "jsonrpc": "2.0"
+      }
+    }
+  ],
+  "self_test_checks": {
+    "direct_read_without_discovery": true,
+    "discovery_reports_version_and_features": true,
+    "hidden_tool_is_denied_even_when_named": true,
+    "invalid_argument_is_tool_error": true,
+    "malformed_call_is_rpc_error": true,
+    "prompt_returns_messages": true,
+    "resource_list_and_read_agree": true,
+    "tool_success_can_report_failed_qa": true,
+    "unknown_uri_is_unavailable": true,
+    "unsupported_version_identifies_supported_revision": true
+  },
+  "tool_executions": 1,
+  "transport": "in-process JSON round trip",
+  "viewer_trace": [
+    {
+      "request": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "uri": "assetqa://manifest/crate-v3"
+        }
+      },
+      "response": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "contents": [
+            {
+              "mimeType": "application/json",
+              "text": "{\"asset_id\": \"crate-v3\", \"policy_revision\": \"toy-budget-1\", \"revision\": \"fixture-3\", \"triangle_budget\": 1000, \"triangle_count\": 1200}",
+              "uri": "assetqa://manifest/crate-v3"
+            }
+          ],
+          "resultType": "complete"
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          }
+        }
+      },
+      "response": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "_meta": {
+            "io.modelcontextprotocol/serverInfo": {
+              "name": "asset-qa-lab",
+              "version": "1.0.0"
+            }
+          },
+          "resultType": "complete",
+          "tools": []
+        }
+      }
+    },
+    {
+      "request": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "lab.example/scopes": [
+              "qa:run"
+            ]
+          },
+          "arguments": {
+            "asset_id": "crate-v3"
+          },
+          "name": "check_triangle_budget"
+        }
+      },
+      "response": {
+        "error": {
+          "code": 4403,
+          "message": "Fixture policy denied this call"
+        },
+        "id": 3,
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "request": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "method": "resources/read",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "asset-workbench-lab",
+              "version": "1.0.0"
+            },
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28"
+          },
+          "uri": "assetqa://manifest/unknown"
+        }
+      },
+      "response": {
+        "error": {
+          "code": -32602,
+          "message": "Resource unavailable"
+        },
+        "id": 4,
+        "jsonrpc": "2.0"
+      }
+    }
+  ]
+}

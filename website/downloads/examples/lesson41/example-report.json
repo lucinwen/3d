@@ -1,0 +1,33 @@
+{
+  "fixture": "synthetic directed region graph and planar occluder",
+  "coordinate_units": "metres; XY floor plane; no Z physics",
+  "standard_complete_route": {
+    "distance_m": 22.0,
+    "route": [
+      "Entry",
+      "Hub",
+      "Cache",
+      "Hub",
+      "Bridge",
+      "Arena",
+      "Exit"
+    ]
+  },
+  "wide_agent_route": {
+    "distance_m": null,
+    "route": null
+  },
+  "without_item_route": {
+    "distance_m": null,
+    "route": null
+  },
+  "reverse_return_route": {
+    "distance_m": null,
+    "route": null
+  },
+  "target_visibility": {
+    "from_entry": false,
+    "from_side": true
+  },
+  "limitations": "No NavMesh, engine collision, physics, animation, character control or playtest telemetry."
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "CPU loader only. Single-leaf positions remain in source object local space; no head alignment or generation.",
+  "hairdeck_commit": "2f954d5cc13185709af45dfa0940d4b9310b838c",
+  "source_mesh_sha256": "ebac9609dd2fa91cec4e71f66641b06365610304bfd1678cbebe7ceaaf75b637",
+  "single_leaf_sampling": {
+    "seed": 20261203,
+    "strategy": "triangle area, uniform barycentrics",
+    "triangles": 134
+  },
+  "author_reference": {
+    "coordinates": "author dataset frame",
+    "input_sha256": "61067b62d6ef6d6b793a8ac45056ad7f4ae5346ea56781a501e03acceef86cec",
+    "input_center": [
+      -0.0004793504950009117,
+      0.422467095745924,
+      0.016026066359274265
+    ],
+    "output_center": [
+      -0.0009587034583091736,
+      0.8449342250823975,
+      0.032052136957645416
+    ],
+    "output_shape": [
+      10000,
+      6
+    ],
+    "output_dtype": "float32",
+    "max_unit_normal_error": 0.006392478942871094,
+    "position_scale": 2,
+    "normals_match_input_float32": true
+  },
+  "local_leaf": {
+    "coordinates": "source object local, unknown units",
+    "input_sha256": "1ae39777f3c11b9ccc8b26b5b469dc081a78690cb9705d08ba98c96c1d039b24",
+    "input_center": [
+      -0.03270196656864166,
+      0.07126430754792662,
+      1.5479677423151497
+    ],
+    "output_center": [
+      -0.06540393829345703,
+      0.14252860844135284,
+      3.095935344696045
+    ],
+    "output_shape": [
+      10000,
+      6
+    ],
+    "output_dtype": "float32",
+    "max_unit_normal_error": 5.960464477539063e-08,
+    "position_scale": 2,
+    "normals_match_input_float32": true
+  }
+}

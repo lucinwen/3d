@@ -1,0 +1,74 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 34,
+  "status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "Python standard library only",
+    "platform": "Windows"
+  },
+  "commands": [
+    {
+      "command": "python -B examples/lesson34/rigging_lab.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B examples/lesson34/rigging_lab.py --input examples/lesson34/rig-fixture.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m unittest examples/lesson34/test_rigging_lab.py",
+      "exit_code": 0
+    }
+  ],
+  "checks": {
+    "unit_tests_passed": 9,
+    "negative_cli": {
+      "input": "fixture with j-upper reparented to j-forearm",
+      "exit_code": 2,
+      "stdout_empty": true,
+      "stderr": "rig validation failed: cycle in joint hierarchy"
+    },
+    "default_and_explicit_fixture_stdout_equal": true,
+    "complete_source_copy_exact": true,
+    "mermaid_source_equal": true,
+    "ordered_teaching_sections": 9,
+    "objective_questions": 10,
+    "open_questions": 3
+  },
+  "report_summary": {
+    "joint_count": 5,
+    "joint_order": [
+      "j-root",
+      "j-upper",
+      "j-forearm",
+      "j-hand",
+      "j-socket"
+    ],
+    "bind_identity_max_position_error_m": 9.930136612989092e-16,
+    "bind_identity_max_basis_component_error": 4.440892098500626e-16
+  },
+  "hand_origins_m": {
+    "bind": [
+      1.0,
+      1.9,
+      0.0
+    ],
+    "pose": [
+      1.5,
+      1.4,
+      0.0
+    ],
+    "rest": [
+      1.9,
+      1.0,
+      0.0
+    ]
+  },
+  "report_sha256": "113aa5cedc61756b98136fdb447fe561df6a6a6a7cc070387cc6a8ad5417169e",
+  "limitations": [
+    "Synthetic custom JSON; no asset format parsing, IK solve, skinning or engine round-trip was executed.",
+    "The bind-identity residual derives the inverse and the forward matrix from the same input.",
+    "No learner assessment or production performance is evidenced."
+  ]
+}

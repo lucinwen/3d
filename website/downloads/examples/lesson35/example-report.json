@@ -1,0 +1,90 @@
+{
+  "data_provenance": "synthetic fixture",
+  "influence_cap": 2,
+  "other_hand_probe": {
+    "excursion_world_m": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "sleeve_displacement_m": {
+      "normalize_only": 0.2,
+      "repaired": 0.0
+    }
+  },
+  "output_space": "fixed mesh local",
+  "position_unit": "m",
+  "raw_audit": {
+    "bad_weight_sum": [
+      "elbow_ring"
+    ],
+    "outside_allowed_joints": {
+      "elbow_ring": [
+        "other_hand"
+      ],
+      "sleeve": [
+        "other_hand"
+      ]
+    },
+    "over_cap": [
+      "elbow_ring"
+    ]
+  },
+  "repaired_bend_z_90_deg_m": {
+    "elbow_center": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "elbow_ring": [
+      0.5,
+      0.5,
+      0.0
+    ],
+    "forearm_tip": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "sleeve": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "upper_anchor": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "repaired_twist_x_120_deg": {
+    "bind_radius_m": 1.0,
+    "pose_radius_m": 0.5,
+    "radius_ratio": 0.5
+  },
+  "repaired_weights": {
+    "elbow_center": {
+      "forearm": 0.5,
+      "upper": 0.5
+    },
+    "elbow_ring": {
+      "forearm": 0.5,
+      "upper": 0.5
+    },
+    "forearm_tip": {
+      "forearm": 1.0
+    },
+    "sleeve": {
+      "upper": 1.0
+    },
+    "upper_anchor": {
+      "upper": 1.0
+    }
+  },
+  "rest_max_displacement_m": {
+    "normalize_only": 0.0,
+    "repaired": 0.0
+  },
+  "schema_version": "skinning-lab/1",
+  "vertex_count": 5
+}

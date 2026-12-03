@@ -1,0 +1,12 @@
+flowchart TD
+  GOAL["冻结必需制品、费用、时限"] --> DAG["构建依赖图并验证无环"]
+  DAG --> READY["按必需性和剩余链选择就绪任务"]
+  READY --> CHECK{"前置证据、槽位、预算、时限、审批均满足？"}
+  CHECK -->|满足| CLAIM["占槽并预留费用"]
+  CLAIM --> RESULT["完成事件释放槽位、结算并记录结果"]
+  RESULT -->|必需任务确定失败| DRAIN["停止新派发，等在途结算"]
+  RESULT -->|可继续| READY
+  CHECK -->|其他候选可派发| READY
+  CHECK -->|有在途任务| RESULT
+  CHECK -->|已静止| DECIDE["按必需目标与门禁记录终态或待决状态"]
+  DRAIN --> DECIDE

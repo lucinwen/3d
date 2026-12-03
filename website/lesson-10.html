@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 10 讲：Multi-view Reconstruction · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-depth.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="10" data-lesson-title="Multi-view Reconstruction"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html" selected>第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 10 讲 <span aria-hidden="true">/</span> 51</p><h1>第 10 讲：Multi-view Reconstruction</h1><p>SIFT/ORB、匹配、RANSAC、极线几何、E/F 矩阵、三角测量、SfM、BA、MVS、COLMAP。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-10-multiview-reconstruction.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（11）</summary><ul><li><a href="math-lab.html#powers-logs">平方、开根、指数与对数</a></li><li><a href="math-lab.html#pinhole-projection">针孔投影与深度反投影</a></li><li><a href="math-lab.html#camera-extrinsics">外参与相机自己的尺子</a></li><li><a href="math-lab.html#stereo-triangulation">双目视差、极线与三角测量</a></li><li><a href="math-lab.html#reprojection-depth">重投影误差、深度误差与往返校验</a></li><li><a href="math-lab.html#pose-alignment">尺度对齐、ATE 与 RPE</a></li><li><a href="math-lab.html#ransac-ba">RANSAC 次数与光束平差（BA）</a></li><li><a href="math-lab.html#gradient-step">损失函数怎样告诉模型往哪走？</a></li><li><a href="math-lab.html#nearest-neighbor-metrics">点云距离：Chamfer 和 Hausdorff</a></li><li><a href="math-lab.html#geometry-f-score">F-score：数有多少点落在容差内</a></li><li><a href="math-lab.html#normal-consistency">法线一致性：面有没有朝向同一边</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 两条视线遇到同一个物点</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 一块木板上重复螺丝会怎样把高度算错？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 改相机而非改指标</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-3"><a href="#section-3">视差</a></li><li class="depth-3"><a href="#section-4">极线几何</a></li><li class="depth-3"><a href="#section-5">三角测量</a></li><li class="depth-2"><a href="#section-6">3. 数据结构</a></li><li class="depth-2"><a href="#section-7">4. 算法</a></li><li class="depth-3"><a href="#section-8">SIFT</a></li><li class="depth-3"><a href="#section-9">ORB</a></li><li class="depth-3"><a href="#section-10">匹配与 RANSAC</a></li><li class="depth-3"><a href="#section-11">SfM</a></li><li class="depth-3"><a href="#section-12">Bundle Adjustment</a></li><li class="depth-3"><a href="#section-13">MVS</a></li><li class="depth-2"><a href="#section-14">5. 工程实现</a></li><li class="depth-2"><a href="#section-15">6. 评价指标</a></li><li class="depth-2"><a href="#section-16">7. 实际案例</a></li><li class="depth-2"><a href="#section-17">8. 面试追问</a></li><li class="depth-2"><a href="#section-18">9. 小测</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 两条视线遇到同一个物点</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 一块木板上重复螺丝会怎样把高度算错？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 改相机而非改指标</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-3"><a href="#section-3">视差</a></li><li class="depth-3"><a href="#section-4">极线几何</a></li><li class="depth-3"><a href="#section-5">三角测量</a></li><li class="depth-2"><a href="#section-6">3. 数据结构</a></li><li class="depth-2"><a href="#section-7">4. 算法</a></li><li class="depth-3"><a href="#section-8">SIFT</a></li><li class="depth-3"><a href="#section-9">ORB</a></li><li class="depth-3"><a href="#section-10">匹配与 RANSAC</a></li><li class="depth-3"><a href="#section-11">SfM</a></li><li class="depth-3"><a href="#section-12">Bundle Adjustment</a></li><li class="depth-3"><a href="#section-13">MVS</a></li><li class="depth-2"><a href="#section-14">5. 工程实现</a></li><li class="depth-2"><a href="#section-15">6. 评价指标</a></li><li class="depth-2"><a href="#section-16">7. 实际案例</a></li><li class="depth-2"><a href="#section-17">8. 面试追问</a></li><li class="depth-2"><a href="#section-18">9. 小测</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 10 讲导读</b></div><h2 id="foundation-entry">入门导览 · 两条视线遇到同一个物点</h2>
+<p><a href="lesson-09.html">第 9 讲</a>中的一个像素只能给一条视线。给同一只椅脚从两台不同位置的相机各拍一次。若能确认两张图中同一个螺丝对应哪两个像素，就拿到了两条视线。理想情况下两条视线交于螺丝位置。<strong>特征</strong>用于区分可观察的局部图样，<strong>匹配</strong>是在不同图中为同一实体提出对应，**三角测量（triangulation）**从对应和相机计算三维点。纹理重复时，匹配本身可能就错了。</p>
+<p><strong>极线</strong>把另一张图的搜索范围限制到与两台相机及第一条视线同平面的图像线附近。<strong>RANSAC</strong>反复从少量观测提议一个模型，再数有多少其他观测与它一致。<strong>SfM</strong>从图像匹配同时估计相机和稀疏结构，**光束平差（bundle adjustment）**联合调整相机与三维点以降低重投影残差。<strong>MVS</strong>用已求出的多视图几何估计更密集的表面。上述步骤依赖共享可见区域和相机运动。只原地旋转时图像方向改变，光心没有平移，无法靠视差求出一般点的绝对深度。</p>
+<h2 id="foundation-example">跟算示例 · 一块木板上重复螺丝会怎样把高度算错？</h2>
+<p>用已经校正的同向教学双相机，水平光心间距 0.12 m，焦距 600 px，主点相同。螺丝左图 380 px，右图 344 px 且位于同一行。把右相机移位后，两幅图归一化横向位置之差为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi mathvariant="normal">/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">b/Z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></span>，乘回焦距是视差 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span>。所以 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>380</mn><mo>−</mo><mn>344</mn><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">d=380-344=36</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">380</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">344</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">36</span></span></span></span></span> px，深度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mn>600</mn><mo>×</mo><mn>0.12</mn><mi mathvariant="normal">/</mi><mn>36</mn><mo>=</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">Z=600\times0.12/36=2.0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">600</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.12/36</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">2.0</span></span></span></span></span> m。若右图错配到了更左 12 px 的同款螺丝，视差变成 48 px，深度就成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mi mathvariant="normal">/</mi><mn>48</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">72/48=1.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">72/48</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.5</span></span></span></span></span> m。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>可追查证据</th>
+<th>正确配对</th>
+<th>重复螺丝错配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左右视差</td>
+<td>36 px</td>
+<td>48 px</td>
+</tr>
+<tr>
+<td>换算深度</td>
+<td>2.0 m</td>
+<td>1.5 m</td>
+</tr>
+<tr>
+<td>横向极线条件</td>
+<td>通过</td>
+<td>同一像素行也可能通过</td>
+</tr>
+<tr>
+<td>第三机位投影或已知木板平面</td>
+<td>可核对</td>
+<td>可出现与其它螺丝不共面</td>
+</tr>
+</tbody>
+</table>
+</div><p>仅靠一条极线约束不能保证选择同一个螺丝。多视图的匹配链可以先扩展为同一实体的 track，再对其中一条观测做遮盖复验。真实相机可能有畸变及一般旋转，先按<a href="lesson-06.html">第 6 讲</a>核对内外参再使用通用投影。</p>
+<h2 id="foundation-check">检查点 · 改相机而非改指标</h2>
+<ol>
+<li><strong>物体加远一倍到 4 m，基线和焦距固定，预期视差多少？</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">72/4=18</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">72/4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span></span> px。观察位移变小，一个像素的小误差会放大到更大的深度比例误差。增加有效基线可以改善远点，但也会降低共享可见面积，并增加遮挡和匹配难度。</li>
+<li><strong>两图缩小一半，还能把 18 px 与 600 px 混用吗？</strong> 缩放后视差和焦距都乘 0.5，分别是 9 px 和 300 px，深度仍 4 m。若焦距沿用 600 px，会把深度虚增一倍。检查缩放与裁剪是否同步更新内参，再看重投影和深度误差。</li>
+</ol>
+</section><article class="lesson-body"><h2 id="section-1">1. 概念</h2>
+<p>多视图重建利用同一场景在不同相机视角下的图片，恢复相机参数和三维结构。输出可包括相机位姿、稀疏/稠密点云、深度图和 Mesh。Multi-view Reconstruction 与 Multi-view Generation 不同：前者从观测恢复，后者生成视图。</p>
+<h2 id="section-2">2. 原理</h2>
+<h3 id="section-3">视差</h3>
+<p>校正双目模型：
+[
+Z=fB/d
+]
+f 为像素焦距，B 为基线，d 为视差。小视差时深度对像素误差更敏感。基线太小深度不敏感，太大则共同视野减少。</p>
+<h3 id="section-4">极线几何</h3>
+<p>两相机光心和空间点形成极平面，与图像平面相交得到极线。像素齐次坐标满足：
+[
+p_2^TFp_1=0
+]
+Fundamental Matrix F 描述像素坐标关系；Essential Matrix E 描述归一化相机坐标关系：
+[
+E=K_2^TFK_1,quad E=[t]_	imes R
+]
+E 可恢复相对旋转和平移方向，但通常不能恢复绝对平移尺度。</p>
+<h3 id="section-5">三角测量</h3>
+<p>多相机观测射线相交/最小化重投影误差以估计三维点。噪声下通常求解最小二乘，线性方法可用 SVD，再进行非线性优化。</p>
+<h2 id="section-6">3. 数据结构</h2>
+<ul>
+<li>Keypoint：位置、尺度、方向。</li>
+<li>Descriptor：局部外观向量。</li>
+<li>Match：两图特征对应。</li>
+<li>Camera：内参、外参、畸变。</li>
+<li>Track：同一 3D 点在多张图中的观测。</li>
+<li>Point3D：XYZ、颜色、误差、Track。</li>
+<li>Camera Graph：图片/相机节点与匹配边。</li>
+</ul>
+<h2 id="section-7">4. 算法</h2>
+<h3 id="section-8">SIFT</h3>
+<p>尺度空间、高斯差分 DoG、关键点定位、方向分配、经典 128 维梯度直方图描述子。对尺度/旋转较鲁棒，但计算较重。</p>
+<h3 id="section-9">ORB</h3>
+<p>FAST 角点 + Oriented BRIEF 二进制描述子，常用 Hamming Distance，速度快但对大尺度变化通常不如 SIFT。</p>
+<h3 id="section-10">匹配与 RANSAC</h3>
+<p>KNN、Lowe Ratio Test、Cross-check 筛选候选匹配；RANSAC 随机采样估计模型并统计 Inliers。RANSAC 降低外点影响，但不能保证模型一定正确。</p>
+<p>迭代次数近似：
+[
+N=rac{log(1-p)}{log(1-w^s)}
+]
+p 为目标成功概率，w 为内点比例，s 为最小采样数。</p>
+<h3 id="section-11">SfM</h3>
+<p>Feature Detection → Matching → Geometric Verification → Camera Pose → Triangulation → Bundle Adjustment → Sparse Reconstruction。
+Incremental SfM 逐步注册相机；Global SfM 利用全局相机关系估计位姿。</p>
+<h3 id="section-12">Bundle Adjustment</h3>
+<p>联合优化相机参数和三维点，使观测与重投影误差最小：
+[
+min_{{C_i},{X_j}}sum_{(i,j)}
+ho(|p_{ij}-pi(C_i,X_j)|^2)
+]
+常用 Gauss-Newton、Levenberg-Marquardt 和稀疏优化。需处理 Gauge Freedom，固定参考相机/尺度。</p>
+<h3 id="section-13">MVS</h3>
+<p>在相机位姿已知基础上进行多视图稠密深度估计、过滤、融合和表面重建。Plane Sweeping/Cost Volume 是经典思路。反光、透明、低纹理、遮挡和重复纹理是困难情况。</p>
+<h2 id="section-14">5. 工程实现</h2>
+<p>COLMAP 常见流程：</p>
+<ol>
+<li>准备同一静态场景的重叠图片。</li>
+<li>feature_extractor。</li>
+<li>sequential_matcher 或 exhaustive_matcher。</li>
+<li>mapper 生成 sparse model。</li>
+<li>image_undistorter。</li>
+<li>patch_match_stereo。</li>
+<li>stereo_fusion。</li>
+<li>后续 Mesh 重建与清理。</li>
+</ol>
+<p>命令示例：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">colmap feature_extractor --database_path database.db --image_path images
+colmap sequential_matcher --database_path database.db
+colmap mapper --database_path database.db --image_path images --output_path sparse
+</code></pre>
+</div><p>具体参数随版本、相机类型和 GPU 构建变化。检查注册图片数、相机位姿、稀疏点云、重投影误差、稠密深度和融合点云，不要只看最终 Mesh。</p>
+<h2 id="section-15">6. 评价指标</h2>
+<ul>
+<li>Match Count / Inlier Ratio。</li>
+<li>Camera Rotation/Translation Error（需坐标和尺度对齐）。</li>
+<li>Reprojection Error（像素）。</li>
+<li>Depth MAE/RMSE。</li>
+<li>Chamfer Distance、F-score、Normal Consistency（需 GT）。</li>
+<li>Completeness/Coverage。</li>
+<li>Multi-view Consistency。</li>
+<li>Mesh Validity / Production Readiness。</li>
+</ul>
+<p>低重投影误差不保证真实几何正确；高 Inlier Ratio 不保证场景深度覆盖充分。</p>
+<h2 id="section-16">7. 实际案例</h2>
+<p>室内场景重建：定义图片和相机参考→构建 Camera Graph→SfM/BA→MVS→深度融合→稠密点云/Mesh→对象级位置、几何级尺寸/形状、关系级邻接/接触/前后约束→多视角重投影验收。</p>
+<h2 id="section-17">8. 面试追问</h2>
+<ul>
+<li>SIFT 与 ORB 的区别？</li>
+<li>RANSAC 如何识别外点？</li>
+<li>F 与 E 有何区别？</li>
+<li>为什么单目 SfM 有尺度歧义？</li>
+<li>SfM 和 MVS 如何分工？</li>
+<li>BA 优化什么？</li>
+<li>重投影误差低但空间结构错误，可能是什么原因？</li>
+</ul>
+<h2 id="section-18">9. 小测</h2>
+<p>解释视差公式；描述 COLMAP 全流程；设计一套区分相机位姿、深度、物体位置和语义关系错误的 Benchmark。</p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-09.html"><span>上一讲</span><strong>第 9 讲 · Image-to-3D</strong></a><a href="lesson-11.html"><span>下一讲</span><strong>第 11 讲 · NeRF</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-stereo-baseline" aria-labelledby="motion-title-stereo-baseline">
+  <figcaption id="motion-title-stereo-baseline">同一个点，为什么拉开相机会增大视差</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="7" value="1" aria-label="两台相机的基线长度">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>基线 B = 0.35 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li><li><strong>基线 B = 0.60 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li><li><strong>基线 B = 0.85 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li><li><strong>基线 B = 1.10 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li><li><strong>基线 B = 1.35 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li><li><strong>基线 B = 1.60 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li><li><strong>基线 B = 1.85 m</strong> · 平行双目示例，固定焦距 240 px、深度 4 m。下方两个投影点相距 fB/Z；基线过大时也可能减少可匹配区域。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-10-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-10-1.svg" data-cv-zoom aria-label="查看大图 · 重复纹理的候选对应如何被 RANSAC 筛选"><img src="assets/course-visual/visual-10-1.svg" alt="左图候选连线有穿越到其他纹理块的错配。右图保留符合该几何模型和误差阈值的实线，虚线表示剔除的候选。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">重复纹理的候选对应如何被 RANSAC 筛选</strong><p>自制重复纹理与对应点，展示用数据拟合几何模型后形成的内、外点示意。真实场景要使用与相机/场景匹配的模型和阈值，并复查剩余系统性错配。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-10-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-10-multiview-reconstruction.md · 候选匹配和 RANSAC；带假对应点的原创纹理条带</span></details></div></figcaption></figure><figure class="course-motion" id="motion-epipolar-search" aria-labelledby="motion-title-epipolar-search">
+  <figcaption id="motion-title-epipolar-search">极线约束怎样缩小匹配范围</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="极线约束怎样缩小匹配范围的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>先圈出右图候选</strong> · 蓝点是左图中的已知特征。在右图里，外观相似的候选可能散布在很多位置。</li><li><strong>只在对应极线附近查找</strong> · 此例已经做过双目校正，极线为水平扫描线。偏离这一行太远的候选可先排除。</li><li><strong>再比对局部描述</strong> · 同一行也可能有多个候选，还要用局部外观、一致性等证据筛选。未校正图像的极线可以是斜线。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-triangulation" aria-labelledby="motion-title-triangulation">
+  <figcaption id="motion-title-triangulation">两条相机射线怎样确定深度</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="两条相机射线怎样确定深度的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>相机 A 的一条射线</strong> · 同一像素可对应蓝线上的多个空间点，两个橙点都是示例候选。</li><li><strong>相机 B 加入匹配</strong> · 两台已知位姿的相机观测到同一个物理点，两条理想射线相交。</li><li><strong>处理测量噪声</strong> · 像素与位姿误差使射线偏移，三维中它们可能不相交。常用重投影一致性来估计空间点。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-bundle-adjustment" aria-labelledby="motion-title-bundle-adjustment">
+  <figcaption id="motion-title-bundle-adjustment">为什么三角测量后还会调整相机</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="为什么三角测量后还会调整相机的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>比较观测和投影</strong> · 绿色是图像中的观测，红色是当前点与相机估计产生的重投影位置，橙线是残差。</li><li><strong>相机和点一起修正</strong> · 在多相机、多观测约束下优化，不同误差来源会同时反映在可优化的参数中。</li><li><strong>两张图的残差同时缩小</strong> · 两个观测像素保持固定，指向它们的残差都缩小。实际目标会聚合更多点和更多相机。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-10-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-10-2.svg" data-cv-zoom aria-label="查看大图 · 从原始照片走到相机、稀疏点和稠密点"><img src="assets/course-visual/visual-10-2.svg" alt="同一场景的三张原片提供视角，下一格展示已配准相机，随后是稀疏点及稠密点。红框圈出稠密结果仍缺少点的遮挡角落。" loading="lazy" decoding="async" width="800" height="531"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">从原始照片走到相机、稀疏点和稠密点</strong><p>图由自制相机和点分布画出，说明 COLMAP 工程流程中的文件和证据。红框示覆盖缺口。没有声称运行 COLMAP 或得到该实际点云。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-10-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-10-multiview-reconstruction.md · COLMAP 工程流程，原创场景与覆盖缺口</span></details></div></figcaption></figure><section class="depth-flow" id="flow-reconstruction-to-mesh" aria-labelledby="flow-reconstruction-to-mesh-heading" data-course-flow>
+      <h2 id="flow-reconstruction-to-mesh-heading">同一把木椅，从照片到可编辑网格</h2>
+      <p class="depth-lead">跟着一把有细横梁的木椅，观察相机、稀疏点、外观重建和生产网格各自保存了什么。案例为教学假设。</p>
+      <ol class="depth-flow-steps" aria-label="流程阶段" hidden>
+        <li><button type="button" aria-controls="flow-reconstruction-to-mesh-stage-1" aria-pressed="true">
+          <span class="depth-step-number">01</span>
+          <strong>拍摄与标尺</strong><span>第 6 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-reconstruction-to-mesh-stage-2" aria-pressed="false">
+          <span class="depth-step-number">02</span>
+          <strong>恢复相机</strong><span>第 10 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-reconstruction-to-mesh-stage-3" aria-pressed="false">
+          <span class="depth-step-number">03</span>
+          <strong>还原外观</strong><span>第 12 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-reconstruction-to-mesh-stage-4" aria-pressed="false">
+          <span class="depth-step-number">04</span>
+          <strong>提取与重拓扑</strong><span>第 16 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-reconstruction-to-mesh-stage-5" aria-pressed="false">
+          <span class="depth-step-number">05</span>
+          <strong>对齐与复核</strong><span>第 29 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-reconstruction-to-mesh-stage-6" aria-pressed="false">
+          <span class="depth-step-number">06</span>
+          <strong>资产验收</strong><span>第 7 讲</span>
+        </button></li></ol>
+      <div class="depth-flow-panels" aria-live="polite">
+        <div class="depth-flow-panel" id="flow-reconstruction-to-mesh-stage-1">
+          <header><h3>把照片变成可标定的观测</h3><a href="lesson-06.html">回读第 6 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>同一把静止木椅、相机、已知长度的标尺。</dd></div>
+          <div><dt>处理</dt><dd>绕椅子拍有重叠的多视角照片，记录图像尺寸、镜头设置和标尺长度，另留几个视角供观察新视图表现。</dd></div>
+          <div><dt>输出</dt><dd>训练照片、留出照片与标尺记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 逐张检查前后椅脚和横梁是否至少出现在若干有视差的清晰画面中。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-reconstruction-to-mesh-stage-2">
+          <header><h3>由对应点恢复相机和稀疏结构</h3><a href="lesson-10.html">回读第 10 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>训练照片、留出照片与标尺记录。</dd></div>
+          <div><dt>处理</dt><dd>从训练照片提取和匹配特征，用几何验证筛除坏匹配，再进行三角测量与光束法平差。把标尺用于确定重建尺度，记录留出视角的位姿获取方式。</dd></div>
+          <div><dt>输出</dt><dd>带相机参数的照片、稀疏点云与尺度记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 画出相机轨迹，查看注册失败的照片和高重投影误差对应的图像区域。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-reconstruction-to-mesh-stage-3">
+          <header><h3>用同一组相机观察新视角</h3><a href="lesson-12.html">回读第 12 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>带相机参数的照片、稀疏点云与尺度记录。</dd></div>
+          <div><dt>处理</dt><dd>用稀疏点初始化经典 3D Gaussian Splatting，训练后以留出相机渲染。第 11 讲的 NeRF 也能用带位姿的图像做新视图合成，可用同一留出视角比较。</dd></div>
+          <div><dt>输出</dt><dd>新视图渲染、相机与稀疏点云的原始记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 对照留出照片，逐视角标记漂浮点、遮挡边附近的误差和看不清的横梁。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-reconstruction-to-mesh-stage-4">
+          <header><h3>把经多视角支持的表面做成可编辑网格</h3><a href="lesson-16.html">回读第 16 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>新视图渲染、相机与稀疏点云的原始记录。</dd></div>
+          <div><dt>处理</dt><dd>以标定图像走多视图立体匹配路线，融合深度并提取初始表面。把新视图标出的高风险区域交给重拓扑和人工检查，重新组织网格后验证细横梁、法线与 UV。</dd></div>
+          <div><dt>输出</dt><dd>可编辑网格、表面来源和待复核部件清单。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 将重拓扑前后的横梁截面叠放，记录表面偏离以及填洞、补面的位置。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-reconstruction-to-mesh-stage-5">
+          <header><h3>区分投影吻合和真实几何吻合</h3><a href="lesson-29.html">回读第 29 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>可编辑网格、表面来源和待复核部件清单。</dd></div>
+          <div><dt>处理</dt><dd>在已拍摄视角核对投影，在标尺坐标中检查整体尺寸。如果有独立量测或扫描，再报告相应的三维误差。</dd></div>
+          <div><dt>输出</dt><dd>带尺度声明、观测覆盖和几何复核证据的网格。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 在同一张记录里保留重投影误差的像素单位和独立尺寸误差的长度单位，并标识未观测区域。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-reconstruction-to-mesh-stage-6">
+          <header><h3>按用途验收可交付资产</h3><a href="lesson-07.html">回读第 7 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>带尺度声明、观测覆盖和几何复核证据的网格。</dd></div>
+          <div><dt>处理</dt><dd>按目标用途检查几何完整性、拓扑、UV、贴图依赖、单位与导入结果，保留横梁等关键部件的检查记录。</dd></div>
+          <div><dt>输出</dt><dd>网格与依赖文件、验收报告、待修改问题。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 在全新目录重新导入，核对实际椅宽、横梁完整性和纹理路径。</p>
+        </div></div>
+      <div class="depth-scenario">
+        <h3>新视角很好看，导出的横梁却断了</h3><p>应先改拓扑，还是先查照片、相机和密集表面？用哪两份中间产物定位断点？</p>
+        <details><summary>查看诊断思路</summary><p>先对照注册照片和重投影，确认横梁在多个有效视角得到观测。再比较重拓扑前的密集点或初始表面与最终网格。原始表面已断就查视角覆盖、匹配或融合。原始表面完整而低模断开，就查重拓扑、简化参数和局部手工修改。</p></details>
+      </div>
+      <p class="depth-sources"><a href="https://colmap.github.io/tutorial.html" rel="noreferrer">COLMAP 官方教程｜SfM 到 MVS</a> · <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" rel="noreferrer">3D Gaussian Splatting 作者项目页｜从稀疏点到新视图</a> · <a href="https://www.matthewtancik.com/nerf" rel="noreferrer">NeRF 作者项目页｜带位姿图像与体渲染</a></p>
+    </section></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

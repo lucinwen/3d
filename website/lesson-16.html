@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第十六讲：Retopology（自动重拓扑与生产级网格优化） · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="16" data-lesson-title="Retopology"><header class="lesson-hero" data-course="2"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-2">生成与重建</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html" selected>第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 16 讲 <span aria-hidden="true">/</span> 51</p><h1>第十六讲：Retopology（自动重拓扑与生产级网格优化）</h1><p>重拓扑、Quad Remeshing、简化、边流、UV/绑定/动画生产约束。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-16-retopology.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（6）</summary><ul><li><a href="math-lab.html#mesh-euler">网格边邻接与欧拉示性数</a></li><li><a href="math-lab.html#cross-normal">叉积、三角面面积与法线</a></li><li><a href="math-lab.html#plane-qem">点到平面距离与 QEM 简化</a></li><li><a href="math-lab.html#endpoint-centroids">顶点均值、端点中心与长度</a></li><li><a href="math-lab.html#nearest-neighbor-metrics">点云距离：Chamfer 和 Hausdorff</a></li><li><a href="math-lab.html#geometry-f-score">F-score：数有多少点落在容差内</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 两个模型的表面一样，为什么只有一个能弯得好？</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 低面数留给哪里？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 过关证据要和资产用途相同</a></li><li class="depth-2"><a href="#section-1">学习目标</a></li><li class="depth-2"><a href="#section-2">1. 概念</a></li><li class="depth-3"><a href="#section-3">Geometry 与 Topology</a></li><li class="depth-3"><a href="#section-4">Retopology</a></li><li class="depth-3"><a href="#section-5">Retopology vs Mesh Simplification</a></li><li class="depth-3"><a href="#section-6">High-poly / Low-poly</a></li><li class="depth-3"><a href="#section-7">角色为何需要 Deformation-aware Topology</a></li><li class="depth-2"><a href="#section-8">2. 网格基础概念</a></li><li class="depth-2"><a href="#section-9">3. 数据结构</a></li><li class="depth-3"><a href="#section-10">Adjacency</a></li><li class="depth-3"><a href="#section-11">Half-edge</a></li><li class="depth-3"><a href="#section-12">Boundary</a></li><li class="depth-3"><a href="#section-13">UV 与拓扑</a></li><li class="depth-2"><a href="#section-14">4. 核心算法</a></li><li class="depth-3"><a href="#section-15">Edge Collapse</a></li><li class="depth-3"><a href="#section-16">QEM（Quadric Error Metrics）</a></li><li class="depth-3"><a href="#section-17">Remeshing</a></li><li class="depth-3"><a href="#section-18">Isotropic / Anisotropic Remeshing</a></li><li class="depth-3"><a href="#section-19">Instant Meshes</a></li><li class="depth-3"><a href="#section-20">QuadriFlow</a></li><li class="depth-3"><a href="#section-21">Feature Detection 与尺寸场</a></li><li class="depth-3"><a href="#section-22">Guided Retopology</a></li><li class="depth-2"><a href="#section-23">5. High-to-Low Baking</a></li><li class="depth-3"><a href="#section-24">Baking</a></li><li class="depth-3"><a href="#section-25">Normal Map</a></li><li class="depth-3"><a href="#section-26">Baking Cage</a></li><li class="depth-3"><a href="#section-27">Tangent Space 与 Object Space Normal</a></li><li class="depth-2"><a href="#section-28">6. Rigging、Skinning 与动画</a></li><li class="depth-2"><a href="#section-29">7. 工程实现与工具</a></li><li class="depth-3"><a href="#section-30">Blender bpy 教学示例：Decimate</a></li><li class="depth-2"><a href="#section-31">8. AI Agent Workflow</a></li><li class="depth-2"><a href="#section-32">9. 评价体系</a></li><li class="depth-3"><a href="#section-33">Geometric Fidelity</a></li><li class="depth-3"><a href="#section-34">Hausdorff Distance</a></li><li class="depth-3"><a href="#section-35">Normal Consistency</a></li><li class="depth-3"><a href="#section-36">Mesh Quality</a></li><li class="depth-3"><a href="#section-37">Topology Quality</a></li><li class="depth-3"><a href="#section-38">Feature Preservation</a></li><li class="depth-3"><a href="#section-39">Deformation Quality</a></li><li class="depth-3"><a href="#section-40">UV / Baking</a></li><li class="depth-3"><a href="#section-41">Production Efficiency</a></li><li class="depth-2"><a href="#section-42">10. 实际案例：AI 角色进入 UE</a></li><li class="depth-2"><a href="#section-43">11. 面试追问</a></li><li class="depth-2"><a href="#section-44">12. 小测</a></li><li class="depth-2"><a href="#section-45">参考资料</a></li><li class="depth-2"><a href="#section-46">图片与图示清单</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 两个模型的表面一样，为什么只有一个能弯得好？</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 低面数留给哪里？</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 过关证据要和资产用途相同</a></li><li class="depth-2"><a href="#section-1">学习目标</a></li><li class="depth-2"><a href="#section-2">1. 概念</a></li><li class="depth-3"><a href="#section-3">Geometry 与 Topology</a></li><li class="depth-3"><a href="#section-4">Retopology</a></li><li class="depth-3"><a href="#section-5">Retopology vs Mesh Simplification</a></li><li class="depth-3"><a href="#section-6">High-poly / Low-poly</a></li><li class="depth-3"><a href="#section-7">角色为何需要 Deformation-aware Topology</a></li><li class="depth-2"><a href="#section-8">2. 网格基础概念</a></li><li class="depth-2"><a href="#section-9">3. 数据结构</a></li><li class="depth-3"><a href="#section-10">Adjacency</a></li><li class="depth-3"><a href="#section-11">Half-edge</a></li><li class="depth-3"><a href="#section-12">Boundary</a></li><li class="depth-3"><a href="#section-13">UV 与拓扑</a></li><li class="depth-2"><a href="#section-14">4. 核心算法</a></li><li class="depth-3"><a href="#section-15">Edge Collapse</a></li><li class="depth-3"><a href="#section-16">QEM（Quadric Error Metrics）</a></li><li class="depth-3"><a href="#section-17">Remeshing</a></li><li class="depth-3"><a href="#section-18">Isotropic / Anisotropic Remeshing</a></li><li class="depth-3"><a href="#section-19">Instant Meshes</a></li><li class="depth-3"><a href="#section-20">QuadriFlow</a></li><li class="depth-3"><a href="#section-21">Feature Detection 与尺寸场</a></li><li class="depth-3"><a href="#section-22">Guided Retopology</a></li><li class="depth-2"><a href="#section-23">5. High-to-Low Baking</a></li><li class="depth-3"><a href="#section-24">Baking</a></li><li class="depth-3"><a href="#section-25">Normal Map</a></li><li class="depth-3"><a href="#section-26">Baking Cage</a></li><li class="depth-3"><a href="#section-27">Tangent Space 与 Object Space Normal</a></li><li class="depth-2"><a href="#section-28">6. Rigging、Skinning 与动画</a></li><li class="depth-2"><a href="#section-29">7. 工程实现与工具</a></li><li class="depth-3"><a href="#section-30">Blender bpy 教学示例：Decimate</a></li><li class="depth-2"><a href="#section-31">8. AI Agent Workflow</a></li><li class="depth-2"><a href="#section-32">9. 评价体系</a></li><li class="depth-3"><a href="#section-33">Geometric Fidelity</a></li><li class="depth-3"><a href="#section-34">Hausdorff Distance</a></li><li class="depth-3"><a href="#section-35">Normal Consistency</a></li><li class="depth-3"><a href="#section-36">Mesh Quality</a></li><li class="depth-3"><a href="#section-37">Topology Quality</a></li><li class="depth-3"><a href="#section-38">Feature Preservation</a></li><li class="depth-3"><a href="#section-39">Deformation Quality</a></li><li class="depth-3"><a href="#section-40">UV / Baking</a></li><li class="depth-3"><a href="#section-41">Production Efficiency</a></li><li class="depth-2"><a href="#section-42">10. 实际案例：AI 角色进入 UE</a></li><li class="depth-2"><a href="#section-43">11. 面试追问</a></li><li class="depth-2"><a href="#section-44">12. 小测</a></li><li class="depth-2"><a href="#section-45">参考资料</a></li><li class="depth-2"><a href="#section-46">图片与图示清单</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 16 讲导读</b></div><h2 id="foundation-entry">入门导览 · 两个模型的表面一样，为什么只有一个能弯得好？</h2>
+<p>把一只袖子想成针线缝出的布。<strong>几何形状</strong>说针脚在哪里，<strong>拓扑</strong>说哪些针脚彼此相连。你可以在同一个圆柱表面放很密的一堆短边，也可以沿肘关节摆有方向的横向边环。两个静止外观看起来接近，转动肘时却由不同的面承受拉伸。**重拓扑（Retopology）**在尽量保持形状的同时重新组织连面、面密度和边流。边环是沿相邻边接续的一串边，经常可环绕关节支撑变形。</p>
+<p><strong>减面</strong>主要减少面或顶点数量，能用于远处显示或降低成本。<strong>四边形重网格</strong>从输入表面组织一批四边形，往往需人工检查关键环和接缝。<strong>顶点权重</strong>决定顶点受每根骨头影响多少。UV 是大体上把网格表面铺到二维图上的坐标，烘焙则把高模的表面细节转移到低模的贴图。<a href="lesson-01.html">第 1 讲</a>解释网格，<a href="lesson-02.html">第 2 讲</a>解释 UV。保形、保 UV 与保动态变形须分别查。</p>
+<h2 id="foundation-example">跟算示例 · 低面数留给哪里？</h2>
+<p>用教学袖筒。每圈 8 个等距顶点、每相邻环之间 8 个四边面，不计袖口盖面和身体连接。方案 A 仅有三环（肩侧、肘心、腕侧），两段带共 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>8</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">2\times8=16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span></span> 个四边面。方案 B 用五环，在肘两侧各加一环，四段带共 32 面。若每个四边面三角化一次，三角形分别 32 与 64 个。轮廓与蒙皮独立审核前，先记录目标平台给这一部件多少面预算。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>环位置</th>
+<th style="text-align:right">肩侧</th>
+<th style="text-align:right">肘前</th>
+<th style="text-align:right">肘心</th>
+<th style="text-align:right">肘后</th>
+<th style="text-align:right">腕侧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方案 B 示例，前臂骨权重</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">0.50</td>
+<td style="text-align:right">0.75</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+</div><p>其余权重给上臂骨，逐环总和是 1。环宽度和环间距决定过渡在空间中的位置。方案 A 即使肘心也是各半，也缺两侧位置控制过渡。若肘内侧模型弯折时夹扁，可先定格验证边环与权重定位，再决定加边环、改权重或换求值方式。示例面数是上限分配的手算，真实模型还需接缝、材质分段和活动范围测量。深入机制见<a href="lesson-35.html">第 35 讲</a>。</p>
+<h2 id="foundation-check">检查点 · 过关证据要和资产用途相同</h2>
+<ol>
+<li><strong>若每圈升到 12 点但仍只有五环，开口袖筒增加多少个四边面？</strong> 四段从每段 8 面变 12 面，增加 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>12</mn><mo>−</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">4(12-8)=16</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mopen">(</span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">8</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">16</span></span></span></span></span> 面。该改动增加环周轮廓分辨率，沿手臂方向的环采样仍一样。</li>
+<li><strong>静态剪影完全重合，能跳过 90° 屈肘检查吗？</strong> 静态剪影只能证明当前投影。检查正侧姿势、内外侧边长和自交，确认引擎中的蒙皮导入及关键动作。若验收角色需要看到肩部过渡，选能暴露肘内侧的相机而不复用正面截图。</li>
+</ol>
+</section><article class="lesson-body"><blockquote>
+<p>课程 2：3D 生成模型与重建。教学归档；测验和实践尚未验收。</p>
+</blockquote>
+<h2 id="section-1">学习目标</h2>
+<p>理解 Retopology、High/Low-poly、Edge Flow、Half-edge、QEM、Edge Collapse、Quad Remeshing、Instant Meshes、QuadriFlow、Shrinkwrap、High-to-Low Baking、Normal Map、Rigging/Skinning、Pose Validation、Benchmark，以及 AI Agent 自动化生产。</p>
+<h2 id="section-2">1. 概念</h2>
+<h3 id="section-3">Geometry 与 Topology</h3>
+<p>Geometry 描述顶点位置和曲面形态；Topology 描述顶点、边、面如何连接。Mesh 可表示为 M=(V,E,F)。</p>
+<h3 id="section-4">Retopology</h3>
+<p>在尽量保持原始几何形状的前提下，重新构建更适合目标用途的网格连接结构。重拓扑后 Geometry(M_new)≈Geometry(M_source)，但 Topology(M_new) 与 Topology(M_source) 不同。</p>
+<h3 id="section-5">Retopology vs Mesh Simplification</h3>
+<ul>
+<li>Mesh Simplification 主要减少顶点和面片，尽量保持几何外观，不保证重新设计边流。</li>
+<li>Retopology 更关注拓扑结构、边流、面片分布和目标生产用途。
+两者可组合但不可互相替代。</li>
+</ul>
+<h3 id="section-6">High-poly / Low-poly</h3>
+<p>没有绝对统一的面数阈值，取决于平台、镜头、角色重要性、同屏数量、动画和性能预算。</p>
+<h3 id="section-7">角色为何需要 Deformation-aware Topology</h3>
+<p>角色会眨眼、张嘴、转头、弯肘、弯膝、行走和奔跑。合理拓扑有助于变形，但不能保证动画自动正确。</p>
+<h2 id="section-8">2. 网格基础概念</h2>
+<ul>
+<li>Vertex：位置 (x,y,z)，还可能关联法线、UV、颜色、权重等属性。</li>
+<li>Edge：连接两个顶点。</li>
+<li>Face：由边和顶点围成，常见 Triangle、Quad、N-gon。</li>
+<li>Edge Loop：连续边循环。</li>
+<li>Edge Flow：边整体沿着几何结构、曲率和变形方向的组织方式。</li>
+<li>Pole：顶点连接边数与规则网格不同的位置。</li>
+<li>Valence：顶点连接边数。规则 Quad Mesh 的普通内部顶点通常 valence 4；边界顶点可以不同。内部 valence 3 或 5 常是非常规顶点，不必然错误。</li>
+<li>Curvature：平均曲率 H=(k1+k2)/2，高斯曲率 K=k1*k2。高曲率和特征变化区域通常需要更多几何表达。</li>
+</ul>
+<h2 id="section-9">3. 数据结构</h2>
+<h3 id="section-10">Adjacency</h3>
+<p>邻接关系记录顶点、边、面的邻居，支持局部拓扑操作。</p>
+<h3 id="section-11">Half-edge</h3>
+<p>将无向边拆成两个相反方向的有向半边。典型字段：</p>
+<ul>
+<li>Origin：起点</li>
+<li>Twin：对向半边</li>
+<li>Next / Prev：当前面环上的下一条/上一条半边</li>
+<li>Face：所属面
+Half-edge 有助于邻接遍历、Edge Collapse 和局部拓扑更新。它是常见网格数据结构之一，不代表 Blender 唯一的底层表示。</li>
+</ul>
+<h3 id="section-12">Boundary</h3>
+<p>Boundary Edge 通常只被一个面使用。需要保留开放曲面边界、眼口结构、衣物开口和 UV Seam 等，不能随意跨越或塌陷。</p>
+<h3 id="section-13">UV 与拓扑</h3>
+<p>UV 将三维表面映射到二维纹理空间。拓扑变化后，旧顶点索引和 UV 对应通常不再一一匹配，需重新展开或通过表面对应关系烘焙纹理。</p>
+<h2 id="section-14">4. 核心算法</h2>
+<h3 id="section-15">Edge Collapse</h3>
+<p>将边 e=(v1,v2) 合并为新顶点 v_new，并更新或删除相关面片，减少顶点、边和面。关键是选择候选边和新顶点位置。</p>
+<h3 id="section-16">QEM（Quadric Error Metrics）</h3>
+<p>Garland &amp; Heckbert 1997 的经典网格简化方法。对平面 ax+by+cz+d=0，令 p=(a,b,c,d)^T、x=(x,y,z,1)^T，若平面法线归一化：
+[
+E(x)=(p^Tx)^2=x^T(pp^T)x
+]
+定义 K_p=pp^T。顶点周围相邻面的误差矩阵累积：
+[
+Q_v=\sum_i K_i
+]
+Edge Collapse v1,v2→v_new 时：
+[
+Q_{new}=Q_{v1}+Q_{v2}
+]
+候选新位置 x 的误差：
+[
+E(x)=x^TQ_{new}x
+]
+算法选择误差较低的操作迭代简化。QEM 主要关注几何近似，不天然保证动画边流、UV、非流形修复或生产拓扑。</p>
+<h3 id="section-17">Remeshing</h3>
+<p>重新离散化表面，可调整顶点分布、面片大小、三角形质量、四边形占比和特征对齐。Remeshing 与 Retopology 有重叠，但 Retopology 更强调目标用途和生产结构。</p>
+<h3 id="section-18">Isotropic / Anisotropic Remeshing</h3>
+<ul>
+<li>Isotropic：边长和面片形状尽量均匀。</li>
+<li>Anisotropic：允许沿特定方向拉伸网格，以适应细长结构、特征边和曲面方向。
+各向同性不保证角色动画 Edge Flow 正确。</li>
+</ul>
+<h3 id="section-19">Instant Meshes</h3>
+<p>Jakob et al., SIGGRAPH Asia 2015。使用方向场（orientation field）和位置场（position field）引导边方向与顶点位置，生成 isotropic 或 quad-dominant 网格，可处理点云、扫描和三角网格。自动结果仍不保证符合所有角色动画需求。</p>
+<h3 id="section-20">QuadriFlow</h3>
+<p>Huang et al., 2018。建立在 Instant Meshes 思路上，重点减少位置场奇异性，以改善四边形网格规则性。论文使用全局最小费用网络流等约束机制。奇异点不一定能完全消除；目标是减少不利奇异性。QuadriFlow 是自动 Quad Remeshing，不等于角色动画拓扑设计。</p>
+<h3 id="section-21">Feature Detection 与尺寸场</h3>
+<p>自动系统可检测几何特征（Curvature、Normal Variation、Sharp Edges、Boundary）、语义特征（部件分割、关键点、语义区域）和动画特征（关节、运动方向、变形强度）。</p>
+<p>可定义局部网格尺寸场 h(x)，例如教学示意：
+[
+h(x)=\frac{h_0}{1+\lambda C(x)}
+]
+其中 C(x) 是归一化特征强度。实际系统应融合曲率、语义重要性和变形需求。</p>
+<h3 id="section-22">Guided Retopology</h3>
+<p>用户可指定边流方向、重要轮廓、关节区域、面数预算、边界约束和对称性。几何本身无法唯一决定最佳拓扑；同一形状用于静态展示、游戏动画、面部动画或 VR 时要求不同。</p>
+<h2 id="section-23">5. High-to-Low Baking</h2>
+<h3 id="section-24">Baking</h3>
+<p>将高模信息投射并记录到低模纹理或属性中，常见包括 Normal、AO、Curvature、Base Color、Roughness、Metallic。</p>
+<h3 id="section-25">Normal Map</h3>
+<p>通过纹理 RGB 编码法线方向，改变着色时的光照法线，不会真正改变低模几何轮廓，不能替代影响轮廓的大型几何。</p>
+<h3 id="section-26">Baking Cage</h3>
+<p>低模外侧的投射笼形网格，射线从 Cage 发射到高模表面，读取对应属性并写入低模 UV 纹理。Cage 不当可能导致错误投射、黑块和部件串扰。</p>
+<h3 id="section-27">Tangent Space 与 Object Space Normal</h3>
+<ul>
+<li>Tangent Space：在局部切线基中表达法线，常用于动态游戏角色。</li>
+<li>Object Space：在物体局部坐标中表达法线，适用于特定静态资产等工作流。
+UV Seam、Tangent Basis、Padding 和法线设置不一致会导致接缝伪影。</li>
+</ul>
+<h2 id="section-28">6. Rigging、Skinning 与动画</h2>
+<p>Rigging 建立骨骼层级，如 Root→Pelvis→Spine→Neck→Head。</p>
+<p>Linear Blend Skinning：
+[
+v'=\sum_{i=1}^{K}w_iT_iv
+]
+v 是原始顶点，T_i 是骨骼变换，w_i 是权重，通常要求权重和为 1。拓扑影响顶点密度、权重分布和局部变形表达能力。</p>
+<p>Pose-based Validation 使用标准动作：抬手、弯肘、握拳、转头、张嘴、抬腿、深蹲、踮脚。检查 Volume Preservation、Surface Distortion、Self-intersection、Skinning Stability 和 Silhouette Stability。静态网格通过不代表动画通过。</p>
+<h2 id="section-29">7. 工程实现与工具</h2>
+<ul>
+<li>Blender / bpy：建模、Shrinkwrap、Remesh、UV、Baking、Rigging 和自动化。</li>
+<li>Instant Meshes：方向场自动重网格化。</li>
+<li>QuadriFlow：自动四边形网格生成。</li>
+<li>ZBrush ZRemesher：雕刻模型自动重拓扑。</li>
+<li>Open3D / Trimesh：几何检查、点云和网格处理。</li>
+</ul>
+<p>Blender 常见操作：</p>
+<ul>
+<li>Shrinkwrap：将新网格贴近目标表面；不负责设计 Edge Flow。</li>
+<li>Remesh：重新生成表面网格；Voxel Remesh 不等于角色 Quad Retopology。</li>
+<li>Decimate：减少复杂度，不保证动画拓扑。</li>
+<li>角色 Retopology：自动基础拓扑 + 关键区域人工修正。</li>
+</ul>
+<h3 id="section-30">Blender bpy 教学示例：Decimate</h3>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import bpy
+
+source = bpy.context.active_object
+if source is None or source.type != "MESH":
+    raise RuntimeError("Please select a mesh object")
+
+bpy.ops.object.duplicate()
+low = bpy.context.active_object
+low.name = source.name + "_processed"
+
+decimate = low.modifiers.new("MeshReduction", "DECIMATE")
+decimate.ratio = 0.25
+
+bpy.context.view_layer.objects.active = low
+bpy.ops.object.modifier_apply(modifier=decimate.name)
+
+bpy.ops.wm.obj_export(
+    filepath="//processed.obj",
+    export_selected_objects=True
+)
+</code></pre>
+</div><p>此代码是 Mesh Reduction 示例，不是自动 Quad Retopology。</p>
+<p>外部工具调用示意：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import subprocess
+from pathlib import Path
+
+input_mesh = Path("source.obj")
+output_mesh = Path("retopo.obj")
+command = [
+    "instant-meshes", str(input_mesh),
+    "-o", str(output_mesh), "-f", "30000"
+]
+result = subprocess.run(
+    command, capture_output=True, text=True, timeout=600
+)
+if result.returncode != 0:
+    raise RuntimeError(result.stderr)
+if not output_mesh.exists():
+    raise RuntimeError("Retopology output missing")
+</code></pre>
+</div><p>命令行参数必须以实际安装版本的 --help 为准；该代码是集成示意，不保证适用于所有编译版本。</p>
+<h2 id="section-31">8. AI Agent Workflow</h2>
+<ol>
+<li>Mesh Analyzer：检查面数、拓扑、曲率、边界和法线。</li>
+<li>Task Planner：判断静态道具、角色、面部动画或其他用途。</li>
+<li>Strategy Selection：选择 QEM、Instant Meshes、QuadriFlow、Guided Retopology 或人工方案。</li>
+<li>Execution：运行工具并记录参数。</li>
+<li>Validation：几何误差、拓扑、面数、边流、UV、烘焙。</li>
+<li>Failure Diagnosis：按失败类型调整参数或切换策略。</li>
+<li>Human-in-the-loop：高风险结果人工审批。</li>
+<li>Delivery：输出模型、配置、报告和可追溯证据。</li>
+</ol>
+<p>Agent 的价值不只是 Tool Calling，而是任务判断、工具编排、质量验证和异常恢复。</p>
+<h2 id="section-32">9. 评价体系</h2>
+<h3 id="section-33">Geometric Fidelity</h3>
+<p>双向 Chamfer Distance：
+[
+CD(P,Q)=\frac1{|P|}\sum_{p\in P}\min_{q\in Q}|p-q|^2+
+\frac1{|Q|}\sum_{q\in Q}\min_{p\in P}|q-p|^2
+]
+需统一坐标、尺度、采样和距离协议。</p>
+<h3 id="section-34">Hausdorff Distance</h3>
+<p>[
+d_H(P,Q)=\max{\sup_{p\in P}\inf_{q\in Q}d(p,q),\sup_{q\in Q}\inf_{p\in P}d(p,q)}
+]
+关注最坏情况偏差，对离群点敏感，可报告 P95 等分位数。</p>
+<h3 id="section-35">Normal Consistency</h3>
+<p>[
+NC=\frac1N\sum_i n_i^{high}\cdot n_i^{low}
+]
+需要先建立可靠表面对应关系，不能直接比较不同模型任意顶点的法线。</p>
+<h3 id="section-36">Mesh Quality</h3>
+<p>Triangle/Quad Aspect Ratio、Edge Length Distribution、Minimum/Maximum Angle、Scaled Jacobian、Degenerate Faces。长条面不必然错误，需结合曲面方向和用途。</p>
+<h3 id="section-37">Topology Quality</h3>
+<p>统计 Valence Distribution、Non-manifold Edges、Boundary Edges、Singularities、Connected Components、Self-intersection。</p>
+<h3 id="section-38">Feature Preservation</h3>
+<p>Curvature Error、Silhouette Error、Sharp Feature Preservation。</p>
+<h3 id="section-39">Deformation Quality</h3>
+<p>使用统一 Rig、Skinning、Pose 和参考标准，评价 Volume Change、Surface Distortion、Penetration、Silhouette 和动画稳定性。</p>
+<h3 id="section-40">UV / Baking</h3>
+<p>检查 UV Overlap（区分有意镜像重叠）、Stretching、Padding、Seam、Normal Baking Error 和 Texture Completeness。</p>
+<h3 id="section-41">Production Efficiency</h3>
+<p>Face Count、Processing Time、UV Pass、Bake Pass、Rig Pass、Engine Import Pass、Production Pass Rate。</p>
+<h2 id="section-42">10. 实际案例：AI 角色进入 UE</h2>
+<ol>
+<li>分析源模型：面数、法线、连通性、非流形、自相交、UV。</li>
+<li>设定目标面数预算（示例 30,000 triangles，不是行业标准）。</li>
+<li>语义分区：Head、Torso、Arms、Hands、Legs、Hair、Clothing、Accessories。</li>
+<li>自动生成基础拓扑，再人工修正面部、肩膀、肘部、膝盖和手指。</li>
+<li>Shrinkwrap 贴合高模。</li>
+<li>UV Unwrapping、Cage、Normal/AO/Curvature Baking。</li>
+<li>Rigging、Skinning、BlendShape（如需要）。</li>
+<li>Idle/Walk/Run/Jump/Attack/Facial Expression 测试。</li>
+<li>UE 导入、材质、骨骼、动画、碰撞、性能和 LOD 验收。</li>
+</ol>
+<h2 id="section-43">11. 面试追问</h2>
+<ol>
+<li>Retopology 是什么？</li>
+<li>Retopology 与 Mesh Simplification 区别？</li>
+<li>为什么角色需要 Quad Topology？</li>
+<li>什么是 Edge Flow？</li>
+<li>Vertex Valence 是什么？</li>
+<li>Half-edge 是什么？</li>
+<li>QEM 的推导与 Edge Collapse 代价如何计算？</li>
+<li>Orientation Field 是什么？</li>
+<li>Instant Meshes 的原理？</li>
+<li>QuadriFlow 相比 Instant Meshes 的改进？</li>
+<li>为什么自动重拓扑不保证动画质量？</li>
+<li>Shrinkwrap 的作用与局限？</li>
+<li>High-to-Low Baking 是什么？</li>
+<li>拓扑如何影响 Skinning？</li>
+<li>如何设计 Retopology Benchmark？</li>
+<li>如何让 Agent 自动执行并验收重拓扑？</li>
+</ol>
+<h2 id="section-44">12. 小测</h2>
+<p>基础题：</p>
+<ol>
+<li>Retopology 的目标是什么？</li>
+<li>Mesh Simplification 与 Retopology 有何区别？</li>
+<li>规则 Quad Mesh 普通内部顶点通常是多少 Valence？</li>
+<li>Half-edge Twin 表示什么？</li>
+<li>QEM 主要解决什么问题？</li>
+<li>Instant Meshes 如何引导网格方向？</li>
+<li>Normal Map 能否改变真实几何轮廓？</li>
+<li>为什么需要 Pose-based Validation？</li>
+<li>QuadriFlow 为什么关注奇异点？</li>
+<li>Chamfer 低能否证明动画质量好？</li>
+</ol>
+<p>高阶题：</p>
+<ol>
+<li>将 500,000 三角面 AI 角色处理为游戏资产，设计完整方案并解释为何不能只用 QEM。</li>
+<li>从平面方程推导 QEM 的 Kp、Qv 和 Edge Collapse 误差。</li>
+<li>为腾讯混元建立自动重拓扑 Benchmark：数据集、算法对比、指标、失败分类和生产验收。</li>
+</ol>
+<p>建议评分：概念 15%，数据结构 15%，算法 25%，工程 20%，评测和生产 25%。完成小测和实践后才能标记 mastered。</p>
+<h2 id="section-45">参考资料</h2>
+<ul>
+<li>Garland &amp; Heckbert, Surface Simplification Using Quadric Error Metrics, SIGGRAPH 1997.</li>
+<li>Jakob et al., Instant Field-Aligned Meshes, SIGGRAPH Asia 2015. <a href="https://rgl.epfl.ch/publications/Jakob2015Instant">https://rgl.epfl.ch/publications/Jakob2015Instant</a></li>
+<li>Huang et al., QuadriFlow: A Scalable and Robust Method for Quadrangulation, 2018. <a href="https://stanford.edu/~jingweih/papers/quadriflow/">https://stanford.edu/~jingweih/papers/quadriflow/</a></li>
+<li>Blender Manual: <a href="https://docs.blender.org/manual/en/latest/">https://docs.blender.org/manual/en/latest/</a></li>
+<li>Blender Python API: <a href="https://docs.blender.org/api/current/">https://docs.blender.org/api/current/</a></li>
+<li>Open3D: <a href="https://www.open3d.org/">https://www.open3d.org/</a></li>
+<li>Trimesh: <a href="https://trimesh.org/">https://trimesh.org/</a></li>
+</ul>
+<h2 id="section-46">图片与图示清单</h2>
+<p>本讲聊天内容中的图片为图片查询/示意图，不等于已取得原始二进制图片。原始图片文件未随本 Markdown 自动归档。恢复时需逐一核对原始图像、顺序和出处：</p>
+<ol>
+<li>High-poly sculpt vs clean low-poly retopology.</li>
+<li>Face / eye / mouth edge loops.</li>
+<li>Triangle / Quad / N-gon topology.</li>
+<li>Vertex valence 3/4/5.</li>
+<li>Curvature visualization.</li>
+<li>Half-edge structure.</li>
+<li>UV seams and checker texture.</li>
+<li>Edge Collapse before/after.</li>
+<li>QEM plane error.</li>
+<li>Instant Meshes orientation field.</li>
+<li>QuadriFlow singularity comparison.</li>
+<li>Shrinkwrap high/low mesh.</li>
+<li>High-to-low normal baking and cage.</li>
+<li>Tangent-space vs object-space normal.</li>
+<li>Rigging, skinning and joint deformation.</li>
+<li>Blender, Instant Meshes, QuadriFlow, ZRemesher, Open3D and Trimesh interfaces.</li>
+<li>Retopology Benchmark examples.</li>
+<li>AI character to Unreal Engine production pipeline.</li>
+</ol>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-15.html"><span>上一讲</span><strong>第 15 讲 · Shape Generation</strong></a><a href="lesson-17.html"><span>下一讲</span><strong>第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-edge-loops" aria-labelledby="motion-title-edge-loops">
+  <figcaption id="motion-title-edge-loops">弯曲前后，哪一段网格承担了变形？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="5" value="1" aria-label="手臂弯曲角度">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>弯曲 0°</strong> · 两条示意手臂的外轮廓相同。右侧在关节附近预留更多横向边环。</li><li><strong>弯曲 15°</strong> · 两条手臂使用同一示意权重分布。沿外侧观察，密集边环把过渡分到更多面，实际效果还取决于权重。</li><li><strong>弯曲 30°</strong> · 两条手臂使用同一示意权重分布。沿外侧观察，密集边环把过渡分到更多面，实际效果还取决于权重。</li><li><strong>弯曲 45°</strong> · 两条手臂使用同一示意权重分布。沿外侧观察，密集边环把过渡分到更多面，实际效果还取决于权重。</li><li><strong>弯曲 60°</strong> · 两条手臂使用同一示意权重分布。沿外侧观察，密集边环把过渡分到更多面，实际效果还取决于权重。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-baking-cage" aria-labelledby="motion-title-baking-cage">
+  <figcaption id="motion-title-baking-cage">烘焙笼放错，高模凸起会怎样漏掉？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="烘焙笼放错，高模凸起会怎样漏掉？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>放置表面</strong> · 蓝线是目标低模，橙线是要采样的高模截面。绿色线示意一层起射笼。</li><li><strong>起射过低</strong> · 起射笼穿进凸起时，一些向下射线的起点已经低于目标表面，示意箭头错过凸起。</li><li><strong>圈住凸起</strong> · 调整笼后，这五条示意射线都记录到高模交点。复杂部件仍须检查打到错件、背面或远端的情况。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-16-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-16-2.svg" data-cv-zoom aria-label="查看大图 · 同一块烘焙表面在 UV 接缝两侧怎么查法线"><img src="assets/course-visual/visual-16-2.svg" alt="同一曲面和高光。左图高光连续穿过接缝，右图在接缝两侧错位并出现明暗突变。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">同一块烘焙表面在 UV 接缝两侧怎么查法线</strong><p>固定高低模、姿态、观察方向与光位。右图把接缝某侧重建法线错误单独画出。UV 接缝本身不必然导致错缝，实际排查还要核对两侧切线空间、硬边和贴图扩边。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-16-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-16-retopology.md · UV Seam 与 Normal Baking；同视角的原创接缝诊断</span></details></div></figcaption></figure><figure class="cv-figure" id="visual-16-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-16-1.svg" data-cv-zoom aria-label="查看大图 · 相同弯肘姿态比较直接简化和变形边流"><img src="assets/course-visual/visual-16-1.svg" alt="同一弯肘轮廓，直接简化后斜三角跨过弯折处形成尖折，面向变形的环线在弯折处有多条截面边。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">相同弯肘姿态比较直接简化和变形边流</strong><p>共用高模外形、示意骨架、弯曲方向与相机，画出两类典型低模。红框示意尖折检查点。真实质量需在同一动作和权重设置下对照。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-16-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-16-retopology.md · 变形质量与边循环；原创弯肘剖示</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

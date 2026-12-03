@@ -1,0 +1,175 @@
+{
+  "schema_version": "spring-bone-lab/1",
+  "fixture": "synthetic 2D two-link chain and one moving circle",
+  "duration_s": 4,
+  "position_unit": "m",
+  "fixed_step_s": 0.008333333333333333,
+  "hitch_duration_s": 0.13333333333333333,
+  "penetration_tolerance_m": 1e-06,
+  "scenarios": {
+    "fixed_30fps": {
+      "render_frames": 120,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 480,
+      "max_steps_per_render_frame": 4,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 3840,
+      "max_pre_contact_penetration_m": 0.017851009793,
+      "max_post_solve_penetration_m": 0.000911487997,
+      "penetrating_tip_samples_over_tolerance": 218,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 3.213640370779
+    },
+    "fixed_60fps": {
+      "render_frames": 240,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 480,
+      "max_steps_per_render_frame": 2,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 3840,
+      "max_pre_contact_penetration_m": 0.017851009793,
+      "max_post_solve_penetration_m": 0.000911487997,
+      "penetrating_tip_samples_over_tolerance": 218,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 3.213640370779
+    },
+    "fixed_90fps": {
+      "render_frames": 360,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 480,
+      "max_steps_per_render_frame": 2,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 3840,
+      "max_pre_contact_penetration_m": 0.017851009793,
+      "max_post_solve_penetration_m": 0.000911487997,
+      "penetrating_tip_samples_over_tolerance": 218,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 3.213640370779
+    },
+    "fixed_60fps_collision_off": {
+      "render_frames": 240,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 480,
+      "max_steps_per_render_frame": 2,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 0,
+      "max_pre_contact_penetration_m": 0.146667101186,
+      "max_post_solve_penetration_m": 0.146667101186,
+      "penetrating_tip_samples_over_tolerance": 392,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 4.397927100312
+    },
+    "fixed_60fps_one_collision_pass": {
+      "render_frames": 240,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 480,
+      "max_steps_per_render_frame": 2,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 960,
+      "max_pre_contact_penetration_m": 0.018626594968,
+      "max_post_solve_penetration_m": 0.009129829874,
+      "penetrating_tip_samples_over_tolerance": 192,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 3.172533928096
+    },
+    "fixed_hitch_unlimited": {
+      "render_frames": 233,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 480,
+      "max_steps_per_render_frame": 16,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 3840,
+      "max_pre_contact_penetration_m": 0.017851009793,
+      "max_post_solve_penetration_m": 0.000911487997,
+      "penetrating_tip_samples_over_tolerance": 218,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 3.213640370779
+    },
+    "fixed_hitch_cap_4_reset": {
+      "render_frames": 233,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 3.9,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 468,
+      "max_steps_per_render_frame": 4,
+      "dropped_steps": 12,
+      "reset_count": 1,
+      "solver_collision_queries": 3744,
+      "max_pre_contact_penetration_m": 0.017851009793,
+      "max_post_solve_penetration_m": 0.000911487997,
+      "penetrating_tip_samples_over_tolerance": 214,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 3.213640370779
+    },
+    "variable_hitch_one_step_per_frame": {
+      "render_frames": 233,
+      "end_input_time_s": 4.0,
+      "covered_solver_time_s": 4.0,
+      "unconsumed_fractional_frame_time_s": 0.0,
+      "executed_steps": 233,
+      "max_steps_per_render_frame": 1,
+      "dropped_steps": 0,
+      "reset_count": 0,
+      "solver_collision_queries": 1864,
+      "max_pre_contact_penetration_m": 0.028974345695,
+      "max_post_solve_penetration_m": 0.001564001035,
+      "penetrating_tip_samples_over_tolerance": 128,
+      "max_link_length_residual_m": 1.1102230246251565e-16,
+      "max_tip_speed_mps": 5.253838003784
+    }
+  },
+  "matched_time_comparisons": {
+    "30fps_vs_60fps": {
+      "common_solver_times": 480,
+      "max_tip_difference_m": 0.0
+    },
+    "90fps_vs_60fps": {
+      "common_solver_times": 480,
+      "max_tip_difference_m": 0.0
+    },
+    "unlimited_hitch_vs_60fps": {
+      "common_solver_times": 480,
+      "max_tip_difference_m": 0.0
+    },
+    "capped_hitch_vs_60fps": {
+      "common_solver_times": 468,
+      "max_tip_difference_m": 0.125260659331
+    },
+    "variable_hitch_vs_60fps": {
+      "common_solver_times": 233,
+      "max_tip_difference_m": 0.47572696474
+    }
+  },
+  "separate_scalar_oscillator": {
+    "short_step": {
+      "step_s": 0.008333333333333333,
+      "omega_h": 0.25,
+      "updates": 120,
+      "peak_abs_x_m": 0.01007869729126863
+    },
+    "long_step": {
+      "step_s": 0.1,
+      "omega_h": 3.0,
+      "updates": 10,
+      "peak_abs_x_m": 2679142.960000003
+    }
+  }
+}

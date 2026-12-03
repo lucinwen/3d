@@ -1,0 +1,226 @@
+{
+  "fixture": "invented QA evidence only",
+  "scenarios": {
+    "normal": {
+      "asset_sha256": "3b066804f6d1d077173cfe4d06002e6a61e6f21c2b2e648417962115f1afcd8e",
+      "profile": "teaching-target/arena/v4/locked-resolution",
+      "disposition": "PASS",
+      "hard_rules_verified": 4,
+      "hard_rules_total": 4,
+      "rules": {
+        "broken_dependencies": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "import",
+          "required": true,
+          "value": 0
+        },
+        "invalid_skin_vertices": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": true,
+          "value": 0
+        },
+        "failed_action_checks": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "runtime",
+          "required": true,
+          "value": 0
+        },
+        "frame_p95_ms": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "runtime",
+          "required": true,
+          "value": 15.8
+        },
+        "material_slots": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": false,
+          "value": 3
+        }
+      }
+    },
+    "blocks_runtime_over_budget": {
+      "asset_sha256": "5fb6a47e368e12e5d8b19280796e6a3d146fe391ed2e967d5f95c55bfb0f9c2f",
+      "profile": "teaching-target/arena/v4/locked-resolution",
+      "disposition": "BLOCK",
+      "hard_rules_verified": 4,
+      "hard_rules_total": 4,
+      "rules": {
+        "broken_dependencies": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "import",
+          "required": true,
+          "value": 0
+        },
+        "invalid_skin_vertices": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": true,
+          "value": 0
+        },
+        "failed_action_checks": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "runtime",
+          "required": true,
+          "value": 0
+        },
+        "frame_p95_ms": {
+          "state": "FAIL",
+          "reason": "threshold exceeded",
+          "layer": "runtime",
+          "required": true,
+          "value": 19.8
+        },
+        "material_slots": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": false,
+          "value": 3
+        }
+      }
+    },
+    "wrong_environment_is_evidence_gap": {
+      "asset_sha256": "5acbfff1b086e0f920c5857527976199018afe0cbf16e28d42c7eb9c683508e5",
+      "profile": "teaching-target/arena/v4/locked-resolution",
+      "disposition": "REVIEW",
+      "hard_rules_verified": 2,
+      "hard_rules_total": 4,
+      "rules": {
+        "broken_dependencies": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "import",
+          "required": true,
+          "value": 0
+        },
+        "invalid_skin_vertices": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": true,
+          "value": 0
+        },
+        "failed_action_checks": {
+          "state": "UNMEASURED",
+          "reason": "evidence binding differs from asset or environment",
+          "layer": "runtime",
+          "required": true,
+          "value": null
+        },
+        "frame_p95_ms": {
+          "state": "UNMEASURED",
+          "reason": "evidence binding differs from asset or environment",
+          "layer": "runtime",
+          "required": true,
+          "value": null
+        },
+        "material_slots": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": false,
+          "value": 3
+        }
+      }
+    },
+    "warning_only": {
+      "asset_sha256": "4bd9354bb652233497a0f42647464b81b83a83654fcf1511263a5d0120d74c91",
+      "profile": "teaching-target/arena/v4/locked-resolution",
+      "disposition": "PASS",
+      "hard_rules_verified": 4,
+      "hard_rules_total": 4,
+      "rules": {
+        "broken_dependencies": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "import",
+          "required": true,
+          "value": 0
+        },
+        "invalid_skin_vertices": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "asset",
+          "required": true,
+          "value": 0
+        },
+        "failed_action_checks": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "runtime",
+          "required": true,
+          "value": 0
+        },
+        "frame_p95_ms": {
+          "state": "PASS",
+          "reason": "",
+          "layer": "runtime",
+          "required": true,
+          "value": 15.8
+        },
+        "material_slots": {
+          "state": "WARN",
+          "reason": "advisory threshold exceeded",
+          "layer": "asset",
+          "required": false,
+          "value": 5
+        }
+      }
+    },
+    "known_failure_with_other_evidence_missing": {
+      "asset_sha256": "5fb6a47e368e12e5d8b19280796e6a3d146fe391ed2e967d5f95c55bfb0f9c2f",
+      "profile": "teaching-target/arena/v4/locked-resolution",
+      "disposition": "BLOCK",
+      "hard_rules_verified": 1,
+      "hard_rules_total": 4,
+      "rules": {
+        "broken_dependencies": {
+          "state": "UNMEASURED",
+          "reason": "no matching evidence",
+          "layer": "import",
+          "required": true,
+          "value": null
+        },
+        "invalid_skin_vertices": {
+          "state": "FAIL",
+          "reason": "threshold exceeded",
+          "layer": "asset",
+          "required": true,
+          "value": 3
+        },
+        "failed_action_checks": {
+          "state": "UNMEASURED",
+          "reason": "no matching evidence",
+          "layer": "runtime",
+          "required": true,
+          "value": null
+        },
+        "frame_p95_ms": {
+          "state": "UNMEASURED",
+          "reason": "no matching evidence",
+          "layer": "runtime",
+          "required": true,
+          "value": null
+        },
+        "material_slots": {
+          "state": "UNMEASURED",
+          "reason": "no matching evidence",
+          "layer": "asset",
+          "required": false,
+          "value": null
+        }
+      }
+    }
+  },
+  "limitations": "No game asset, Unreal build, target hardware or profiler was executed."
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 28,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "Python standard library only",
+    "exit_code": 0
+  },
+  "commands": [
+    "python -B examples/lesson28/visual_semantic_metrics_lab.py --output examples/lesson28/example-report.json",
+    "python -B -m unittest discover -s examples/lesson28 -v"
+  ],
+  "fixture": {
+    "height": 16,
+    "width": 16,
+    "channels": 1,
+    "sample_range": [
+      0,
+      1
+    ]
+  },
+  "checks": {
+    "aligned_identical_and_shifted": true,
+    "same_mse_distinct_ssim_and_roi": true,
+    "psnr_missing_empty_invalid_states": true,
+    "cosine_zero_norm_and_signed_examples": true,
+    "semantic_unknown_error_negative_and_duplicates": true,
+    "repeat_stdout_byte_identical": true
+  },
+  "stdout_matches_saved_json": true,
+  "stdout_line_endings_normalized": "Windows CRLF converted to LF before byte comparison",
+  "report_sha256": "253560162f5d46a5741d2a6a5b218f4e40bf015573dc388a80d6d31ea15c4351",
+  "test_count": 5,
+  "test_exit_code": 0,
+  "limitations": [
+    "16x16 synthetic grayscale icon images, full image and fixed reference ROI only",
+    "valid 3x3 uniform-window SSIM with population moments, not a universal SSIM implementation",
+    "manually assigned embedding vectors and semantic outcomes; CLIP, LPIPS and VLM inference not executed",
+    "not a production evaluation, 3D metric, or verified learner submission"
+  ]
+}

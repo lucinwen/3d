@@ -1,0 +1,46 @@
+{
+  "experiment": "deterministic synthetic pinhole fixture",
+  "gauge_reprojection": {
+    "observation_count": 12,
+    "max_shift_px": 0.0,
+    "reference_depth_m": 4,
+    "model_depth_in_reconstruction_units": 12
+  },
+  "held_out_observations": {
+    "collectible_tracks": 3,
+    "observed": 2,
+    "median_px": 1.118033988749895,
+    "rmse_px": 1.5811388300841898,
+    "max_px": 2.23606797749979
+  },
+  "pose": {
+    "fit_camera_count": 3,
+    "evaluation_camera_count": 1,
+    "fitted_scale_to_m": 0.3333333333333333,
+    "translation_in_reference_frame_m": [
+      -1.9999999999999998,
+      0.9999999999999999,
+      -3.0
+    ],
+    "held_out_center_error_m": 2.482534153247273e-16,
+    "held_out_center_error_with_drift_m": 0.10000000000000031,
+    "rotation_error_deg": 4.999999999999992
+  },
+  "depth": {
+    "eligible_gt": 3,
+    "measured": 2,
+    "eligible_coverage": 0.6666666666666666,
+    "mae_m": 0.09999999999999964,
+    "rmse_m": 0.141421356237309,
+    "abs_rel": 0.02499999999999991,
+    "delta_lt_1_25": 1
+  },
+  "view_pair_matching_depth": {
+    "relative_target_depth_error": 0.0,
+    "roundtrip_error_px": 0.0
+  },
+  "view_pair_biased_depth": {
+    "relative_target_depth_error": 0.10000000000000009,
+    "roundtrip_error_px": 3.636363636363626
+  }
+}

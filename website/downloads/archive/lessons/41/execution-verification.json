@@ -1,0 +1,23 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 41,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson41/spatial_layout_lab.py --self-test --output examples/lesson41/example-report.json",
+  "checks": [
+    "independent JSON replays are byte-identical",
+    "key-state path revisits the Hub with the key",
+    "unreachable for large agent, without the key and in reverse",
+    "2D slab intersection handles boundary touching",
+    "rejects invalid zone references"
+  ],
+  "report_sha256": "bc8cba57d3cc738ed61368a53a776af6bc766f3352c4ca9be55e2c2a803c7311",
+  "limitations": [
+    "synthetic portal graph, topology defined by fixtures, no NavMesh generation or actual physical trajectory",
+    "2D rectangle occluder only; no field-of-view, rendering, collision or playtest validation"
+  ]
+}

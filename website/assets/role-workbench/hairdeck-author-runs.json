@@ -1,0 +1,15 @@
+{
+  "scope": "Existing author input runs on this workspace",
+  "image": {
+    "case": "ex01",
+    "cards": 124,
+    "chains": 19,
+    "uv": true,
+    "verifiedVrmExport": true
+  },
+  "pointCloud": {
+    "case": "000.ply",
+    "cards": 20,
+    "scope": "Original inference/export for test row 000; the 100-case Linux EGL evaluation is separate."
+  }
+}

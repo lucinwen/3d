@@ -1,0 +1,603 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 40 讲 · 程序化内容生成 PCG · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="40" data-lesson-title="PCG" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="5"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-5">游戏技术美术</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html" selected>第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 40 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="gamepad-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg>程序化内容生成 PCG</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>程序化内容生成、规则图、约束、随机性、可控性和可复现。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-procedural-scene"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从程序化摆放到场景可达性</a><a class="motion-jump" href="#motion-courtyard-candidates"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>庭院上的候选点怎样变成可交付的位置？</a><a class="motion-jump" href="#motion-rotating-footprint"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>中心不动，转动花盆也能压进走廊</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson40/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson40.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-40-procedural-content-generation.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（2）</summary><ul><li><a href="math-lab.html#spatial-constraints">散布半径、门洞净宽与坐标距离</a></li><li><a href="math-lab.html#route-cost">Dijkstra、A* 与带钥匙的路径</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、候选、规则与随机变化</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">把禁止、偏好和名字分开</a></li><li><a href="#foundation-example">算例：庭院候选点的两项空间约束</a></li><li><a href="#foundation-check">同种子为什么还会摆得不一样</a></li><li><a href="#section-2">1.1 先分清程序要生成哪一种东西</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、采样、筛选和资源选择</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-4">2.1 取样器决定你有机会看到哪种布局</a></li><li><a href="#section-5">2.2 规则先后改变你对缺配额的解释</a></li></ol></details></li><li><a href="#section-6" data-ce-chapter="section-6">三、点位身份与重放配置</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-7">用一条候选记录追踪选择</a></li><li><a href="#section-8">3.1 稳定抽一个美术变体，为什么不是按名字对半选</a></li><li><a href="#section-9">3.2 一次保存哪些种子，才能在三个月后重放</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">四、占地、边界与近邻算法</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">4.1 先手算一个跨块冲突沿边界传播的例子</a></li><li><a href="#section-12">4.2 足迹的宽阶段和窄阶段为什么都要</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">五、生成图与流送验证</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-14">5.1 在固定版本的 UE 工程中搭起一条可观测的图</a></li><li><a href="#section-15">5.2 从一块 8 m 宽的地追到 4 个指定实例</a></li><li><a href="#section-16">5.3 用输入乱序核实每点的稳定变体</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、配额、分布和可玩性</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">枚举小图，核对随机结果</a></li><li><a href="#section-19">配额、可玩性和变化率的分母各是谁</a></li><li><a href="#section-20">6.1 用两种统计同时看“够”和“好”</a></li><li><a href="#section-21">6.2 为什么右半边有一排重复标记，先读空间元数据</a></li><li><a href="#section-22">6.3 写一条接缝检查给关卡同事复跑</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">七、庭院布局交接案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">把失败布局一起存回数据集</a></li><li><a href="#section-25">7.1 从一个被堵门的种子学会写修复单</a></li></ol></details></li><li><a href="#section-26" data-ce-chapter="section-26">八、面试追问</a></li><li><a href="#section-27" data-ce-chapter="section-27">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">客观题</a></li><li><a href="#section-29">开放题</a></li><li><a href="#section-30">9.1 接缝和区域密度各做一道变式</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、候选、规则与随机变化</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">把禁止、偏好和名字分开</a></li><li><a href="#foundation-example">算例：庭院候选点的两项空间约束</a></li><li><a href="#foundation-check">同种子为什么还会摆得不一样</a></li><li><a href="#section-2">1.1 先分清程序要生成哪一种东西</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、采样、筛选和资源选择</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-4">2.1 取样器决定你有机会看到哪种布局</a></li><li><a href="#section-5">2.2 规则先后改变你对缺配额的解释</a></li></ol></details></li><li><a href="#section-6" data-ce-chapter="section-6">三、点位身份与重放配置</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-7">用一条候选记录追踪选择</a></li><li><a href="#section-8">3.1 稳定抽一个美术变体，为什么不是按名字对半选</a></li><li><a href="#section-9">3.2 一次保存哪些种子，才能在三个月后重放</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">四、占地、边界与近邻算法</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">4.1 先手算一个跨块冲突沿边界传播的例子</a></li><li><a href="#section-12">4.2 足迹的宽阶段和窄阶段为什么都要</a></li></ol></details></li><li><a href="#section-13" data-ce-chapter="section-13">五、生成图与流送验证</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-14">5.1 在固定版本的 UE 工程中搭起一条可观测的图</a></li><li><a href="#section-15">5.2 从一块 8 m 宽的地追到 4 个指定实例</a></li><li><a href="#section-16">5.3 用输入乱序核实每点的稳定变体</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、配额、分布和可玩性</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">枚举小图，核对随机结果</a></li><li><a href="#section-19">配额、可玩性和变化率的分母各是谁</a></li><li><a href="#section-20">6.1 用两种统计同时看“够”和“好”</a></li><li><a href="#section-21">6.2 为什么右半边有一排重复标记，先读空间元数据</a></li><li><a href="#section-22">6.3 写一条接缝检查给关卡同事复跑</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">七、庭院布局交接案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">把失败布局一起存回数据集</a></li><li><a href="#section-25">7.1 从一个被堵门的种子学会写修复单</a></li></ol></details></li><li><a href="#section-26" data-ce-chapter="section-26">八、面试追问</a></li><li><a href="#section-27" data-ce-chapter="section-27">九、小测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">客观题</a></li><li><a href="#section-29">开放题</a></li><li><a href="#section-30">9.1 接缝和区域密度各做一道变式</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>程序化生成要把偏好和限制写成可重放的规则。庭院里希望摆八件道具，同时给走廊留空，并使道具中心有足够间距。随机数只改变候选的取舍顺序和美术变体，通行约束仍应逐件判定。</p>
+<p>本讲用同一份 courtyard-v1 点阵追完候选、取舍、实例身份和失败诊断。保留的 Python 报告给出了每个成功点的厘米坐标，也记录在达到八件以前，有多少候选因走廊或净距被拒。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、候选、规则与随机变化</h2>
+<div class="ce-case"><p>候选是在整数厘米坐标中每隔 100 cm 采一个点，X 从 0 到 1000，Y 从 0 到 1100，共 11 × 12 = 132 个。Y 在 400 至 600 cm 的点都落在保留走廊范围。总共 33 个点属于这条通道，算法若较早达到配额，不必把它们全部访问。</p>
+<p>在这份定义里，候选点代表可能的道具中心，具备位置与生成身份。已放置实例另外有美术变体。真实道具的脚印可以向中心外延伸，中心落在走廊外仍可能让外沿入侵，因此成品应另行检查几何足迹和实际通行。</p>
+</div>
+
+<h3 id="foundation-entry">把禁止、偏好和名字分开</h3>
+<figure class="depth-intro-preview" data-motion-preview="courtyard-candidates">
+  <div class="motion-stage" hidden></div>
+  <figcaption>庭院上的候选点怎样变成可交付的位置？ <a href="#motion-courtyard-candidates">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>拿一张 1 m 方格纸，把横向走廊标红。先说哪些方格绝对不放；再说可选点里更喜欢哪一片，最后再确定石盆种类。</p><p data-ce-break>种子是一串能影响次序和花纹的输入，换种子可以让摆法变得不同。硬规则承担安全和可玩性，例如不侵入走廊。</p><p data-ce-break>软目标承担结果好坏，例如喜欢左右疏密相近。两者写在一起加分时，密得漂亮可能掩盖有一口盆堵门。</p>
+<h3 id="foundation-example">算例：庭院候选点的两项空间约束</h3>
+<div class="ce-solution"><p class="ce-conclusion"><strong>净距和通道禁入分别判定，拒绝原因可追溯</strong></p>
+<p>以厘米表示庭院点。假设教学阈值 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>min</mi><mo>⁡</mo></msub><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">d_{\min}=300</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">300</span></span></span></span></span> cm，走廊按闭区间 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>400</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mn>600</mn></mrow><annotation encoding="application/x-tex">400\le y\le600</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">400</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">600</span></span></span></span></span> cm 保留。点 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span></span></span></span></span> 如需检查净距，可少算一次开根。</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>1</mn></msub><mo>−</mo><msub><mi>y</mi><mn>2</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"/><msup><mi>d</mi><mn>2</mn></msup><mo>≥</mo><msubsup><mi>d</mi><mi>min</mi><mo>⁡</mo><mn>2</mn></msubsup><mo>=</mo><mn>90000</mn><mtext> </mtext><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+d^2=(x_1-x_2)^2+(y_1-y_2)^2,\qquad
+d^2\ge d_{\min}^2=90000\ \mathrm{cm}^2.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1111em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">i</span><span class="mtight">n</span></span></span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8641em;"></span><span class="mord">90000</span><span class="mspace"> </span><span class="mord"><span class="mord"><span class="mord mathrm">cm</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div><p>已选 A=(0,0)。B=(180,240) 的 y 可用，平方和 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32400</mn><mo>+</mo><mn>57600</mn><mo>=</mo><mn>90000</mn></mrow><annotation encoding="application/x-tex">32400+57600=90000</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">32400</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">57600</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">90000</span></span></span></span></span>，在允许边界，接受。</p><p data-ce-break>C=(1000,600) 距离很远，但 y 正在闭区间，直接拒绝。D=(180,200) 与 A 距离平方 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32400</mn><mo>+</mo><mn>40000</mn><mo>=</mo><mn>72400</mn></mrow><annotation encoding="application/x-tex">32400+40000=72400</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">32400</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">40000</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">72400</span></span></span></span></span> 已不足，且仍要对 B 查距离。先写拒绝原因，便能知道加更多候选是否可能改善结果。</p>
+</div>
+<h3 id="foundation-check">理解要点：同种子为什么还会摆得不一样</h3>
+<p>给两个同事相同种子。甲把对象按 x 排序，乙按 y。若每读到一个点就依次拿走 PRNG 的下一个数，各点将收到不同随机排名。相同种子保证的是同一算法在同一调用序列下的重播。要让输入重排稳定，随机用途应直接找稳定点的身份并固定平局。</p>
+<h3 id="section-2">1.1 先分清程序要生成哪一种东西</h3>
+<p>关卡师说“帮我生成庭院”，可能有三个独立请求。第一是生成空间骨架，如入口、道路、可用地和几个活动区。</p><p data-ce-break>第二是在已经定好的骨架里散布道具，决定盆、树和石灯的位置。第三是替同一个位置挑模型、材质与朝向。</p><p data-ce-break>前两者会影响关卡可玩性。第三者看似只是外观，一旦换来的长花盆侵入道路，也会回到空间约束。任务分开后，美术改一套配色无需重做出口，修改走廊却会要求重新验实例。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>候选从哪里来</th>
+<th>一条失败应归给谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>路网和功能区</td>
+<td>关卡几何、样条、语义区、手放锚点</td>
+<td>连通约束、路径宽度、区域需求</td>
+</tr>
+<tr>
+<td>地面散布</td>
+<td>表面采样、网格、路径两侧或体积</td>
+<td>采样范围、地形坡度、碰撞和保护区</td>
+</tr>
+<tr>
+<td>实例变体</td>
+<td>批准的资源与权重、确定性随机键</td>
+<td>资源体积、语义、成本、局部密度</td>
+</tr>
+<tr>
+<td>渲染成品</td>
+<td>组件、网格、材质、碰撞配置</td>
+<td>实例化、流送、渲染与平台预算</td>
+</tr>
+</tbody>
+</table>
+</div><p>规则图适合表达可见的制作约定，例如“门口六米内不能放高装饰”。生成模型可以在给定条件下提供变化或候选姿态，但仍要被同一规则和目标运行测试验收。</p><p data-ce-break>手摆最重要的地标、规则散布次要物，并让美术锁定几个已批准实例，也是一种工程方案。把这些输入纳入版本，今后更改种子才懂哪些实例应变化。</p>
+<p><strong>先用铅笔走一遍。</strong> 在纸上画入口、出口、一条保护廊道和四个候选点。先标哪两个可用、为什么可用，再把四个点原先的名字写下。</p><p data-ce-break>把点换成高石灯后，需要再检查视线；改成椭圆花盆后，需要再检查足迹。由此会得到候选、几何、功能、风格四张输出表，不必等所有规则执行完才从最终截图猜原因。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、采样、筛选和资源选择</h2>
+<p>调试一条 PCG 图，先分清点从哪里生成，哪些差值来自采样，哪些来自过滤，哪些来自成品。你的庭院可以从整数网格、样条或 Nav/地形图采样。点只有变换和属性，还未等于实例。以面坡度、禁区、区域标签做过滤，再决定尺寸、旋转、模型变体。若碰撞足迹会受尺寸和旋转影响，就先给候选一个确定的虚拟实例描述，再做足迹过滤，随后才实例化。</p>
+<figure class="course-motion" id="motion-courtyard-candidates" data-motion-anchor="section-3" aria-labelledby="motion-title-courtyard-candidates">
+  <figcaption id="motion-title-courtyard-candidates">庭院上的候选点怎样变成可交付的位置？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="庭院上的候选点怎样变成可交付的位置？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>生成候选</strong> · 这个教学庭院含 8 个候选。每点先有坐标和标识，场景此时还没有摆放盆景。</li><li><strong>应用硬约束</strong> · 两个叉分别落在走廊和禁摆区。拒绝理由来自它们各自所在的区域。</li><li><strong>放入实例</strong> · 另外六个点长出花盆足迹和朝向。实际工程要用具体变体的足迹再次检查距离和边界。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>对中心之间的间距，默认合约要求至少 350 cm。判定可以只算平方距离，与 350² 比较。第一个接受点为 (900, 100)，后续被接受的 (600, 300) 与它的平方距离为 300² + 200² = 130,000 cm²，大于阈值 122,500 cm²。</p>
+<p>这个条件是对所有已经接受的点，不能只用相邻一个作比较。贪心过程用确定的候选顺序，已选点会改变后续点的机会。种子不同意味着重排和不同外观，几何阈值和廊道条件保持不变。</p>
+</div>
+
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>责任</th>
+<th>输出足够什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取样</td>
+<td>按足够密度覆盖范围</td>
+<td>带绝对坐标与来源的候选</td>
+</tr>
+<tr>
+<td>预筛</td>
+<td>走廊、坡度、禁区和地块边界</td>
+<td>每点通过或拒因</td>
+</tr>
+<tr>
+<td>决策</td>
+<td>变体足迹、点间距、区域额度</td>
+<td>带稳定 ID 的接受项</td>
+</tr>
+<tr>
+<td>实例化</td>
+<td>交给获准的资源和渲染参数</td>
+<td>层、资源版本、变换、所有权</td>
+</tr>
+<tr>
+<td>验收</td>
+<td>过路、预算、重现、差分</td>
+<td>记录地图、种子、图和设备</td>
+</tr>
+</tbody>
+</table>
+</div><p>若点本地法线 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">n</mi></mrow><annotation encoding="application/x-tex">\mathbf n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">n</span></span></span></span></span> 已归一化且 up 是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">z</mi></mrow><annotation encoding="application/x-tex">\mathbf z</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4444em;"></span><span class="mord mathbf">z</span></span></span></span></span>，坡度为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>arccos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="bold">n</mi><mo>⋅</mo><mi mathvariant="bold">z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\arccos(\mathbf n\cdot\mathbf z)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">arccos</span><span class="mopen">(</span><span class="mord mathbf">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathbf">z</span><span class="mclose">)</span></span></span></span></span>。</p><p data-ce-break>当二者点积 0.8，坡度约 36.87°，阈值 30° 可用点积 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>≈</mo><mn>0.866</mn></mrow><annotation encoding="application/x-tex">\cos30^\circ\approx0.866</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.866</span></span></span></span></span> 直接做同一比较。</p><p data-ce-break>法线方向翻转或坐标轴错误先纠正，不能在对整个地块 abs 后掩盖。不同游戏把放置方向定义成世界上或沿地形法线，旋转后的实际占地仍参与检查。</p>
+<h3 id="section-4">2.1 取样器决定你有机会看到哪种布局</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>结果的典型现象</th>
+<th>该查的失效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规则网格</td>
+<td>易复现、顺格排列，清楚覆盖边缘</td>
+<td>原点、格距或投影误差导致整列偏移</td>
+</tr>
+<tr>
+<td>网格内抖动</td>
+<td>有覆盖感，能减少直线对齐</td>
+<td>单元两侧点可过近，仍须全局净距</td>
+</tr>
+<tr>
+<td>均匀独立抽样</td>
+<td>实现简单，可有局部挤和大片空</td>
+<td>稀有小区域可能完全没采到</td>
+</tr>
+<tr>
+<td>Poisson disk 思路</td>
+<td>明确最小点距，减少拥挤</td>
+<td>带障碍或不均密度时需额外拒因、半径和停止策略</td>
+</tr>
+<tr>
+<td>样条侧向采样</td>
+<td>跟道路、岸线或建筑边缘</td>
+<td>弧长间隔、转弯自交、边界偏移及障碍</td>
+</tr>
+</tbody>
+</table>
+</div><p>设一块 10 m×10 m 的庭院，其中 80 m² 是广场、20 m² 是花圃。如果每平方米生成平均相同的候选，两个区预期拥有 0.8 和 0.2 的候选份额。</p><p data-ce-break>若要求两边各放 4 个，这不是整个区域的均匀密度目标。花圃密度变为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">4/20=0.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/20</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span></span> 个/m²，广场为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>80</mn><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">4/80=0.05</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/80</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.05</span></span></span></span></span> 个/m²，相差四倍。</p><p data-ce-break>把“每区四盆”与“每平方米相同”都设成硬约束会有冲突，先让策划说清哪一个是设计目标。</p>
+<p>从地形三角面采点也有相似陷阱。面积 1 m² 与 9 m² 的两个三角面等概率选中，会让单位面积上的小面采样强度是大面的 9 倍。</p><p data-ce-break>为了让每平方米密度相同，选三角面的概率按面积给 0.1、0.9，再用与面积均匀的重心取样在面内取点。</p><p data-ce-break>地形网格细化时，候选分布应该按任务的世界面积尽量保持，而不是随三角数变化。投影到二维地图进行采样与沿斜面测表面积也有差别，坡地需求需事先写明。</p>
+<h3 id="section-5">2.2 规则先后改变你对缺配额的解释</h3>
+<p>一份点位表出现大量“间距不足”，不等于间距阈值过严。有可能在坡度和道路过滤前就按配额停掉，留下的候选太偏；也可能只在地块中央取样，边界没有候选机会。</p><p data-ce-break>保留每一阶段的输入数、筛掉的原因及未处理数。一个被禁区拒的候选无需继续查材质，但为了定位粗糙度由材质还是模型引起，可对一小组诊断子集主动跑下游检查。报告区分首个拒因、全部试过的失败和未执行。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-6">
+<h2 id="section-6">三、点位身份与重放配置</h2>
+<div class="ce-case"><p>稳定身份与随机顺序有不同来源。实例 ID 按配置版本、道具域和点坐标制成，种子不进入 ID。因此两个种子恰好接收同一个坐标时，只要版本和身份域都相同，仍能指认同一空间候选。</p>
+<p>排序用配置版本、种子、候选坐标的摘要并设坐标平局规则，变体用种子、变体域及坐标计算。这个分离使输入行重排时仍能发布同一份运行结果。报告还应冻结坐标量纲；若使用地块局部位置，需要先映射到统一的空间再做跨块身份。</p>
+</div>
+
+<p>将输入的绝对整数网格位置、层语义、内容名称空间写成固定编码。给不同用途分开派生值：点身份回答“谁”，候选排序回答“先谁”，变体回答“用哪个模型”。</p><p data-ce-break>把某个版本的种子改掉可以换外观和选择，却不一定要求永久的逻辑点 ID 改名。实验夹具的 ID 语义跟随自己的实现，工程里若有联机、存档和烘焙引用，必须明示跨修订哪些键可还是同一个点。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">候选坐标和层 → 去重并得到稳定键 → 以种子+键取优先级
+       ↓                          ↓
+     属性与足迹                 固定平局顺序
+       ↓                          ↓
+         检查禁区和已选项 → 写接受/落选报告
+</code></pre>
+</div><p>哈希输入给定明确的字节序和边界，例如固定 UTF-8 格式、版本标号以及正负坐标。用哈希输出做整数排序时并列再按格坐标和层排。</p><p data-ce-break>Python 内置 hash 不适合作不同进程之间的长期格式。加一个无关点不应重新消耗所有其他点的随机数，但它可能改变局部谁被贪心收进去。</p><p data-ce-break>稳定随机值与最终结果局部稳定属于两条验收标准。<a href="https://docs.python.org/3/library/hashlib.html">Python hashlib</a></p>
+<p>处理三百万点需要宽阶段，空间哈希把每个已选点放进桶。若格宽 b 与简单中心净距 d，按坐标向下取整得到桶索引，至少查每坐标 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false">⌈</mo><mi>d</mi><mi mathvariant="normal">/</mi><mi>b</mi><mo stretchy="false">⌉</mo></mrow><annotation encoding="application/x-tex">r=\lceil d/b\rceil</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord mathnormal">d</span><span class="mord">/</span><span class="mord mathnormal">b</span><span class="mclose">⌉</span></span></span></span></span> 个邻格；等边界的放行规则要单测。</p><p data-ce-break>负坐标若用向零截断，−1 cm 和 +1 cm 会进同一错误桶，其他分区可能漏查邻居。复杂足迹用旋转 AABB 在宽阶段排除，再对可疑对做更准确检测。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-08501168c2fbae0c.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-08501168c2fbae0c.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-08501168c2fbae0c.mmd">查看图示源文件</a></figcaption></figure><h3 id="section-7">用一条候选记录追踪选择</h3>
+<p>这段 JSON 是数据形状示例。坐标和 zone 不能替代来源、足迹或上一步对候选施加的标签。让候选样本的 schema 与可重放报告一起入库。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  &quot;candidate_id&quot;: &quot;court/east/grid-0500-0650&quot;,
+  &quot;zone_id&quot;: &quot;court.east&quot;,
+  &quot;point_world_cm&quot;: [500, 650, 0],
+  &quot;ground_normal_world&quot;: [0, 0, 1],
+  &quot;ground_source_revision&quot;: &quot;court-layout-v4&quot;,
+  &quot;recipe_revision&quot;: &quot;props-v7&quot;,
+  &quot;asset_pool_revision&quot;: &quot;props-set-13&quot;,
+  &quot;asset_ref&quot;: &quot;leaning_column-v2&quot;,
+  &quot;projected_radius_cm&quot;: 70,
+  &quot;decision&quot;: &quot;rejected&quot;,
+  &quot;rule_id&quot;: &quot;corridor-prop-clearance&quot;,
+  &quot;required_gap_cm&quot;: 10,
+  &quot;observed_gap_cm&quot;: -20
+}
+</code></pre>
+</div><h3 id="section-8">3.1 稳定抽一个美术变体，为什么不是按名字对半选</h3>
+<p>假设批准的资源变体里，短木盆和长石盆的相对权重分别为 3、1。选择域为整数 0 到 3，前三格给短盆，第四格给长盆；在均匀抽签的假设下，两类的期望是 75% 与 25%。</p><p data-ce-break>点的稳定哈希值需要按项目约定映射到该选择域，再查累计权重。实际只布置 8 件物品时，看到两个长盆只是期望之一，出现 1 个或 3 个也可能合规。如果项目严格要求两件，就把它定义成配额并加入可行性选择，不能仅靠权重。</p>
+<p>现在允许区 8 个点，只有 2 个容得下长盆。先随机挑变体后拒绝不合适的足迹，可以安全但可能缺配额；先针对每点建立合法变体集合再权重选择，能增加填满几率，但长盆比例会被几何条件改变。</p><p data-ce-break>下面把这两种目标的流程画开，在最终证据里保留每点的可用集合、首选和实际选择，解释原权重为什么没有直接反映在成品比例中。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-222c5c5d4bed22e9.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-222c5c5d4bed22e9.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-222c5c5d4bed22e9.mmd">查看图示源文件</a></figcaption></figure><p>在编辑器检查一组多样性种子时，记录同样多的候选、多样性分布和通过率。若以前允许重新抽到合法盆，现在改为一眼只看首选，固定 seed 也会改布局。</p><p data-ce-break>如果系统采用重新抽取，需要确定是否允许重试、每点最大次数和如何决定穷尽，避免过紧区域拖垮一帧。浮点权重选择还要明确数值舍入和零权重行为，实训可用非负整数以方便跨实现复验。</p><p data-ce-break>队列里没有合法变体的点应得到清晰状态，而不是除以零或落回已知非法的默认模型。</p>
+<h3 id="section-9">3.2 一次保存哪些种子，才能在三个月后重放</h3>
+<p>将布局 seed 派给位置随机评分、尺寸、偏航、资源变体和材质变体时，给每个用途写不同标签。例：对一个绝对格点编码 <code>courtyard|east|-2|07</code>。</p><p data-ce-break>位置顺序读 <code>order/v1</code>，花盆资源读 <code>mesh/v2</code>，颜色读 <code>paint/v1</code>，都再混入 seed。</p><p data-ce-break>新增漆面规则改变颜色的概率时，候选顺序不会因多取了一次随机数而连带变化。若资源池删除一个盆，重新映射会影响选择，资源池版本因此必须入账。</p>
+<p>另给制作端保留三类身份。<code>candidate_id</code> 标记地面锚点及其候选，<code>instance_id</code> 标记一个被批准的放置逻辑，<code>asset_revision</code> 标记实际引用的网格。</p><p data-ce-break>允许人工锁定时，锁同一实例，保存坐标和修改来源；如果重新生成会迁移它，明确迁移方式并报告哪些实例失去匹配。</p><p data-ce-break>内容有持久存档和联机实体时，不能把位置一动就创建全新实例，也不能让同一 ID 同时指向两个位置。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>要保留的配置</th>
+<th>变化时可能发生什么</th>
+<th>什么证据可快速定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图、插件、处理规则</td>
+<td>节点执行或运行顺序变化</td>
+<td>阶段摘要、设置差分、拒因</td>
+</tr>
+<tr>
+<td>地块、地形、道路、语义</td>
+<td>允许区、坡度、投影与障碍变化</td>
+<td>图层版本和世界 bounds</td>
+</tr>
+<tr>
+<td>世界坐标和量化格距</td>
+<td>局部/全局输入被误混，边界重复</td>
+<td>原始值、格索引、owner</td>
+</tr>
+<tr>
+<td>资产池与足迹</td>
+<td>同名新包改变体积、预算</td>
+<td>实体版本、旋转前后占地</td>
+</tr>
+<tr>
+<td>执行环境</td>
+<td>浮点、引擎并行或缓存导致差异</td>
+<td>版本、并行策略、排序、平台</td>
+</tr>
+</tbody>
+</table>
+</div><p>输入一旦来自同名的数据层，不要只把其“可见状态”存成布尔值。最小重放至少应能重建取样区域、每点的法线与语义、某盆的原尺寸和每一阶段的决定。调试看打印一百行就够，大批量用摘要与有代表性的拒绝记录，不让数十万条仅成功日志撑爆场景构建。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-10">
+<h2 id="section-10">四、占地、边界与近邻算法</h2>
+<p>庭院走廊原为 y 在 [4,6] m，同时要求盆沿留出 0.2 m。受保护带扩为 [3.8,6.2]。候选中心 y=3.3 m，长方形盆半轴 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1.0</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">a=1.0,b=0.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1.0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span></span> m。绕竖轴转角 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span></span></span></span> 后投到 y 轴的半跨度由两个分量撑开，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>y</mi></msub><mo>=</mo><mi mathvariant="normal">∣</mi><mi>a</mi><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>b</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">h_y=|a\sin\theta|+|b\cos\theta|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">sin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mord">∣</span></span></span></span></span>。若 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>0</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta=0^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span>，上边 3.5 m，通过；若 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><msup><mn>90</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta=90^\circ</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6741em;"></span><span class="mord">9</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6741em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span></span>，上边 4.3 m，没通过。中心相同、种子相同，台阶边的旋转仍能决定是否容许放置。带转角的局部走廊或两个斜足迹可用相应凸形的分离轴、精确重叠或引擎查询。AABB 没重叠可排除实体冲突；AABB 重叠只意味着还要进一步测。NavMesh 还受 Agent 半径、步高、坡度和动态障碍影响。</p>
+<figure class="course-motion" id="motion-rotating-footprint" data-motion-anchor="section-10" aria-labelledby="motion-title-rotating-footprint">
+  <figcaption id="motion-title-rotating-footprint">中心不动，转动花盆也能压进走廊</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="10" value="1" aria-label="花盆绕固定中心的旋转角度">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>旋转 0°</strong> · 中心固定在 y=3.30 m。盆沿距保护边界还剩 0.30 m。</li><li><strong>旋转 10°</strong> · 中心固定在 y=3.30 m。盆沿距保护边界还剩 0.13 m。</li><li><strong>旋转 15°</strong> · 中心固定在 y=3.30 m。盆沿距保护边界还剩 0.05 m。</li><li><strong>旋转 20°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.03 m。</li><li><strong>旋转 30°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.17 m。</li><li><strong>旋转 45°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.35 m。</li><li><strong>旋转 60°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.47 m。</li><li><strong>旋转 75°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.52 m。</li><li><strong>旋转 80°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.52 m。</li><li><strong>旋转 90°</strong> · 中心还在 y=3.30 m，红点已越过保护边界 0.50 m。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>算法把候选坐标去重并排定顺序，遇点先检查保留走廊，再与已选点比净距，合格即接受。达到八件后停止。拒因是一条实际被访问的候选在这个顺序下首次触发的条件。</p>
+<p>若整个点集扫尽仍不足八件，保留已摆放点和 incomplete 结论。实例几何更复杂时，可以先用包围形过滤，再检查准确足迹。跨块拼接要给边界处点明确的归属，并处理邻块已经选中的点。</p>
+</div>
+
+
+<p>点间距离过滤是贪心。想象三个候选在直线 x=0、2、4 m，要求至少 3 m。先收 x=2，其他两点都被拒；先收 x=0，则还能收 x=4。</p><p data-ce-break>没有错误日志也只能说该次启发式未满足额度。可改规则优先稀疏区域、尝试预定义次数的独立种子、修补冲突集合，或为小区域把点作结点、冲突作边，解带约束的独立集。</p><p data-ce-break>所有结果仍经过同一个无阻挡门禁。若项目允许不足额，要让策划在报告里看到请求 8、实际 6、未通过的原因。</p>
+<h3 id="section-11">4.1 先手算一个跨块冲突沿边界传播的例子</h3>
+<p>设候选排成一条从西向东的线，点 a、b、c、d 的横坐标是 0、2、4、6 m，最小间距 3 m。若全局顺序是 a、b、c、d，先收 a，b 拒，c 收，d 拒。</p><p data-ce-break>现在只删 a，按 b、c、d 执行，会收 b、拒 c、收 d。每个直接冲突都只在 2 m 内，但删除在 x=0 的点会改变 x=6 的结果。</p><p data-ce-break>只在每个分块两侧多读 3 m（halo）可以发现附近候选，无法无条件复现这套全局贪心。</p>
+<p>从目标选算法。如果关卡可接受一份现定、稳定、遵守净距的局部布局，可以按明确 phase/order 规则处理边界，保证输出由固定 owner 写入。</p><p data-ce-break>若 QA 要求与整图求解毫无差异，采用全局有序求解或显式传递邻块结果，使重新计算闭包可随控制流传播。</p><p data-ce-break>测试输入按 A→B、B→A、并行和卸载重载，断言相同的 ID、资产引用和足迹。它们通过后，改变一个上游候选再验影响范围。</p>
+<h3 id="section-12">4.2 足迹的宽阶段和窄阶段为什么都要</h3>
+<p>两件长 2 m、宽 0.2 m 的花盆以相同 45° 倾角平行摆放。几何上它们可以相隔 0.3 m 的法线间距而互不相碰，因为半宽之和仅 0.2 m。</p><p data-ce-break>轴对齐包围盒（Axis-Aligned Bounding Box, AABB）投影较宽，会互相重叠。如果把 AABB 相交一律认作足迹碰撞，走廊两侧可能空得不合理。</p><p data-ce-break>反过来，仅查中心距离也会把侵入者放进走廊。第一级快速拒绝明显不会相交的组合；第二级对卷进来的候选用旋转矩形、凸分离轴或引擎 shape query。轴索引和尺度要先变到同一世界坐标。</p>
+<p>点数少时，两两检查上界约为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">N(N-1)/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">/2</span></span></span></span></span> 对。每格只查近邻能节省大量工作，若所有候选压在一个桶而足迹又很大，最坏仍接近两两组合。</p><p data-ce-break>压测分别用均匀和高密小区，不能只跑平均密度。多种尺寸时让查询半径覆盖相对最大范围，或按尺度分层，否则大盆一侧被小格索引遗漏。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-13">
+<h2 id="section-13">五、生成图与流送验证</h2>
+<div class="ce-case"><p>pcg_lab.py 的留档实际比较了默认种子 2026、种子 23 和保留种子 2026 但把最小净距调到 5,000 cm 的故意不可行配置。前两个都放满八件，第三个只放一件。输入行倒排、加一个现有坐标，应重放出相同默认结果。</p>
+<p>这些数字来自标准库合成点阵。它把候选、接受和拒因跑通，也验证生成摘要。真实引擎里要再沿同一组位置追到实例变换、道具边缘、碰撞组件和流送边界，不能以这个 Python 结果替代目标场景回放。</p>
+</div>
+
+<p>假设地块 A 与 B 以 x=1000 cm 为界，候选为 950 和 1050，净距 300 cm。各块只看自己会两边都收。</p><p data-ce-break>宽约束的同级邻域需要 halo 或由统一管理的所有者解决边界冲突。每个点只能有一个写入者，读邻居仍要用相同的全局键和平局策略。</p><p data-ce-break>简单的半径 halo 能看到直接冲突；若要逐字复现全局贪心，优先级引发的连锁竞争可跨更远分块，引擎必须统一决策或定义局部算法的独立等价标准。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据层</th>
+<th>应观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>形式合法</td>
+<td>不侵禁带、硬阈值和轮廓通过，ID 唯一</td>
+</tr>
+<tr>
+<td>可重播</td>
+<td>调换输入顺序、重复候选、分块加载顺序、启用并行</td>
+</tr>
+<tr>
+<td>可玩</td>
+<td>对指定 Agent 验导航、碰撞、交互与活动空间</td>
+</tr>
+<tr>
+<td>美术</td>
+<td>区域密度、聚集、变体、视线和关键镜头</td>
+</tr>
+<tr>
+<td>容量</td>
+<td>候选数、总耗、各阶段 p95、内存、运行时帧峰</td>
+</tr>
+<tr>
+<td>可维护</td>
+<td>输入改动后失效分块符合依赖、旧资源清理、存档保留</td>
+</tr>
+</tbody>
+</table>
+</div><p>同场景在编辑器预览和 packaged game 各留设备和工程版本。变更目录里记录图的修订、各输入层的内容摘要、种子、单位、全局边界策略、实际引擎和阶段策略。</p><p data-ce-break>由地形到投影、过滤、足迹、结果写成依赖表，一个新地形近邻输入更新后，应使覆盖该区域的采样和消费项失效。</p><p data-ce-break>资源几何轮廓改了，即使命名不变，所有依赖该足迹的决策也要复算。只以种子命名的缓存会错误复用。</p>
+<p>对照<a href="downloads/archive/lessons/40/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-14">5.1 在固定版本的 UE 工程中搭起一条可观测的图</h3>
+<p>使用该项目已启用的 PCG 插件，在测试地图放入一段真实道路样条、一个禁区体积和一小块带坡度的地形。</p><p data-ce-break>准备三种碰撞有区别的可用道具，再准备一套完全没有道具的基线。各版本命令和节点名称会变化，选择对应官方工作流，并保存最终图和配置。 <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/using-pcg-generation-modes-in-unreal-engine">Epic PCG 生成模式</a></p>
+<ol>
+<li>从地表生成候选，按颜色或 Debug 显示出采样密度。让两块地在接缝处有明确参照；先量世界坐标和法线。</li>
+<li>加道路距离、坡度和语义约束。路两边各放一个恰在阈值内外的点，固定等于阈值的裁决规则。观察过滤前后分布，核裁剪位置、别用最终模型代替候选证据。</li>
+<li>给成功候选计算变体、旋转和比例。先按实际变换验证足迹，再接实例生成。使用单资源预设分离“点选对了”的判断，随后才启用多资源。</li>
+<li>在编辑器重复生成两次，导出 IDs、区域、资源与变换，再拨动 seed。对相同配置看一致性，对不同 seed 看布局变化及门禁。清理或卸载后确保旧实例无残留。</li>
+<li>开启项目选定的分区或分层，横穿接缝两次，记录 owner 和已生成分块。固定相机和玩家 capsule，对比分区顺序；若在运行时生成，再记录触发到可玩耗时及每帧峰值。</li>
+<li>用目标 Cook 重跑地图。查看实际资源被加载，路可以走，交互有回调，组件和实例释放后能重建。带同一图的编辑器结果只能支持预览检查。</li>
+</ol>
+<p>地图中可以冻结主干道和人工关键物，再对近景小道具做分区。世界很大时，低频大物跨大网格统一裁决，高频小物随小网格加载；边界处的服从关系仍要有数据审计。</p><p data-ce-break>实时层没有生成完时，重要走廊先保持可走。请记录加载/生成阈值、是否持久化及实例清理条件。在生产的 CPU/GPU 比较上，先对同一输入和输出合同验一致性，再观察上传、下载、分配和线程时序，避免成本搬家后报告为优化。</p>
+<h3 id="section-15">5.2 从一块 8 m 宽的地追到 4 个指定实例</h3>
+<p>在纸上建一组比 132 点报告更小的诊断场。世界厘米平面，中心 y=0 是道路，保护带为 y∈[-150,150]。</p><p data-ce-break>点位 x 从 0 到 800，间距 200 cm，南北为 y=−200 和 +200，共十个。看 y=200 的五个点。</p><p data-ce-break>小木盆半宽 40 cm，最近边 y=160，离带 10 cm。长石盆旋转后半宽为 80 cm，最近边 y=120，侵入 30 cm。</p><p data-ce-break>先取长石盆再过滤时，候选看似遍布场地，可用变体实际为零。先查合法变体才有机会填满。</p>
+<p>还要同侧中心净距 350 cm。按 x 为 400、200、600、0、800 处理，从 400 开始，200 和 600 都距它 200 因而拒绝，0 与 800 各差 400 都接受。</p><p data-ce-break>两侧相对点也得查，跨侧至少 400 cm，因此当前参数下合规。策划只要四件且喜欢对称，可以将每侧额度设成两件。</p><p data-ce-break>全局最先收任意四件可能变成 3:1。三类记录应该分开：变体不合格，和相邻实例冲突，达到额度而未尝试。最后一组不计失败。</p>
+<p>若接缝在 x=400，分区可用半开区间表达。左 [0,400)，右 [400,800]，最后外边界由规则包含。</p><p data-ce-break>两边全部用闭区间会使 x=400 出现两次。另查负坐标 x=-1 cm，格宽 200 cm，向下取整后在 −1 格，向零截断会放进 0 格。</p><p data-ce-break>把这两个边界例子和编辑器里的偏移地图联合复查，能直接验证候选 ID 的 owner 计算。</p>
+<h3 id="section-16">5.3 用输入乱序核实每点的稳定变体</h3>
+<p>以下 Python 3.10+ 标准库示例只读固定的候选键。SHA-256 摘要首字节分到四格，3 格给小木盆，1 格给长石盆。加一个点不影响其他点在“选变体”这一步的得分。实训输出无需 UE，实际布局仍须检查点间冲突和足迹。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import hashlib
+import json
+
+def choose_variant(seed, point_id):
+    material = json.dumps(
+        [&quot;courtyard-mesh-v1&quot;, seed, point_id],
+        ensure_ascii=False,
+        separators=(&quot;,&quot;, &quot;:&quot;),
+    ).encode(&quot;utf-8&quot;)
+    ticket = hashlib.sha256(material).digest()[0] % 4
+    return &quot;stone_long&quot; if ticket == 3 else &quot;wood_short&quot;
+
+points = [&quot;east:-2:7&quot;, &quot;east:-1:7&quot;, &quot;east:0:7&quot;, &quot;west:0:0&quot;]
+first = {point: choose_variant(19, point) for point in points}
+reverse = {point: choose_variant(19, point) for point in reversed(points)}
+expanded = {point: choose_variant(19, point) for point in points + [&quot;west:1:0&quot;]}
+assert first == reverse
+assert first == {point: expanded[point] for point in points}
+print(first)
+</code></pre>
+</div><p>四格平均分 256 个可能的字节值，所以取模没有 256 除不尽 4 的问题。换三个格子后，若确实要求无偏抽签，要采用合适的拒绝采样或另一确定映射。</p><p data-ce-break>制作端先定可接受的频率误差以及跨语言复现要求。另把合法变体为空做成显式失败，别落回可能占道的默认模型。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-17">
+<h2 id="section-17">六、配额、分布和可玩性</h2>
+<div class="ce-case"><p>种子 2026 在停机前拒绝 23 个走廊点和 78 个净距点，加上八个接受点，共处理 109 个候选。其余 23 个没被访问。种子 23 更早放满，拒因数更少；这个计数变化来自访问顺序和提前停止。</p>
+<p>完成率可用已放置除以请求数量来解释，走廊违规率则对已生成实例检查实际边缘。比较候选拒因时应同时报告扫描到哪个阶段、分母是已访问数还是全集。已摆放数同样满足八件，并不能证明两个布局对导航和风格同样合格。</p>
+</div>
+
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-shell">python examples/lesson40/pcg_lab.py --self-test
+</code></pre>
+</div><p>四个边界值都先写下预测；y=399、400、600、601 cm 中只有 400、600 落在保留闭区间。</p><p data-ce-break>报告采用 350 cm 的实际净距门槛，区别于开头 300 cm 的手算。默认种子 2026 在 132 个唯一点里完成 8 个，拒因计数是停在额度前的走廊 23、净距 78，并不是对所有候选扫一遍。</p><p data-ce-break>换种子 23 仍完成 8 个，拒因分别 7、11，结果摘要不同。净距提高到 5,000 cm 的 overconstrained 配置只摆 1 个，报告 incomplete。调换候选次序或插入重复点后，默认摆放不变。完整数据可浏览 <a href="downloads/examples/lesson40/example-report.json">实测报告</a>。</p>
+<p>它在整数厘米上用中心距离检查，无引擎、模型、NavMesh、轮廓、投影或流送测量。打乱输入顺序用来验证稳定排序，改变净距用来观察贪心布局能否达到额度。运行命令和配置说明见 <a href="downloads/examples/lesson40/README.md">实验 README</a>。</p>
+<h3 id="section-18">枚举小图，核对随机结果</h3>
+<p>第一个探针从保留报告读实际输出，枚举每个实例对，检查 y 和净距。第二个不读报告，枚举三个点组成的所有子集，是推翻贪心上限的独立探针。</p><figure class="cv-figure" id="visual-40-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-40-1.svg" data-cv-zoom aria-label="查看大图 · 同一点阵上换种子和提高净距"><img src="assets/course-visual/visual-40-1.svg" alt="基准与换种子分别选出八个不同分布的点，净距提高到5000厘米后只选出一点。保留走廊始终为空。" loading="lazy" decoding="async" width="760" height="391"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">同一点阵上换种子和提高净距</strong><p>整数厘米二维夹具。每格展示种子、中心最小净距以及已放数量，彩点表示选择并标示变体。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-40-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson40/example-report.json、3d-ai-data-academy/examples/lesson40/pcg_lab.py</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">import json
+from itertools import combinations
+from math import dist
+from pathlib import Path
+
+report = json.loads(Path(&quot;examples/lesson40/example-report.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+for name in (&quot;default&quot;, &quot;alternative_seed&quot;, &quot;overconstrained&quot;):
+    case = report[name]
+    points = [p[&quot;xy_cm&quot;] for p in case[&quot;placements&quot;]]
+    nearest = min((dist(a, b) for a, b in combinations(points, 2)), default=None)
+    inspected = len(points) + sum(case[&quot;reject_counts_before_stop&quot;].values())
+    assert len({tuple(p) for p in points}) == case[&quot;placed&quot;]
+    assert all(y &lt; 400 or y &gt; 600 for _, y in points)
+    if nearest is not None:
+        assert nearest &gt;= 350
+    print(name, inspected, case[&quot;candidate_count&quot;] - inspected, nearest)
+</code></pre>
+</div><div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from itertools import combinations
+
+points = (300, 0, 600)
+minimum_cm = 350
+greedy = []
+for x in points:
+    if all(abs(x - y) &gt;= minimum_cm for y in greedy):
+        greedy.append(x)
+valid = [
+    indexes
+    for n in range(len(points) + 1)
+    for indexes in combinations(points, n)
+    if all(abs(x - y) &gt;= minimum_cm for x, y in combinations(indexes, 2))
+]
+print(&quot;greedy&quot;, greedy, &quot;largest subset&quot;, max(valid, key=len))
+assert greedy == [300]
+assert max(valid, key=len) == (0, 600)
+</code></pre>
+</div><h3 id="section-19">配额、可玩性和变化率的分母各是谁</h3>
+<p>如果八个实际加载的盆有两个侵入保护带，覆盖内侵入率是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">25%</span></span></span></span></span>。还有四个没加载时另记四个未测，不能把它们当通过填 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">2/12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/12</span></span></span></span></span>。</p><p data-ce-break>最小净距可写最大侵入深度及实例身份；若配额为零，那块只验证是否放零，不算 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi mathvariant="normal">/</mi><mn>0</mn></mrow><annotation encoding="application/x-tex">0/0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/0</span></span></span></span></span>。一版摆满八个却堵路，另一版只摆七个全合法，报告分开呈现完成度、硬规则和待测。策划才知道具体该扩大选区、改排序还是重做足迹。</p>
+<p>两个通过布局各有八个稳定候选 ID，共享两个，Jaccard 重合 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>7</mn><mo>≈</mo><mn>0.143</mn></mrow><annotation encoding="application/x-tex">2/(8+8-2)=1/7\approx0.143</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/</span><span class="mopen">(</span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.143</span></span></span></span></span>。</p><p data-ce-break>低重合只说明两组交集小，视觉还需量区域密度和关键镜头。若只分析经过门禁的种子，也给所有试过种子的通过率。</p><p data-ce-break>空并集时按事前约定标未覆盖或独立定义。整数玩具可要求完全相同的摘要；引擎浮点环境按同 ID 比位置 cm、转角°、资源 ID，同时列新增、缺失和重新分配。没有对应 ID 的行不能自动计作零误差。</p>
+<h3 id="section-20">6.1 用两种统计同时看“够”和“好”</h3>
+<p>计划 8 个庭院分区，每区 4 个石盆，承诺总数 32。变化四组种子，检查到可交付数量分别为 32、31、26、32。</p><p data-ce-break>四个种子中仅 2 个满额，种子满额率 50%，汇总有效盆为 121/128=94.53%。如果目标是每个种子能当一张完整关卡，就不能用 94.53%代替 50%。</p><p data-ce-break>进一步查第 3 组的 6 个缺额来自同一小区还是均匀分散。相同总缺额会有完全不同的制作动作。</p>
+<p>每块区域可报点数、有效面积、密度、最近邻分布。若 A、B 两个布局统计对照，其坐标得先投到同一世界参考系；比较近邻时，要画明采评范围和边界处理。</p><p data-ce-break>视线、空间节奏和美术分布请从固定镜位屏蔽随机走样，也要留移动路线。检查两流程的改进可成对：同一批 seed、布局和资产，改前后记同一指标。只看出错种子或只看河岸一角都可能改变结论。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>期望观察</th>
+<th>适合独立的度量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入乱序</td>
+<td>稳定键派生下，不因重排换变体</td>
+<td>内容摘要、ID 集、变换最大偏差</td>
+</tr>
+<tr>
+<td>加宽道路</td>
+<td>直接冲突者撤下，失效范围可解释</td>
+<td>各阶段丢弃数、最大侵入、更新墙钟时间</td>
+</tr>
+<tr>
+<td>更换高盆资产</td>
+<td>地面足迹合格也要查视线可玩性</td>
+<td>胶囊通行率、关键镜头可见比例</td>
+</tr>
+<tr>
+<td>温启动、冷启动</td>
+<td>同量内容同功能，比启动和帧峰</td>
+<td>p95、最大帧时间、可玩就绪和内存峰</td>
+</tr>
+<tr>
+<td>改变迭代种子</td>
+<td>布局有差异，硬门禁仍通过</td>
+<td>种子级门禁通过率、分区分布、交集比例</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-21">6.2 为什么右半边有一排重复标记，先读空间元数据</h3>
+<p>教学地图改成左右两块。项目报告东块写出了 10 个石盆，西块也写了 10 个，验收却只得到 18 个唯一物件。</p><p data-ce-break>留了四条争议记录，两个候选靠接缝，另外两个实际位置不同。下面数值用于手算，未运行 Unreal。整个世界使用整数 cm，横向块宽 1000 cm，x=1000 属于右块。左块读邻域以处理边界冲突，但只有拥有者能写最终实例。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>原始记录</th>
+<th style="text-align:right">local x / cm</th>
+<th style="text-align:right">block origin x / cm</th>
+<th style="text-align:right">报告的 world x / cm</th>
+<th>owner 字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左块看到边界盆</td>
+<td style="text-align:right">1000</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1000</td>
+<td>west</td>
+</tr>
+<tr>
+<td>右块看到边界盆</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1000</td>
+<td style="text-align:right">1000</td>
+<td>east</td>
+</tr>
+<tr>
+<td>右块的第二盆</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">1000</td>
+<td style="text-align:right">120</td>
+<td>east</td>
+</tr>
+<tr>
+<td>左块 x=120 的盆</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">120</td>
+<td>west</td>
+</tr>
+</tbody>
+</table>
+</div><p>第一对确在同一 x，若其他坐标和层一样，应具有相同候选 ID。西块可以读该点，但它把自己的局部执行身份误作 owner，于是写了第二份。</p><p data-ce-break>第二对的 x=120 则不一样，本例块无旋转，右块 local x=120 应换算为世界 1120 cm。报告者漏加块原点，使旧算法把两个不同位置对成一个。</p><p data-ce-break>只按报告值去重会掩盖这类错误。先查<strong>世界坐标转换</strong>，再计算<strong>稳定候选身份</strong>，再查<strong>谁有权实例化</strong>，最后验<strong>两块合并后是否互相侵占</strong>，错误点可逐层定位。</p>
+<p>给分块数据加两次合并对照。第一次仅西块加载然后加入东，西块接缝附近不得写东块的所有实例。第二次反向，读取的世界 key 与最终唯一实例集应该相同。</p><p data-ce-break>测试中当某个点被西块看到而东尚未加载，记录本轮是只读邻域、实际依赖未就绪还是已决策而暂不实例化。</p><p data-ce-break>将“没有写过”和“暂时卸载了”拆成状态，才能知道重载是否真正重复生成。若想回放同一个“执行中”帧，写下时间点与 ready blocks；若对比最终静置结果，在所有要求的块都就绪后再比，莫把过程中的缺项误作终局偏差。</p>
+<h3 id="section-22">6.3 写一条接缝检查给关卡同事复跑</h3>
+<p>下面的 Python 3.10+ 标准库例子从两块提供的局部坐标算世界键与 owner。它只处理本节整数无旋转的 x，实际地图要用完整变换、XY 网格、量化规则、层与绑定资产语义。</p><p data-ce-break>报告时要保留反证所需的原字段而非直接抹掉观测。相同世界位置若有两层明确准放的内容，层 ID 会让它们各有本名。</p><figure class="cv-figure" id="visual-40-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-40-2.svg" data-cv-zoom aria-label="查看大图 · 接缝两侧复用同一个世界位置键"><img src="assets/course-visual/visual-40-2.svg" alt="西块 local 1000 与东块 local 0 都映射到世界 X 为1000厘米。东块拥有边界，仲裁后只发一次。" loading="lazy" decoding="async" width="760" height="307"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">接缝两侧复用同一个世界位置键</strong><p>采用讲义的无旋转整数 X 教学变式。实际世界键还需统一空间变换、量化和层信息。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-40-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-40-procedural-content-generation.md，第六节接缝复核。</span></details></div></figcaption></figure>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">rows = [
+    (&quot;west&quot;, 0, 1000, 1000, &quot;props&quot;),
+    (&quot;east&quot;, 1000, 0, 1000, &quot;props&quot;),
+    (&quot;east&quot;, 1000, 120, 120, &quot;props&quot;),
+    (&quot;west&quot;, 0, 120, 120, &quot;props&quot;),
+]
+
+def inspect(reports):
+    emitted, invalid = set(), []
+    for observed_block, origin, local, claimed, layer in reports:
+        world = origin + local
+        owner = &quot;west&quot; if world &lt; 1000 else &quot;east&quot;
+        if claimed != world:
+            invalid.append((observed_block, claimed, world))
+        if observed_block == owner:
+            emitted.add((layer, world))
+    return emitted, invalid
+
+expected = {(&quot;props&quot;, 120), (&quot;props&quot;, 1000), (&quot;props&quot;, 1120)}
+assert inspect(rows) == (expected, [(&quot;east&quot;, 120, 1120)])
+assert inspect(reversed(rows)) == (expected, [(&quot;east&quot;, 120, 1120)])
+</code></pre>
+</div><p>这段检查先正确重建身份，再把原世界值偏差单列。它没有检查多个相邻盆的真实足迹。在目标图的第二轮检查中来回经过接缝、停在格线上改变顺序、同时做预览与打包建造。</p><p data-ce-break>按对象取 world transform、运行 owner、当前块 revision 和资产引用，再看碰撞或视线。</p><p data-ce-break>如果使用世界坐标重新基准化，玩家附近坐标可能随时间变，ID 应取能复现的绝对格或明确固定原点的全局坐标。</p><p data-ce-break>只有结果不重复但看不出错误原因时，调作业阶段快照，检查是不是错误的数据正好互相抵消。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">七、庭院布局交接案例</h2>
+<div class="ce-case"><p>庭院出现堵门时，先核对是哪一层出了错。如果实例中心在保留区内，定位到候选过滤或坐标变换。如果中心在外而真实盆沿占入，定位到足迹约束。如果生成记录显示单件但场景中有重影，就检查跨块归属和读回到的实例身份。</p>
+<p>交付记录用同一配置、种子、点坐标、稳定 ID 和实例资产版本，保存一份可重放的正例与一份参考负例。人工调整某一处地标也需要记录为新的输入或例外，免得下一次种子刷新把已经验过的通道改掉。</p>
+</div>
+
+<p>按照项目固定的 UE 版本建样例图。放一条可移动的道路样条，建立禁区层，输入批准的盆资源和足迹，再画一条与地图切块重合的检查线。</p><p data-ce-break>大地块预生成地形和走廊，小地块负责按需放置。两边各跑一次不同的流送顺序，用稳定 ID、变体和变换作差。</p><p data-ce-break>再交给关卡把走廊从 2.0 m 扩到 2.4 m，检查哪些区失效、是否有重影以及是否更新碰撞重建。</p>
+<p>同一图如果在运行时生成，单帧峰值和中位数都应留档。比如 200 ms 总工作平均到 20 帧，可以每帧 10 ms，也可能第一帧 100 ms，其他帧很轻。</p><p data-ce-break>对比生成、加载、组件创建和导航更新，将操作延迟和帧耗分开。低密度的庭院若把每一点都在 CPU/GPU 边界来回搬，也可能比 CPU 方案慢，按真实数据量对照。</p><p data-ce-break>分层、分区和运行时生成来自框架；项目合同负责边界所有权、引用和失败路径。<a href="https://dev.epicgames.com/documentation/unreal-engine/pcg-development-guides?lang=en-US">Epic PCG 开发指南</a></p>
+<h3 id="section-24">把失败布局一起存回数据集</h3>
+<p>成功和失败各留原场景来源、图、资产池、规则、种子、坐标和丢弃阶段。被堵出口、区域配额不足、重要地标被遮、跨分块重叠，都可给候选模型提供不同诊断。</p><p data-ce-break>布局没有达到规则时，先看候选是否覆盖了可行地，再分等价随机产生的不同结果和验证工具缺测。训练、验证、测试按共享布局骨架划分，将同庭院的多个种子、镜像和风格版本放在同一组，避免模型靠泄漏的走廊模板拿高分。生成器负责提出更多好候选，玩得通仍由独立的几何和通行验收决定。</p>
+<h3 id="section-25">7.1 从一个被堵门的种子学会写修复单</h3>
+<p>某课堂庭院以整数厘米运行。改前走廊保护带 y∈[400,600]，一个长盆中心在 y=670，朝向平行走廊，上下半宽 20，最近盆沿 y=650，距保护带 50 cm。</p><p data-ce-break>源商替换了同名模型，新足迹长向旋转到竖直方向，半宽变成 100，最近盆沿在 y=570，侵入 30 cm。</p><p data-ce-break>seed、格点和资源展示名都相同，真正变化的是物体几何及变换。排障单应该带旧新共享的 instance_id、资源版本、实际足迹区间和保护带，而不是“种子随机堵路”。</p>
+<p>提出三种修法进行对照：限制该变体的偏航范围、替换短盆、重新找点。每种仍要验走廊、目标配额、重要镜位和旧实例清除。</p><p data-ce-break>只固定当前种子的盆朝向，下一次资源换版仍会败。把实际观察归因为“生成使用旧足迹缓存”需要另外的证据：在同一资产输入下，重建足迹后布局重新拒掉该点，缓存日志显示此前用到了旧几何。</p><p data-ce-break>训练试验回流时保留两种失败，数据会教模型看清是资源要求变化，还是系统复用了旧值。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-26">
+<h2 id="section-26">八、面试追问</h2>
+<p><strong>同种子为什么没有同布局？</strong></p><details class="interview-answer" data-interview-question="同种子为什么没有同布局？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>种子只固定随机序列的起点，布局还取决于谁消耗第几个随机数。异步完成顺序、无序集合遍历、边界裁剪或多一次重试，都可能把同一随机值分配给别的候选。先对比每阶段的输入快照、候选稳定键、排序和冲突淘汰结果，找首次分歧。</p><p>把随机数用固定算法从全局种子、规则流名和候选稳定 ID 派生，再规定去重、冲突选择和并列时的稳定顺序。还需冻结图版本、资产/碰撞快照、分块边界与浮点容差。用同一输入乱序重放，对比归一化布局清单或哈希。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>导出候选键、配置和图版本，然后看去重与排序。顺序式 PRNG 遇乱序会给点换输入。使用稳定键派生后，仍要验证边界、浮点规则、碰撞数据和算法裁决一致。</p></details></div></details>
+<p><strong>道路中心没有道具，玩家为什么被挡？</strong></p><details class="interview-answer" data-interview-question="道路中心没有道具，玩家为什么被挡？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>我检查的是道具实际占用和角色穿越所需的空间。道具中心可能在路外，旋转后的足迹、突出部或简化碰撞仍会侵入走廊。用按角色包络扩张的通行区域筛查候选，再用旋转几何或角色胶囊扫掠做精确复核。</p><p>在目标关卡复跑起终点路径和实走，记录阻断处碰撞组件、净宽、净高和 NavMesh 状态，以免把寻路断开和实际移动碰撞混成一个故障。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>中心点不代表体积。先看旋转足迹和走廊膨胀，对宽相检测存疑的对做精确查询，再在目标设备跑胶囊和导航。</p></details></div></details>
+<p><strong>实例数没到配额，足以判无解吗？</strong></p><details class="interview-answer" data-interview-question="实例数没到配额，足以判无解吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>只观察到配额不足，结论是本次搜索未得到足够实例。举例，三个站位中中间位同时与左右冲突。贪心先选中间只能放一个，先选左右却能放两个。报告要留下候选数、淘汰原因和冲突关系。</p><p>我会先用稳定的多次排序、回溯或换位消解找可行解，小规模时可把候选冲突写成图，用精确求解得到可行解或可证明的上界。通行、碰撞等硬门继续生效。搜索超时应报告没找到或尚未证伪，并区分软配额和硬配额。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>不足只证明这次规则和策略没完成。用三点反例解释顺序，寻找更合适的选择；不可松动的门禁继续硬约束，报告本次不足和可解决证据。</p></details></div></details>
+<p><strong>为什么有时用带权生成，有时用约束搜索？</strong> 权重适合表达灰石盆和青石盆的偏好比例；门洞不能堵、相邻最小距离和固定配额可能需要明确约束与可解释的失败。</p><p data-ce-break>给出三点贪心的反例，然后说明不同规模下怎样靠可重复启发式、小范围精确搜索或人工调整达到要求。重复抽种子改变的是搜索轨迹，硬约束应在每次结果里都运行。</p>
+<p><strong>为什么世界分区后重复两个一模一样的盆？</strong> 查两个分块输出的世界键、owner 与实例 ID，验证同一跨块候选是被计算两次还是被写入两次。</p><p data-ce-break>若是不同点跨界冲突，查 halo、邻块裁决和写入协议。面试追问如何证明修好时，提供反向加载、并行、卸载重载和接缝正负例。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-27">
+<h2 id="section-27">九、小测</h2>
+<h3 id="section-28">客观题</h3>
+<ol>
+<li>预留 [400,600] cm，y=600 是否排除？</li>
+<li>点 A=(0,0) 与 B=(180,240) 的距离 240、300，还是 420 cm？</li>
+<li>输入重排后点的随机变体应变化、保持（采用稳定键）、全部变为第一种？</li>
+<li>同中心 y=3.3 m，从 0° 到 90° 后的 2 m 长盆可能突然压走廊吗？</li>
+<li>两边分块各摆自己的点，能自然保证跨接缝净距吗？</li>
+<li>贪心只摆到一个，足以证明总容量最多一个吗？</li>
+<li>Nav Agent 撞到盆，但位置和中心净距过了，应先改种子还是看足迹与碰撞？</li>
+<li>地形摘要变了，重播缓存要只看种子还是核上游依赖？</li>
+<li>默认 23+78 个拒因是对 132 点全量审查吗？</li>
+<li>引擎运行速度可由 Python 实验直接得出吗？</li>
+</ol>
+<p><strong>答案与理由</strong>　1 排除，闭区间含两端。2 300，两平方相加为 90000。3 保持，稳定键直接派生随机值。</p><p data-ce-break>4 可能，轴转会加大 y 半跨度。5 不能，冲突跨边界。6 不能，点次序影响结果。7 查真实足迹与碰撞，硬约束要检出种子无关的错误。</p><p data-ce-break>8 核上游，输入换了结论可变。9 不算全量，达到额度时提前停。10 不能，合成实验不运行 PCG、资产或流送。</p>
+<h3 id="section-29">开放题</h3>
+<p><strong>题一　中心位置合格，怎么判断整个盆能否放下？</strong>　取本文中心 y=3.3 m、保护带 [3.8,6.2] m，盆半轴 1 和 0.2 m。</p><p data-ce-break>旋转 0° 时上沿 3.5，距保护带 0.3 m；90° 时上沿 4.3，侵入 0.5 m。拒第二个变换，按完整足迹、与已选项的碰撞及人物的路线验收第一个。若矩形走廊换成曲线，逐段验证最近法向距离或精确重叠。</p>
+<p><strong>题二　地块 A/B 各看到一个合格点，合并却重叠，怎样再验？</strong>　取 x=950、1050 cm 和阈值 300，中心距离 100，必须只收一个。</p><p data-ce-break>两块从按配置的邻区读取相同候选；共同规则选择优先级较高的，并让权威所有者写入。按 A→B、B→A、并行三种加载重放，比较实例 ID 和位置。若需要严格复制整图贪心另外测多点链式连锁。</p>
+<p><strong>题三　额度八个实际一个时，给策划怎样的说明？</strong>　报告合成配置 seed=2026，要求 8、实际 1、状态 incomplete，记录走廊和净距的拒因。</p><p data-ce-break>然后在不改硬约束的情况下尝试确定顺序变更或小图精确选择。同样不能达标时，交给策划带候选密度和空间上限证据，讨论可加的有效区域或降低额度。只有经授权的规则修订才能更改走廊。</p>
+<h3 id="section-30">9.1 接缝和区域密度各做一道变式</h3>
+<p><strong>练习 A。</strong> A、B、C 点沿 x 排在 0、250、500 cm，净距至少 400 cm，候选分别位于三个不同分块。按 B→A→C 可选几项，按 A→B→C 呢？若统称为“可摆 1 盆”的规则，错在哪？</p>
+<details>
+<summary>查看练习 A 的推理</summary>
+<p>B 与另外两点各隔 250 cm，先选 B 只有 1 个。先选 A，拒 B，C 因距离 500 cm 可收，共 2 个。任务若只验证局部可选性，两次输出各能合规；如果目标是稳定与满额，顺序应当纳入算法或精确选两项。分块分别写不能解决附近的冲突。</p>
+</details>
+<p><strong>练习 B。</strong> 计划两个各 20 m² 的区摆 4 盆和 2 盆，实际两个都摆 3 个，所有盆安全。给策划写一份不超过四句的报告。</p>
+<details>
+<summary>查看练习 B 的推理</summary>
+<p>总量 6 达标，两个分区配额存在 +1 和 −1 的差，实际密度各为 0.15 个/m²，与两个目标 0.2、0.1 均不同。安全规则通过。调出两个区的候选覆盖、拒因和图版本后，决定按需求改预筛配额、候选密度或目标合同。能说出总量与分区两个分母得 2 分，并给出下一步证据得 2 分。</p>
+</details>
+<p>现在模型来源、骨骼、面部、物理、导入和布局都有了可复验的记录。下一组再讨论把同类记录做成能多机重跑的数据流程。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">让同一张庭院图生成可通行的石盆布局</h2>
+      <p class="depth-lead">在同一个庭院内放置定量石盆，跟踪每个落点如何从候选变成可复现的关卡内容。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>把设计写成几何条件</strong>
+        <span>庭院边界、保留走廊、净距与配额</span></summary><p>统一厘米单位，标明走廊边界的包含规则，登记盆的实际占地和随机种子。</p></details></li>
+      <li><details><summary><strong>生成稳定候选序列</strong>
+        <span>去重后带稳定 ID 的候选点</span></summary><p>从固定输入生成网格候选，先按坐标或稳定 ID 去重、排序，再使用种子，避免输入枚举顺序改变结果。</p></details></li>
+      <li><details><summary><strong>按约束逐个放置</strong>
+        <span>摆放记录与逐点拒因</span></summary><p>检查候选是否挡住走廊，再根据占地范围和已放对象算净距。达到配额或耗尽候选时保留退出原因。</p></details></li>
+      <li><details><summary><strong>重跑并验证游戏空间</strong>
+        <span>布局摘要、缺额和实际通行证据</span></summary><p>用同种子复核布局摘要，换种子看变化；在目标关卡核验角色能穿过走廊，留存配额不足的样本供调参。</p></details></li></ol>
+      
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-39.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 39 讲 · Unreal Engine 资产管线</strong></a><a href="lesson-41.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 41 讲 · 场景空间理解</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":40,"id":"courtyard-candidates","anchor":"section-3","title":"庭院上的候选点怎样变成可交付的位置？","frames":[{"label":"生成候选","note":"这个教学庭院含 8 个候选。每点先有坐标和标识，场景此时还没有摆放盆景。","marks":[{"kind":"rect","id":"yard","geometry":[44,43,532,161],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"walk","geometry":[45,112,530,39],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"protected","geometry":[368,45,83,65],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"protected-label","geometry":[409,35],"tone":"orange","text":"禁摆区","align":"middle"},{"kind":"label","id":"corridor","geometry":[346,144],"tone":"ink","text":"步行走廊","align":"middle"},{"kind":"circle","id":"candidate-0","geometry":[95,75,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-1","geometry":[194,80,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-2","geometry":[284,132,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-3","geometry":[409,76,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-4","geometry":[529,95,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-5","geometry":[99,179,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-6","geometry":[222,177,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-7","geometry":[470,178,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"count","geometry":[310,233],"tone":"ink","text":"8 个候选点","align":"middle"}]},{"label":"应用硬约束","note":"两个叉分别落在走廊和禁摆区。拒绝理由来自它们各自所在的区域。","marks":[{"kind":"rect","id":"yard","geometry":[44,43,532,161],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"walk","geometry":[45,112,530,39],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"protected","geometry":[368,45,83,65],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"protected-label","geometry":[409,35],"tone":"orange","text":"禁摆区","align":"middle"},{"kind":"label","id":"corridor","geometry":[346,144],"tone":"ink","text":"步行走廊","align":"middle"},{"kind":"circle","id":"candidate-0","geometry":[95,75,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-1","geometry":[194,80,5],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"reject-2-a","geometry":[277,125,291,139],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"reject-2-b","geometry":[277,139,291,125],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"reject-3-a","geometry":[402,69,416,83],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"reject-3-b","geometry":[402,83,416,69],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"candidate-4","geometry":[529,95,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-5","geometry":[99,179,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-6","geometry":[222,177,5],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"candidate-7","geometry":[470,178,5],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"count","geometry":[310,233],"tone":"ink","text":"2 个候选未通过","align":"middle"}]},{"label":"放入实例","note":"另外六个点长出花盆足迹和朝向。实际工程要用具体变体的足迹再次检查距离和边界。","marks":[{"kind":"rect","id":"yard","geometry":[44,43,532,161],"tone":"neutral","text":"","align":"middle"},{"kind":"rect","id":"walk","geometry":[45,112,530,39],"tone":"blue","text":"","align":"middle"},{"kind":"rect","id":"protected","geometry":[368,45,83,65],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"protected-label","geometry":[409,35],"tone":"orange","text":"禁摆区","align":"middle"},{"kind":"label","id":"corridor","geometry":[346,144],"tone":"ink","text":"步行走廊","align":"middle"},{"kind":"rect","id":"pot-0","geometry":[85,57,20,36],"tone":"neutral","text":"","align":"middle"},{"kind":"circle","id":"candidate-0","geometry":[95,75,8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"angle-0","geometry":[95,75,95,59],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pot-1","geometry":[176,70,36,20],"tone":"neutral","text":"","align":"middle"},{"kind":"circle","id":"candidate-1","geometry":[194,80,8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"angle-1","geometry":[194,80,210,80],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"reject-2-a","geometry":[277,125,291,139],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"reject-2-b","geometry":[277,139,291,125],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"reject-3-a","geometry":[402,69,416,83],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"reject-3-b","geometry":[402,83,416,69],"tone":"red","text":"","align":"middle"},{"kind":"rect","id":"pot-4","geometry":[519,77,20,36],"tone":"neutral","text":"","align":"middle"},{"kind":"circle","id":"candidate-4","geometry":[529,95,8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"angle-4","geometry":[529,95,529,79],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pot-5","geometry":[81,169,36,20],"tone":"neutral","text":"","align":"middle"},{"kind":"circle","id":"candidate-5","geometry":[99,179,8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"angle-5","geometry":[99,179,115,179],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pot-6","geometry":[212,159,20,36],"tone":"neutral","text":"","align":"middle"},{"kind":"circle","id":"candidate-6","geometry":[222,177,8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"angle-6","geometry":[222,177,222,161],"tone":"teal","text":"","align":"middle"},{"kind":"rect","id":"pot-7","geometry":[452,168,36,20],"tone":"neutral","text":"","align":"middle"},{"kind":"circle","id":"candidate-7","geometry":[470,178,8],"tone":"teal","text":"","align":"middle"},{"kind":"arrow","id":"angle-7","geometry":[470,178,486,178],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"count","geometry":[310,233],"tone":"ink","text":"6 个盆景实例","align":"middle"}]}]},{"lesson":40,"id":"rotating-footprint","anchor":"section-10","title":"中心不动，转动花盆也能压进走廊","frames":[{"label":"旋转 0°","note":"中心固定在 y=3.30 m。盆沿距保护边界还剩 0.30 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[235,155,385,155,385,185,235,185],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[235,155,414,155],"tone":"teal","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[235,155,5],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"teal","text":"盆沿 3.50 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 0°","align":"middle"}]},{"label":"旋转 10°","note":"中心固定在 y=3.30 m。盆沿距保护边界还剩 0.13 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[238.74414118908837,142.20427037979712,386.46530414091956,168.25149702983666,381.2558588109116,197.79572962020288,233.53469585908047,171.74850297016334],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[238.74414118908837,142.20427037979712,414,142.20427037979712],"tone":"teal","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[238.74414118908837,142.20427037979712,5],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"teal","text":"盆沿 3.67 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 10°","align":"middle"}]},{"label":"旋转 15°","note":"中心固定在 y=3.30 m。盆沿距保护边界还剩 0.05 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[241.43784870485769,136.09968422297493,386.326722648218,174.92254098835303,378.5621512951423,203.90031577702507,233.67327735178208,165.07745901164697],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[241.43784870485769,136.09968422297493,414,136.09968422297493],"tone":"teal","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[241.43784870485769,136.09968422297493,5],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"teal","text":"盆沿 3.75 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 15°","align":"middle"}]},{"label":"旋转 20°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.03 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[244.6533555909419,130.25309993878622,385.6072487088282,181.5561214376365,375.3466444090581,209.74690006121378,234.39275129117183,158.4438785623635],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[244.6533555909419,130.25309993878622,414,130.25309993878622],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[244.6533555909419,130.25309993878622,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 3.83 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 20°","align":"middle"}]},{"label":"旋转 30°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.17 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[252.5480947161671,119.50961894323342,382.4519052838329,194.50961894323342,367.4519052838329,220.49038105676658,237.5480947161671,145.49038105676658],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[252.5480947161671,119.50961894323342,414,119.50961894323342],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[252.5480947161671,119.50961894323342,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 3.97 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 30°","align":"middle"}]},{"label":"旋转 45°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.35 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[267.57359312880715,106.36038969321072,373.6396103067892,212.42640687119285,352.42640687119285,233.63961030678928,246.36038969321075,127.57359312880715],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[267.57359312880715,106.36038969321072,414,106.36038969321072],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[267.57359312880715,106.36038969321072,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 4.15 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 45°","align":"middle"}]},{"label":"旋转 60°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.47 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[285.4903810567666,97.5480947161671,360.4903810567666,227.4519052838329,334.5096189432334,242.4519052838329,259.5096189432334,112.5480947161671],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[285.4903810567666,97.5480947161671,414,97.5480947161671],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[285.4903810567666,97.5480947161671,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 4.27 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 60°","align":"middle"}]},{"label":"旋转 75°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.52 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[305.07745901164697,93.67327735178208,343.90031577702507,238.56215129514231,314.92254098835303,246.32672264821792,276.09968422297493,101.43784870485769],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[305.07745901164697,93.67327735178208,414,93.67327735178208],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[305.07745901164697,93.67327735178208,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 4.32 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 75°","align":"middle"}]},{"label":"旋转 80°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.52 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[311.7485029701634,93.53469585908044,337.7957296202029,241.25585881091163,308.2514970298366,246.46530414091953,282.2042703797971,98.74414118908837],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[311.7485029701634,93.53469585908044,414,93.53469585908044],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[311.7485029701634,93.53469585908044,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 4.32 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 80°","align":"middle"}]},{"label":"旋转 90°","note":"中心还在 y=3.30 m，红点已越过保护边界 0.50 m。","marks":[{"kind":"rect","id":"protected","geometry":[54,37,510,95.5],"tone":"orange","text":"","align":"middle","style":"surface"},{"kind":"rect","id":"corridor","geometry":[54,49,510,68],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"limit","geometry":[54,132.5,564,132.5],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"corridor-label","geometry":[132,85],"tone":"ink","text":"走廊","align":"middle"},{"kind":"label","id":"edge-label","geometry":[476,153],"tone":"orange","text":"保护边界 · 3.80 m","align":"middle"},{"kind":"poly","id":"planter","geometry":[325,95,325,245,295,245,295,95],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"extent","geometry":[325,95,414,95],"tone":"red","text":"","align":"middle","style":"dash"},{"kind":"circle","id":"farthest","geometry":[325,95,5],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"center","geometry":[310,170,5],"tone":"ink","text":"","align":"middle"},{"kind":"label","id":"center-label","geometry":[483,195],"tone":"ink","text":"中心 · 3.30 m","align":"middle"},{"kind":"label","id":"status","geometry":[148,221],"tone":"red","text":"盆沿 4.30 m","align":"middle"},{"kind":"label","id":"angle","geometry":[491,221],"tone":"ink","text":"转角 90°","align":"middle"}]}],"mode":"parameter","parameter":"花盆绕固定中心的旋转角度"}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

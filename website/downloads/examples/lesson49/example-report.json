@@ -1,0 +1,110 @@
+{
+  "before_commit_timeout": {
+    "terminal": "DONE",
+    "key": "5c794b1b96f652c59be6879e0ab61ced43ba4d1e9044d28ed191b472bbb413a8",
+    "events": [
+      {
+        "attempt": 1,
+        "outcome": "TIMEOUT",
+        "reconciliation": "AUTHORITATIVELY_ABSENT",
+        "next_backoff_ms": 100
+      },
+      {
+        "attempt": 2,
+        "outcome": "DONE"
+      }
+    ],
+    "receipt": {
+      "candidate": "mesh-v1",
+      "receipt": "R1"
+    }
+  },
+  "after_commit_timeout": {
+    "terminal": "DONE_RECONCILED",
+    "key": "d42d836e4fd4d7a1774d81d9ad32a1b9c1a30bc17cd8ca6810935366e40d0d28",
+    "events": [
+      {
+        "attempt": 1,
+        "outcome": "TIMEOUT",
+        "reconciliation": "FOUND"
+      }
+    ],
+    "receipt": {
+      "candidate": "mesh-v1",
+      "receipt": "R1"
+    }
+  },
+  "replay": {
+    "terminal": "DONE",
+    "key": "d42d836e4fd4d7a1774d81d9ad32a1b9c1a30bc17cd8ca6810935366e40d0d28",
+    "events": [
+      {
+        "attempt": 1,
+        "outcome": "DONE"
+      }
+    ],
+    "receipt": {
+      "candidate": "mesh-v1",
+      "receipt": "R1"
+    }
+  },
+  "unknown_receipt": {
+    "terminal": "NEEDS_HUMAN",
+    "key": "83956b5e52156865145081b98cd80ced4108b1921e559869ca9a0e72c4eef49b",
+    "events": [
+      {
+        "attempt": 1,
+        "outcome": "TIMEOUT",
+        "reconciliation": "UNKNOWN"
+      }
+    ],
+    "receipt": null
+  },
+  "exhausted": {
+    "terminal": "BUDGET_EXHAUSTED",
+    "key": "04c402676dd6b03c58cf8295357b23d816ae2a8f37a38ed5dc3dafc81e042ef7",
+    "events": [
+      {
+        "attempt": 1,
+        "outcome": "TIMEOUT",
+        "reconciliation": "AUTHORITATIVELY_ABSENT",
+        "next_backoff_ms": 100
+      },
+      {
+        "attempt": 2,
+        "outcome": "TIMEOUT",
+        "reconciliation": "AUTHORITATIVELY_ABSENT",
+        "next_backoff_ms": 200
+      },
+      {
+        "attempt": 3,
+        "outcome": "TIMEOUT",
+        "reconciliation": "AUTHORITATIVELY_ABSENT"
+      }
+    ],
+    "receipt": null
+  },
+  "permanent": {
+    "terminal": "FAILED",
+    "key": "eed7da4b0d2b29011582c6ac7cdc3a61a02bd7ea8923de32514695dc1105e721",
+    "events": [
+      {
+        "attempt": 1,
+        "outcome": "PERMANENT",
+        "cause": "unsupported asset"
+      }
+    ],
+    "receipt": null
+  },
+  "effects": {
+    "before": 1,
+    "after_and_replay": 1,
+    "unknown": 1
+  },
+  "compensation": [
+    "COMPENSATION_RECORDED",
+    "ALREADY_COMPENSATED",
+    "CONFLICT"
+  ],
+  "limits": "In-memory fixture with authoritative lookup when enabled; no network, actual delay or durable storage."
+}

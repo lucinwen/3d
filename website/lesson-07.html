@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 7 讲：3D Asset 综合质量评测 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="7" data-lesson-title="3D Asset 综合质量评测"><header class="lesson-hero" data-course="1"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-1">图形学与资产</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html" selected>第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 7 讲 <span aria-hidden="true">/</span> 51</p><h1>第 7 讲：3D Asset 综合质量评测</h1><p>Specification、质量门禁、几何/拓扑/UV/材质/动画/引擎验收、版本和依赖。</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/lessons/lesson-07-asset-quality.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（9）</summary><ul><li><a href="math-lab.html#read-symbols">分数、百分比、平均与权重</a></li><li><a href="math-lab.html#mesh-euler">网格边邻接与欧拉示性数</a></li><li><a href="math-lab.html#uv-texel-density">UV 拉伸与纹素密度</a></li><li><a href="math-lab.html#quality-score">归一化、加权质量分与硬门禁</a></li><li><a href="math-lab.html#nearest-neighbor-metrics">点云距离：Chamfer 和 Hausdorff</a></li><li><a href="math-lab.html#occupation-iou">IoU：重叠面积占了多少</a></li><li><a href="math-lab.html#normal-consistency">法线一致性：面有没有朝向同一边</a></li><li><a href="math-lab.html#unit-budget">单位换算、引擎尺度与屏幕大小</a></li><li><a href="math-lab.html#logic-gates">布尔条件、审批与三态验收</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 资产在什么环境和用途下才叫“合格”？</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 做一份椅子进入引擎的最小鉴定</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 三种结果如何交给下游？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-2"><a href="#section-3">3. 数据结构</a></li><li class="depth-2"><a href="#section-4">4. 算法</a></li><li class="depth-2"><a href="#section-5">5. 工程实现</a></li><li class="depth-2"><a href="#section-6">6. 评价指标</a></li><li class="depth-2"><a href="#section-7">7. 实际案例</a></li><li class="depth-2"><a href="#section-8">8. 面试追问</a></li><li class="depth-2"><a href="#section-9">9. 小测</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 资产在什么环境和用途下才叫“合格”？</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 做一份椅子进入引擎的最小鉴定</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 三种结果如何交给下游？</a></li><li class="depth-2"><a href="#section-1">1. 概念</a></li><li class="depth-2"><a href="#section-2">2. 原理</a></li><li class="depth-2"><a href="#section-3">3. 数据结构</a></li><li class="depth-2"><a href="#section-4">4. 算法</a></li><li class="depth-2"><a href="#section-5">5. 工程实现</a></li><li class="depth-2"><a href="#section-6">6. 评价指标</a></li><li class="depth-2"><a href="#section-7">7. 实际案例</a></li><li class="depth-2"><a href="#section-8">8. 面试追问</a></li><li class="depth-2"><a href="#section-9">9. 小测</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 7 讲导读</b></div><h2 id="foundation-entry">入门导览 · 资产在什么环境和用途下才叫“合格”？</h2>
+<p>一张背面看不见的远景道具，和能让玩家手握、镜头贴近的同一款道具，需要不同的测试。**规格（specification）**把目标、交付文件和必须保持的约束记录下来。**门禁（gate）**按证据检查某项硬要求，<strong>参考指标</strong>在门禁之后帮助比较方案。所谓缺陷，需要知道目标条件。比如开放边界对预期闭合的体积检测很重要，对有意单面的旗帜则可能正常。先看<a href="lesson-01.html">网格</a>、<a href="lesson-02.html">UV</a>、<a href="lesson-03.html">材质</a>以及<a href="lesson-06.html">坐标与单位</a>四项。读完要能将“看起来不错”翻译为别人可重复检查的规则。</p>
+<h2 id="foundation-example">跟算示例 · 做一份椅子进入引擎的最小鉴定</h2>
+<p>以下阈值仅用于课堂。项目要求同版椅子的高度在 0.85–0.95 m、最多 6,000 三角面、必须能导航到 Base Color 与 Normal 纹理。以导入到指定引擎后的展开值为准。高度从世界 Z 上的最高点减去最低点，只有确认该引擎 Z 向上时，两个数的坐标差才代表身高。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>资产 A</th>
+<th>资产 B</th>
+<th>资产 C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引擎最低/最高 Z（米）</td>
+<td>0.01 / 0.91</td>
+<td>0 / 0.90</td>
+<td>0 / 0.90</td>
+</tr>
+<tr>
+<td>计算高度</td>
+<td>0.90 m</td>
+<td>0.90 m</td>
+<td>0.90 m</td>
+</tr>
+<tr>
+<td>实际三角面数</td>
+<td>5,950</td>
+<td>4,100</td>
+<td>4,000</td>
+</tr>
+<tr>
+<td>两个纹理路径回读</td>
+<td>两项均存在</td>
+<td>Normal 路径不存在</td>
+<td>未能导出路径日志</td>
+</tr>
+<tr>
+<td>三项硬要求结论</td>
+<td>通过</td>
+<td>失败</td>
+<td>待补证</td>
+</tr>
+</tbody>
+</table>
+</div><p>C 和 B 面数低，可节省开销。B 已知不满足合同，C 尚无法确认。先为 C 补同版本路径日志，再将 A 和通过后的 C 放进相同灯光、镜头、LOD 规则和设备条件观察。仅数三角面也不能证明帧率，材质、像素覆盖、实例数、位置和目标硬件都会影响性能。再加一个量纲反例。D 给出的数值是高度 90、软件场景单位厘米，换算成 0.90 m 才可比较。若目标导入器把 90 当成米，测出来就是超规格，必须保留软件与引擎两侧的证据定位转换在哪一步有误。</p>
+<p>将规则 ID、输入版本、实测、阈值、目标引擎版本以及截图或日志位置一起写进报告。设备预算、纹理格式以及允许的几何开口最好单独记录。第 <a href="lesson-25.html">25 讲</a>讨论批量跑这些检查，第 <a href="lesson-48.html">48 讲</a>补上怎样判断证据缺失。</p>
+<h2 id="foundation-check">检查点 · 三种结果如何交给下游？</h2>
+<ol>
+<li>演示 A 的模型在截图里很漂亮，但重新打开资产时没有可定位的纹理日志。<strong>解答。</strong> 给相关规则待补证。截图有可能来自不同版本或导入路径，需要读取同版包的真实依赖。</li>
+<li>将 A 三角面减到 2,000，哪个指标可能变好，哪个环节仍要回归？<strong>解答。</strong> 三角面数量下降，潜在几何处理成本可能降低，尺寸、颜色、纹理等也要保持。另在目标观看距离检查轮廓和接缝，必要时测试引擎切换后的闪变。</li>
+<li>某测试有质量与帧率，两个候选一个更好看，一个在设备上更快。<strong>解答。</strong> 先过硬门禁。再按同一任务和平台报告两项实测及误差，选择需要利用目标场景的偏好，保留资料方便复查。</li>
+</ol>
+</section><article class="lesson-body"><h2 id="section-1">1. 概念</h2>
+<p>3D Model 不等于完整 3D Asset。Asset 可能包含 Mesh、UV、Textures、Materials、Skeleton、Skinning、Morph Targets、Animations、Physics、Metadata 和导出配置。质量必须根据用途定义。</p>
+<h2 id="section-2">2. 原理</h2>
+<p>建议分层检查：</p>
+<ol>
+<li>文件与资源完整性。</li>
+<li>Geometry 与 Topology。</li>
+<li>UV 与 Texture。</li>
+<li>Material 与 Shader。</li>
+<li>Rigging 与 Animation。</li>
+<li>Rendering 与视觉质量。</li>
+<li>Production Readiness。</li>
+</ol>
+<p>区分 Hard Gate 与 Soft Metrics。硬性门槛（如文件解析、必需骨骼、引擎导入）不能被其他维度高分抵消；软性指标可按任务权重综合评分。</p>
+<h2 id="section-3">3. 数据结构</h2>
+<p>Asset Specification、Metadata、Version、Dependency Graph、Validation Report。记录资产 ID、父版本、工具/模型版本、文件 Hash、指标、失败类型和人工复核结论。</p>
+<h2 id="section-4">4. 算法</h2>
+<ul>
+<li>Geometry：退化面、非流形、边界、自相交、几何偏差。</li>
+<li>UV：缺失、拉伸、重叠、Texel Density、Padding。</li>
+<li>Material：节点引用、贴图路径、色彩空间、参数和标准渲染。</li>
+<li>Rig：骨骼层级、权重归一化、指定骨骼。</li>
+<li>Animation：标准动作下的变形、穿插、塌陷。</li>
+<li>Engine：导入、资源引用、运行时渲染和性能。</li>
+<li>Regression：修改后重新执行受影响的检查。</li>
+</ul>
+<h2 id="section-5">5. 工程实现</h2>
+<p>使用 Blender Python/bmesh 检查基础几何、拓扑、UV、材质和骨骼；使用引擎自动化测试完成导入和运行验收。模块化 Checker 输出统一 JSON 报告。示例检测脚本只能证明已检查的项目，不能把未实现的自相交、动画质量等写成通过。</p>
+<h2 id="section-6">6. 评价指标</h2>
+<p>按用途配置：</p>
+<ul>
+<li>静态展示：几何、UV、材质、渲染。</li>
+<li>游戏角色：额外检查骨骼、权重、动画、物理、性能。</li>
+<li>3D 打印：Watertightness、Wall Thickness、Volume 等。
+Benchmark 需报告各维度和生产通过率，不应只给单一总分。</li>
+</ul>
+<h2 id="section-7">7. 实际案例</h2>
+<p>角色裙摆动态穿插可以用固定动作序列统计相交帧/相交区域，并记录优化前后结果。历史项目示例中，80 帧测试的相关相交帧统计均值由 517.8 降至 201.4（约下降 61%）；面试时必须准确解释统计口径，不称其为通用碰撞率。</p>
+<h2 id="section-8">8. 面试追问</h2>
+<ul>
+<li>为什么 Asset 质量与 Mesh 质量不同？</li>
+<li>Hard Gate 和 Weighted Score 如何结合？</li>
+<li>Chamfer Distance 为什么不能代表生产可用性？</li>
+<li>如何防止 Benchmark 数据泄漏？</li>
+<li>如何建立失败分类到模型迭代的闭环？</li>
+</ul>
+<h2 id="section-9">9. 小测</h2>
+<p>设计一个可动画角色 Asset Specification、质量门禁、失败分类表和回归测试流程。说明哪些检查可以自动化，哪些必须人工复核。</p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-06.html"><span>上一讲</span><strong>第 6 讲 · Camera 与 Coordinate System</strong></a><a href="lesson-08.html"><span>下一讲</span><strong>第 8 讲 · Text-to-3D</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="cv-figure" id="visual-07-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-07-1.svg" data-cv-zoom aria-label="查看大图 · 同一把椅子分四类证据进入引擎验收"><img src="assets/course-visual/visual-07-1.svg" alt="渲染看外观，线框看网格边，依赖卡看模型能否找到材质和贴图，虚线包围体看碰撞是否符合用途。" loading="lazy" decoding="async" width="800" height="531"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">同一把椅子分四类证据进入引擎验收</strong><p>同一椅子示例、固定机位。在验收时分别保存外观、线框、依赖结果和代理碰撞图。代理只示范简化体积，需要按玩法确认交互空间。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-07-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-07-asset-quality.md · 最小鉴定、资产规格和依赖；原创椅子</span></details></div></figcaption></figure><figure class="course-motion" id="motion-quality-gate" aria-labelledby="motion-title-quality-gate">
+  <figcaption id="motion-title-quality-gate">外观高分的资产为什么会被退回</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="外观高分的资产为什么会被退回的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>先读外观分</strong> · 示例资产外观评分 96。工程规格也约定了引擎导入后所需的贴图和引用。</li><li><strong>执行硬门禁</strong> · 法线贴图引用缺失，直接阻止进入发布流程。外观分再高也无法补齐缺失依赖。</li><li><strong>修复后复检</strong> · 重新绑定法线贴图，再执行同一版本规格的依赖解析与引擎检查。全部满足时才允许通过。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-asset-dependency" aria-labelledby="motion-title-asset-dependency">
+  <figcaption id="motion-title-asset-dependency">一张贴图缺失怎样沿依赖图传递</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="一张贴图缺失怎样沿依赖图传递的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>展开直接依赖</strong> · 网格引用材质，材质再引用颜色与法线贴图。只看网格文件是否存在会漏掉下游节点。</li><li><strong>一条引用失效</strong> · 检查器定位到材质的法线贴图引用，记录失败路径与受影响资产。</li><li><strong>沿路径回查</strong> · 重绑定后从网格再次遍历，确认所有必需节点可解析，而且所用版本正确。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-07-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-07-2.svg" data-cv-zoom aria-label="查看大图 · 从 Validator 拒收字段定位到退化的面"><img src="assets/course-visual/visual-07-2.svg" alt="左侧线框中的第 12 面有三个共线顶点。右侧报告卡用退化面、面 ID 12 和零面积把拒收原因定位到该面。" loading="lazy" decoding="async" width="800" height="303"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 教学示意</span><strong class="cv-figure-title">从 Validator 拒收字段定位到退化的面</strong><p>固定自制网格。面 12 的三个顶点共线，其三角形面积为 0。报告卡展示应输出的字段，生产容差由资产规格给出。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-07-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-07-asset-quality.md · Blender Asset Validator；原创退化面与报告样例</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

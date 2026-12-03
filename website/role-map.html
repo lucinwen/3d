@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>岗位知识地图 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/role-workbench/workbench.css"><script defer src="assets/course-visual/reader.js"></script></head><body class="wb"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#catalog">51 讲课程</a><a href="deep-study.html">进阶学习</a></nav></header><main id="main"><header class="wb-hero"><h1>岗位知识地图</h1><a class="wb-button" href="learning-gaps.html">查看知识缺口与补课顺序</a></header><nav class="wb-core-areas" aria-label="优先学习方向"><a href="#role-map-3">图形学与资产</a><a href="#role-map-4">生成与重建</a><a href="#role-map-5">技术美术</a><a href="#role-map-6">Agent 工程</a></nav><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#role-map-1">应用研发需要哪些能力</a></li>
+<li><a href="#role-map-2">现在优先学的四条线</a></li>
+<li><a href="#role-map-7">把数据与评测放到需要它的位置</a></li>
+<li><a href="#role-map-8">从当前 Demo 到长期积累</a></li>
+<li><a href="#role-map-13">知识缺口</a></li></ol></nav></aside><article class="wb-article" data-workbench-page="role-map"><p>从手头的发片拟合开始。几何决定能不能保住造型，生成模型解释候选从哪里来，技术美术决定资产能不能继续编辑，Agent 把这些有明确边界的操作串成可复跑的工作流。这四种能力可以在同一个 Demo 里一起学。</p>
+<h2 id="role-map-1">应用研发需要哪些能力</h2>
+<p>生成模型提供造型候选，专业工具留下可继续编辑的结构。把二者组成资产生产流程，需要明确原始输入的证据、编辑数据的保留方式、交付限制和失败后的处理。</p>
+<p>以发片为例，保留已有网格的轮廓是几何拟合问题；把发片做成能修改宽度和走向、能导入并摆动的资产，则涉及表示选择、材质、绑定和引擎验证。下面的路线从局部操作进入完整管线。</p>
+<h2 id="role-map-2">现在优先学的四条线</h2>
+<h3 id="role-map-3">图形学与资产</h3>
+<p>先学清楚同一份东西在文件、Blender 场景和引擎里是什么。网格的顶点坐标、三角面连接和角点上的 UV 或法线归属不同。即使两处角点落在同一位置，UV 接缝仍可能需要各自的值。对象局部坐标、父变换、世界坐标和头部局部坐标也要区分，才能判断发根飘离是几何误差，还是变换用错。</p>
+<p><strong>先读</strong> <a href="lesson-01.html">第 1 讲网格</a>、<a href="lesson-02.html">第 2 讲 UV</a>、<a href="lesson-05.html">第 5 讲渲染管线</a>、<a href="lesson-06.html">第 6 讲相机与坐标</a> 和 <a href="lesson-16.html">第 16 讲重拓扑</a>。遇到轮廓与表面取舍，再回到 <a href="lesson-07.html">第 7 讲资产质量</a>。</p>
+<p><strong>补课重点</strong>是曲线、弧长、切线和旋转最小标架，最近点、BVH 和表面距离，分束、开闭截面及方向恢复，以及高模到低模的投射和切线空间。高烘低时优先分辨低模几何轮廓、高模投射距离、UV 接缝和法线贴图的切线基准。改其中一项会影响的证据不同。</p>
+<h3 id="role-map-4">生成与重建</h3>
+<p>先问输入保留了什么证据。单图观察到的主要是投影、颜色和遮挡，背面由先验补足。点云保留采样处的三维位置与法线，表面连接、梳理方向和材质需要另外提供或推断。已有网格最适合承担后处理的参照，模型候选最适合承担在缺失结构时提出合理猜测。</p>
+<p><strong>先读</strong> <a href="lesson-09.html">第 9 讲单图生成</a>、<a href="lesson-10.html">第 10 讲多视图</a>、<a href="lesson-13.html">第 13 讲 SDF</a>、<a href="lesson-14.html">第 14 讲扩散</a> 和 <a href="lesson-15.html">第 15 讲三维表示</a>。<a href="lesson-11.html">第 11 讲 NeRF</a> 和 <a href="lesson-12.html">第 12 讲 3DGS</a> 放到确实需要理解新视角外观或从渲染表示提取资产时读。</p>
+<p><strong>补课重点</strong>是点云采样与特征、图像 patch 特征、VAE、集合 Transformer、cross-attention 和 flow matching。把这些概念串起来，先以 <a href="hairdeck.html">HairDeck 专题</a> 为入口。之后再补可微渲染与逆渲染，理解相机、遮罩、材质与光照变化分别提供了哪些约束。</p>
+<h3 id="role-map-5">技术美术</h3>
+<p>把几何看成具备下游用途的交付物。发片至少牵涉根梢、方向、UV、材质和层间遮挡，长发还要判断哪些区域跟头刚性走、哪些区域交给骨链和碰撞。角色其他部件有同样的结构意识，例如腕口几何匹配之后，还得在握拳和持物动作里看腕缝与变形。</p>
+<p><strong>先读</strong> <a href="lesson-03.html">第 3 讲材质</a>、<a href="lesson-04.html">第 4 讲 NPR 与 Shader</a>、<a href="lesson-34.html">第 34 讲绑定</a>、<a href="lesson-35.html">第 35 讲蒙皮</a>、<a href="lesson-38.html">第 38 讲二级运动</a>、<a href="lesson-39.html">第 39 讲 Unreal 管线</a> 和 <a href="lesson-42.html">第 42 讲 TA 验收</a>。动画和表情分别回查 <a href="lesson-36.html">第 36 讲</a> 和 <a href="lesson-37.html">第 37 讲</a>。</p>
+<p><strong>补课重点</strong>是发片 UV 与 Alpha 遮罩、双面法线和各向异性高光基础、NPR 色阶与高光参数迁移，以及高低模烘焙。NPR 可以从同一头部的两套光照切入。颜色边界随灯光旋转时，优先从运行时光照及其与形体和材质的交互查起。颜色边界贴在 UV 上时，先检查原始贴图和已烘进去的亮暗，再看 Shader 阈值。两组截图需要固定相机、几何、曝光和基础色，才有条件讨论灯光的影响。</p>
+<h3 id="role-map-6">Agent 工程</h3>
+<p>从能独立复跑的小工具出发。比如让拟合工具读取源资产 ID、选定发束、根梢锚点和坐标约定，回传可编辑曲线、导出文件、几何误差和结构拒绝原因。Agent 根据结果决定继续、换候选或请人工确认分束。已有坐标换算和网格测量由确定性代码完成，取舍和例外则走可追溯决策。</p>
+<p><strong>先读</strong> <a href="lesson-43.html">第 43 讲工具调用</a>、<a href="lesson-46.html">第 46 讲状态</a>、<a href="lesson-48.html">第 48 讲自动验收</a>、<a href="lesson-49.html">第 49 讲恢复</a> 和 <a href="lesson-51.html">第 51 讲端到端工作流</a>。需要组织多个工具时补 <a href="lesson-44.html">第 44 讲 MCP</a>、<a href="lesson-45.html">第 45 讲架构</a> 和 <a href="lesson-47.html">第 47 讲规划</a>，处理设计取舍时补 <a href="lesson-50.html">第 50 讲人工复核</a>。</p>
+<p><strong>补课重点</strong>是 Blender Python 与命令行接口、资产引用、输入与输出的 hash、DCC 到引擎的读回、可重试错误与结构拒绝的区分。拿发片举例，短暂的文件锁可以重试。一个截面出现多个独立分支，就该返回分束问题，保存原输入，等明确的分区再继续。对原输入反复调用同一条拟合命令不会补齐结构信息。</p>
+<h2 id="role-map-7">把数据与评测放到需要它的位置</h2>
+<p>开发第一个 Demo 时，一页数据约定就能支持复现和定位问题。记录资产来源与版本、目标坐标和尺度、原件与派生修改、单位与必要检查。优先查 <a href="lesson-18.html">第 18 讲数据清洗</a>、<a href="lesson-21.html">第 21 讲版本与血缘</a> 和 <a href="lesson-25.html">第 25 讲自动 QA</a>。等开始构建成体系的资产样本，再补采集授权、部件标注、训练集构建、难样本与增广。<a href="index.html#catalog">数据课目录</a></p>
+<p>评测从手头的选择开始。候选至少用同一个参考、相机、版本与固定限制；能量化时读 <a href="lesson-27.html">第 27 讲几何指标</a>，涉及相机与尺度时读 <a href="lesson-29.html">第 29 讲重建指标</a>，需要比较用时和返工时查 <a href="lesson-33.html">第 33 讲生产指标</a>。<a href="lesson-26.html">第 26 讲</a> 可以查任务、协议与基线。盲测、一致性统计、显著性检验或大规模看板等到需要比较多个版本、多人评价或向团队发布结论时再展开。<a href="index.html#catalog">评测课目录</a></p>
+<h2 id="role-map-8">从当前 Demo 到长期积累</h2>
+<h3 id="role-map-9">眼下两周 · 保住一个可编辑的发束</h3>
+<p>读 <a href="hairdeck.html">HairDeck 专题</a> 时同时对照已有的单束拟合实验。当前最有价值的基础，是解释源物体、发根、Guide、截面、宽度和 roll 怎样共同决定一张卡。读完能解释为什么同一条中心线能扫出外观完全不同的发片，以及为什么多路径截面要单独分区。小范围验证以源参考、直线基线、拟合、编辑后读回四件证据并列。</p>
+<h3 id="role-map-10">接下来的一个月 · 打通可以交给美术的资产链</h3>
+<p>从两个形态不同的发束扩展到有层次的局部头发，加入头皮定位、UV 与切线、材质边界、UE 导入和固定光照比较。平行挑一个具体部件补高模到低模烘焙，例如带浅浮雕和边线的配饰。保留高低模、投射设置、贴图、目标引擎对照以及出错时最小复现，逐步建立对造型、材质和几何的判断。</p>
+<h3 id="role-map-11">实习中期 · 把可复现的环节串成样板</h3>
+<p>围绕一个资产类型对比直接生成、现成专业工具、两者结合的三条路线。以同样的输入和交付标准看资产是否可编辑、返工在哪里、错误能否复现。先用脚本接成有确定输入输出的链路，再把候选选择、人工确认和异常恢复交给 Agent。给模型侧的反馈用最小失败资产、稳定的复现条件、可观察缺陷和业务影响来表达。</p>
+<h3 id="role-map-12">长期可迁移的方向</h3>
+<p>把发片案例中的结构、外观、控制和交付四个问题迁移到服装、手部、硬表面和场景道具。数学上继续深入几何处理、可微渲染与生成模型。工程上继续深入材质与动画资产、跨工具规范、回归集和性能诊断。每做完一个 Demo 留下一条可复用的结论、证据和失效条件。未来遇到相似任务，就可以从这些案例进入相应讲义。</p>
+<h2 id="role-map-13">知识缺口</h2>
+<p>用 13 个具体题目对照已经学过的内容、需要补的原理和能够检验理解的真实场景。先补三维数据与属性、坐标配准、曲面拟合和模型表示，随后把它们接到高低模、NPR、角色变形、引擎交付和 DCC 自动化。<a href="learning-gaps.html">查看知识缺口与补课顺序</a></p>
+
+</article></div></main><footer class="wb-footer"><a href="index.html">返回学习工作台</a></footer><dialog id="cv-viewer" class="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><img alt=""></div></dialog></body></html>

@@ -1,0 +1,422 @@
+{
+  "curriculum": 51,
+  "rendered": 51,
+  "diagrams": 32,
+  "diagramErrors": [],
+  "originalLessons": 0,
+  "originalSourceMathFallbacks": 0,
+  "foundationLessons": 51,
+  "handbookFormulas": 34,
+  "mathErrors": 0,
+  "formulas": 1353,
+  "lessons": [
+    {
+      "lesson": 1,
+      "headings": 12,
+      "formulas": 27,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 2,
+      "headings": 12,
+      "formulas": 17,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 3,
+      "headings": 12,
+      "formulas": 14,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 4,
+      "headings": 12,
+      "formulas": 27,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 5,
+      "headings": 12,
+      "formulas": 20,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 6,
+      "headings": 12,
+      "formulas": 30,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 7,
+      "headings": 12,
+      "formulas": 0,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 8,
+      "headings": 12,
+      "formulas": 2,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 9,
+      "headings": 16,
+      "formulas": 15,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 10,
+      "headings": 21,
+      "formulas": 6,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 11,
+      "headings": 40,
+      "formulas": 30,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 12,
+      "headings": 21,
+      "formulas": 7,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 13,
+      "headings": 3,
+      "formulas": 12,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 14,
+      "headings": 30,
+      "formulas": 18,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 15,
+      "headings": 28,
+      "formulas": 5,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 16,
+      "headings": 49,
+      "formulas": 2,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 17,
+      "headings": 3,
+      "formulas": 2,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 18,
+      "headings": 66,
+      "formulas": 1,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 19,
+      "headings": 63,
+      "formulas": 74,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 20,
+      "headings": 63,
+      "formulas": 20,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 21,
+      "headings": 63,
+      "formulas": 46,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 22,
+      "headings": 66,
+      "formulas": 65,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 23,
+      "headings": 3,
+      "formulas": 2,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 24,
+      "headings": 68,
+      "formulas": 22,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 25,
+      "headings": 74,
+      "formulas": 13,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 26,
+      "headings": 18,
+      "formulas": 26,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 27,
+      "headings": 17,
+      "formulas": 23,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 28,
+      "headings": 22,
+      "formulas": 39,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 29,
+      "headings": 20,
+      "formulas": 94,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 30,
+      "headings": 15,
+      "formulas": 12,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 31,
+      "headings": 18,
+      "formulas": 63,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 32,
+      "headings": 15,
+      "formulas": 49,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 33,
+      "headings": 19,
+      "formulas": 18,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 34,
+      "headings": 18,
+      "formulas": 64,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 35,
+      "headings": 17,
+      "formulas": 67,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 36,
+      "headings": 17,
+      "formulas": 42,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 37,
+      "headings": 17,
+      "formulas": 10,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 38,
+      "headings": 17,
+      "formulas": 55,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 39,
+      "headings": 18,
+      "formulas": 19,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 40,
+      "headings": 18,
+      "formulas": 20,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 41,
+      "headings": 17,
+      "formulas": 45,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 42,
+      "headings": 18,
+      "formulas": 12,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 43,
+      "headings": 18,
+      "formulas": 13,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 44,
+      "headings": 19,
+      "formulas": 6,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 45,
+      "headings": 26,
+      "formulas": 14,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 46,
+      "headings": 26,
+      "formulas": 10,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 47,
+      "headings": 18,
+      "formulas": 37,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 48,
+      "headings": 18,
+      "formulas": 60,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 49,
+      "headings": 18,
+      "formulas": 15,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 1,
+      "foundations": 3
+    },
+    {
+      "lesson": 50,
+      "headings": 24,
+      "formulas": 35,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    },
+    {
+      "lesson": 51,
+      "headings": 20,
+      "formulas": 28,
+      "mathErrors": [],
+      "auxiliaryDiagrams": 0,
+      "foundations": 3
+    }
+  ]
+}

@@ -1,0 +1,693 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 26 讲 · 两份排行榜都算对了，我们听谁的？ · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><script src="assets/course-depth.js" defer></script><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="26" data-lesson-title="Benchmark 设计" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="4"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-4">模型评测</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html" selected>第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 26 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="chart-no-axes-combined" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16v5" /> <path d="M16 14.639V21" /> <path d="M20 10.656V21" /> <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /> <path d="M4 18.463V21" /> <path d="M8 14.656V21" /></svg>3D 基准评测设计</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>任务定义、测试集、协议、基线、版本、指标和报告。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-jump" href="#flow-benchmark-to-decision">跨讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-evaluation-evidence"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从单项指标到可解释的评测结论</a><a class="motion-jump" href="#motion-request-denominator"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>超时订单怎么改变分母</a><a class="motion-jump" href="#motion-retry-protocol"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>方案相同，重试预算改变成绩</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson26/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson26.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-26-benchmark-design.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（13）</summary><ul><li><a href="math-lab.html#read-symbols">分数、百分比、平均与权重</a></li><li><a href="math-lab.html#segmentation-miou-pq">分割的类别平均、面积 IoU 与 PQ</a></li><li><a href="math-lab.html#score-calibration">阈值、校准、Brier 与误判代价</a></li><li><a href="math-lab.html#group-leakage">同源样本泄漏概率</a></li><li><a href="math-lab.html#stratified-sampling">分层比例、总变差与目标分布</a></li><li><a href="math-lab.html#geometry-f-score">F-score：数有多少点落在容差内</a></li><li><a href="math-lab.html#occupation-iou">IoU：重叠面积占了多少</a></li><li><a href="math-lab.html#blinded-rates">盲测：胜率、覆盖率和平票</a></li><li><a href="math-lab.html#paired-uncertainty">配对均值、效应量和置信区间</a></li><li><a href="math-lab.html#weighted-aggregation">加权平均：总体由哪些样本组成</a></li><li><a href="math-lab.html#paired-sample-size">配对样本量：想分辨的差越小，要测得越多</a></li><li><a href="math-lab.html#production-delivery-metrics">生产指标：交付率、单位成本和尾延迟</a></li><li><a href="math-lab.html#audit-weight">逆概率加权与分层人工抽检</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、基准、任务和交付条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">从一张照片和一张订单开始</a></li><li><a href="#section-2">从一句上线申请开始</a></li><li><a href="#section-3">一张测试集能支持哪些交付结论？</a></li></ol></details></li><li><a href="#section-4" data-ce-chapter="section-4">二、公平对比与通过率口径</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：计算四笔订单的联合通过率</a></li><li><a href="#section-5">同一张单可重跑三次时，排名在比较谁？</a></li><li><a href="#section-6">从决策声明反推实验</a></li><li><a href="#section-7">用同一计划做成对比较</a></li><li><a href="#section-8">阈值和预算同时生效的原因</a></li><li><a href="#section-9">手算一次分层翻转，报告应写哪个总数</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、计划、尝试和测量记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">同一份协议能不能重算出同一个摘要？</a></li><li><a href="#section-12">把一条超时请求从协议追到精确的结论</a></li><li><a href="#section-13">看图 · 一条计划怎样变成两条结论</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">四、抽样、协议冻结和执行</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">从源数据生成冻结计划时的三项防错检查</a></li><li><a href="#section-16">注册、执行、解读分别由什么产物验收？</a></li><li><a href="#section-17">用一次小规模排练检查实验会不会因自己出错</a></li></ol></details></li><li><a href="#section-18" data-ce-chapter="section-18">五、复算合成评测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-19">按行重算本实验的两个答案</a></li><li><a href="#section-20">从报告手工重算已知下界和可补验上界</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">六、覆盖率、尾部与时间</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">用六行而非一个百分号交接</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">七、按资产切片决定发布</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">加练 · 故障恢复后能把 8/10 改为 10/10 吗？</a></li><li><a href="#section-25">把单图重建试验写成一页可签协议</a></li><li><a href="#section-26">同一个分差应该引出哪项下周工作？</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">八、基准设计常见追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">追问展开：从一句原则走到执行细节</a></li><li><a href="#section-29">白板追问：能把 A/B 和离线基准接起来吗？</a></li></ol></details></li><li><a href="#section-30" data-ce-chapter="section-30">九、按证据复核评测报告</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">迟到对两个报表的作用为什么不同？</a></li><li><a href="#section-31">十道客观题</a></li><li><a href="#section-32">三道开放题与参考解法</a></li><li><a href="#section-33">实践验收</a></li><li><a href="#section-34">错题后的补课动作</a></li><li><a href="#section-35">术语表</a></li><li><a href="#section-36">综合练习 · 写一页能被同事逐项核验的发布说明</a></li><li><a href="#section-37">资料和下一站</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、基准、任务和交付条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">从一张照片和一张订单开始</a></li><li><a href="#section-2">从一句上线申请开始</a></li><li><a href="#section-3">一张测试集能支持哪些交付结论？</a></li></ol></details></li><li><a href="#section-4" data-ce-chapter="section-4">二、公平对比与通过率口径</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：计算四笔订单的联合通过率</a></li><li><a href="#section-5">同一张单可重跑三次时，排名在比较谁？</a></li><li><a href="#section-6">从决策声明反推实验</a></li><li><a href="#section-7">用同一计划做成对比较</a></li><li><a href="#section-8">阈值和预算同时生效的原因</a></li><li><a href="#section-9">手算一次分层翻转，报告应写哪个总数</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、计划、尝试和测量记录</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">同一份协议能不能重算出同一个摘要？</a></li><li><a href="#section-12">把一条超时请求从协议追到精确的结论</a></li><li><a href="#section-13">看图 · 一条计划怎样变成两条结论</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">四、抽样、协议冻结和执行</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">从源数据生成冻结计划时的三项防错检查</a></li><li><a href="#section-16">注册、执行、解读分别由什么产物验收？</a></li><li><a href="#section-17">用一次小规模排练检查实验会不会因自己出错</a></li></ol></details></li><li><a href="#section-18" data-ce-chapter="section-18">五、复算合成评测</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-19">按行重算本实验的两个答案</a></li><li><a href="#section-20">从报告手工重算已知下界和可补验上界</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">六、覆盖率、尾部与时间</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">用六行而非一个百分号交接</a></li></ol></details></li><li><a href="#section-23" data-ce-chapter="section-23">七、按资产切片决定发布</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-24">加练 · 故障恢复后能把 8/10 改为 10/10 吗？</a></li><li><a href="#section-25">把单图重建试验写成一页可签协议</a></li><li><a href="#section-26">同一个分差应该引出哪项下周工作？</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">八、基准设计常见追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-28">追问展开：从一句原则走到执行细节</a></li><li><a href="#section-29">白板追问：能把 A/B 和离线基准接起来吗？</a></li></ol></details></li><li><a href="#section-30" data-ce-chapter="section-30">九、按证据复核评测报告</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">迟到对两个报表的作用为什么不同？</a></li><li><a href="#section-31">十道客观题</a></li><li><a href="#section-32">三道开放题与参考解法</a></li><li><a href="#section-33">实践验收</a></li><li><a href="#section-34">错题后的补课动作</a></li><li><a href="#section-35">术语表</a></li><li><a href="#section-36">综合练习 · 写一页能被同事逐项核验的发布说明</a></li><li><a href="#section-37">资料和下一站</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>合成重建评测里，反光件 reflective 的种子 7 有两份输出。基线测到 3 mm，候选交出了可读文件，评分器却报错。可读制品足以记录一次交付，几何质量还要等待测量确认。</p>
+<p>同一个文件可以在交付指标和几何指标里处于不同状态。本讲沿这笔订单解释基准如何规定测试对象、执行预算和测量条件，以及怎样从逐行证据得到可解释的发布结论。</p>
+</div>
+<details class="extra-diagram"><summary>课程流程图</summary><figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-63c426d41487993f.svg" alt="本讲工程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-63c426d41487993f.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-63c426d41487993f.mmd">查看图示源文件</a></figcaption></figure></details>
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、基准、任务和交付条件</h2>
+<div class="ce-case"><p>基准（benchmark）是在比较前登记的任务、计划和评测协议。对 reflective，候选和基线面对同一张输入图、同一个随机种子和各 60 秒的执行上限。评测用的几何参考由评分方单独持有，生成方法不能从中取得答案。</p>
+<p>协议还规定每个计划单元只取一个输出。若候选能从五次尝试中挑最好的一件，测到的是这套生成加选择的策略。想比较这套策略，预算和选择规则也需要对两版同时生效。</p>
+</div>
+
+<h3 id="foundation-entry">从一张照片和一张订单开始</h3>
+<figure class="depth-intro-preview" data-motion-preview="request-denominator">
+  <div class="motion-stage" hidden></div>
+  <figcaption>超时订单怎么改变分母 <a href="#motion-request-denominator">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>柜台来了一张椅子正面照。用户要在十秒内拿到一份能在约定工具打开的 GLB。记下发出请求的时间、收到输出的时间和打开结果，你就能判断订单有没有按说明交付。</p><p data-ce-break>再让一个独立测量员拿可信的扫描，量出候选与参考椅子相差几毫米。这一步需要两份几何，和前一步要的三项记录不同。</p>
+<p>如果另一位同事只从模型开始生成才计时，排队等了八秒、生成用了三秒，他会报告三秒。柜台看到的是十一秒。</p><p data-ce-break>两数各有用处，但不能放进同一列比较。给执行者和测量者写下同一份承诺，就有了<strong>评测协议（evaluation protocol）</strong>。</p><p data-ce-break>把任务、题集、协议、测量方法和可复核报告一起组织起来，得到<strong>基准（benchmark）</strong>。这不是一张只有名次的表。</p>
+<p>现行路线叫<strong>基线（baseline）</strong>，待替换者叫<strong>候选（candidate）</strong>。两边同样能看照片、都没见过用来评分的扫描。</p><p data-ce-break>椅子的前照、侧照、裁切图共享母件，属于一个<strong>资产族（asset family）</strong>。换两次随机种子可以测同一个请求的波动，却没有在世界上多造一把独立椅子。训练、验证、测试怎样隔离这些关联，见<a href="lesson-22.html">第 22 讲</a>。</p>
+<p>先定最后要签什么。重建真实物件可以要求毫米上的表面一致，文生三维可以有多种合理形状，新视角合成可以和未给模型的照片比，生产交付还需证实可导入及时间预算。漂亮的渲染无法单独担保几何。稍后我们换不同的合同，观察同一份成功记录如何改变用途。</p>
+<h3 id="section-2">从一句上线申请开始</h3>
+<p>假设团队要把「从一张照片产出带纹理的室内道具 GLB」做成批量任务。运营说候选平均更准，技术美术（Technical Artist，TA）说有几把椅子拖进场景就要重修。</p><p data-ce-break>两边可能在说同一批结果：运营翻的是成功样本上的测距，TA 记的是所有收到的交付件。你需要把问题落到一个可以核对的承诺上。</p>
+<blockquote>
+<p>在带已知标定的单图室内道具请求中，以资产族为抽样单位，判断固定模型和后处理组成的系统能否在同一时间预算下提高按时的有效交付，同时控制薄结构和反光件回归。</p>
+</blockquote>
+<p>把这句话拆成四张清单。<strong>对象</strong>包括椅子、灯具和把手，手机拍摄与棚拍分别登记。<strong>输入权限</strong>包括原始 RGB、分辨率、是否提供对象掩码或物理尺度锚。</p><p data-ce-break><strong>输出要求</strong>包括一份 GLB 和能解释导入失败的日志。<strong>决策规则</strong>明示主要结果、关键切片、资源预算和处理未知项的方式。</p><p data-ce-break>把「有了几何真值」和「候选看得见真值」做成两个字段：相同资产的扫描可供评分器使用，但预测端获得扫描就已经换了赛道。</p>
+<h3 id="section-3">一张测试集能支持哪些交付结论？</h3>
+<p>想象你把一把从未见过的编织椅交给两套系统，只提供一张正面图。系统 A 做出了相当像实拍的转台，但交付的是渲染序列。</p><p data-ce-break>系统 B 交付 GLB，能在检验工具中打开，正视图略差。哪一套更好取决于收到的订单。如果订单要短视频，留出机位的稳定性最重要。</p><p data-ce-break>如果订单要可编辑资产，A 连交付物都不满足。即使两套都交付 GLB，「没有给模型看过的背面细节也恢复准确」仍需要额外证据。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>要回答的话</th>
+<th>应纳入的对象</th>
+<th>允许的话说到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能重新合成保留相机看到的外观</td>
+<td>有配准参考图片的视角和冻结的出图条件</td>
+<td>只对这批保留视角与规定观察条件成立</td>
+</tr>
+<tr>
+<td>恢复同一实物的几何尺寸</td>
+<td>有独立可靠测量且量纲一致的部位</td>
+<td>可以给覆盖范围内的米制误差</td>
+</tr>
+<tr>
+<td>在规定时间交出可用资产</td>
+<td>所有适用请求，包括超时及无产物</td>
+<td>可以报告端到端通过，另列缺证与已知失败</td>
+</tr>
+<tr>
+<td>更容易转入角色后处理</td>
+<td>有同版本导入和后处理日志的交付物</td>
+<td>可以比较可操作性、耗时和返工，保留目标工具版本</td>
+</tr>
+</tbody>
+</table>
+</div><p>请把这张表理解成评测的输入。如果评审会在周五签的是「端到端交付」，周一决定抽样时便要纳入那些旧方案可能根本没做好、没人保存最终文件的请求。等周四只搜目录时，已经没有机会把那些请求找齐。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-4">
+<h2 id="section-4">二、公平对比与通过率口径</h2>
+<figure class="course-motion" id="motion-request-denominator" data-motion-anchor="section-4" aria-labelledby="motion-title-request-denominator">
+  <figcaption id="motion-title-request-denominator">超时订单怎么改变分母</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="超时订单怎么改变分母的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>固定请求</strong> · 示意批次有五个请求，三件成功、两件超时。五个请求都属于这轮协议。</li><li><strong>只取有产物</strong> · 只看留下的物件会得到 3/3，两个超时请求被移出这个分母。</li><li><strong>以请求计</strong> · 请求级成功率为 3/5。只对已产出物件做的质量评价需要单独报告覆盖率。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>reflective 的几何过线条件是误差不超过 4 mm。候选种子 7 的评分器报错，所以它可以出现在交付成功的分子里。如果几何栏填成 0 mm，这条未知就会被误算成零误差通过。</p>
+<p>下面四张纸面订单示范的是另一个更短的联合门槛。两处都将结论分为三种。已有足够证据便记通过，有反例便记失败，缺决定性证据则记未证实。本节先从短表看出分母，再回到十条冻结计划。</p>
+</div>
+
+
+<h3 id="foundation-example">算例：计算四笔订单的联合通过率</h3>
+<p>下面是四张合成订单。两边都应在 10 秒以内获得可打开的文件，并达到 4 mm 的几何误差上限。恰好 10 秒、4 mm 算过。基线把手在 11 秒产出，工程师仍可在事后测几何。亮壶有文件，独立扫描不足以做几何判断。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>物件</th>
+<th>基线：秒、毫米</th>
+<th>候选：秒、毫米</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>椅子</td>
+<td>8、4</td>
+<td>7、2</td>
+</tr>
+<tr>
+<td>细灯</td>
+<td>9、3</td>
+<td>10、5</td>
+</tr>
+<tr>
+<td>把手</td>
+<td>11、2</td>
+<td>9、3</td>
+</tr>
+<tr>
+<td>亮壶</td>
+<td>7、无参考</td>
+<td>6、无参考</td>
+</tr>
+</tbody>
+</table>
+</div><p>按时交付和几何准确分别有各自的证据。联合判定把它们放在同一笔订单上：有一项确认失败就不通过，只缺关键证据时则保留未证实。</p>
+<div class="ce-solution"><p class="ce-conclusion"><strong>联合通过同时要求时限和几何达标</strong></p>
+<p>新灯按时，却差了 5 mm。两项要同时成立，所以失败。亮壶按时，仍无几何证据。壶不能填 0 mm，那会被读成量过而且完全重合。</p><p data-ce-break>椅子两边通过。把手候选通过，基线迟到。四张里两版各有两张已知过线，已知通过是 2/4，补验亮壶后可能达到 3/4。</p><p data-ce-break>若另报有参考的三张，2/3 是条件结果，还需报告覆盖为 3/4。它回答的范围较窄。</p>
+<p>旧版三个距离的平均为 (4+3+2)/3=3 mm，新版是 (2+5+3)/3≈3.33 mm。这里还纳入旧把手的迟到文件。想比较收到的有效结果，就报告条件均值；需要判断客户能否拿到达标文件，就继续看联合门。</p>
+</div>
+<p>两边都是两单证实过线，真正交换的是灯和把手。假如细灯承载关键功能，你必须解释这一下退步。下面让同一件椅子多拍两张，看看失败是如何被平均盖住的。</p>
+<p><strong>一张照片一票，还是一件物品一票？</strong> 再加入木椅两张派生图，两条新增候选都过、基线都不过。按请求统计得到旧 2/6、新 4/6。</p><p data-ce-break>按物件统计先各算椅子内部，再给四个物件等权。旧椅是 1/3，新椅是 1。细灯、把手的通过只发生在其中一版，亮壶未证实。</p><p data-ce-break>于是旧族均值是 (1/3+1+0+0)/4=1/3，新为 (1+0+1+0)/4=1/2。两种算法承诺不同，前者面向典型请求、后者面向典型物件。</p>
+<p>现在把各族的旧、新成绩缩写成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>B</mi><mo separator="true">,</mo><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{B,g}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mrow><mi>C</mi><mo separator="true">,</mo><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">p_{C,g}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> 表示族编号。设有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span> 个共同的适用资产族，按冻结的计划求每族确认通过比例。族等权的差为</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">y</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>∑</mo><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><mo stretchy="false">(</mo><msub><mi>p</mi><mrow><mi>C</mi><mo separator="true">,</mo><mi>g</mi></mrow></msub><mo>−</mo><msub><mi>p</mi><mrow><mi>B</mi><mo separator="true">,</mo><mi>g</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_{\mathrm{family}}=\frac{1}{K}\sum_{g=1}^{K}(p_{C,g}-p_{B,g}).
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord">Δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">family</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.2316em;vertical-align:-1.4032em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8829em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">K</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4032em;"><span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">g</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo separator="true">,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">B,C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span> 分别是基线和候选，比例无量纲，差乘 100 用百分点。三族差值若分别为 −0.25、−0.50、+1.00，平均是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>≈</mo><mn>0.0833</mn></mrow><annotation encoding="application/x-tex">0.25/3\approx0.0833</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.25/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.0833</span></span></span></span></span>，即 +8.33 个百分点。</p><p data-ce-break>哪一族权重应大一些，必须由应用约定。模型一方适用范围、缺测及配对覆盖变了，不能悄悄改变分母。</p>
+<p><strong>先定尺子再量。</strong> 把阈值从 4 调到 5 mm，候选灯立刻改变判定。可以做此敏感性分析，不能把新尺子冒充原方案。</p><p data-ce-break>将输入版本、随机种子、预算、重试和评分程序在执行前登记为不可变协议，叫<strong>冻结</strong>。发布判定后探索出新规则，需明确版本和独立复验。评测数据反复拿来调参后，会逐渐变成开发数据。<a href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc">MLCommons 推理规则</a></p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>合同</th>
+<th>独立参考</th>
+<th>约定不同时成果为何不可互换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实物几何恢复</td>
+<td>同物独立测量和尺度</td>
+<td>相似对齐可隐藏绝对尺寸错；刚体对齐会消除统一位置与朝向的偏差</td>
+</tr>
+<tr>
+<td>新视角预测</td>
+<td>留出的标定视角</td>
+<td>裁剪、光照、色彩空间影响像素分</td>
+</tr>
+<tr>
+<td>文字约束满足</td>
+<td>指令、部件词表、审查可见证据</td>
+<td>可允许多解，不能要求唯一网格</td>
+</tr>
+<tr>
+<td>引擎交接</td>
+<td>目标导入、结构和预算门</td>
+<td>格式通过未必可编辑或达性能</td>
+</tr>
+</tbody>
+</table>
+</div><p>DTU 和 Tanks and Temples 是有独立参考的实际多视图评测例。同一个指标名在不同协议里的采样域、阈值和对齐并不相同，比较前看原方案。<a href="https://roboimagedata.compute.dtu.dk/?page_id=36">DTU 项目</a> · <a href="https://www.tanksandtemples.org/tutorial/">Tanks and Temples 评测</a></p>
+<h3 id="section-5">同一张单可重跑三次时，排名在比较谁？</h3>
+<p>先假定每次有 60% 机会过线，且三次独立。三次都失败是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.4</mn><mn>3</mn></msup><mo>=</mo><mn>0.064</mn></mrow><annotation encoding="application/x-tex">0.4^3=0.064</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8141em;"></span><span class="mord">0.</span><span class="mord"><span class="mord">4</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.064</span></span></span></span></span>，至少一件好的是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.064</mn><mo>=</mo><mn>93.6</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">1-0.064=93.6\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.064</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">93.6%</span></span></span></span></span>。如果基线只跑一次并报告 60%，候选跑三次再用量具从三件里挑最好的，候选占了两种优势：跑得多更容易试到好货，扫描真值又帮忙选到了它。遇到某个请求会重复踩同一个坑时，失败高度相关，93.6% 的估计也不成立。</p>
+<figure class="course-motion" id="motion-retry-protocol" data-motion-anchor="section-5" aria-labelledby="motion-title-retry-protocol">
+  <figcaption id="motion-title-retry-protocol">方案相同，重试预算改变成绩</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="方案相同，重试预算改变成绩的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>尝试一次</strong> · 示意中单次过线概率为 60%。</li><li><strong>给两次机会</strong> · 假定各次独立，两次全败的概率是 0.4²，至少一次过线变为 84%。</li><li><strong>给三次机会</strong> · 同样假设下，至少一次过线的概率为 93.6%。实际重试可能重复失败，能否选到好结果也取决于选择器。</li></ol></noscript>
+</figure>
+
+<p>可以开两条赛道。单次赛道冻结一次调用和输出选择；产品流程赛道在相同墙钟与算力预算下安排重试，把选择器、排队、渲染和后处理全都计入。</p><p data-ce-break>若有人将本来只用于评分的扫描用来在线选件，那属于额外获准信息的另一种赛道。报告分别写出可用证据和整条路径的预算，才能找到改善发生在哪一步。</p>
+<h3 id="section-6">从决策声明反推实验</h3>
+<p>例如「将单图重建候选替换成默认生产路线」需要说明目标对象来自哪个发布渠道，平时处理什么类型，有多少薄件与反光场景，预期工作预算以及什么错误不可接受。用下表约束主张与评测证据：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>主张</th>
+<th>所需证据</th>
+<th>必须保留的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重建出的实体尺寸更准</td>
+<td>有校准尺度和高质量参考几何，固定对齐</td>
+<td>测试对象与测量误差范围</td>
+</tr>
+<tr>
+<td>新视角图像更接近实拍</td>
+<td>未提供给系统的校准实拍视图，固定渲染</td>
+<td>图像误差可由材质、相机与光照共同产生</td>
+</tr>
+<tr>
+<td>资产更适合生产</td>
+<td>预定义导入与用途验收条件，留存失败日志</td>
+<td>通过仅适用于所测引擎配置和资产规范</td>
+</tr>
+<tr>
+<td>在目标分布上更稳定</td>
+<td>冻结抽样与执行预算，按资产族比较并报告覆盖</td>
+<td>线上分布漂移和未知族需追加评测</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-7">用同一计划做成对比较</h3>
+<p>上面的族等权公式可以回答两类问题，先约定每族里计的是什么。若衡量整单交付，亮壶属于计划里的需求，留在其族分母。</p><p data-ce-break>只有已证实通过的订单进入该口径的分子，未知另报。若衡量有独立真值的几何表现，亮壶没有适用几何证据，族覆盖表须列出它，几何质量差仅在协议规定的共同适用族上计算。</p>
+<p>每个族在等权平均里各占一票；族内可按冻结计划的请求计数。新旧两版都应核对同族、同输入和约定预算。若族的适用性或已测覆盖不同，另报覆盖差和配对范围。多次尝试可以服务同一个请求，汇总整单时要按协议选定最终产物，不能把重试当成多个客户。</p>
+<h3 id="section-8">阈值和预算同时生效的原因</h3>
+<p>最后回到那盏灯。它在时间边界上，但没有达到几何线。单项达标还不够，逻辑上是“有效输出且预算内且适用质量过线”三个条件全部成立。先写出这条单行判定，后面才讨论允许多试一次时通过机会怎样变化。</p>
+<p>给每条计划标记三种结局。有效 GLB、时限及适用几何都过，才算确认通过。已知延时超限，即使后来补出精确模型也已经不满足原交期。</p><p data-ce-break>已经按时交出有效文件但评分器故障，几何待补，不能填成 0 mm。多次尝试的成功机会承接「同一张单可重跑三次时」的算例，决定产品能不能过线时还须量到选择器开销，并检查被选文件是否就是合同要求的最终交付物。</p>
+<h3 id="section-9">手算一次分层翻转，报告应写哪个总数</h3>
+<p>某类项目里 90% 是普通产品图，10% 是薄杆装配件。为了查薄杆，离线计划给两个层各 10 个独立资产。以下都是假设，事件是预算内端到端交付。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align:right">基线</th>
+<th style="text-align:right">候选</th>
+<th style="text-align:right">候选减基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通图</td>
+<td style="text-align:right">8/10</td>
+<td style="text-align:right">9/10</td>
+<td style="text-align:right">+10 个百分点</td>
+</tr>
+<tr>
+<td>薄杆</td>
+<td style="text-align:right">6/10</td>
+<td style="text-align:right">4/10</td>
+<td style="text-align:right">−20 个百分点</td>
+</tr>
+<tr>
+<td>测试等权</td>
+<td style="text-align:right">14/20</td>
+<td style="text-align:right">13/20</td>
+<td style="text-align:right">−5 个百分点</td>
+</tr>
+<tr>
+<td>目标流量加权</td>
+<td style="text-align:right">78%</td>
+<td style="text-align:right">85%</td>
+<td style="text-align:right">+7 个百分点</td>
+</tr>
+</tbody>
+</table>
+</div><p>78% 由 <code>0.9×0.8+0.1×0.6</code> 得到，85% 同理。前两行回答两个层内的变化，第三行描述实际测试混合，第四行把层内估计外推到 90/10 的目标。</p><p data-ce-break>四个数可以一起对。若薄杆装错会影响后续制作，事先约定薄杆退步上限为 5 个百分点，即使总体估计上涨，也应调查薄杆。</p>
+<p>把目标份额中的普通图写成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span>，薄杆为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">1-w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span>，示例差值为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn><mi>w</mi><mo>−</mo><mn>0.2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.3</mn><mi>w</mi><mo>−</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">0.1w-0.2(1-w)=0.3w-0.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.2</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.3</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span></span>。</p><p data-ce-break>当 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">w=2/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/3</span></span></span></span></span> 时总差为 0。可以把这个变化点写进结论，让读者判断自己的业务混合能否沿用。若两层是为了查故障手工挑的十件案例，示例反映的是这些案例；把每层结果当作业务估计需要站得住的抽样机制和覆盖。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-10">
+<h2 id="section-10">三、计划、尝试和测量记录</h2>
+<div class="ce-case"><p>计划、尝试与测量组成一对可追溯的行。测试计划先登记 reflective 与种子 7。每一版的尝试各保存运行状态和候选产物。几何观测用该产物的身份回连。评分器异常发生在评分阶段，不能改写之前已得到可读产物的记录。</p>
+<p>候选 reflective 的另一个种子是 17，两条都要在同一资产族下。种子用于描述同一案例条件下的波动，比较样本族时这两条共享反光材质与同一个物件。</p>
+</div>
+
+<p>往目录扫一遍，从现有文件反推出“测试集”，你永远看不到根本没有输出的订单。要保留实际损失，先创建不依赖执行结果的<strong>计划表</strong>。然后关联尝试和测量。数据库里常称这种操作为左连接：左边每条计划保留，右边找不到便留下可解释的空项。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>用什么身份找一行</th>
+<th>还应有的字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本</td>
+<td>case_id</td>
+<td>资产族、分层、输入摘要、参考及坐标约定</td>
+</tr>
+<tr>
+<td>协议</td>
+<td>protocol_hash</td>
+<td>模型和评估版本、单位、种子、阈值、预算、硬件</td>
+</tr>
+<tr>
+<td>计划</td>
+<td>protocol_hash、model、case_id、seed</td>
+<td>要跑的尝试与允许的重试</td>
+</tr>
+<tr>
+<td>尝试</td>
+<td>plan_id、attempt_id</td>
+<td>起止时刻、输出摘要、执行状态、失败原因</td>
+</tr>
+<tr>
+<td>测量</td>
+<td>artifact_digest、rule_revision</td>
+<td>是否适用、实测值、单位、通过或未测理由</td>
+</tr>
+<tr>
+<td>汇总</td>
+<td>report_id</td>
+<td>来源清单、分子分母、版本、切片、失败实例</td>
+</tr>
+</tbody>
+</table>
+</div><p>右手系、Z 朝上、Y 朝前、输入长度米、误差报告毫米，是可以查验的协议字段；不要从数字位数猜单位。超时、无效文件、已有文件但评分器出错、缺预定记录、没有真值各有处理路径。</p><p data-ce-break>序列化可以统一用空值，附上的原因不能统一叫 0。跨版本需要输出摘要，不能用相同文件名关联。评分独立保存可见的真值范围，模型端只能读获准输入。</p>
+<h3 id="section-11">同一份协议能不能重算出同一个摘要？</h3>
+<p>你把截止时间写在第一行，同事把它写在最后一行。如果两个 JSON 对象只有键顺序和空格不同，协议内容没变。</p><p data-ce-break>先固定字段类型和单位，例如截止时间用整数 <code>deadline_ms: 10000</code>，再以约定的 UTF-8 字节求 SHA-256。</p><p data-ce-break>下面的 Python 3 标准库探针采用本实验的约定：对象键排序、无额外空格、禁止非有限数字。种子列表保留原顺序，因为本计划会按顺序运行。先预测两个断言，再运行。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from hashlib import sha256
+from json import dumps
+
+def protocol_digest(spec):
+    encoded = dumps(spec, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;),
+                    ensure_ascii=True, allow_nan=False).encode(&quot;utf-8&quot;)
+    return sha256(encoded).hexdigest()
+
+frozen = {&quot;deadline_ms&quot;: 10000, &quot;seeds&quot;: [7, 11]}
+assert protocol_digest(frozen) == protocol_digest({&quot;seeds&quot;: [7, 11], &quot;deadline_ms&quot;: 10000})
+assert protocol_digest(frozen) != protocol_digest({&quot;deadline_ms&quot;: 10000, &quot;seeds&quot;: [11, 7]})
+</code></pre>
+</div><p>摘要可核对复跑用的是同一份已登记协议。协议是否有权限、参考扫描是否可靠，仍要沿各自的证据查。跨语言实现应共用明确的序列化规范和测试向量，尤其核对数字、Unicode 和数组顺序。只对协议声明为无序的集合按稳定键排序。</p>
+<h3 id="section-12">把一条超时请求从协议追到精确的结论</h3>
+<p>下面是教学数据，时间用毫秒。第一行是冻结计划，第二行是实际尝试，第三行是事后观测。同一个 attempt_id 的写入重放必须能查出重复。假如后面换扫描重测，第三行会增加新评分修订，早先结论仍可重算。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{&quot;row&quot;:&quot;plan&quot;,&quot;plan_id&quot;:&quot;case-lamp-037@candidate:11&quot;,&quot;case_id&quot;:&quot;lamp-037&quot;,&quot;family_id&quot;:&quot;desk-lamp-008&quot;,&quot;method&quot;:&quot;candidate&quot;,&quot;seed&quot;:11,&quot;deadline_ms&quot;:10000,&quot;geometry_applicable&quot;:true}
+{&quot;row&quot;:&quot;attempt&quot;,&quot;plan_id&quot;:&quot;case-lamp-037@candidate:11&quot;,&quot;attempt_id&quot;:&quot;a-002&quot;,&quot;elapsed_ms&quot;:11200,&quot;artifact&quot;:&quot;fixture-lamp-037-rev-b&quot;,&quot;status&quot;:&quot;late&quot;}
+{&quot;row&quot;:&quot;metric&quot;,&quot;attempt_id&quot;:&quot;a-002&quot;,&quot;metric&quot;:&quot;surface_error&quot;,&quot;scorer_rev&quot;:&quot;geom-v4&quot;,&quot;value&quot;:2.8,&quot;unit&quot;:&quot;mm&quot;,&quot;status&quot;:&quot;measured&quot;}
+</code></pre>
+</div><p>一条可能同时满足「有文件」「文件的几何是 2.8 mm」「这笔端到端交付失败」。三行里合同失败由 11,200 与 10,000 判断，几何结果需要有效参考而且按另一口径可复核。</p><p data-ce-break>若报告只保留一个 <code>success</code> 位，第二天就解释不了为什么日志上有资产又被排除。故障定位可以回到测量，用户承诺仍由端到端协议决定。</p>
+<p>重试选择还需要明确来源。假如第一次超时产物在后台返回，正式得分只取第二次的获准回执，分别保存尝试结束顺序与选择依据。若仅按最新文件覆盖结果，同名资产就能把旧报告改掉。记录内容摘要和协议引用之后，导入日志可以跟随那个确切的二进制版本。</p>
+<h3 id="section-13">看图 · 一条计划怎样变成两条结论</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-210ec2ed7b045b83.svg" alt="一条计划怎样变成两条结论" loading="lazy"></div><figcaption><a href="assets/diagram-210ec2ed7b045b83.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-210ec2ed7b045b83.mmd">查看图示源文件</a></figcaption></figure><p>端到端结论在截止时刻确定。允许事后评分时，保留文件及其几何证据，下一份报告仍能把两件事读开。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-14">
+<h2 id="section-14">四、抽样、协议冻结和执行</h2>
+<div class="ce-case"><p>评测从冻结表出发，把每种模型的尝试和测量左连接到它。缺右表记录时保留计划行，按阶段判断缺的是执行、有效产物还是测量。这样才能让超时出现于输出率，同一行也能按规则进入或退出几何统计。</p>
+<p>抽样切片在运行前按来源和失效风险定义。reflective 的两条结果要并入同一反光组。若产品结论需要泛化到新反光物件，增加同族种子有助于看运行波动，增加独立物件才扩大了该切片的样本覆盖。</p>
+</div>
+
+<p>倒着设计。若要声明能减少十秒以上的失败，你就不能只收集 GPU 内耗时。若重要的是薄腿不过控，不能进场后才知道这类只有两条。</p>
+<ol>
+<li>写业务主张、适用人群、不能接受的回归与基线。固定是否将几何未知单独报告，何时待补证。</li>
+<li>给来源建族。检查相同文件、近似几何、同一拍摄会话或程序母版跨开发与测试，确保试验回答未见资产。抽出镜面、薄件等风险层，并保存实际业务占比。</li>
+<li>建固定计划。允许的输入、相机、轴、尺度、对齐参数、重试政策、设备、热身、缓存、并发和计时起点都由协议控制。把生成、后处理和评分版本分别记录。</li>
+<li>各方在相同组合上运行。对计划左连接，落空列在报告里保留。只在同版证据下判断门槛，输出按两个方向追查：哪个物件翻转，哪个阶段先失败。</li>
+<li>封存证据并重跑。公开主分母和切片、缺测、失败记录、配对差与成本。更换某条规则就重开报告版本，不给原结果改标签。</li>
+</ol>
+<p>用哈希索引按键连接，计划与观测的检查常约 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(N)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 为有关记录条数。真实流水线的长处与瓶颈往往在 GPU、存储、外部渲染和真值生成。</p><p data-ce-break>先跑微小的已知反例检查记录结构才扩大规模：重复结果、未登记种子、无参考却写 0、测试族泄漏都应在焦点测试中拦住。汇总正常并不保证模型评分正确。</p>
+<p>有时成对使用同一物件和种子，仍没控制执行顺序。想象冷启动要 11 秒，热启动只需 8 秒。总让基线先跑会得出候选快 3 秒。</p><p data-ce-break>让一半配对按基线→候选，另一半反过来，在这个合成例中两边都平均 9.5 秒。真实实验可以规定两边同样预热，或按时段分块、在块内随机且均衡地安排先后。</p><p data-ce-break>记录缓存、负载和运行次序，再按配对比较差值。若正式用途需要测冷启动，就明确每次如何恢复冷态，让两边都经历该条件。</p>
+<h3 id="section-15">从源数据生成冻结计划时的三项防错检查</h3>
+<p><strong>逐层核验独立性。</strong> 用第 21 讲的 lineage 回查根资产，按第 22 讲的规则将同一资产家族跨机位、转格式和增强的结果划到同一集合。</p><p data-ce-break>再为计划测试数据建立一个「已知不准做训练」的排除清单，包括配对扫描、纹理和派生图。遇到第三方模型未公开训练集时，公开未知的训练重叠范围，另设独立采集或时间后移的评估集来减小已知泄漏风险。</p>
+<p><strong>单独验证评分器。</strong> 把一份参考网格按原坐标送回，检查期望得到零或采样容许范围内的低误差。把同一网格在世界坐标平移已知的 10 mm，观测锁定对齐的评分是否变化。</p><p data-ce-break>将米文件误标成毫米跑一次，看日志是否清楚报出单位或范围异常。扫一遍原始输出中引擎或 DCC 的自动缩放开关；它会同时改变业务交付尺寸和评分输入。评分器正确之后，才用它比较两个模型。</p>
+<p><strong>预演四种故障。</strong> 同时注入无文件、可解析但无有效网格、有效网格但评测器异常，以及没有参考扫描。计划表仍应有四行，只有前三行的某些指标可按协议定义失败，第四行的几何测量没有适用参照。</p><p data-ce-break>检查 CSV 或 JSON 的下游是否把空值转 0，或者用数据库内连接丢弃一整类失败。离线复评保存原输出哈希和新评分器版本；若更改指标定义，重新算两边全部可比记录。</p>
+<h3 id="section-16">注册、执行、解读分别由什么产物验收？</h3>
+<p>任务负责人冻结任务卡和发布标准。数据负责人输出带根资产 ID、切片和证据覆盖的清单。评测执行方根据清单创建所有运行槽位，再将事件日志合并进来。</p><p data-ce-break>最后由复核方抽取基线、候选各两种成功和失败记录，沿哈希读回输入、模型、标定、输出和评分中间量。采用这种分工时，发布依据能追溯到第一次冻结的计划，成功后挑选图片的行为也能被发现。</p>
+<h3 id="section-17">用一次小规模排练检查实验会不会因自己出错</h3>
+<p>排练只需五种能预判结果的夹具。给两套模型投喂同一个已知良好的缓存产物，评分应完全一致。随后手动构造一次超时、一次无真值、一次评分器故障、一次同族跨分集。</p><p data-ce-break>超时应留在计划表，无真值应保留可评的导入结果，评分故障应进入补验队列，同族跨分集应在运行模型前被查出。</p>
+<p>正式执行时先分块，例如按出图机器和开始时段。块内让两版都出现，交错 AB 与 BA。对缓存热度、并发、批量和前后处理，先明确测的是服务端墙钟还是单件推理阶段。</p><p data-ce-break>对于较慢的方法，可以在所有测试调用结束前给固定预算；提前看到比分后给它补跑会改动实验。运行中发现评分器坏了，可以暂停、封存现场，再按修复协议复评共同存在的产物。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-18">
+<h2 id="section-18">五、复算合成评测</h2>
+<div class="ce-case"><p>仓库脚本用确定性合成行复现这些分支。候选 reflective/7 的 valid_output 为 true，outcome 是 evaluator_error，geometry_state 是 unmeasured。reflective/17 有效可读却测得 6 mm，状态明确为 fail。</p>
+<p>两行给出了工程上不同的动作。种子 7 可以对现有制品补评。种子 17 已有阈值外的证据，补一个评分器不会使 6 mm 变合格。真实评测仍需在冻结协议下实际运行和核查独立参考。</p>
+</div>
+
+<p>把纸上四张卡换成仓库里的十条合成计划。Python 3.10 起，标准库。从仓库根目录：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson26/benchmark_lab.py --self-test
+</code></pre>
+</div><p>先猜旧版和候选哪一个更常输出。执行后查看 <a href="downloads/examples/lesson26/example-report.json">JSON 报告</a> 的 models。两边 planned 都是 10，valid_outputs 都是 8。</p><p data-ce-break>继续打开候选 rows，找 reflective 且 seed 为 7，文件存在但 evaluator_error，故算有效输出却没得到几何评分。</p>
+<p>两边 eligible_geometry 都 8。几何已测旧 7、新 6，覆盖分别 87.5% 和 75%。确认通过都是 5，按适用计划为 62.5%；在已测分母下则分别 5/7 和 5/6。</p><p data-ce-break>已测毫米均值 4 → 3 是夹具中确有其事的统计，缺测变化也是真事。先抄下这三条再考虑是否允许在同一句话写“全场变好”。</p><p data-ce-break>thin 切片改善，reflective 和 chair 族的已知通过退步，族等权变化却为正。查 paired_family_known_pass_rate_delta 能把差找回每族。</p>
+<p>自检实际检查重复行、未登记种子、非有限输入、无几何真值时填了距离等结构问题。距离和结果都是直接给定的教学夹具。实验不执行模型、扫描、渲染、引擎或实际计时。<a href="downloads/examples/lesson26/README.md">运行说明</a> · <a href="downloads/archive/lessons/26/execution-verification.json">执行核验</a></p>
+<h3 id="section-19">按行重算本实验的两个答案</h3>
+<p>打开报告先找候选的 <code>reflective</code> 两行。种子 7 的输出有效，评分状态未知；种子 17 测到 6 mm，超过 4 mm。</p><p data-ce-break>再找候选 <code>chair-side</code> 种子 17，超时导致有效输出缺席。两条空距离对最终结论的作用不同：在协议下超时已知无法通过，评分器异常仍可能通过。</p><p data-ce-break>由此候选的已知几何过线区间为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo separator="true">,</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo stretchy="false">]</mo><mo>=</mo><mo stretchy="false">[</mo><mn>62.5</mn><mi mathvariant="normal">%</mi><mo separator="true">,</mo><mn>75</mn><mi mathvariant="normal">%</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[5/8,6/8]=[62.5\%,75\%]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">5/8</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">6/8</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">62.5%</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">75%</span><span class="mclose">]</span></span></span></span></span>，基线该项为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">5/8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">5/8</span></span></span></span></span>。这是未知值的边界，统计抽样误差仍需第 32 讲的方法。</p>
+<p>再从 <code>paired_family_known_pass_rate_delta</code> 按族重算。椅子 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>−</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mo>−</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">3/4-4/4=-0.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3/4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4/4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.25</span></span></span></span></span>，反光 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0/2-1/2=-0.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.5</span></span></span></span></span>，薄架 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mn>0</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2/2-0/2=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0/2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>；家庭等权的已知过线差是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>0.25</mn><mo>−</mo><mn>0.5</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>0.08333</mn></mrow><annotation encoding="application/x-tex">(−0.25−0.5+1)/3=0.08333</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord">/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.08333</span></span></span></span></span>，约 +8.33 个百分点。</p><p data-ce-break>若反光未测通过，族等权差成为 +25 个百分点，恰好比当前下界高 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">100/(2\times3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">100/</span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span></span> 个百分点。</p><p data-ce-break>现场照片两行仍在端到端计划里，因 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 未进入三族的几何比较。这样既能复核公式，也能看见当前小样本被少数记录左右。</p>
+<p>在终端运行下列命令，把报告写到系统临时文件，避免用手动诊断改动已归档的结果。PowerShell 环境依赖与主实验相同。报告应包含下列不同的状态值。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-powershell">$benchmarkReplay = Join-Path ([IO.Path]::GetTempPath()) 'academy-lesson26-replay.json'
+python -B examples/lesson26/benchmark_lab.py --self-test --output $benchmarkReplay
+$benchmarkReport = Get-Content $benchmarkReplay -Raw | ConvertFrom-Json
+$benchmarkReport.models.candidate.rows |
+    Where-Object { $_.case_id -in 'reflective','chair-side','field-photo' } |
+    Format-Table case_id, seed, outcome, geometry_state, geometry_error_mm
+</code></pre>
+</div><p>若通过数不同，优先核对临界值 4 mm 的比较符号。现协议用小于等于，恰好为 4 mm 的薄架种子 17 属于过线。课堂练习可以在单独副本改成严格小于，记录哪些族差随之改变。</p>
+<h3 id="section-20">从报告手工重算已知下界和可补验上界</h3>
+<p>上一节的几何上界只纳入还有机会通过的缺测。改变合同、允许另计无产物尝试时，需用新协议版本重算上下界，报告也要明确与首次冻结口径的区别。</p><figure class="cv-figure" id="visual-26-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-26-1.svg" data-cv-zoom aria-label="查看大图 · 可补测和无产物，分别怎样进入上下界"><img src="assets/course-visual/visual-26-1.svg" alt="候选的10条冻结计划包括5条通过、1条测量不过、1条无有效产物、1条可补测和2条几何不适用。八条适用中确认5条，最多6条可过。" loading="lazy" decoding="async" width="780" height="482"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">可补测和无产物，分别怎样进入上下界</strong><p>本讲基准合成实验按冻结计划列候选证据。由于协议将无产物视为硬失败，已知下界是 5/8，可补证上界是 6/8。这是缺测边界。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-26-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson26/example-report.json · models.candidate.overall.geometry_states、eligible_geometry</span></details></div></figcaption></figure>
+<p>直接查实验里的几何测量结果还可以检验脚本是否只对获准表连接。构造一个不在冻结计划的 <code>seed</code>，入口应拒绝它。如果只是多了一条看起来很好的结果，完整计划大小仍不能被更改。跑大规模前把这种结构错误和真正的模型不达标分开。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-21">
+<h2 id="section-21">六、覆盖率、尾部与时间</h2>
+<div class="ce-case"><p>按全体计划看，两版都是 8/10 有效输出。几何参考仅覆盖各版 8 行，候选测了 6 行，已确认通过 5 行。把均值 3 mm 和基线 4 mm 放一起时，还应同列 6/8 和 7/8 的已测覆盖。</p>
+<p>候选在椅子与反光族的已知通过比下降，在薄架族上升。总体已知通过数同为 5，意味着改善方向取决于待保护的场景。用固定业务权重估计总体，同时保留每个关键切片的失败和未证实。</p>
+</div>
+
+<p>记计划数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>，有效产物 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span>，几何适用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>，几何已量测 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span>，其中过线 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span></span>。五个都是条数。输出率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">V/T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span></span>，适用范围内覆盖 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi mathvariant="normal">/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">M/E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>，确认过线 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="normal">/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">P/E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>，只在已测集合中的过线 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="normal">/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">P/M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span>。</p><p data-ce-break>分母 0 专门显示不可用。若适用范围内还有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></span> 个结果未知，硬门已知失败的排除在 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></span> 外，则确认通过下界为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="normal">/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">P/E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>，未知全过给出的可能上界为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>U</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">(P+U)/E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>。选择哪个数字取决于要回答哪句话。</p>
+<p>平均、中位、百分位用长度单位。耗时报告 P50/P95、时钟起止和计时失败，成本要把失败支出包括在合同规定的口径。</p><p data-ce-break>上升的已测几何分数不能抵消关键切片的硬门失败。同一资产族的两个观察须保留相关性，区间与功效见<a href="lesson-32.html">第 32 讲</a>。</p><p data-ce-break>当用户必须在十秒拿到文件，分别通过时间与精度的两张报告都不能代替同一行计算出的联合通过。</p>
+<h3 id="section-22">用六行而非一个百分号交接</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>报告项</th>
+<th>必带的字段</th>
+<th>审稿时最常发现的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计划与有效输出</td>
+<td>E2E 起止点、阈值、成功数与计划数</td>
+<td>搜文件夹得到的是观察集合，自然掉了没有文件的尝试</td>
+</tr>
+<tr>
+<td>几何适用与已测</td>
+<td>参考种类、适用数、已测数、未测原因</td>
+<td>将一个无扫描的样本填 0 mm</td>
+</tr>
+<tr>
+<td>测量误差</td>
+<td>单位、位置对齐、形状对齐、采样和配对范围</td>
+<td>两版分别最优缩放后仍声称还原了真实尺寸</td>
+</tr>
+<tr>
+<td>长尾门</td>
+<td>切片定义、族数、目标权重、关键失败例</td>
+<td>压力集占比被当成市场占比</td>
+</tr>
+<tr>
+<td>延迟</td>
+<td>P50/P95、时钟、超时计数、是否只算成功件</td>
+<td>候选把最慢一批扔掉，剩下的自然变快</td>
+</tr>
+<tr>
+<td>证据及重跑</td>
+<td>数据、方法、评估器和环境版本，输入和产物引用</td>
+<td>改阈值后覆盖旧结果，第三方无法复算</td>
+</tr>
+</tbody>
+</table>
+</div><p>当延迟在截止点被截断，给出达成截止时间的比例和截止点。若展示只对完成记录计算的 P95，给它明确标注「条件于完成」。失败数很高时，观察到的条件 P95 使用价值有限。更具体的生产时间和成本见第 33 讲，统计不确定性见第 32 讲。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-23">
+<h2 id="section-23">七、按资产切片决定发布</h2>
+<div class="ce-case"><p>沿 reflective 的逐行证据，发布台可以分别开出一条评分器补测和一条确实超差的定位报告。补测关联种子 7 现有文件与原协议，避免把重跑生成的另一件当时限内的同一输出。</p>
+<p>同一份报告因此可以支撑分场景判断。薄架的收益单独汇报，反光族的已证实风险及补证计划一并保留。版本升级前，测试负责人可以据此固定放行范围、观察指标和必要的回退条件。</p>
+</div>
+
+<p>假设市场三种订单是普通家具 70%、细杆 20%、镜面 10%。测试为了看清长尾各抽 20 个来源族。报告一行用 70/20/10 回加权，一行只说细杆命运，另写各组覆盖和未知。</p><p data-ce-break>用测试配比 1/3 直接当线上分布，会将稀有组的权重换掉。只给加权数也会藏住关键门，细杆退步须另判。</p><figure class="cv-figure" id="visual-26-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-26-2.svg" data-cv-zoom aria-label="查看大图 · 确认通过率和家族等权变化回答不同问题"><img src="assets/course-visual/visual-26-2.svg" alt="逐行看两套方法都是5除以8已确认通过。配对家族等权看椅类下降25个百分点、镜面下降50个百分点、薄件提升100个百分点，等权平均提升8.33个百分点。" loading="lazy" decoding="async" width="780" height="450"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">确认通过率和家族等权变化回答不同问题</strong><p>实跑的合成任务报告区分按适用计划数与按资产家族等权的估计。几何无参考的 family-field 另列为不适用。在上线决策中还需读关键家族的变化。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-26-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson26/example-report.json · models.*.overall、paired_family_known_pass_rate_delta、equal_family_mean_known_pass_rate_delta</span></details></div></figcaption></figure>
+<p>你面前有三份建议。直接用毫米均值上线，薄架断裂的交付风险未处理；删除没扫描的镜面，把流量中会遇到的整层藏了起来；冻结合同，逐件拆解哪一步导致退步，镜面用另定义的视频/照片证据和可读性测试，继续保留几何缺证。</p><p data-ce-break>这第三条允许你安排可回滚的小范围验证和补证。重点是说明观测的首个分叉。例如薄件原始生成已缺腿，归到模型步骤排查；若渲染都在，导出后才消失，核查网格简化、阈值和导入坐标。复验使用新抽族，别只复用已经修过的难件。</p>
+<h3 id="section-24">加练 · 故障恢复后能把 8/10 改为 10/10 吗？</h3>
+<p>引擎版本更新，原报告 10 单有 8 单可打开。你复查上周两条失败，发现新版两条全过。先验证引擎与其余 8 份文件是否兼容，再确认对照组也在新条件进行了同一轮测试。</p><p data-ce-break>两条失败复查是故障定位记录；全量分数需要以新协议的共同输入和执行范围重新报告。用同一个 case_id 将旧、新运行关联，保留版本区别。手上只有两条重试时，报告“2/2 已知失败恢复”，全量表现还有待验证。</p>
+<h3 id="section-25">把单图重建试验写成一页可签协议</h3>
+<p>以下是面试设计题，模拟一个 3D AI Data 团队的架构与决策。完整产线、实际流量和供应商数据均未在本讲测量。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入和边界</td>
+<td>单张 RGB、规定分辨率与掩模可用状态，有标定赛道和无标定赛道独立比较</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>一个可规范化导入的 GLB，尺寸和坐标按任务契约。保留原生资产和转换日志</td>
+</tr>
+<tr>
+<td>基线</td>
+<td>生产默认版本。若使用模板检索作参考，使用固定可检索图库并披露训练与测试重叠检查</td>
+</tr>
+<tr>
+<td>目标分布</td>
+<td>按预期业务资产族、拍摄设备和材质抽样，压力集额外覆盖细杆、镜面、遮挡</td>
+</tr>
+<tr>
+<td>测量</td>
+<td>有真值子集测可见区与完整参考几何，真实尺寸和归一化形状分开。无真值按预留视角、导入和人工可用性评分</td>
+</tr>
+<tr>
+<td>发布决策</td>
+<td>候选达到预先登记的有效输出率、关键切片回归界限和资源预算；未知高风险案例复评后决策</td>
+</tr>
+</tbody>
+</table>
+</div><p>设日常请求中普通椅子较多，压力集里反光装饰和薄支架被加采。若候选在普通组有增益、反光组明显下降，总体平均可以仍然提高。</p><p data-ce-break>报告把线上权重估计和压力场景的风险分别呈现，发布门槛直接引用明确的高风险切片。像 Pix3D 这样使用图像与形状配对并验证像素级对齐的工作，可作为构建配对参考的一种原始案例。</p><p data-ce-break>使用其结果需要复核测试划分和所声称的对象范围。<a href="https://arxiv.org/abs/1804.04610">Sun 等，Pix3D，CVPR 2018</a></p>
+<h3 id="section-26">同一个分差应该引出哪项下周工作？</h3>
+<p>把问题分成互斥的第一失效：无有效输出、文件有效但尺寸错、结构缺件、证据仍缺。对于每个翻转案例，制作方看对应镜头与部件映射，工程方看原始执行和验收事件。</p><p data-ce-break>相机裁剪一致但细杆消失时，可以做改变渲染分辨率的诊断；正式分数仍取冻结分辨率，诊断结果单列。若两个模型都在同一来源域没有真值，任务先是补参考，不必用低可靠的视觉代理凑几何分。</p>
+<p>写一份可重做的放行决定。例如「相机输入符合 v2 约定，已完成配对的普通图交付率上升；薄杆回归超过预注册上限，下一轮使用新族复核配件完整性后再签」。</p><p data-ce-break>另一位同事应能从这句话找到哪批样本、哪条门和哪次复核。让一个特别好看的演示成为补充素材，报告的主语仍然是冻结任务和人群。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-27">
+<h2 id="section-27">八、基准设计常见追问</h2>
+<p><strong>“你如何设计照片转三维的 Benchmark？”</strong></p><details class="interview-answer" data-interview-question="“你如何设计照片转三维的 Benchmark？”"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先冻结实际交付合同。定义是一张照片还是多张照片、模型可见的相机信息、要求的网格和纹理格式、物理尺度和目标引擎，以及总时限和可用算力。测试集以资产族为隔离单位，保留薄件、遮挡、反光和新类别等切片，同一母件及其派生版本进入同一集合。独立扫描或 CAD 真值只交给评分器。</p><p>让可复现的基线和候选在同一冻结清单、输入和预算下配对运行，预先约定允许的对齐、采样、超时、重试和缺测处理。报告按计划任务计算的交付率和按时通过率、有效真值覆盖、有参考样本的几何误差、导入与功能门禁，再列关键切片和配对不确定性。示例里超时是一条失败，缺少背面参考是一条未知，两者使用各自状态。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先写明确交付物、输入限制、尺度和真实使用环境。拿可复现版本做基线，按资产族隔离。说明几何参考只给评分器，另外记录可导入与时限。之后用一条失败和一条未知展示报告分开处理。</p></details></div></details>
+<p><strong>“候选平均误差下降，为什么仍可能拒签？”</strong></p><details class="interview-answer" data-interview-question="“候选平均误差下降，为什么仍可能拒签？”"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先检查候选和基线的误差分母。如果旧版测到了全部难件，新版有些难件超时未进入误差表，已测样本的均值可能下降，同时交付能力退化。即使误差使用相同资产对，普通件的改进仍可能掩盖薄梁缺失、错误尺度或必测导入失败。</p><p>我会把冻结清单逐资产对齐，在共同可测的配对上估计误差差值，并同时报各版覆盖、失败、未知、超时和薄件切片。上线依据是预先约定的按时、质量与可导入联合门，加上关键类别的下限或硬门禁。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>查已测分母、薄件回归和超时。若两个输出集合构成不一样，条件均值下降也可能来自遗漏难件。再查同物的配对与预算内的联合门。</p></details></div></details>
+<p><strong>“同一个场景拍八十张，高精度有推广价值吗？”</strong></p><details class="interview-answer" data-interview-question="“同一个场景拍八十张，高精度有推广价值吗？”"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>八十个视角可以支持对该场景的视角、覆盖和遮挡变化分析。共享同一场景几何、材质和采集条件的视图高度相关，推广到未见场景所需的独立变化来自新的场景族。先说明目标是同场景新视角还是跨场景，再按该目标留出视角或整族，并单列可见性和采集条件。</p><p>聚合时以目标分布对场景或资产族加权，区间按独立族或场景重抽。两系统按同一资产和相机配对，留存原图、视角清单、预处理、标定与种子策略，避免视图数量多的场景主导结论。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>它能支持这类场景的视角变化，跨场景推广需看新族。高重复既影响权重又影响不确定性估计。说出你会保留哪些输入与成对种子。</p></details></div></details>
+<p><strong>“同协议复跑结果还是两份，怎样找差异？”</strong></p><details class="interview-answer" data-interview-question="“同协议复跑结果还是两份，怎样找差异？”"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先核对冻结协议、任务成员和输入字节的摘要，再核模型权重、代码与依赖、渲染相机、硬件和驱动、种子以及采样实现。计时的起止、热身与缓存、允许重试次数和并发资源也要逐项对齐。</p><p>按同一任务和尝试，把输入、预处理、模型输出、资产转换和指标逐级比对，标记第一处有差异的产物或事件。用一个最小样本重复验证，必要时估计随机运行波动。两份报告、原始日志和版本都留档，缺证时写清哪些结论仍可重算。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>比清单摘要、工具版本、镜头、GPU/热身、计时边界、允许重试和随机种子，先定位哪个阶段第一次不一致。保留两个真实报告和运行日志，证据不齐时明确可复查范围。</p></details></div></details>
+<h3 id="section-28">追问展开：从一句原则走到执行细节</h3>
+<p><strong>面试官：</strong>「你声称候选 3D 系统更好，基线对得上吗？」先说最相关基线是实际将被替换的系统，冻结它的模型、转换器、默认参数和机器。</p><p data-ce-break>候选若有额外的掩码或检索图库，先做同信息量赛道，方法需要的额外资源可以在另一条产品赛道完整计费。</p><p data-ce-break><strong>继续追问：</strong> 如果生产基线优化了镜面对象而开源基线更先进，两个都留。前者给发布替换依据，后者给方法水平的参照，两边在同协议复跑。</p>
+<p><strong>面试官：</strong>「用公开排名协助迭代，有问题怎么救？」公开测试反馈可帮助发现口径，但频繁据此选择 checkpoint 或阈值会让对比依赖该题库。</p><p data-ce-break>先登记哪些公开对象被用作开发，保留原报告，在新身份族、来源和拍摄批次上冻结下一次确认测试。<strong>继续追问：</strong> 如果短期只有现有测试，保留可说明的探索结果和污染范围，结论限定在该集合，收集独立证据再给外推声明。</p>
+<p><strong>面试官：</strong>「方法跑不完到底算不算失败？」若两边公平共享同一 SLA，超时已知违反交付命题；若结果存盘后分析器崩溃，产物仍可据哈希复评。</p><p data-ce-break>另看录制链是否掉事件：无运行记录只意味系统缺证据。<strong>继续追问：</strong> 修复后要保存旧状态、原产物与新评测器版本。只对候选失败样本切换评测口径，无法和基线原结果相比较。</p>
+<h3 id="section-29">白板追问：能把 A/B 和离线基准接起来吗？</h3>
+<p>先说明两种数据的干预和分配单位。离线同一题让两套方案各做一次，拿配对差，便于在已知测试集上定位失效。</p><p data-ce-break>线上同一订单通常只走一条路线，要决定按会话、用户还是独立订单分配，考虑同一用户重复要求和服务缓存。线上仍分开记录分配、进入服务、按时回执及后续转人工，避免只看成功流量。</p>
+<p>第二问常是「两边各有 500 张图，为什么还不确定？」把图的来源族、独立用户及同源派生说清，再用一个薄杆只占 20 个独立族的例子说明哪一层证据薄。最后给出预先登记的相同生产门和计划分母，说明何时转向定向补证。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-30">
+<h2 id="section-30">九、按证据复核评测报告</h2>
+<h3 id="foundation-check">迟到对两个报表的作用为什么不同？</h3>
+<p>将第一张表旧灯从 9 秒改为 11 秒，其他值照旧。旧路线只剩木椅证实过线，为 1/4；候选仍 2/4。两方的已测平均不变。若有人把这条订单从已测列表删去，应核查合同是否确实限定准时样本才量，并重新标记这个条件。</p>
+<h3 id="section-31">十道客观题</h3>
+<ol>
+<li>计划 10、文件可打开 8。报告可打开率选 8/8 或 8/10？<strong>解答：</strong> 8/10。8/8 只归纳已经留下的有效结果，会隐去两单代价。</li>
+<li>没有参考能填 0 mm 吗？<strong>解答：</strong> 不可。0 是量到重合，必须用不适用或缺测状态。</li>
+<li>同一 CAD 做四个裁切后训练测试各放两个，测的是未见对象吗？<strong>解答：</strong> 不是，母件可泄漏。同属一族。</li>
+<li>看报告后把 4 mm 改 5 mm，可以覆盖原试验吗？<strong>解答：</strong> 原规则和结果冻结。新设定另存并复验。</li>
+<li>一方拿到用于评分的扫描，比另一方更准，属于同输入比较吗？<strong>解答：</strong> 不是，改变了可见信息。</li>
+<li>只计 GPU 的 2 秒和端到端的 3 秒可以直接宣布前者快 1 秒吗？<strong>解答：</strong> 得先统一时钟边界，含队列的可以比较端到端体验。</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 时 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="normal">/</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">P/M</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span></span> 报 0% 或不可用？<strong>解答：</strong> 不可用，不能定义零分母比率。</li>
+<li>两版都 50%，薄件肯定没退步吗？<strong>解答：</strong> 其他类别进步能抵消它；查看配对和切片。</li>
+<li>两方都最多重试两次，是否自动保证公平？<strong>解答：</strong> 仍要统一重试触发、总时钟、预算和缓存，不同资源能改变结果。</li>
+<li>纯合成夹具自检通过，能报告新版生产更好吗？<strong>解答：</strong> 否。能核查计划、计数与程序处理；生产结论还需要实际目标样本和证据。</li>
+</ol>
+<h3 id="section-32">三道开放题与参考解法</h3>
+<ol>
+<li><strong>每千件灯只有十件薄架，评测如何安排？</strong> 同时注册自然流量通过和薄架最低要求。薄架超采样用于估计切片，按来源族隔离。总体用目标占比加权，薄架单独给覆盖、区间、错例约束与局限。回答需说权重、风险和抽样各起什么作用。</li>
+<li><strong>两版归一化后几何都很准，但新资产进引擎尺寸成两倍。</strong> 设归一化后形状成绩和锁定尺度的交付成绩，拉取单位与轴、导出和导入变换。测独立尺寸锚确认预期误差，修复后用同协议回归其他关键切片。</li>
+<li><strong>16 个几何适用，已测通过 9、已测失败 2、评分故障 3、超时已确定失败 2。</strong> 已测 11，覆盖 68.75%，已知通过 56.25%，条件通过约 81.8%。真正未知只有 3 条，可能上界 75%。附分子分母、规则版本，为评分故障找后续证据。若把两条已知失败算潜在通过，错在混并了异常的业务状态。</li>
+</ol>
+<h3 id="section-33">实践验收</h3>
+<p>运行实验，提交协议 SHA-256、总体指标各自的分母、一个影响结论的切片差异和一次故意违规的报错证据。</p><p data-ce-break>客观题每题 1 分，开放题满分 12 分。分母答错重做第五节的四种计数，真值答错重读第一和第六节，公平性答错重写第二节的协议字段。学习者验收在提交个人答案和运行证据后评定。</p>
+<h3 id="section-34">错题后的补课动作</h3>
+<ul>
+<li>第 1、5 题错，画出同一物件两张照片、三个种子和一次归档派生的树，分别数文件、执行槽位和独立资产，再用 「一张照片一票，还是一件物品一票？」重算两种聚合。</li>
+<li>第 2、8 题错，将「准确回复拍摄角度」「背面毫米距离」「引擎能导入」各自匹配一个最小证据。没有背面观察的对象设计成部分适用，写出状态字段。</li>
+<li>第 3、4、10 题错，从「从报告手工重算已知下界和可补验上界」的五个已知通过手算 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="normal">/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">P/E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span>、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi mathvariant="normal">/</mi><msub><mi>M</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">o</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P/M_{\mathrm{geo}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">geo</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span> 和未知上界。把评分器故障改为超时后，上界应相应下降。</li>
+<li>第 6、7、9 题错，交一份只有一页的版本化任务卡。将预算、阈值、权重和来源分别列出，用不同的字段标识内容身份与证据可用性。</li>
+</ul>
+<h3 id="section-35">术语表</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>在本讲中负责什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estimand · 估计对象</td>
+<td>说明希望推断逐请求结果、独立资产结果还是指定目标总体的结果</td>
+</tr>
+<tr>
+<td>Paired Comparison · 成对比较</td>
+<td>在同一冻结的输入或独立资产族上比较两项方法</td>
+</tr>
+<tr>
+<td>Stress Set · 压力集</td>
+<td>在预设困难条件下发现风险，单独报告支持数</td>
+</tr>
+<tr>
+<td>Coverage · 覆盖率</td>
+<td>描述某证据适用或完成测量的分母份额</td>
+</tr>
+<tr>
+<td>Protocol Drift · 协议漂移</td>
+<td>模型以外的评分、运行或选择规则变化，可能改变分数含义</td>
+</tr>
+</tbody>
+</table>
+</div><p>本讲学习者验收待提交。完成练习时应交任务卡、逐行证据与手算核对，维护者的复跑仅验证实验产物。</p>
+<h3 id="section-36">综合练习 · 写一页能被同事逐项核验的发布说明</h3>
+<p>给你 12 条测试计划，候选 9 个有效文件，7 个有参考，5 个测到，4 个过线。有一条可补测，另一条无产物。写出五个分母相关比例，解释谁进入几何上界，并列出能让另一同事用原数据复算的四种 ID。</p>
+<details>
+<summary>核对分母、上界和交接字段</summary>
+<p>有效输出 9/12，几何参考适用 7/12，几何已测 5/7，确认过线 4/7，条件过线 4/5。若约定无产物必败且只有一条可补，几何最终适用通过范围是 4/7 到 5/7；它是缺测敏感性范围。交付可提供协议摘要、样本及资产族、尝试、产物及评分修订引用。满分还需明确时间边界与含等号的阈值。</p>
+</details>
+<h3 id="section-37">资料和下一站</h3>
+<ul>
+<li><a href="https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc">MLCommons 推理规则</a></li>
+<li><a href="https://storage.googleapis.com/t2-downloads/paper/tanks-and-temples.pdf">Tanks and Temples 原始论文</a></li>
+<li><a href="https://orbit.dtu.dk/en/publications/large-scale-multi-view-stereopsis-evaluation/">DTU 大规模多视图评测</a></li>
+<li><a href="https://arxiv.org/abs/1804.04610">Pix3D 论文</a> · <a href="https://pix3d.csail.mit.edu/">项目</a></li>
+<li><a href="lesson-27.html">下一讲计算几何指标</a></li>
+</ul>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">同一批订单，怎样得到可以复算的排行榜</h2>
+      <p class="depth-lead">新旧模型各跑同一批资产订单。跟着一次超时，看它如何进入时间和质量统计。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>冻结评测合同</strong>
+        <span>请求清单、预算、通过规则和分母</span></summary><p>按物件配对，记录质量门、截止时间和重试预算，以及输出缺失在各指标中的处理方式。</p></details></li>
+      <li><details><summary><strong>保留订单与尝试</strong>
+        <span>成对运行账本与原始产物</span></summary><p>按同一合同执行，把完成、超时、空输出都绑定到原始订单。重试另记尝试，保留既定的订单身份。</p></details></li>
+      <li><details><summary><strong>重算两种结论</strong>
+        <span>已测质量、覆盖率与准时联合通过率</span></summary><p>从账本分别统计有质量证据的输出和所有到期订单，把仅对已测样本成立的均值与准时通过率一并报告。</p></details></li>
+      <li><details><summary><strong>按原合同审阅排名</strong>
+        <span>可回查的报告和上线决定</span></summary><p>按物件与薄件切片检查配对差。更换超时计分或重试规则时生成新协议和报告，使原排行榜仍可复算。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-26.html#flow-benchmark-to-decision-stage-1">同一批模型输出，从评测到上线决策 · 冻结协议</a></nav>
+    </section>
+    <section class="depth-flow" id="flow-benchmark-to-decision" aria-labelledby="flow-benchmark-to-decision-heading" data-course-flow>
+      <h2 id="flow-benchmark-to-decision-heading">同一批模型输出，从评测到上线决策</h2>
+      <p class="depth-lead">用同一批家具请求比较两个模型版本。一路保留资产 ID 和失败记录，检验整体提升是否掩盖了薄件回归。案例为教学假设。</p>
+      <ol class="depth-flow-steps" aria-label="流程阶段" hidden>
+        <li><button type="button" aria-controls="flow-benchmark-to-decision-stage-1" aria-pressed="true">
+          <span class="depth-step-number">01</span>
+          <strong>冻结协议</strong><span>第 26 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-benchmark-to-decision-stage-2" aria-pressed="false">
+          <span class="depth-step-number">02</span>
+          <strong>测几何</strong><span>第 27 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-benchmark-to-decision-stage-3" aria-pressed="false">
+          <span class="depth-step-number">03</span>
+          <strong>看外观</strong><span>第 28 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-benchmark-to-decision-stage-4" aria-pressed="false">
+          <span class="depth-step-number">04</span>
+          <strong>盲测复核</strong><span>第 30 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-benchmark-to-decision-stage-5" aria-pressed="false">
+          <span class="depth-step-number">05</span>
+          <strong>算配对差</strong><span>第 32 讲</span>
+        </button></li>
+        <li><button type="button" aria-controls="flow-benchmark-to-decision-stage-6" aria-pressed="false">
+          <span class="depth-step-number">06</span>
+          <strong>上线门禁</strong><span>第 33 讲</span>
+        </button></li></ol>
+      <div class="depth-flow-panels" aria-live="polite">
+        <div class="depth-flow-panel" id="flow-benchmark-to-decision-stage-1">
+          <header><h3>先规定两个版本怎样参加同一场测试</h3><a href="lesson-26.html">回读第 26 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>基线与候选模型、家具请求、参考资产和上线目标。</dd></div>
+          <div><dt>处理</dt><dd>按物件冻结测试组、对齐方法、运行预算、失败分母和切片定义。两版处理同一组请求，保留各自超时和缺失状态。</dd></div>
+          <div><dt>输出</dt><dd>评测协议、同物件配对清单与运行日志。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 随机挑一个薄横梁物件，确认两版接收的输入和运行预算可以逐项对照。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-benchmark-to-decision-stage-2">
+          <header><h3>把几何误差保留到部件和资产层</h3><a href="lesson-27.html">回读第 27 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>评测协议、同物件配对清单与运行日志。</dd></div>
+          <div><dt>处理</dt><dd>对有可靠参考表面的输出按协议对齐、采样，计算 Chamfer 和固定距离阈值的 F-score，并单独检查薄部件覆盖。标记无参考或无有效输出的原因。</dd></div>
+          <div><dt>输出</dt><dd>按物件 ID 索引的几何结果、部件缺陷和缺测原因。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 让同一份结果能复查采样设置、单位、阈值和每项指标的有效分母。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-benchmark-to-decision-stage-3">
+          <header><h3>用固定视角隔离外观比较条件</h3><a href="lesson-28.html">回读第 28 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>按物件 ID 索引的几何结果、部件缺陷和缺测原因。</dd></div>
+          <div><dt>处理</dt><dd>按协议配置相机和渲染条件，用一致视角输出候选图片。分别记录有参考图的感知相似度和提示词要求的满足情况。</dd></div>
+          <div><dt>输出</dt><dd>几何结果、配对渲染和外观差异记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 通过物件 ID 打开同一视角的两幅图，检查镜头、背景和尺度是否一致。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-benchmark-to-decision-stage-4">
+          <header><h3>用可重复的人工任务验证关键缺陷</h3><a href="lesson-30.html">回读第 30 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>几何结果、配对渲染和外观差异记录。</dd></div>
+          <div><dt>处理</dt><dd>隐去版本身份并随机展示顺序，按固定量表评审结构完整、外观符合和是否需要返工。保留评审分歧及具体原因。</dd></div>
+          <div><dt>输出</dt><dd>按物件配对的自动指标、盲测票和缺陷原因。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 抽查对同一薄横梁的两份评分，能定位原图、量表条款和争议位置。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-benchmark-to-decision-stage-5">
+          <header><h3>把多个视角归回同一个评估单位</h3><a href="lesson-32.html">回读第 32 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>按物件配对的自动指标、盲测票和缺陷原因。</dd></div>
+          <div><dt>处理</dt><dd>以物件为单位聚合多视角观测，报告配对差、置信区间和薄件等关键切片。如果重采样估计区间，按物件组重采样。</dd></div>
+          <div><dt>输出</dt><dd>总体与分层的配对结果、证据覆盖和不确定性。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 阐明哪类结论受限于少量物件，并能从切片回到单物件结果。</p>
+        </div>
+        <div class="depth-flow-panel" id="flow-benchmark-to-decision-stage-6">
+          <header><h3>把质量结果和生产代价放进同一个决策</h3><a href="lesson-33.html">回读第 33 讲</a></header>
+          <dl class="depth-handoff"><div><dt>输入</dt><dd>总体与分层的配对结果、证据覆盖和不确定性。</dd></div>
+          <div><dt>处理</dt><dd>将质量证据和运行日志里的准时通过率、返工成本合并，与冻结的门禁逐项比较，记录是否通过以及失败依据。</dd></div>
+          <div><dt>输出</dt><dd>包含样本证据、质量门禁和成本的上线决策记录。</dd></div></dl>
+          <p class="depth-check"><strong>检查</strong> 审阅者可从决策回看一个失败资产、对应输入和两版测量记录。</p>
+        </div></div>
+      <div class="depth-scenario">
+        <h3>总体平均分上升，薄横梁却更容易丢失</h3><p>哪些记录能确定这是模型回归，还是一批难样本超时后退出了指标分母？</p>
+        <details><summary>查看诊断思路</summary><p>先用所有请求的运行日志复原两版分母，再按物件匹配薄件结果。对两版都完成的同一物件，核对薄梁局部覆盖和盲测缺陷。对超时或空输出，按协议计入完成率或联合通过率，再检查薄件上线门禁。</p></details>
+      </div>
+      <p class="depth-sources"><a href="https://www.tanksandtemples.org/" rel="noreferrer">Tanks and Temples｜真实重建数据与评测协议</a> · <a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Tatarchenko_What_Do_Single-View_3D_Reconstruction_Networks_Learn_CVPR_2019_paper.pdf" rel="noreferrer">Tatarchenko 等｜三维重建指标的实际比较</a></p>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-25.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 25 讲 · 3D Data Pipeline &amp; Automated QA</strong></a><a href="lesson-27.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 27 讲 · 几何指标</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":26,"id":"request-denominator","anchor":"section-4","title":"超时订单怎么改变分母","frames":[{"label":"固定请求","note":"示意批次有五个请求，三件成功、两件超时。五个请求都属于这轮协议。","marks":[{"kind":"label","id":"title","geometry":[65,39],"tone":"ink","text":"请求单","align":"start"},{"kind":"poly","id":"order-0-paper","geometry":[115,54,153,54,169,70,169,121,115,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-0-fold","geometry":[153,54,153,70,169,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-0-title","geometry":[124,77,143,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-0-body","geometry":[124,85,158,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-0","geometry":[135,104,140,109,150,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-0","geometry":[142,143],"tone":"muted","text":"1","align":"middle"},{"kind":"poly","id":"order-1-paper","geometry":[212,54,250,54,266,70,266,121,212,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-1-fold","geometry":[250,54,250,70,266,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-1-title","geometry":[221,77,240,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-1-body","geometry":[221,85,255,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-1","geometry":[232,104,237,109,247,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-1","geometry":[239,143],"tone":"muted","text":"2","align":"middle"},{"kind":"poly","id":"order-2-paper","geometry":[309,54,347,54,363,70,363,121,309,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-2-fold","geometry":[347,54,347,70,363,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-2-title","geometry":[318,77,337,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-2-body","geometry":[318,85,352,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-2","geometry":[329,104,334,109,344,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-2","geometry":[336,143],"tone":"muted","text":"3","align":"middle"},{"kind":"poly","id":"order-3-paper","geometry":[406,54,444,54,460,70,460,121,406,121],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"order-3-fold","geometry":[444,54,444,70,460,70],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"order-3-title","geometry":[415,77,434,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-3-body","geometry":[415,85,449,85],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"state-3-a","geometry":[428,99,438,109],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"state-3-b","geometry":[438,99,428,109],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"request-id-3","geometry":[433,143],"tone":"muted","text":"4","align":"middle"},{"kind":"poly","id":"order-4-paper","geometry":[503,54,541,54,557,70,557,121,503,121],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"order-4-fold","geometry":[541,54,541,70,557,70],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"order-4-title","geometry":[512,77,531,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-4-body","geometry":[512,85,546,85],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"state-4-a","geometry":[525,99,535,109],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"state-4-b","geometry":[535,99,525,109],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"request-id-4","geometry":[530,143],"tone":"muted","text":"5","align":"middle"},{"kind":"path","id":"denominator","geometry":[115,167,115,177,557,177,557,167],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"denominator-label","geometry":[336,208],"tone":"blue","text":"共 5 个请求","align":"middle"}]},{"label":"只取有产物","note":"只看留下的物件会得到 3/3，两个超时请求被移出这个分母。","marks":[{"kind":"label","id":"title","geometry":[65,39],"tone":"ink","text":"请求单","align":"start"},{"kind":"poly","id":"order-0-paper","geometry":[115,54,153,54,169,70,169,121,115,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-0-fold","geometry":[153,54,153,70,169,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-0-title","geometry":[124,77,143,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-0-body","geometry":[124,85,158,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-0","geometry":[135,104,140,109,150,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-0","geometry":[142,143],"tone":"muted","text":"1","align":"middle"},{"kind":"poly","id":"order-1-paper","geometry":[212,54,250,54,266,70,266,121,212,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-1-fold","geometry":[250,54,250,70,266,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-1-title","geometry":[221,77,240,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-1-body","geometry":[221,85,255,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-1","geometry":[232,104,237,109,247,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-1","geometry":[239,143],"tone":"muted","text":"2","align":"middle"},{"kind":"poly","id":"order-2-paper","geometry":[309,54,347,54,363,70,363,121,309,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-2-fold","geometry":[347,54,347,70,363,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-2-title","geometry":[318,77,337,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-2-body","geometry":[318,85,352,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-2","geometry":[329,104,334,109,344,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-2","geometry":[336,143],"tone":"muted","text":"3","align":"middle"},{"kind":"poly","id":"order-3-paper","geometry":[406,69,444,69,460,85,460,136,406,136],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"order-3-fold","geometry":[444,69,444,85,460,85],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-3-title","geometry":[415,92,434,92],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-3-body","geometry":[415,100,449,100],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"state-3-a","geometry":[428,114,438,124],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"state-3-b","geometry":[438,114,428,124],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"request-id-3","geometry":[433,158],"tone":"muted","text":"4","align":"middle"},{"kind":"poly","id":"order-4-paper","geometry":[503,69,541,69,557,85,557,136,503,136],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"order-4-fold","geometry":[541,69,541,85,557,85],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-4-title","geometry":[512,92,531,92],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-4-body","geometry":[512,100,546,100],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"state-4-a","geometry":[525,114,535,124],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"state-4-b","geometry":[535,114,525,124],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"request-id-4","geometry":[530,158],"tone":"muted","text":"5","align":"middle"},{"kind":"path","id":"denominator","geometry":[115,167,115,177,363,177,363,167],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"denominator-label","geometry":[239,208],"tone":"blue","text":"已交付 3 / 3","align":"middle"},{"kind":"label","id":"excluded","geometry":[482,192],"tone":"orange","text":"超时移出分母","align":"middle"}]},{"label":"以请求计","note":"请求级成功率为 3/5。只对已产出物件做的质量评价需要单独报告覆盖率。","marks":[{"kind":"label","id":"title","geometry":[65,39],"tone":"ink","text":"请求单","align":"start"},{"kind":"poly","id":"order-0-paper","geometry":[115,54,153,54,169,70,169,121,115,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-0-fold","geometry":[153,54,153,70,169,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-0-title","geometry":[124,77,143,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-0-body","geometry":[124,85,158,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-0","geometry":[135,104,140,109,150,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-0","geometry":[142,143],"tone":"muted","text":"1","align":"middle"},{"kind":"poly","id":"order-1-paper","geometry":[212,54,250,54,266,70,266,121,212,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-1-fold","geometry":[250,54,250,70,266,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-1-title","geometry":[221,77,240,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-1-body","geometry":[221,85,255,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-1","geometry":[232,104,237,109,247,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-1","geometry":[239,143],"tone":"muted","text":"2","align":"middle"},{"kind":"poly","id":"order-2-paper","geometry":[309,54,347,54,363,70,363,121,309,121],"tone":"teal","text":"","align":"middle"},{"kind":"path","id":"order-2-fold","geometry":[347,54,347,70,363,70],"tone":"teal","text":"","align":"middle"},{"kind":"line","id":"order-2-title","geometry":[318,77,337,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-2-body","geometry":[318,85,352,85],"tone":"muted","text":"","align":"middle"},{"kind":"path","id":"state-2","geometry":[329,104,334,109,344,98],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"request-id-2","geometry":[336,143],"tone":"muted","text":"3","align":"middle"},{"kind":"poly","id":"order-3-paper","geometry":[406,54,444,54,460,70,460,121,406,121],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"order-3-fold","geometry":[444,54,444,70,460,70],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"order-3-title","geometry":[415,77,434,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-3-body","geometry":[415,85,449,85],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"state-3-a","geometry":[428,99,438,109],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"state-3-b","geometry":[438,99,428,109],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"request-id-3","geometry":[433,143],"tone":"muted","text":"4","align":"middle"},{"kind":"poly","id":"order-4-paper","geometry":[503,54,541,54,557,70,557,121,503,121],"tone":"orange","text":"","align":"middle"},{"kind":"path","id":"order-4-fold","geometry":[541,54,541,70,557,70],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"order-4-title","geometry":[512,77,531,77],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"order-4-body","geometry":[512,85,546,85],"tone":"muted","text":"","align":"middle"},{"kind":"line","id":"state-4-a","geometry":[525,99,535,109],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"state-4-b","geometry":[535,99,525,109],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"request-id-4","geometry":[530,143],"tone":"muted","text":"5","align":"middle"},{"kind":"path","id":"denominator","geometry":[115,167,115,177,557,177,557,167],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"denominator-label","geometry":[336,208],"tone":"blue","text":"请求成功 3 / 5 = 60%","align":"middle"}]}]},{"lesson":26,"id":"retry-protocol","anchor":"section-5","title":"方案相同，重试预算改变成绩","frames":[{"label":"尝试一次","note":"示意中单次过线概率为 60%。","marks":[{"kind":"line","id":"grid-0","geometry":[116,194,523,194],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-0","geometry":[103,199],"tone":"muted","text":"0%","align":"end"},{"kind":"line","id":"grid-1","geometry":[116,116,523,116],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-1","geometry":[103,121],"tone":"muted","text":"50%","align":"end"},{"kind":"line","id":"grid-2","geometry":[116,38,523,38],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-2","geometry":[103,43],"tone":"muted","text":"100%","align":"end"},{"kind":"rect","id":"bar-fail-0","geometry":[166,38,73,62.400000000000006],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"bar-pass-0","geometry":[166,100.4,73,93.6],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-0","geometry":[202.5,129.4],"tone":"teal","text":"60%","align":"middle"},{"kind":"label","id":"tick-0","geometry":[202.5,220],"tone":"muted","text":"1 次","align":"middle"},{"kind":"label","id":"fail-key","geometry":[526,65],"tone":"orange","text":"全败","align":"start"},{"kind":"label","id":"pass-key","geometry":[526,152],"tone":"teal","text":"过线","align":"start"}]},{"label":"给两次机会","note":"假定各次独立，两次全败的概率是 0.4²，至少一次过线变为 84%。","marks":[{"kind":"line","id":"grid-0","geometry":[116,194,523,194],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-0","geometry":[103,199],"tone":"muted","text":"0%","align":"end"},{"kind":"line","id":"grid-1","geometry":[116,116,523,116],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-1","geometry":[103,121],"tone":"muted","text":"50%","align":"end"},{"kind":"line","id":"grid-2","geometry":[116,38,523,38],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-2","geometry":[103,43],"tone":"muted","text":"100%","align":"end"},{"kind":"rect","id":"bar-fail-0","geometry":[166,38,73,62.400000000000006],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"bar-pass-0","geometry":[166,100.4,73,93.6],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-0","geometry":[202.5,129.4],"tone":"teal","text":"60%","align":"middle"},{"kind":"label","id":"tick-0","geometry":[202.5,220],"tone":"muted","text":"1 次","align":"middle"},{"kind":"rect","id":"bar-fail-1","geometry":[283,38,73,24.960000000000008],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"bar-pass-1","geometry":[283,62.96000000000001,73,131.04],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-1","geometry":[319.5,91.96000000000001],"tone":"teal","text":"84%","align":"middle"},{"kind":"label","id":"tick-1","geometry":[319.5,220],"tone":"muted","text":"2 次","align":"middle"},{"kind":"label","id":"fail-key","geometry":[526,65],"tone":"orange","text":"全败","align":"start"},{"kind":"label","id":"pass-key","geometry":[526,152],"tone":"teal","text":"过线","align":"start"}]},{"label":"给三次机会","note":"同样假设下，至少一次过线的概率为 93.6%。实际重试可能重复失败，能否选到好结果也取决于选择器。","marks":[{"kind":"line","id":"grid-0","geometry":[116,194,523,194],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-0","geometry":[103,199],"tone":"muted","text":"0%","align":"end"},{"kind":"line","id":"grid-1","geometry":[116,116,523,116],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-1","geometry":[103,121],"tone":"muted","text":"50%","align":"end"},{"kind":"line","id":"grid-2","geometry":[116,38,523,38],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pct-2","geometry":[103,43],"tone":"muted","text":"100%","align":"end"},{"kind":"rect","id":"bar-fail-0","geometry":[166,38,73,62.400000000000006],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"bar-pass-0","geometry":[166,100.4,73,93.6],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-0","geometry":[202.5,129.4],"tone":"teal","text":"60%","align":"middle"},{"kind":"label","id":"tick-0","geometry":[202.5,220],"tone":"muted","text":"1 次","align":"middle"},{"kind":"rect","id":"bar-fail-1","geometry":[283,38,73,24.960000000000008],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"bar-pass-1","geometry":[283,62.96000000000001,73,131.04],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-1","geometry":[319.5,91.96000000000001],"tone":"teal","text":"84%","align":"middle"},{"kind":"label","id":"tick-1","geometry":[319.5,220],"tone":"muted","text":"2 次","align":"middle"},{"kind":"rect","id":"bar-fail-2","geometry":[400,38,73,9.98399999999998],"tone":"orange","text":"","align":"middle"},{"kind":"rect","id":"bar-pass-2","geometry":[400,47.98399999999998,73,146.01600000000002],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"value-2","geometry":[436.5,76.98399999999998],"tone":"teal","text":"93.6%","align":"middle"},{"kind":"label","id":"tick-2","geometry":[436.5,220],"tone":"muted","text":"3 次","align":"middle"},{"kind":"label","id":"fail-key","geometry":[526,65],"tone":"orange","text":"全败","align":"start"},{"kind":"label","id":"pass-key","geometry":[526,152],"tone":"teal","text":"过线","align":"start"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

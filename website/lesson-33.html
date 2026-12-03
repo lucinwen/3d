@@ -1,0 +1,514 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 33 讲 · 生产指标 Production Metrics · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="33" data-lesson-title="生产指标" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="4"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-4">模型评测</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html" selected>第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 33 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="chart-no-axes-combined" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16v5" /> <path d="M16 14.639V21" /> <path d="M20 10.656V21" /> <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /> <path d="M4 18.463V21" /> <path d="M8 14.656V21" /></svg>生产交付指标与对账</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>成功率、通过率、返工时长、成本、延迟、稳定性与故障分类。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-evaluation-evidence"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从单项指标到可解释的评测结论</a><a class="motion-jump" href="#motion-parallel-critical-path"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>并行支线哪条会让用户更快收到结果</a><a class="motion-jump" href="#motion-p95-missing"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>最慢任务消失后，为什么 P95 反而下降</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson33/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson33.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-33-production-metrics.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a><a href="visual-labs.html#lab-33"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（7）</summary><ul><li><a href="math-lab.html#read-symbols">分数、百分比、平均与权重</a></li><li><a href="math-lab.html#blinded-rates">盲测：胜率、覆盖率和平票</a></li><li><a href="math-lab.html#weighted-aggregation">加权平均：总体由哪些样本组成</a></li><li><a href="math-lab.html#production-delivery-metrics">生产指标：交付率、单位成本和尾延迟</a></li><li><a href="math-lab.html#critical-path">关键路径与资源容量下界</a></li><li><a href="math-lab.html#retry-backoff">指数退避、抖动与截止时间</a></li><li><a href="math-lab.html#audit-weight">逆概率加权与分层人工抽检</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、工单、尝试、验收和交付</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">第二次导入要不要新开一张单？</a></li><li><a href="#section-2">分别画出接单、工序、制品和可读服务</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、按期判定、时延和观察时点</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：同一批订单的时限率和交付率</a></li><li><a href="#section-4">2.1 两条并行支线不能直接加到用户时长</a></li><li><a href="#section-5">2.2 P95 会在最慢样本消失时变得好看</a></li><li><a href="#section-6">补回执还是补做验收？</a></li><li><a href="#section-7">看排队和利用率时始终使用同一边界</a></li></ol></details></li><li><a href="#section-8" data-ce-chapter="section-8">三、事件、版本和成本账</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-9">让通过的东西和发布的东西对上号</a></li><li><a href="#section-10">费用、返工和设备怎样绑定？</a></li></ol></details></li><li><a href="#section-11" data-ce-chapter="section-11">四、队列快照与日志重放</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-12">确认指标适合做周报还是告警</a></li><li><a href="#section-13">接入日和到期日的报表各能看见什么？</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">五、用合成结果核对报表</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">在一条链路上给时限和工作量两套证据</a></li><li><a href="#section-16">用最小重放验证业务时钟与观测时钟</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、切片、首过与单位成本</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">选哪些切片，如何防止平均值变化掩盖真实情况</a></li><li><a href="#section-19">把周报拆开读</a></li><li><a href="#section-20">冻结 24 件的算术对照</a></li><li><a href="#section-21">为什么要把吞吐与用机成本一起看</a></li><li><a href="#section-22">首过率上升，也可能只是首检覆盖下降</a></li><li><a href="#section-23">返工的等待与活跃时长怎样分别控制</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">七、版本切换的生产案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">同一订单怎样算机器省时与返工风险</a></li><li><a href="#section-26">把配对差异变成不同的处置</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">八、生产指标常见追问</a></li><li><a href="#section-28" data-ce-chapter="section-28">九、按事件复核交付判断</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">十个短问题</a></li><li><a href="#section-29">一张能交接的任务证据</a></li><li><a href="#section-30">参考资料</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、工单、尝试、验收和交付</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">第二次导入要不要新开一张单？</a></li><li><a href="#section-2">分别画出接单、工序、制品和可读服务</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、按期判定、时延和观察时点</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：同一批订单的时限率和交付率</a></li><li><a href="#section-4">2.1 两条并行支线不能直接加到用户时长</a></li><li><a href="#section-5">2.2 P95 会在最慢样本消失时变得好看</a></li><li><a href="#section-6">补回执还是补做验收？</a></li><li><a href="#section-7">看排队和利用率时始终使用同一边界</a></li></ol></details></li><li><a href="#section-8" data-ce-chapter="section-8">三、事件、版本和成本账</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-9">让通过的东西和发布的东西对上号</a></li><li><a href="#section-10">费用、返工和设备怎样绑定？</a></li></ol></details></li><li><a href="#section-11" data-ce-chapter="section-11">四、队列快照与日志重放</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-12">确认指标适合做周报还是告警</a></li><li><a href="#section-13">接入日和到期日的报表各能看见什么？</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">五、用合成结果核对报表</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">在一条链路上给时限和工作量两套证据</a></li><li><a href="#section-16">用最小重放验证业务时钟与观测时钟</a></li></ol></details></li><li><a href="#section-17" data-ce-chapter="section-17">六、切片、首过与单位成本</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-18">选哪些切片，如何防止平均值变化掩盖真实情况</a></li><li><a href="#section-19">把周报拆开读</a></li><li><a href="#section-20">冻结 24 件的算术对照</a></li><li><a href="#section-21">为什么要把吞吐与用机成本一起看</a></li><li><a href="#section-22">首过率上升，也可能只是首检覆盖下降</a></li><li><a href="#section-23">返工的等待与活跃时长怎样分别控制</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">七、版本切换的生产案例</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">同一订单怎样算机器省时与返工风险</a></li><li><a href="#section-26">把配对差异变成不同的处置</a></li></ol></details></li><li><a href="#section-27" data-ce-chapter="section-27">八、生产指标常见追问</a></li><li><a href="#section-28" data-ce-chapter="section-28">九、按事件复核交付判断</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">十个短问题</a></li><li><a href="#section-29">一张能交接的任务证据</a></li><li><a href="#section-30">参考资料</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>合成批次里，订单 B 第一次质检失败，返工后在 90 ms 交付。它给日报贡献一份任务交付、两次尝试和一次返工。100 ms 的承诺期限也仍然满足。只保留最后一条成功记录会丢掉返工，只按事件数数又会把一张订单变成两张。</p>
+<p>本讲固定从 160 ms 看同一批 A–F 六张订单。A、B 按时交付，C 超时后交付，D 终止失败，E 仍未到期而 F 已逾期。成功率、时长和费用会从这张相同的状态图上各取一组记录，读数的分歧往往从这里产生。</p>
+</div>
+
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、工单、尝试、验收和交付</h2>
+<div class="ce-case"><p>A 一次通过，B 返工后通过，C 工具失败后通过。以实际交付为目标，这三张是三份资产。以首次验收为目标，只有 A 首次通过。D 的输入契约失败导致终止，E、F 都观察到一次失败尝试，但订单仍在途，也属于这一批次。</p>
+<p>真实生产还要识别交付事件。脚本中的 accepted 已经承担交付终态。实际系统可能在质检之后还有上传与读取探针。只有约定了客户何时能获取通过验收的版本，成功事件的业务含义才与 SLA 接得上。</p>
+</div>
+
+<h3 id="foundation-entry">第二次导入要不要新开一张单？</h3>
+<figure class="depth-intro-preview" data-motion-preview="parallel-critical-path">
+  <div class="motion-stage" hidden></div>
+  <figcaption>并行支线哪条会让用户更快收到结果 <a href="#motion-parallel-critical-path">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>技术美术提交一次请求，第一次导入失败，第二次才继续。维护工具的人有两次执行要检查，等成品的人只有一件要交付的工作。</p><p data-ce-break>第二次运行能产生新尝试编号，但应沿用工单编号。先把这两类记录放在纸上分开，再添加第三种记录：质检。</p><p data-ce-break>成功打开一个网格，只能证明解析层前进了一步；可播放、可加载依赖且达到目标引擎约定，需要独立检查。</p>
+<p>现在给需求方回一封消息。“导入好了”可以对应四件不同的事：导入器正常结束、正确制品通过 QA、下游能读到发布版本、按合同时间交到了。</p><p data-ce-break>用四列记清。尝试失败归工具或运行环境；执行成功而约束不满足归质量结果；产生制品但没有提交证据，仍在等待发布。一件晚交成品可以同时“通过 QA”“已经交付”“未达时限”。</p>
+<p>把贴近用户需要、可计算且有协议的量叫服务等级指标（SLI）。为它给窗口与目标是服务等级目标（SLO）。</p><p data-ce-break>SLA 还约定服务承诺和后果。三个词哪个都无法替代量测口径。对披风角色先写“从接入到下游可读并过验收”，再做 GPU 看板。<a href="https://sre.google/sre-book/service-level-objectives/">Google SRE：Service Level Objectives</a></p>
+<h3 id="section-2">分别画出接单、工序、制品和可读服务</h3>
+<p>某次教学运行中，角色 A 有两次解析尝试，相同素材后来生成了三个候选，通过验收的是其中一个。角色 B 第一次生成便能导入，给动画组的制品仍缺真机动作证据。</p><p data-ce-break>角色 C 两次工具失败且没有交付。A、B、C 各对应一张单。「三件候选」是 A 的工作量。所有人共享一个稳定的任务身份，分别统计资源消耗、资产验收和用户交付。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>给谁看</th>
+<th>最接近他的问题</th>
+<th>统计单位选错的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提交场景的人</td>
+<td>按时拿到可加载、可编辑制品的概率</td>
+<td>失败请求没有文件名，从文件表找分母会漏掉它</td>
+</tr>
+<tr>
+<td>工具维护者</td>
+<td>哪阶段、哪个版本最常出错</td>
+<td>只看最终状态，会漏掉被重试掩盖的异常</td>
+</tr>
+<tr>
+<td>技术美术负责人</td>
+<td>第一轮有多少件能交，返工在哪里耗时</td>
+<td>未验过的工件被误记为零返工</td>
+</tr>
+<tr>
+<td>平台运营</td>
+<td>各目标构建的导入、动作、真机证据有多少</td>
+<td>汇总程序成功，会把其他平台验收混进来</td>
+</tr>
+<tr>
+<td>制作管理</td>
+<td>含失败、人工和机器的单位交付成本</td>
+<td>仅计成功工件会低估真实账单</td>
+</tr>
+</tbody>
+</table>
+</div><p>把「成功率」改成「成熟合格工单的按时可取率」或「已启动尝试的正常执行率」，读者在标题就能认出分母。对比时同时固定设备、角色难度、工具版本和证据合同。面向请求者的回复需要区分已证实失败和证据滞后。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、按期判定、时延和观察时点</h2>
+<div class="ce-case"><p>160 ms 时，A、B、C、D、F 的期限都已到，只有 E 的 180 ms 还未来到。按时率分子是 A、B，分母是这五张，结果为 2/5。C 的最终交付保留在最终产出指标里，它在 155 ms 越过了自己的 100 ms 期限，因此按时结果已经确定。</p>
+<p>订单进入时刻是时长起点，期限则是绝对时刻。D 20 ms 进入、50 ms 终止，失败耗时 30 ms。若同一张单有并行支线，用户看到的是从接单到可读的墙钟时长，机时或人工活跃时长按各支线资源记账。</p>
+</div>
+
+<h3 id="foundation-example">算例：同一批订单的时限率和交付率</h3>
+<p>观察时刻为 140 ms，所有事件采用同一计时基准。下表是课堂数据。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>请求</th>
+<th style="text-align:right">截止</th>
+<th>能确认的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R 披风角色</td>
+<td style="text-align:right">100</td>
+<td>首试 50 被拒，第二次验完并在 90 交付</td>
+</tr>
+<tr>
+<td>H 盔甲角色</td>
+<td style="text-align:right">110</td>
+<td>首试过了，在 130 发布</td>
+</tr>
+<tr>
+<td>P 小道具</td>
+<td style="text-align:right">160</td>
+<td>截至 140 待验证</td>
+</tr>
+<tr>
+<td>B 背包</td>
+<td style="text-align:right">100</td>
+<td>截至 140 仍没交付，也没见到终止</td>
+</tr>
+</tbody>
+</table>
+</div><p>在这次快照中，截止时间不晚于观察时刻的订单已经可以做时限判定。 一次重试可以改变最终交付结果。已经到期、仍在处理和尚未到期的订单各有自己的口径，只读取交付表会漏掉没有收到产物的请求。</p>
+<div class="ce-solution"><p class="ce-conclusion"><strong>到期订单决定时限分母，全部订单决定当前交付分母</strong></p>
+<p>成熟的请求是 R、H、B，只有 R 在 100 前已通过且可读，按时率 1/3。当前总交付是 2/4。只筛已交付则会误报 1/2。</p><p data-ce-break>B 已过期但可能仍在工作，故时限指标在此次快照已失败，流程状态仍可在途。P 还没到期，可列为未成熟。R 首过票是零，重试没有篡改历史第一轮。</p>
+</div>
+<p>写成式子前，把刚才的三项放回去。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">E_t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是时刻 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span></span> 之前已到期、满足固定接入协议的任务集合。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 为任务 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span> 的截止，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 为经过验证的可获取时刻，二者用同一时间基准。缺交付证据时只计已验证的分子，另报未测与覆盖。</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">OnTime</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>E</mi><mi>t</mi></msub></mrow></munder><mn mathvariant="bold">1</mn><mo stretchy="false">[</mo><msub><mi>c</mi><mi>i</mi></msub><mtext>已得到证实且 </mtext><msub><mi>c</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false">]</mo></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>E</mi><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{OnTime}(t)=\frac{\sum_{i\in E_t}\mathbf1[c_i\text{已得到证实且 }c_i\le d_i]}{|E_t|}.
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">OnTime</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4758em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5398em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.7898em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1786em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">∈</span><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2963em;"><span style="top:-2.357em;margin-left:-0.0576em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="katex-sizing reset-size3 size1 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.143em;"><span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3998em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathbf">1</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord text"><span class="mord cjk_fallback">已得到证实且</span><span class="mord"> </span></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">.</span></span></span></span></span></div><p>空分母无定义。如果日志直到第二天才入库，但可独立证明制品 90 ms 刚好就可读，允许以 90 ms 重新计算业务结论，把“旧快照没见到此事件”和“更正后确认准时”同时保存。</p><p data-ce-break>若 90 ms 仅指工具完成而 130 ms 才真实发布，则不能如此更正。事件时间回答实际发生何时，观察时间回答计算那一刻知道什么。</p><p data-ce-break>对跨系统时间戳，使用单调区间或经验证的时钟关联，避免时钟漂移造成负时长。</p>
+<h3 id="section-4">2.1 两条并行支线不能直接加到用户时长</h3>
+<p>排队 10 ms、GPU 生成 40 ms，随后几何检查用 15 ms，纹理解码用 25 ms，两条同时开跑，最终汇集 5 ms。实际经历时间为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>40</mn><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>15</mn><mo separator="true">,</mo><mn>25</mn><mo stretchy="false">)</mo><mo>+</mo><mn>5</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">10+40+\max(15,25)+5=80</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">15</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">25</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">80</span></span></span></span></span> ms。各工位耗时和为 95 ms。将几何加速 10 ms，此次交付仍 80 ms；将纹理解码减 10 ms，先缩短到 70 ms。前提是开始时刻固定、没有共享资源争抢。线上按同一任务链路读 span、提交和可用事件，不用 GPU 利用率代替体验。</p>
+<figure class="course-motion" id="motion-parallel-critical-path" data-motion-anchor="section-4" aria-labelledby="motion-title-parallel-critical-path">
+  <figcaption id="motion-title-parallel-critical-path">并行支线哪条会让用户更快收到结果</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="并行支线哪条会让用户更快收到结果的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>分支同时起跑</strong> · 排队 10 ms、生成 40 ms，几何和纹理同起，慢支线纹理耗时 25 ms。最后汇集 5 ms。</li><li><strong>调快几何支线</strong> · 几何从 15 ms 降到 5 ms，汇集仍需等纹理，用户仍等 80 ms。</li><li><strong>调快纹理支线</strong> · 恢复原几何时间，纹理从 25 ms 降到 15 ms，交付变为 70 ms。示例假定无共享资源争抢。</li></ol></noscript>
+</figure>
+
+<h3 id="section-5">2.2 P95 会在最慢样本消失时变得好看</h3>
+<p>20、40、40、50、80、155 ms 共六项已交付，最近秩 P95 取排序后的位置 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><mn>0.95</mn><mo>×</mo><mn>6</mn><mo stretchy="false">⌉</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\lceil0.95\times6\rceil=6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mord">0.95</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></span>。若 155 ms 那件改成永远没交付，剩五项的 P95 变为 80 ms。两个结果都能算对；后一个不代表最慢的用户变好了。把完成时延分布、在途年龄、到期交付率一起画。跨分区合并分位数时，需要原始观察或能合并的同边界直方图；平均节点各自的 P95 一般求不出全局 P95。若明确要估仍在途的最终时长，有些协议会用生存分析表达右删失，并列出删失机制与假设。<a href="https://prometheus.io/docs/practices/histograms/">Prometheus：Histogram 与 Summary</a></p>
+<figure class="course-motion" id="motion-p95-missing" data-motion-anchor="section-5" aria-labelledby="motion-title-p95-missing">
+  <figcaption id="motion-title-p95-missing">最慢任务消失后，为什么 P95 反而下降</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="最慢任务消失后，为什么 P95 反而下降的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>六件都交付</strong> · 最近秩法取第 ⌈0.95 × 6⌉ = 6 个已交付样本，P95 为 155 ms。</li><li><strong>最慢一件未交付</strong> · 原最慢任务变成未交付，完成样本中最长为 80 ms，P95 也变为 80 ms。</li><li><strong>恢复请求分母</strong> · 同样方向的变化要配合交付率看，当前仅交付 5/6。未交付样本仍留在请求里。</li></ol></noscript>
+</figure>
+
+<h3 id="section-6">补回执还是补做验收？</h3>
+<p>教学情景中 A 在 18:20 可读，截止 18:25。B 截止也为 18:25，18:30 的面板仍找不到回执。C 直到 18:31 才可读，截止 18:25。D 明早才到期。A、B、C 是 18:30 快照的成熟队列，确认按时 1/3；C 当时未交，随后会变为晚到。</p>
+<p>第二天找到 B 的独立取件日志，显示 18:24 已从发布指针读到了通过版本，验收证据绑定至同一制品，可以发布更正快照：确认按时 2/3。若 B 在 18:24 只完成写入，直到次日上午才过验收，昨天不进按时分子。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>判定</th>
+<th>要追到哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生产完成即通过且可读，回执晚到</td>
+<td>可修订历史确认值</td>
+<td>发布、验收与可读的时间戳</td>
+</tr>
+<tr>
+<td>已到期，导入失败后次日修好</td>
+<td>最终交付，时限仍未达标</td>
+<td>重试和返工发生的区间</td>
+</tr>
+<tr>
+<td>截止前发布，QA 针对其他哈希</td>
+<td>证据错误</td>
+<td>同一制品、规则和发布事务</td>
+</tr>
+<tr>
+<td>用户能看列表，实际没读权限</td>
+<td>交付路径缺陷</td>
+<td>在目标身份下复跑读取</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-7">看排队和利用率时始终使用同一边界</h3>
+<p>另一教学例每分钟接入 5 件，两个阶段均有足够的稳定处理能力，积压长期无增长。若「进系统到完成」平均用时 4 分钟，按 Little 定律 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>λ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">L=\lambda W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">λW</span></span></span></span></span>，系统内平均 20 件。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span></span> 是平均件数，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">λ</span></span></span></span></span> 是流量（件/分），<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">W</span></span></span></span></span> 是平均墙钟分钟。</p><p data-ce-break>重试的到达率不可混入逻辑工单。如果拿每分钟 7 次尝试乘以同一 4 分钟，28 这个数与任务数不对应。</p>
+<p>若新版上线后积压持续增长，短窗口里的进入/离开不能代入同一个稳定流量。查看逐时在途数、各阶段到达与离开速度、队列年龄、重试频次与资源争用。</p><p data-ce-break>在机器繁忙和用户等待之间，举出一条具体工单的时间线，才能区分忙的环节是否处于关键路径。<a href="https://doi.org/10.1287/opre.9.3.383">Little（1961），排队公式证明</a></p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-8">
+<h2 id="section-8">三、事件、版本和成本账</h2>
+<div class="ce-case"><p>同一个 job_id 串起订单承诺和尝试记录，attempt_id 区分 B 的初次失败与后续通过。实际资产还需要制品版本和读取验收凭据。订单指标对到任务，成本对到尝试，交付对到用户真正可读的制品。</p>
+<p>事件有发生时间与入库时间两条时钟。若 C 的交付回执晚入库，重放 160 ms 时应明确采用当时看见的状态还是补登后的业务状态。两张报告分别服务现场告警与历史对账，保留快照时间和修订版本就能解释差额。</p>
+</div>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>行的身份</th>
+<th>应写字段</th>
+<th>从这行回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>请求</td>
+<td>job ID、资产族、用例、提交、截止、版本、目标设备</td>
+<td>新开了几张单？</td>
+</tr>
+<tr>
+<td>尝试</td>
+<td>job ID、attempt ID、序号、各阶段时间、运行器、错误分类、耗费</td>
+<td>哪台机器做了几次？</td>
+</tr>
+<tr>
+<td>验收观察</td>
+<td>制品摘要、规则版、探针和目标、适用范围、结果与证据</td>
+<td>通过的是不是交付过的那件？</td>
+</tr>
+<tr>
+<td>发布</td>
+<td>事务号、制品摘要、环境、已回读可用时刻</td>
+<td>用户何时能真的使用？</td>
+</tr>
+<tr>
+<td>计价</td>
+<td>资源、持续时间或数量、计价版本、货币及整数最小单位</td>
+<td>费用变化来自用量还是费率？</td>
+</tr>
+<tr>
+<td>快照</td>
+<td>as-of、事件水位、成熟规则、证据覆盖和分层</td>
+<td>怎样重放出当日的结果？</td>
+</tr>
+</tbody>
+</table>
+</div><p>R 的纹理缺失由质检发现。分类可以是“质量未过”，子条件是“目标平台资产缺引用”。若工作器报装载异常，你还得分清缓存下发、输入缺依赖和本地磁盘损坏。</p><p data-ce-break>分类用适量的可聚合标签。资产原始 ID 和追踪号留日志，避免在聚合系统为每件素材展开一组时序。运行状态、验收和交付的错误语义都从当前操作定义，不因一条文本里写 error 就改写整条依赖。<a href="https://opentelemetry.io/docs/specs/semconv/general/recording-errors/">OpenTelemetry：Recording errors</a></p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-b03d9be5bba7894d.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-b03d9be5bba7894d.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-b03d9be5bba7894d.mmd">查看图示源文件</a></figcaption></figure><h3 id="section-9">让通过的东西和发布的东西对上号</h3>
+<p>一个工单的模型 rev-A 通过 QA，但发布系统最后发了 rev-B。面板若只用 job_id 把两条记录拼起来，会把 A 的证据送给 B。</p><p data-ce-break>接入时记录 cohort_id、资格和 deadline_at；工具每次尝试有自己的 attempt_id、工具版本与失败阶段；验收和发布都必须带实际制品摘要。</p><p data-ce-break>再保证验收 profile 是合同要求的版本，才将发布时刻写进时限合格的分子。</p>
+<p>把三条消息故意按入库时间颠倒重放：发布 B 先到、通过 A 后到、通过 B 最后到。若通过 B 在截止前发生，最后一条可依据事件时间修订旧快照；如果是隔天补测，只能令当前版本合格。</p><p data-ce-break>重复投递同一 ID 且内容相同只计一次，同 ID 的不同字节放入冲突队列。撤回发布是新事实，留出独立记录以区分历史承诺和当前状态。时间戳都换到同一 UTC 口径后留住原始值与时区，以便查报表跨日。</p>
+<h3 id="section-10">费用、返工和设备怎样绑定？</h3>
+<p>费用先建事件账。机器按 GPU 秒或卡分钟，人工按实付工时，每行带资源、数量、费率版本和货币。若某任务独占两张卡各 3 秒，资源成本为 6 卡秒，墙钟为 3 秒。</p><p data-ce-break>公用预热、编译或缓存填充应单独记录，才可按团队政策分摊，不可把同一笔开销全额加给每张工单。</p>
+<p>返工记录带失败后的改动 ID、开始结束、执行角色与原因。将等待与实际修复时间分别存；已失约但没最终结果的调用，保留截至快照的成本下限。设备探针带环境配置、探针规则与制品摘要，从总表能找回一次失败发生的设备、动作、截图帧和日志。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-11">
+<h2 id="section-11">四、队列快照与日志重放</h2>
+<div class="ce-case"><p>脚本先验证唯一订单标识、单调的尝试时间与已通过后的终态，再按截止时间形成到期集合。F 的订单仍在途，但期限已过，所以留在到期分母。E 即使已经消耗资源，也要等自己的承诺时间到来才产生按时判定。</p>
+<p>按接入日归组能看「这一批单后来怎样」，按到期日归组能看「今天应兑现多少」。跨日时两张表的订单成员不同，两种口径都应从同一条状态历史回放。迟到事件写入后重新结算相应快照，避免把历史事实覆盖成当前状态。</p>
+</div>
+
+<h3 id="section-12">确认指标适合做周报还是告警</h3>
+<p>一张日报可以容纳一天的成熟工单，而一条告警还得避免偶然的单量尖峰。教学 SLO 目标 99%，允许失约 1%。</p><p data-ce-break>若近一小时 100 件中失约 5 件，该窗口有 5% 失败，占允许失败速率的 5 倍；若当天 10,000 件失约 110 件，整日约 1.1 倍。</p><p data-ce-break>短时异常和长期恶化对应不同响应，分别保留窗口、有效数与成熟规则。一小时只有 3 件、1 件已迟到，速率约 33%，需同时核查是否某批关键角色确实受损，再按最低数量和已登记规则处置。目标高低和触发组合来自服务合同，教学数字只示例如何对账。</p>
+<p>对于已经过时限的未知证据，运维视角可同时发布保守的确认按时下界和最乐观上界，而业务合规使用冻结判定规则。</p><p data-ce-break>70 件确认按时、10 件有证据迟到、20 件待核取件记录，基于这 100 件当前证据范围是 [70%,90%]。</p><p data-ce-break>待核记录一天后全部查实，才求更窄区间。它反映缺失状态，不是对未知真实概率的统计置信区间。再将新增 20 件按负责平台、重试和可读权限去排查。</p>
+<p>先把接入集合和判断规则冻结，收集在当前观测水位可见的事件。用来源提供的唯一事件标识去重，按业务顺序投影状态便于用旧快照重放。</p><p data-ce-break>若暂时没有一次重试返回，尝试状态“未知”；不要凭阶段文本推断终止。发布影子制品先不进分子。读回来是规则确认为通过的同一字节、确实给了目标使用者，才能在交付行记可用时刻。</p>
+<p>按成熟状态分为按时、晚到、到期未到三类，并与全接入表核对成熟和未成熟总数。缺证明可以单列未证实或使下界保守，依据合同。</p><p data-ce-break>查询早于水位的重放版本必须可复现。若报告无法对齐，先找遗漏接入事件、迟到验收、重复副作用或计价版本变化，再看模型本身。</p><p data-ce-break>延时原样排序计算通常 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 是已观测行数。在线先用固定桶减少存储，精度由桶宽约束。频繁重复事件时按已关联身份扫描一次；索引必须明确事件、请求和制品层级。</p>
+<h3 id="section-13">接入日和到期日的报表各能看见什么？</h3>
+<p>从请求快照左连接通过证明，保留到期却没有结果的工单。另把尝试、人工改动、质检关联到同一任务。状态和计价各保留业务时间与观察时间，避免自动导入事件重发让账单冲两遍。对每条成熟工单写明截止、可读时间、状态及失败来源，先拿四种已知情景手算。</p>
+<p>按到期日建立交付 SLO，便于检查每期承诺；按接入日做队列长期分析，要给每批任务成熟时间。18:00 后接到明天才到期的请求，今天先列为待成熟。</p><p data-ce-break>规则更新需要在同一输入快照重跑新旧判定，检查变化最大的设备与族。暂时的错误标签也要保留变化过程：第一次异常来自工具，最终不能交付却可能来自独立的引擎合同风险。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-14">
+<h2 id="section-14">五、用合成结果核对报表</h2>
+<div class="ce-case"><p>留档的 160 ms 快照对得上六张订单，交付 3、终止失败 1、仍在途 2。已经到期的订单有 2/5 按时交付，全批次截至当前交付 3/6。脚本还用重复订单与未来时刻的回执做负例，分别拦截会重复计数的主键与会污染快照的事件。</p>
+<p>已交付三张的时长排序为 40、90、155 ms，按报告的最近秩定义，P50 是 90 ms，P95 是 155 ms，样本量为 3。报表把 D 的失败时长另记为 30 ms。E、F 还只有在途年龄，等终态出现后才有完整完成时长。</p>
+</div>
+
+<h3 id="section-15">在一条链路上给时限和工作量两套证据</h3>
+<p>做一个课堂排程。接入后等 GPU 5 分钟。几何从第 5 到第 14 分钟，材质从第 5 到第 11 分钟，验收第 16 到第 18 分钟，人工复核 20 到 26 分钟且通过后立即可读。</p><p data-ce-break>画出依赖，几何与材质都要结束才能验收。端到端为 26 分，执行总工作可另按设备或人员统计。例如前两环若各独占一张卡，就是 15 卡分钟；两个工序的时间不能直接加进墙钟。</p><p data-ce-break>把材质 6 分降至 3 分，几何结束仍在 14 分，若后续系统时刻不动，则端到端仍 26 分而用量降到 12 卡分钟。这一优化可省成本，未推动同一单更早交付。</p>
+<p>观察日志里每一条依赖事件的开始与完成。若异步材质只记录「提交成功」，还需要读取实制品或完成回调才能确认 join 的时钟。</p><p data-ce-break>如果跨分布式节点时钟有粗差，优先用单进程单调钟量局部持续时长，跨系统墙钟另做可核验的时间关联。错误的负耗时保持未测并归因。先澄清指标打点的含义，再考虑以并行数据做分位数。</p>
+<p>运行前写一句猜测：“总共有三件交付，因此 3/6 是按时率。”现在用工具来反驳。Python 3.10+，标准库，从仓库根目录执行。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson33/production_metrics_lab.py --self-test
+</code></pre>
+</div><p><a href="downloads/examples/lesson33/README.md">运行说明</a> 与 <a href="downloads/examples/lesson33/example-report.json">留档报告</a> 使用 160 ms 的固定快照。看到六个请求和三件当前交付后，再去找两种 pending，成熟分母实际为 5。</p><p data-ce-break>按时率 2/5，当前交付 3/6，首尝试通过 1/6。三件已交付最近秩 P95 为 155 ms。把这三行写在纸上，并且为 P95 加一句“仅三件”。</p><p data-ce-break>总已观察费用可含仍在途任务此前产生的开销。终态费用只按已经结束的队列。终态单位交付开销还计入了失败件开销。数据和时间都是合成的，不估计实际服务成本或尾延迟。</p>
+<p>如果要验证自己的报告实现，只修改合成数据里一个已存在的截止时刻，试让同一请求进入成熟表。花费、尝试数和单件运行耗时应不受影响。</p><p data-ce-break>等这些约束在六条输入上通过，连接实际队列与制品库前再挑两条覆盖成功与到期未交的工单，检查报表重放结果和真实下游取件证据。</p>
+<p>对照<a href="downloads/archive/lessons/33/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-16">用最小重放验证业务时钟与观测时钟</h3>
+<p>夹具里 8 次尝试有 3 次接受、2 次瞬时工具异常、2 次自动 QA 失败和 1 次内部发现输入契约错误。终态失败只有 D。只有接入前生效的资格才决定分母；若后来发现某类输入应挡在前面，从下批计划开始新规则。</p><figure class="cv-figure" id="visual-33-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-33-1.svg" data-cv-zoom aria-label="查看大图 · 实际可取与首次观测用不同的时钟"><img src="assets/course-visual/visual-33-1.svg" alt="时间线画订单A在20分可取并被观测，B在24分可取而38分才被观测，C于31分晚交。25分截止的三单，30分报告1/3，40分报告2/3。" loading="lazy" decoding="async" width="780" height="468"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">实际可取与首次观测用不同的时钟</strong><p>按本讲业务时钟最小重放的课堂分钟绘制。B 的交付事实发生在第 24 分钟，第 38 分钟才入观察。三个同一批次的截止时点是第 25 分钟，D 截止第 60 分钟。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-33-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-33-production-metrics.md · 用最小重放验证业务时钟与观测时钟</span></details></div></figcaption></figure>
+<p>将下面标准库代码保存为临时 Python 3.10+ 文件运行。时间是课堂分钟。它隔离两次快照的时间算术，不能核验实际文件等凭据。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">deadlines = {&quot;A&quot;: 25, &quot;B&quot;: 25, &quot;C&quot;: 25, &quot;D&quot;: 60}
+# 工单、实际可取分钟与首次观察分钟。
+receipts = {&quot;A&quot;: (20, 20), &quot;B&quot;: (24, 38), &quot;C&quot;: (31, 31)}
+
+def confirmed_delivery(as_of):
+    mature = [job for job, due in deadlines.items() if due &lt;= as_of]
+    on_time = []
+    for job in mature:
+        if job in receipts:
+            delivered_at, observed_at = receipts[job]
+            if observed_at &lt;= as_of and delivered_at &lt;= deadlines[job]:
+                on_time.append(job)
+    return len(on_time), len(mature)
+
+assert confirmed_delivery(30) == (1, 3)
+assert confirmed_delivery(40) == (2, 3)
+print(confirmed_delivery(30), confirmed_delivery(40))
+</code></pre>
+</div><p>把 B 改成 38 分实际交付，第二次也只有 1/3。把 D 截止改为 40，第二个分母为 4。运行结果跟预想对不上时，先查实际和观测时间是否对调，再确认究竟从所有接入、到期队列，还是发布表创建了分母。</p><p data-ce-break>真实对账还要核实发布和验收是同一版本，及退款、撤回等后续事件的处理契约。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-17">
+<h2 id="section-17">六、切片、首过与单位成本</h2>
+<div class="ce-case"><p>A–F 截至观察时点合计支出 670 分币，其中终态订单支出 550 分币，包括最终失败的 D。终态口径下每份交付应分摊 550/3≈183.33 分币。其余 120 分币属于仍开着的 E、F。两边分别对财务流水与终态产出，账能对平。</p>
+<p>仓库样本有 55 ms 记录的主动返工，用于解释 B 和 C 的额外耗费。失败原因按尝试统计有两次质检失败、两次工具瞬态故障和一次输入契约问题。按终止订单统计只有 D 的契约失败。覆盖率、超期在途量和原因分布跟主指标一起看，才能定位哪条支线在耗资源。</p>
+</div>
+
+<h3 id="section-18">选哪些切片，如何防止平均值变化掩盖真实情况</h3>
+<p>假设同一容量的两个版本分别处理各 100 件。旧版轻任务 40 件、重任务 60 件，按期率分别 90% 和 60%，共 72 件过期前可取。</p><p data-ce-break>新版轻任务 80 件、重任务 20 件，按期率为 85% 和 55%，共 79 件。总表虽然上涨 7 个百分点，但两个组都下降 5 个百分点。</p><p data-ce-break>按旧版实际 40/60 配比重新计算新版是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo stretchy="false">(</mo><mn>85</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo><mo>+</mo><mn>0.6</mn><mo stretchy="false">(</mo><mn>55</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo><mo>=</mo><mn>67</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">0.4(85\%)+0.6(55\%)=67\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.4</span><span class="mopen">(</span><span class="mord">85%</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.6</span><span class="mopen">(</span><span class="mord">55%</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">67%</span></span></span></span></span>。自然流量的 79%仍是事实，加权 67% 回答固定业务组合下的对照。</p><p data-ce-break>两版若还使用不同类目定义，权重调整也不能自动纠正，在入口冻结分类并报告共同覆盖。</p>
+<p>在每个切片用同样的成熟窗、平台、门禁和资源预算。只对少量重要切片设硬门，保留探索性切片供发现故障。</p><p data-ce-break>重型报告可以按骨数、材质层数和设备类型分组，但样本较少时显示计数和最坏个案，别把百分比四舍五入后当成精确预测。新流程只在标准件上开放的场景，应另报接入前资格与落到默认分支的比例。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>数字</th>
+<th>报表中需要放在旁边的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到期交付、首过、最终通过</td>
+<td>三种分母和未测/在途状态</td>
+</tr>
+<tr>
+<td>排队、P95、P99 等尾延时</td>
+<td>输入、起止时刻、设备、时延桶、已完成样本数</td>
+</tr>
+<tr>
+<td>单件复工</td>
+<td>失败后追加的人工和机器时长，分开排队</td>
+</tr>
+<tr>
+<td>单位合格交付成本</td>
+<td>合格分母，含失败和重试的资源，共同费率</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>次次同输入的复现比例、波动、关键切片</td>
+</tr>
+<tr>
+<td>错误预算</td>
+<td>SLO、到期窗口、失约件数和分类</td>
+</tr>
+</tbody>
+</table>
+</div><p>试算每 1000 次成熟请求的 SLO 为 97%。允许违背 30 次。观测到 42 次，使用了 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42</mn><mi mathvariant="normal">/</mi><mn>30</mn><mo>=</mo><mn>1.4</mn></mrow><annotation encoding="application/x-tex">42/30=1.4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">42/30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1.4</span></span></span></span></span> 倍预算。</p><p data-ce-break>这个数告诉你是否还能接受不稳定性。一千件是当次的分母，GPU 90% 利用率无法替代。单位成本也别只挑完成件；如果 4 元做成一件、3 元浪费在拒收件，单件应用 7 元。按周分层时冻结目标混合，别把任务变轻说成算法变快。</p>
+<h3 id="section-19">把周报拆开读</h3>
+<p>把报表复制到临时目录，先读时限交付的分母，再读每个交付品分摊的已关闭任务成本。两行可以同时变坏或方向不同。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-powershell">$productionReplay = Join-Path ([IO.Path]::GetTempPath()) 'academy-lesson33-replay.json'
+python -B examples/lesson33/production_metrics_lab.py --self-test --output $productionReplay
+$productionReport = Get-Content $productionReplay -Raw | ConvertFrom-Json
+$productionReport.deadline_delivery
+$productionReport.terminal_spend_per_delivered_cents
+$productionReport.attempt_failure_reasons
+</code></pre>
+</div><h3 id="section-20">冻结 24 件的算术对照</h3>
+<p>运行前先猜：两版整批表面同为 75%，一旦新版的必测探针缺失按不通过计算会怎样？下面用有理数避免比例在显示时被四舍五入。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from fractions import Fraction
+
+# 字段：组别，旧版报按时，新版报按时，新版是否有必测探针证据。
+rows = [
+    *[(&quot;standard&quot;, 1, 1, 1) for _ in range(11)],
+    (&quot;standard&quot;, 0, 1, 1),
+    *[(&quot;heavy&quot;, 1, 1, 1) for _ in range(4)],
+    (&quot;heavy&quot;, 1, 1, 0),  # H05
+    (&quot;heavy&quot;, 1, 0, 1), (&quot;heavy&quot;, 1, 0, 1), (&quot;heavy&quot;, 0, 1, 1),
+    (&quot;heavy&quot;, 0, 0, 0), (&quot;heavy&quot;, 0, 0, 0),
+    (&quot;heavy&quot;, 0, 0, 1), (&quot;heavy&quot;, 0, 0, 1),
+]
+
+for group in (&quot;standard&quot;, &quot;heavy&quot;):
+    samples = [row for row in rows if row[0] == group]
+    old = sum(row[1] for row in samples)
+    claimed = sum(row[2] for row in samples)
+    verified = sum(row[2] and row[3] for row in samples)
+    coverage = sum(row[3] for row in samples)
+    print(group, &quot;old/claimed/verified/coverage:&quot;, old, claimed, verified, coverage)
+
+assert sum(row[1] for row in rows) == sum(row[2] for row in rows) == 18
+assert sum(row[2] and row[3] for row in rows) == 17
+assert sum(row[3] for row in rows) == 21
+routed = sum(row[2] if row[0] == &quot;standard&quot; else row[1] for row in rows)
+assert routed == 19
+
+for w in (Fraction(4, 5), Fraction(1, 4)):
+    old = w * Fraction(11, 12) + (1 - w) * Fraction(7, 12)
+    new = w + (1 - w) * Fraction(5, 12)
+    assert new - old == w / 4 - Fraction(1, 6)
+    print(f&quot;standard mix {w}: old={float(old):.2%}, new={float(new):.2%}&quot;)
+print(f&quot;cost per verified on-time delivery (yuan): {192/18:.2f}, {156/17:.2f}, {180/routed:.2f}&quot;)
+</code></pre>
+</div><h3 id="section-21">为什么要把吞吐与用机成本一起看</h3>
+<p>假设 A、B、C 各用 120、180、210 分，终止失败的 D 用 40 分。将已结束工单的 550 分除以成功的三件得到 183.33 分/件，失败和重试仍占钱。</p><p data-ce-break>在途 E、F 已用 70、50 分，全窗口实际已消耗 670 分；当前已发布三件作分母则为 223.33 分/件。</p><p data-ce-break>这一口径会继续变化。B、C 的返工时间另记 30、25 ms，共 55 ms；已经花钱的超时和用户等待是不是返工，按业务定义和事件边界另查。</p>
+<p>分位数也不能用业务平均的习惯拼。A worker 有 99 个各 10 ms，B worker 只有 1 个 1000 ms。</p><p data-ce-break>各自 P95 后平均为 505 ms，但整体第 95 个排序样本是 10 ms。把分位数加权平均同样不能恢复排序。</p><p data-ce-break>多进程汇总要传可组合的分布，例如共享边界的直方额外记录样本数量、溢出桶和适用范围；跨任意桶方案只能用共同兼容的合并规则。</p><p data-ce-break>无源样本时报 P95 落在哪个区间。这个例子里容易忘的是，同时仍应保留最慢项和服务超时率，P95 读不到最后一项。</p>
+<h3 id="section-22">首过率上升，也可能只是首检覆盖下降</h3>
+<p>20 个已到首检时点的工单。基线跑了 20 个首检，14 个通过，覆盖率 100%、确认首过率 70%。候选只选了 12 个简单工单执行合规首检，11 个过。</p><p data-ce-break>在已检的条件下便是 11/12≈91.7%；按目标队列算确认首过仅 11/20=55%，检测覆盖 60%。</p><p data-ce-break>将未检的 8 个单列。已检中有一个确定失败，即使余下都通过，最高也只有 19/20=95%。</p>
+<p>面板可以同时对覆盖、条件失败与确认通过设护栏。对每个目标设备报告及时完成与探针覆盖，别让总体曲线掩盖一种设备整月没测。用于对比时，验收探针和观察截止要可比。</p>
+<h3 id="section-23">返工的等待与活跃时长怎样分别控制</h3>
+<p>五件角色的净返工是 0、4、5、7、44 分钟，等待测机分别 0、1、7、18、8 分钟。全部工单平均净返工 12 分钟，有返工的资产平均 60/4=15 分钟。</p><p data-ce-break>工单量预算需要包含零返工，针对一次失败补修的人员安排则可汇总返工段。末件拖长人力尾部，最长等机却是第四件。将人工活跃、等待和工具重跑分列、报 P50/P95、附分母和最慢失败例。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-24">
+<h2 id="section-24">七、版本切换的生产案例</h2>
+<div class="ce-case"><p>同样得出「最终交付三张」，A、B、C 需要三种处置。A 流程正常。B 按时但是有可削减的返工。C 已违背时限，需要判断工具故障重试是否挤掉了常规队列。D 则说明输入契约应更早拦下，F 应在到期告警里继续跟踪。</p>
+<p>后续复盘沿用同一接单范围和验收口径，分别核对按时率、终态成本与返工时间。若修复后 P95 下降，仍需查到期分母和逾期在途量是否同步变化。长单停在队列里时，只有把未交付状态摆回同一张表，才能判断改善有没有送到用户手上。</p>
+</div>
+<figure class="cv-figure" id="visual-33-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-33-2.svg" data-cv-zoom aria-label="查看大图 · 两版看板都是 75%，重型件的验收证据却不同"><img src="assets/course-visual/visual-33-2.svg" alt="24个冻结合成工单中，旧版和新版看板都写18单。实证旧版18、新版17。重型新版6单报按时，5单有证据，探针覆盖9/12。" loading="lazy" decoding="async" width="780" height="455"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">两版看板都是 75%，重型件的验收证据却不同</strong><p>本讲第六至七节的冻结 24 件算例，和同讲六单 JSON 实验是两套材料。新版标准件多 1 单实证，重型少 2 单实证。对晚交、失败和探针缺失安排各自的复核。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-33-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-33-production-metrics.md · 冻结 24 件算术对照；七、两份都是 75%</span></details></div></figcaption></figure>
+<h3 id="section-25">同一订单怎样算机器省时与返工风险</h3>
+<p>课堂例的十个成熟订单里，旧队列 CPU/GPU 折算用 50 元，人工用 20 元，合格且可取 8 件。单位合格成本为 70/8=8.75 元。</p><p data-ce-break>新版合计 55 元，合格且可取 6 件，为约 9.17 元。总支出少了 15 元，单位交付反而贵 0.42 元。展示两件差额来自最终失败还是仍在途，关系到新流程能否后续追上。每周应保同一规格以及失败或在途成本，另可对原因分层。</p>
+<p>若接入请求有两段供应商费率，先换到同一套单价计算资源效率，保留实际账单作为另一个结果。否则更短的计算配上更贵的机器也可能拉高同一合同的费用。</p><p data-ce-break>给一个真实失败差异时，附当次的失败成本和以后可能新增成本范围，说明何时结束观察。减少试用用户并不能在保持同样服务负载时降低成本，压测要固定输入总数和有效吞吐。</p>
+<p>给新旧版本同样的 24 件合成角色。标准和重型各 12 件，费率、目标设备和截止时点固定。现场主管希望省成本，但重型又不能回归。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>分层</th>
+<th style="text-align:right">旧看板按时</th>
+<th style="text-align:right">新看板按时</th>
+<th style="text-align:right">旧有全证按时</th>
+<th style="text-align:right">新有全证按时</th>
+<th>旧／新探针覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">12</td>
+<td>12/12、12/12</td>
+</tr>
+<tr>
+<td>重型</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">5</td>
+<td>12/12、9/12</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">17</td>
+<td>24/24、21/24</td>
+</tr>
+</tbody>
+</table>
+</div><p>看板总体相同，标准进步一件，重型有证回退两件。新版 17/24 是当前可证下界。若固定当前已经及时发布的候选范围，并能证明漏记的那一件截止前达标，上界为 18/24。</p><p data-ce-break>事后新做探针恢复的是未来的证据，不自动证明当时通过。逐件配对找到一件重型排队过长和一件规定动作失败，再把另一件缺观测的探针拆开。前者查队列占用，第二件由技术美术复现，最后一件回查设备日志。</p>
+<p>设目标流量中标准件占比为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span></span></span>。旧版 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>o</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>11</mn><mi>w</mi><mo>+</mo><mn>7</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">Y_o=(11w+7(1-w))/12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">o</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">11</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">))</span><span class="mord">/12</span></span></span></span></span>，新版下界 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>12</mn><mi>w</mi><mo>+</mo><mn>5</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">Y_n=(12w+5(1-w))/12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">12</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">5</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mclose">))</span><span class="mord">/12</span></span></span></span></span>。</p><p data-ce-break>差为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mi>w</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">(3w-2)/12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">3</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">)</span><span class="mord">/12</span></span></span></span></span>，在 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">w=2/3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/3</span></span></span></span></span> 过零。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">w=0.8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.8</span></span></span></span></span> 时 85.0% 对约 88.3%，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">w=0.25</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0.25</span></span></span></span></span> 时约 66.7% 对 56.25%。</p><p data-ce-break>旧总 192 元、新总 156 元，按证实交付分摊约 10.67 元和 9.18 元。按“标准新、重型旧”组合为 19 件、180 元，约 9.47 元。</p><p data-ce-break>试验样本和费率均合成，线上需重跑分流和共享队列干扰。先核对关键重型不能回归，再有限试验标准场景，没通过时回滚受影响路由即可，不必把全体用例绑成一次切换。</p>
+<h3 id="section-26">把配对差异变成不同的处置</h3>
+<p>读同一批 24 件的矩阵，先找两组中新旧互有胜负的工单，再到日志检查第一处差异。若标准件候选少一次等待，重型件仍可能共用真机；若一件重型蒙皮被测试动作拒绝，交给动作和重导出负责人。</p><p data-ce-break>暂时没查到是哪一种时先写假设，补齐日志、绑定实际制品后再把根因写入报告。</p>
+<p>全量切换需满足重型质量和探针覆盖。只让新版处理标准件时，先写接入阶段怎样判定标准，未分类输入走可理解的默认路径。回退需锁基线版本、可取制品和承诺时间。线上遇到超时才把任务重新归类，会污染灰度结果。</p>
+<p>下一轮冻结平台和素材族，安排早交、临界、晚交、缺探针与可重试的回放。只改漏测补采或真机调度一项，同时保存两端所用版本、资格、截止和摘要。</p><p data-ce-break>报告给重型到期通过、必测覆盖、净返工 P95 和成本四列，并附一条回归的证据。一个曾经失败的资产重交通过可以说明其修复，用新工单与目标分布才能推断长期表现。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-27">
+<h2 id="section-27">八、生产指标常见追问</h2>
+<ol>
+<li><strong>首过升，晚交却翻倍？</strong><details class="interview-answer" data-interview-question="首过升，晚交却翻倍？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>首过率与晚交率观察的事件不同。先固定同一批接入工单、纳入与取消规则、第一次验收定义、截止时刻和报告观察窗，同时列首过任务数、到期分母、晚交和到期未交的任务数。工单第一次即通过，也可能在队列里等到过期。</p><p>沿首过及时、首过晚交、返工及时、返工晚交这几组对账，分解接入排队、执行、验证、人工和发布等待，并通过时间戳看并行节点的关键路径。若质量提升却耗时增加，应继续核对容量、资源争抢和慢任务切片。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>拿相同请求 cohort 核对首过分母和时限。跟踪队列、执行、质检和人工时间，可以定位是否首过提高同时机器或下游被占满。</p></details></div></details></li>
+<li><strong>两个方案同是 75%，为什么不选便宜的？</strong><details class="interview-answer" data-interview-question="两个方案同是 75%，为什么不选便宜的？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先确认 75% 对应同一批到期请求、相同的按时交付定义和必测证据。将两方案的任务逐一配对，查看各自独立通过和失败的资产，尤其是穿模、主要部件丢失和无证据签收等高损失切片。还要计算每件合格交付的全成本，纳入重试、返工、审核和晚交。</p><p>如果便宜方案在关键切片满足预先规定的非劣效下限和所有硬门，成本优势才可以用于选择。若仅低风险分组通过，可先按可验证条件分流，冻结门禁并监视回归。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先找现有假阳性或漏证，按关键切片读回。若重型不能退化，透明报告劣势，尝试以限定用例分流并设回滚。</p></details></div></details></li>
+<li><strong>节点 P95 50 与 120，能不能用 85？</strong><details class="interview-answer" data-interview-question="节点 P95 50 与 120，能不能用 85？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>P95 是分布的第 95 百分位。两个局部百分位不足以恢复联合分布，尤其节点流量和长尾形状不同。若这些节点是同一阶段的实例，聚合原始时延或同单位、同边界的直方图桶后再求整体 P95，使用桶估计时注明分辨率。</p><p>若这些节点是串行或并行流水线阶段，端到端 P95 应由每张工单的接入到交付记录计算，不能由节点百分位推导。使用相同观测范围，并同时报告超时、未完成和样本数。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>节点各一个秩值无法还原整个分布。维持同一观测范围合并原始值或桶计数，并另报未完成。</p></details></div></details></li>
+<li><strong>失败后重试成功要抹掉错误吗？</strong><details class="interview-answer" data-interview-question="失败后重试成功要抹掉错误吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>保留同一任务下的两条尝试，用任务 ID、尝试 ID、错误类型、时间和产物版本连接起来。任务最终通过只记一次交付，首次尝试失败继续计入首次成功率和尝试级故障统计，重试纳入时延与成本。若超出截止时间，最终通过但按时交付失败。</p><p>这样能区分恢复能力与链路稳定性，并从同一份事件记录追出具体故障、重试是否有用，以及发布物是哪次尝试产生的。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>工单转交付保留两次尝试。错误用于维护，资格、时限和质量各自判断。</p></details></div></details></li>
+<li><strong>没有记录穿模就说明没有穿模？</strong><details class="interview-answer" data-interview-question="没有记录穿模就说明没有穿模？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>一条可信的零穿模记录需要先确认目标设备、资源版本、动作、采样相位、碰撞体和检测方式都覆盖了验收合同，并有有效日志或回放。仅有空记录时，还要区分没运行、丢日志、未覆盖该姿态和实测通过。</p><p>我会列计划用例、已执行覆盖、超阈结果和未知条目。短时穿模可用更密的时间采样或连续检测补证，远近 LOD 和关键动作各自复验，关键缺测不能通过必测门。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先找确认纳入了该动作和目标设备的测试；缺测不能充通过，留低覆盖切片与补测负责人。</p></details></div></details></li>
+</ol>
+<p><strong>尝试错误下降、整条链的迟到上升，先看哪里？</strong> 按同一成熟规则和工单对象核对队列。比较排队关键路径、探针覆盖和返工活跃时间，追问可加入延迟回执、热门设备锁和长尾重试。根因要关联到实际流程事件和制品。</p>
+<p><strong>两版报价不同，哪一个更省？</strong> 同一素材、验收合同与计价基准下保留失败重试和人工。用整批资源作分子、真正通过可取的件数作分母。另报 GPU 秒和人时，使价格与资源效率可分辨。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-28">
+<h2 id="section-28">九、按事件复核交付判断</h2>
+<h3 id="foundation-check">十个短问题</h3>
+<ol>
+<li>一件素材运行三次，任务几条？<strong>一。</strong> 三次拥有独立 attempt ID。</li>
+<li>退出码零能判交付？<strong>不能。</strong> 被测项目还要通过且发布可读。</li>
+<li>90 ms 交付，截止恰为 90 ms，规则“不晚于”。<strong>按时。</strong> 条件含等号。</li>
+<li>已交付的 8/8，可否作为整窗 SLO？<strong>不行。</strong> 先找全体到期适用任务，不能丢掉在途。</li>
+<li>一条任务截止未到，仍未交。<strong>在途未成熟。</strong> 从超时分母暂不算进来。</li>
+<li>筛后没合格任务显示 0%？<strong>没有依据。</strong> 分母为空应显示无定义。</li>
+<li>4、10、40 三项最近秩 P95？<strong>40。</strong> 向上取到第 3 项。</li>
+<li>记录昨天按时发布，今天才入库。<strong>按政策订正昨晚快照。</strong> 保留事件时间和观察时间。</li>
+<li>成功开销 4 元、失败 3 元，只有一个合格件。<strong>7 元/件。</strong> 分母是合格，分子是全组开销。</li>
+<li>允许错过 30 次，实际 42。<strong>预算消耗 140%。</strong> 对应同窗口的 SLO。</li>
+</ol>
+<p><strong>开放题 A。</strong> 六项接入五项到期。到期中两件及时、一件晚、一件还做、一件永久失败；未到期已提前交。<strong>解法。</strong> 及时 2/5，当前已交 4/6，成熟在途 1/5。每个数另写快照时点，若晚到日志更正计数，更新报告版本。</p>
+<p><strong>开放题 B。</strong> P95 从 100 降到 60 ms，交付从 95/100 降到 70/100。<strong>解法。</strong> 找缺失的 30 个任务，按工单截止、等待年龄、质量和终止分层。以同设备同协议配对作对照；延时独立分布，不能单凭改善上线。</p>
+<p><strong>开放题 C。</strong> 你要把第七章的分流带到生产。<strong>解法。</strong> 先补重型证据，记探针、制品摘要、目标版本；选择标准件和重型件分别跑固定小流量。比较忙时交付、单位全成本和已知关键组损失。若共享队列让重型异常，停止并回滚标准分流。合成 19 件是一个待验证假设。</p>
+<h3 id="section-29">一张能交接的任务证据</h3>
+<p>可直接写出整张交付卡的字段：工单 ID 与资产族，已冻结的验收合同、工作队列和目标构建，接入与截止，尝试数、批次和资源，当前已验收摘要和真实可读时间，证据水位，以及异常的首个和最终阻断节点。</p><p data-ce-break>最后填写异常标签、负责人和用什么证据确认修复。保存一行结构化的计价明细，让另一人能够从实际资产重新对账。</p>
+<p>十个短问题每题 1 分。每道开放题按分母及对象、可跟踪证据、计算与单位、行动或局限四项各 1 分。若用已交付作成熟分母，重画第二部分的时间线。</p><p data-ce-break>若账单除错，回第五部分找实际尝试数，再算第六部分两种人力均值。若对回执迟到归因错，用同一规则运行两次重放，保留快照差异与真实制品链接。</p>
+<p><strong>迁移题。</strong> 五个成熟工单中三件按期可取、一件晚到、一件未交，八次尝试中七次程序正常结束。写出三种比例。</p><p data-ce-break>若迟报回执确认第四件实际按时，怎样修订？<strong>参考解法。</strong> 原快照 3/5 按时、4/5 已交付、7/8 尝试正常。</p><p data-ce-break>按实际发生的可取时间，同一工单补进更正快照的按时分子，保留原报表、事件和新结果。尝试和交付两项数量保持原定义。</p>
+<h3 id="section-30">参考资料</h3>
+<ul>
+<li><a href="https://sre.google/sre-book/service-level-objectives/">Google SRE：Service Level Objectives</a></li>
+<li><a href="https://prometheus.io/docs/practices/histograms/">Prometheus：Histograms and Summaries</a></li>
+<li><a href="https://opentelemetry.io/docs/specs/semconv/general/recording-errors/">OpenTelemetry：Recording Errors</a></li>
+</ul>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">同一个订单重试后通过，日报应该怎样算</h2>
+      <p class="depth-lead">一次导入失败后重试成功。沿订单、运行尝试、验收和发布事件重建生产指标。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>给不同事实分配键</strong>
+        <span>订单、尝试和产物的事件账本</span></summary><p>订单只建一次，每次导入保留尝试 ID。验收票指向通过检查的资产摘要，发布事件也指向实际交付摘要。</p></details></li>
+      <li><details><summary><strong>冻结日报观察时点</strong>
+        <span>到期订单、未到期与在途状态表</span></summary><p>从订单截止时间确定到期分母，按观察时点重放尝试、验收和发布事件。</p></details></li>
+      <li><details><summary><strong>按正确单位聚合</strong>
+        <span>准时通过率、尝试耗费与任务延迟</span></summary><p>指标以到期订单、尝试或有效发布为各自口径。任务延迟按开始到交付的实耗时间，另报失败和未完成率。</p></details></li>
+      <li><details><summary><strong>回查异常并定位流程</strong>
+        <span>可对账日报与瓶颈行动项</span></summary><p>从延迟变化回查缺失最慢订单和并行步骤的耗时，从失败项追到工具及产物。核对发布的正是验收通过的版本。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-26.html#flow-benchmark-to-decision-stage-6">同一批模型输出，从评测到上线决策 · 上线门禁</a></nav>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-32.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 32 讲 · 统计分析</strong></a><a href="lesson-34.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 34 讲 · Rigging</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":33,"id":"parallel-critical-path","anchor":"section-4","title":"并行支线哪条会让用户更快收到结果","frames":[{"label":"分支同时起跑","note":"排队 10 ms、生成 40 ms，几何和纹理同起，慢支线纹理耗时 25 ms。最后汇集 5 ms。","marks":[{"kind":"line","id":"grid-0","geometry":[135,37,135,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[135,231],"tone":"muted","text":"0","align":"middle"},{"kind":"line","id":"grid-20","geometry":[225,37,225,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-20","geometry":[225,231],"tone":"muted","text":"20","align":"middle"},{"kind":"line","id":"grid-40","geometry":[315,37,315,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-40","geometry":[315,231],"tone":"muted","text":"40","align":"middle"},{"kind":"line","id":"grid-60","geometry":[405,37,405,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-60","geometry":[405,231],"tone":"muted","text":"60","align":"middle"},{"kind":"line","id":"grid-80","geometry":[495,37,495,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-80","geometry":[495,231],"tone":"muted","text":"80","align":"middle"},{"kind":"label","id":"ms","geometry":[582,231],"tone":"muted","text":"ms","align":"end"},{"kind":"label","id":"lane-0","geometry":[116,62],"tone":"ink","text":"排队","align":"end"},{"kind":"rect","id":"span-0","geometry":[135,47,45,22],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"span-value-0","geometry":[186,62],"tone":"teal","text":"10 ms","align":"start"},{"kind":"label","id":"lane-1","geometry":[116,96],"tone":"ink","text":"GPU","align":"end"},{"kind":"rect","id":"span-1","geometry":[180,81,180,22],"tone":"teal","text":"40 ms","align":"middle"},{"kind":"label","id":"lane-2","geometry":[116,130],"tone":"ink","text":"几何","align":"end"},{"kind":"rect","id":"span-2","geometry":[360,115,67.5,22],"tone":"blue","text":"15 ms","align":"middle"},{"kind":"label","id":"lane-3","geometry":[116,164],"tone":"ink","text":"纹理","align":"end"},{"kind":"rect","id":"span-3","geometry":[360,149,112.5,22],"tone":"orange","text":"25 ms","align":"middle"},{"kind":"label","id":"lane-4","geometry":[116,198],"tone":"ink","text":"汇集","align":"end"},{"kind":"rect","id":"span-4","geometry":[472.5,183,22.5,22],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"span-value-4","geometry":[501,198],"tone":"teal","text":"5 ms","align":"start"},{"kind":"line","id":"waiting-join","geometry":[427.5,148,472.5,148],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"join","geometry":[472.5,154,472.5,179],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"finish","geometry":[495,37,495,210],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"total","geometry":[495,27],"tone":"teal","text":"交付 80 ms","align":"middle"}]},{"label":"调快几何支线","note":"几何从 15 ms 降到 5 ms，汇集仍需等纹理，用户仍等 80 ms。","marks":[{"kind":"line","id":"grid-0","geometry":[135,37,135,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[135,231],"tone":"muted","text":"0","align":"middle"},{"kind":"line","id":"grid-20","geometry":[225,37,225,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-20","geometry":[225,231],"tone":"muted","text":"20","align":"middle"},{"kind":"line","id":"grid-40","geometry":[315,37,315,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-40","geometry":[315,231],"tone":"muted","text":"40","align":"middle"},{"kind":"line","id":"grid-60","geometry":[405,37,405,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-60","geometry":[405,231],"tone":"muted","text":"60","align":"middle"},{"kind":"line","id":"grid-80","geometry":[495,37,495,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-80","geometry":[495,231],"tone":"muted","text":"80","align":"middle"},{"kind":"label","id":"ms","geometry":[582,231],"tone":"muted","text":"ms","align":"end"},{"kind":"label","id":"lane-0","geometry":[116,62],"tone":"ink","text":"排队","align":"end"},{"kind":"rect","id":"span-0","geometry":[135,47,45,22],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"span-value-0","geometry":[186,62],"tone":"teal","text":"10 ms","align":"start"},{"kind":"label","id":"lane-1","geometry":[116,96],"tone":"ink","text":"GPU","align":"end"},{"kind":"rect","id":"span-1","geometry":[180,81,180,22],"tone":"teal","text":"40 ms","align":"middle"},{"kind":"label","id":"lane-2","geometry":[116,130],"tone":"ink","text":"几何","align":"end"},{"kind":"rect","id":"span-2","geometry":[360,115,22.5,22],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"span-value-2","geometry":[388.5,130],"tone":"blue","text":"5 ms","align":"start"},{"kind":"label","id":"lane-3","geometry":[116,164],"tone":"ink","text":"纹理","align":"end"},{"kind":"rect","id":"span-3","geometry":[360,149,112.5,22],"tone":"orange","text":"25 ms","align":"middle"},{"kind":"label","id":"lane-4","geometry":[116,198],"tone":"ink","text":"汇集","align":"end"},{"kind":"rect","id":"span-4","geometry":[472.5,183,22.5,22],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"span-value-4","geometry":[501,198],"tone":"teal","text":"5 ms","align":"start"},{"kind":"line","id":"waiting-join","geometry":[382.5,148,472.5,148],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"join","geometry":[472.5,154,472.5,179],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"finish","geometry":[495,37,495,210],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"total","geometry":[495,27],"tone":"teal","text":"交付 80 ms","align":"middle"}]},{"label":"调快纹理支线","note":"恢复原几何时间，纹理从 25 ms 降到 15 ms，交付变为 70 ms。示例假定无共享资源争抢。","marks":[{"kind":"line","id":"grid-0","geometry":[135,37,135,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-0","geometry":[135,231],"tone":"muted","text":"0","align":"middle"},{"kind":"line","id":"grid-20","geometry":[225,37,225,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-20","geometry":[225,231],"tone":"muted","text":"20","align":"middle"},{"kind":"line","id":"grid-40","geometry":[315,37,315,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-40","geometry":[315,231],"tone":"muted","text":"40","align":"middle"},{"kind":"line","id":"grid-60","geometry":[405,37,405,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-60","geometry":[405,231],"tone":"muted","text":"60","align":"middle"},{"kind":"line","id":"grid-80","geometry":[495,37,495,209],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"tick-80","geometry":[495,231],"tone":"muted","text":"80","align":"middle"},{"kind":"label","id":"ms","geometry":[582,231],"tone":"muted","text":"ms","align":"end"},{"kind":"label","id":"lane-0","geometry":[116,62],"tone":"ink","text":"排队","align":"end"},{"kind":"rect","id":"span-0","geometry":[135,47,45,22],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"span-value-0","geometry":[186,62],"tone":"teal","text":"10 ms","align":"start"},{"kind":"label","id":"lane-1","geometry":[116,96],"tone":"ink","text":"GPU","align":"end"},{"kind":"rect","id":"span-1","geometry":[180,81,180,22],"tone":"teal","text":"40 ms","align":"middle"},{"kind":"label","id":"lane-2","geometry":[116,130],"tone":"ink","text":"几何","align":"end"},{"kind":"rect","id":"span-2","geometry":[360,115,67.5,22],"tone":"teal","text":"15 ms","align":"middle"},{"kind":"label","id":"lane-3","geometry":[116,164],"tone":"ink","text":"纹理","align":"end"},{"kind":"rect","id":"span-3","geometry":[360,149,67.5,22],"tone":"teal","text":"15 ms","align":"middle"},{"kind":"label","id":"lane-4","geometry":[116,198],"tone":"ink","text":"汇集","align":"end"},{"kind":"rect","id":"span-4","geometry":[427.5,183,22.5,22],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"span-value-4","geometry":[456,198],"tone":"teal","text":"5 ms","align":"start"},{"kind":"line","id":"join","geometry":[427.5,154,427.5,179],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"finish","geometry":[450,37,450,210],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"total","geometry":[450,27],"tone":"teal","text":"交付 70 ms","align":"middle"}]}]},{"lesson":33,"id":"p95-missing","anchor":"section-5","title":"最慢任务消失后，为什么 P95 反而下降","frames":[{"label":"六件都交付","note":"最近秩法取第 ⌈0.95 × 6⌉ = 6 个已交付样本，P95 为 155 ms。","marks":[{"kind":"arrow","id":"delay","geometry":[105,163,554,163],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"delay-label","geometry":[105,48],"tone":"muted","text":"交付时长 / ms","align":"start"},{"kind":"circle","id":"event-0","geometry":[157.8,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-1","geometry":[210.60000000000002,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-2","geometry":[210.60000000000002,130,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-3","geometry":[237,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-4","geometry":[316.20000000000005,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-5","geometry":[514.2,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"tick-20","geometry":[157.8,183],"tone":"muted","text":"20","align":"middle"},{"kind":"label","id":"tick-40","geometry":[210.60000000000002,183],"tone":"muted","text":"40","align":"middle"},{"kind":"label","id":"tick-50","geometry":[237,183],"tone":"muted","text":"50","align":"middle"},{"kind":"label","id":"tick-80","geometry":[316.20000000000005,183],"tone":"muted","text":"80","align":"middle"},{"kind":"label","id":"tick-155","geometry":[514.2,183],"tone":"muted","text":"155","align":"middle"},{"kind":"line","id":"quantile","geometry":[514.2,82,514.2,135],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"quantile-label","geometry":[514.2,69],"tone":"teal","text":"P95 = 155 ms","align":"middle"}]},{"label":"最慢一件未交付","note":"原最慢任务变成未交付，完成样本中最长为 80 ms，P95 也变为 80 ms。","marks":[{"kind":"arrow","id":"delay","geometry":[105,163,554,163],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"delay-label","geometry":[105,48],"tone":"muted","text":"交付时长 / ms","align":"start"},{"kind":"circle","id":"event-0","geometry":[157.8,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-1","geometry":[210.60000000000002,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-2","geometry":[210.60000000000002,130,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-3","geometry":[237,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-4","geometry":[316.20000000000005,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-5","geometry":[554.2,220,6],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"tick-20","geometry":[157.8,183],"tone":"muted","text":"20","align":"middle"},{"kind":"label","id":"tick-40","geometry":[210.60000000000002,183],"tone":"muted","text":"40","align":"middle"},{"kind":"label","id":"tick-50","geometry":[237,183],"tone":"muted","text":"50","align":"middle"},{"kind":"label","id":"tick-80","geometry":[316.20000000000005,183],"tone":"muted","text":"80","align":"middle"},{"kind":"label","id":"tick-155","geometry":[514.2,183],"tone":"muted","text":"155","align":"middle"},{"kind":"line","id":"quantile","geometry":[316.20000000000005,82,316.20000000000005,135],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"quantile-label","geometry":[316.20000000000005,69],"tone":"teal","text":"P95 = 80 ms","align":"middle"},{"kind":"line","id":"not-delivered-lane","geometry":[355,220,543.2,220],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"missing-label","geometry":[537.2,212],"tone":"orange","text":"未交付","align":"end"},{"kind":"line","id":"original-quantile","geometry":[514.2,83,514.2,135],"tone":"muted","text":"","align":"middle"}]},{"label":"恢复请求分母","note":"同样方向的变化要配合交付率看，当前仅交付 5/6。未交付样本仍留在请求里。","marks":[{"kind":"arrow","id":"delay","geometry":[105,163,554,163],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"delay-label","geometry":[105,48],"tone":"muted","text":"交付时长 / ms","align":"start"},{"kind":"circle","id":"event-0","geometry":[157.8,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-1","geometry":[210.60000000000002,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-2","geometry":[210.60000000000002,130,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-3","geometry":[237,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-4","geometry":[316.20000000000005,145,6],"tone":"blue","text":"","align":"middle"},{"kind":"circle","id":"event-5","geometry":[554.2,220,6],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"tick-20","geometry":[157.8,183],"tone":"muted","text":"20","align":"middle"},{"kind":"label","id":"tick-40","geometry":[210.60000000000002,183],"tone":"muted","text":"40","align":"middle"},{"kind":"label","id":"tick-50","geometry":[237,183],"tone":"muted","text":"50","align":"middle"},{"kind":"label","id":"tick-80","geometry":[316.20000000000005,183],"tone":"muted","text":"80","align":"middle"},{"kind":"label","id":"tick-155","geometry":[514.2,183],"tone":"muted","text":"155","align":"middle"},{"kind":"line","id":"quantile","geometry":[316.20000000000005,82,316.20000000000005,135],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"quantile-label","geometry":[316.20000000000005,69],"tone":"teal","text":"P95 = 80 ms","align":"middle"},{"kind":"line","id":"not-delivered-lane","geometry":[355,220,543.2,220],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"missing-label","geometry":[537.2,212],"tone":"orange","text":"未交付","align":"end"},{"kind":"line","id":"original-quantile","geometry":[514.2,83,514.2,135],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"yield","geometry":[106,225],"tone":"ink","text":"交付率","align":"start"},{"kind":"circle","id":"yield-chip-0","geometry":[193,220,4],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"yield-chip-1","geometry":[210,220,4],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"yield-chip-2","geometry":[227,220,4],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"yield-chip-3","geometry":[244,220,4],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"yield-chip-4","geometry":[261,220,4],"tone":"teal","text":"","align":"middle"},{"kind":"circle","id":"yield-chip-5","geometry":[278,220,4],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"yield-fraction","geometry":[310,225],"tone":"teal","text":"5 / 6","align":"start"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

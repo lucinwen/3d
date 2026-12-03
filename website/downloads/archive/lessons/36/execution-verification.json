@@ -1,0 +1,31 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 36,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson36/animation_lab.py --self-test --output examples/lesson36/example-report.json",
+  "checks": [
+    "duplicate_key_times_rejected",
+    "step_boundary_and_clamp",
+    "slerp_uses_shortest_orientation_path",
+    "root_delta_uses_previous_root_basis",
+    "turning_cycle_composes_rigid_transforms",
+    "cross_cycle_delta_matches_split",
+    "endpoint_equal_but_path_and_pose_regress",
+    "rotation_change_of_basis",
+    "fk_exposes_slide_and_ik_restores_stance",
+    "unreachable_goal_detected",
+    "empty_contact_reports_missing"
+  ],
+  "repeat_generated_reports_byte_identical": true,
+  "report_sha256": "59d6af18a8b31df82cf449a20c3c07903507d8525af0b1924204242c818ef089",
+  "limitations": [
+    "deterministic manufactured fixtures; no learner practice evidence",
+    "single-joint seam, synthetic rigid root trajectories, and analytic two-link XZ stance fixture",
+    "no format parsing, spline implementation, mesh skinning, production IK, or engine playback"
+  ]
+}

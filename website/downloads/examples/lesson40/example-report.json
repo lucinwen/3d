@@ -1,0 +1,184 @@
+{
+  "fixture": "grid-defined courtyard; synthetic, no game engine",
+  "default": {
+    "status": "complete",
+    "profile": "courtyard-v1",
+    "seed": 2026,
+    "requested": 8,
+    "candidate_count": 132,
+    "placed": 8,
+    "placements": [
+      {
+        "id": "ebe2a96e228e8e45",
+        "xy_cm": [
+          900,
+          100
+        ],
+        "variant": 1
+      },
+      {
+        "id": "49b6972c647a5f40",
+        "xy_cm": [
+          300,
+          1000
+        ],
+        "variant": 1
+      },
+      {
+        "id": "ad18c46194258f5e",
+        "xy_cm": [
+          0,
+          0
+        ],
+        "variant": 0
+      },
+      {
+        "id": "fc6da99beb53a75b",
+        "xy_cm": [
+          800,
+          800
+        ],
+        "variant": 2
+      },
+      {
+        "id": "c5e4aba45aa5d6f6",
+        "xy_cm": [
+          400,
+          0
+        ],
+        "variant": 0
+      },
+      {
+        "id": "3735a058d5c9f718",
+        "xy_cm": [
+          100,
+          700
+        ],
+        "variant": 1
+      },
+      {
+        "id": "39a7bf87d0fd781d",
+        "xy_cm": [
+          200,
+          300
+        ],
+        "variant": 1
+      },
+      {
+        "id": "77adf59d6dba72b3",
+        "xy_cm": [
+          600,
+          300
+        ],
+        "variant": 0
+      }
+    ],
+    "reject_counts_before_stop": {
+      "corridor_reserved": 23,
+      "minimum_clearance": 78
+    },
+    "placement_digest": "de8827c0709e1b06841f4925d51a30e3f5b95086fbfa95be4dd6d0a8667b8e2a"
+  },
+  "alternative_seed": {
+    "status": "complete",
+    "profile": "courtyard-v1",
+    "seed": 23,
+    "requested": 8,
+    "candidate_count": 132,
+    "placed": 8,
+    "placements": [
+      {
+        "id": "11b7dc2edaef1357",
+        "xy_cm": [
+          700,
+          300
+        ],
+        "variant": 2
+      },
+      {
+        "id": "f37908fdf7475660",
+        "xy_cm": [
+          100,
+          900
+        ],
+        "variant": 1
+      },
+      {
+        "id": "99b9aadc8d001317",
+        "xy_cm": [
+          900,
+          1100
+        ],
+        "variant": 0
+      },
+      {
+        "id": "ed35d6d3b02aa53b",
+        "xy_cm": [
+          1000,
+          100
+        ],
+        "variant": 2
+      },
+      {
+        "id": "3fd0650e67f72d16",
+        "xy_cm": [
+          400,
+          1100
+        ],
+        "variant": 2
+      },
+      {
+        "id": "5b7ba1ba5901399f",
+        "xy_cm": [
+          1000,
+          700
+        ],
+        "variant": 1
+      },
+      {
+        "id": "ddab1b35cca95ab9",
+        "xy_cm": [
+          0,
+          300
+        ],
+        "variant": 1
+      },
+      {
+        "id": "55638d20cb8def05",
+        "xy_cm": [
+          300,
+          100
+        ],
+        "variant": 2
+      }
+    ],
+    "reject_counts_before_stop": {
+      "corridor_reserved": 7,
+      "minimum_clearance": 11
+    },
+    "placement_digest": "8305758956bdd50557f3580b949b7e6e9090f1a498d4342982422ebbe1a02493"
+  },
+  "overconstrained": {
+    "status": "incomplete",
+    "profile": "courtyard-v1",
+    "seed": 2026,
+    "requested": 8,
+    "candidate_count": 132,
+    "placed": 1,
+    "placements": [
+      {
+        "id": "ebe2a96e228e8e45",
+        "xy_cm": [
+          900,
+          100
+        ],
+        "variant": 1
+      }
+    ],
+    "reject_counts_before_stop": {
+      "corridor_reserved": 33,
+      "minimum_clearance": 98
+    },
+    "placement_digest": "27dd630cb6472504cd1877fe15d75cc11f093cde907c07c83c25e52e824fe44c"
+  }
+}

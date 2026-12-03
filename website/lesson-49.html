@@ -1,0 +1,581 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第 49 讲 · 异常恢复 Exception Recovery · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="assets/web-archive.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><script src="assets/course-motion.js" defer></script><link rel="stylesheet" href="assets/reader-highlights.css"><script src="assets/reader-highlights.js" defer></script><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/course-explained/reader.css"><script src="assets/course-explained/reader.js" defer></script></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="fundamentals.html"><svg class="cv-icon" data-cv-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>基础手册</a><a href="math-lab.html"><svg class="cv-icon" data-cv-icon="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg>数学图解</a><a href="visual-labs.html"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a><a href="deep-study.html"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶学习</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="49" data-lesson-title="异常恢复" data-guided-lesson data-course-explained><header class="lesson-hero" data-course="6"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-6">Agent 工程</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html">第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html" selected>第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 49 讲 <span aria-hidden="true">/</span> 51</p><h1><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>异常恢复与提交回读</h1><div class="depth-lesson-entry"><a class="depth-start" href="#lecture-body">阅读正文 <span aria-hidden="true">↓</span></a><a class="depth-interview-jump" href="#interview-answers"><svg class="cv-icon" data-cv-icon="messages-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>技术面试题</a><details class="depth-lesson-tools"><summary>本讲资源</summary><p>重试、超时、回滚、补偿、断点续跑和人工接管。</p><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span>算例与推导</a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><div class="lesson-tools"><a class="depth-jump" href="#chapter-flow"><svg class="cv-icon" data-cv-icon="workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></svg>本讲流程</a><a class="depth-resource-jump" href="deep-study.html#learn-reliable-agent-workflow"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>进阶 · 从工具调用到可恢复的资产验收流程</a><a class="motion-jump" href="#motion-generation-prevents-aba"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>内容回到 B，旧补偿为什么仍要停？</a><a class="motion-jump" href="#motion-recover-by-commit-side"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>同样是超时，先找故障落在提交线哪边</a><span class="state state-ready">续写讲义</span><a href="downloads/examples/lesson49/README.md"><svg class="cv-icon" data-cv-icon="flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></svg>工程实验</a><a href="downloads/examples/lesson49.zip" download><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载实验 ZIP</a><a href="downloads/lessons/lesson-49-exception-recovery.md"><svg class="cv-icon" data-cv-icon="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg>下载续写讲义</a></div></details></div><details class="math-lesson-links"><summary>本讲数学图解（3）</summary><ul><li><a href="math-lab.html#powers-logs">平方、开根、指数与对数</a></li><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li><li><a href="math-lab.html#retry-backoff">指数退避、抖动与截止时间</a></li></ul></details></header><div class="reader"><details class="lesson-outline" open><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、失败、超时与结果未知</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">同事打开库，会看到 A 还是 B？</a></li><li><a href="#section-2">一条错误提示背后，先分三种故障</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、幂等、重试与补偿条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：提交超时后读到旧状态的解释</a></li><li><a href="#section-4">业务编号要绑定到什么？</a></li><li><a href="#section-5">间隔什么时候影响安全，什么时候只影响负载？</a></li><li><a href="#section-6">同一个版本回来时，怎么知道它经历了新提交？</a></li><li><a href="#section-7">怎么处理一次旧协议超时，服务里甚至没有原操作键</a></li><li><a href="#section-8">算例 · 截止还剩 9 秒，最多能安全尝试几次</a></li><li><a href="#section-9">去重保留期短于失败处理期时会发生什么</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、检查点、历史回执和现行指针</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">检查点中要放线索和实际文件证明</a></li><li><a href="#section-12">给“完成”的三个时态各留一份证据</a></li><li><a href="#section-13">一张恢复卡可以从哪三条记录拼起来</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">四、提交前后各自的恢复路径</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">用四格表检查哪些记录必须同提交</a></li><li><a href="#section-16">先决定能不能重试，再决定等多久</a></li><li><a href="#section-17">看图 · 上次超时后，从哪里恢复动作</a></li></ol></details></li><li><a href="#section-18" data-ce-chapter="section-18">五、合成故障矩阵与 SQLite 实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-19">在故障注入表上把整组实验重新走一遍</a></li><li><a href="#section-20">独立试验 · 对照两个读源来复盘一次掉线</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">六、恢复时延与重复效果</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">把故障注入按断点和目标状态统计</a></li><li><a href="#section-23">评价“恢复质量”时，人工接管可以是正确答案</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">七、部分上传、迟到通知与回退</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">案例延伸 · 相同版本在回退前后出现三次</a></li></ol></details></li><li><a href="#section-26" data-ce-chapter="section-26">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-27">追问到副作用边界</a></li><li><a href="#section-28">怎样回答“两个工作者都以为自己是赢家”</a></li><li><a href="#section-29">面试推演 · 重试、回滚和补偿说到哪条证据</a></li></ol></details></li><li><a href="#section-30" data-ce-chapter="section-30">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">十个不同位置的故障</a></li><li><a href="#section-31">开放题与参考解法</a></li><li><a href="#section-32">迁移练习 · 内容已回到原件，为什么先别撤销</a></li></ol></details></li></ol></nav></details><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录" class="ce-outline"><ol><li><a href="#section-1" data-ce-chapter="section-1">一、失败、超时与结果未知</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-entry">同事打开库，会看到 A 还是 B？</a></li><li><a href="#section-2">一条错误提示背后，先分三种故障</a></li></ol></details></li><li><a href="#section-3" data-ce-chapter="section-3">二、幂等、重试与补偿条件</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-example">算例：提交超时后读到旧状态的解释</a></li><li><a href="#section-4">业务编号要绑定到什么？</a></li><li><a href="#section-5">间隔什么时候影响安全，什么时候只影响负载？</a></li><li><a href="#section-6">同一个版本回来时，怎么知道它经历了新提交？</a></li><li><a href="#section-7">怎么处理一次旧协议超时，服务里甚至没有原操作键</a></li><li><a href="#section-8">算例 · 截止还剩 9 秒，最多能安全尝试几次</a></li><li><a href="#section-9">去重保留期短于失败处理期时会发生什么</a></li></ol></details></li><li><a href="#section-10" data-ce-chapter="section-10">三、检查点、历史回执和现行指针</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-11">检查点中要放线索和实际文件证明</a></li><li><a href="#section-12">给“完成”的三个时态各留一份证据</a></li><li><a href="#section-13">一张恢复卡可以从哪三条记录拼起来</a></li></ol></details></li><li><a href="#section-14" data-ce-chapter="section-14">四、提交前后各自的恢复路径</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-15">用四格表检查哪些记录必须同提交</a></li><li><a href="#section-16">先决定能不能重试，再决定等多久</a></li><li><a href="#section-17">看图 · 上次超时后，从哪里恢复动作</a></li></ol></details></li><li><a href="#section-18" data-ce-chapter="section-18">五、合成故障矩阵与 SQLite 实验</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-19">在故障注入表上把整组实验重新走一遍</a></li><li><a href="#section-20">独立试验 · 对照两个读源来复盘一次掉线</a></li></ol></details></li><li><a href="#section-21" data-ce-chapter="section-21">六、恢复时延与重复效果</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-22">把故障注入按断点和目标状态统计</a></li><li><a href="#section-23">评价“恢复质量”时，人工接管可以是正确答案</a></li></ol></details></li><li><a href="#section-24" data-ce-chapter="section-24">七、部分上传、迟到通知与回退</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-25">案例延伸 · 相同版本在回退前后出现三次</a></li></ol></details></li><li><a href="#section-26" data-ce-chapter="section-26">八、面试追问</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#section-27">追问到副作用边界</a></li><li><a href="#section-28">怎样回答“两个工作者都以为自己是赢家”</a></li><li><a href="#section-29">面试推演 · 重试、回滚和补偿说到哪条证据</a></li></ol></details></li><li><a href="#section-30" data-ce-chapter="section-30">九、小测与开放题</a><details class="ce-subnav"><summary>小节</summary><ol><li><a href="#foundation-check">十个不同位置的故障</a></li><li><a href="#section-31">开放题与参考解法</a></li><li><a href="#section-32">迁移练习 · 内容已回到原件，为什么先别撤销</a></li></ol></details></li></ol></nav></details><article class="lesson-body" id="lecture-body" tabindex="-1"><div class="ce-opening"><p>候选 mesh-v1 在注册时遇到超时。客户端看到的只有没有收到响应，但服务端可能早已写入。留存场景 after_commit_timeout 让提交完成后故意丢掉确认，以便对照客户端观察、权威回执与实际生效次数。</p>
+<p>这次注册的操作键以 d42d836e 开头。恢复过程用原键查出 R1，结案为 DONE_RECONCILED。再次提交同一个请求仍然返回同一张回执。把这三个记录串起来，才能说明这一次超时最终怎样收敛。</p>
+</div>
+<details class="extra-diagram"><summary>课程流程图</summary><figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-0878d836dee0bae1.svg" alt="本讲工程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-0878d836dee0bae1.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-0878d836dee0bae1.mmd">查看图示源文件</a></figcaption></figure></details><!--ce-start--><section class="ce-chapter" aria-labelledby="section-1">
+<h2 id="section-1">一、失败、超时与结果未知</h2>
+<div class="ce-case"><p>一次超时描述调用方在规定时间内没有得到完整回复。它可能发生在服务端提交以前，也可能发生在提交以后。两种情况下客户端的错误文字相似，真正的分叉要靠权威证据。</p>
+<p>after_commit_timeout 的 R1 带着已登记的 mesh-v1。拿到这张回执以后，客户端可以完成同一个操作。若权威来源确认没有回执，处理策略才有依据在重试预算内再次提交。</p>
+</div>
+
+<h3 id="foundation-entry">同事打开库，会看到 A 还是 B？</h3>
+<figure class="depth-intro-preview" data-motion-preview="generation-prevents-aba">
+  <div class="motion-stage" hidden></div>
+  <figcaption>内容回到 B，旧补偿为什么仍要停？ <a href="#motion-generation-prevents-aba">打开演示 <span aria-hidden="true">↗</span></a></figcaption>
+</figure>
+<p>团队还在使用旧门扇 A。你批准试用新门扇 B，点了两次都觉得按钮没反应。先把第二次停住，观察一次就够。第一次从浏览器发出请求，2 秒没收到回应。你还没法回答下游现在读 A 还是 B。</p>
+<p>把三个时点写开。<strong>发出请求</strong>是你开始敲门，<strong>提交</strong>是库内真的改了默认，<strong>应答</strong>是服务器把结果送还。第一段断线，服务器也许根本没接到。</p><p data-ce-break>第二段断线，库早已改过，只是你没听见。还有一种情况，库收到了，工作正在排队。客户端计时器在每种情况下都能显示同一个字。换个更积极的“再来一次”不是诊断。我们需要进到权威结果里找那一笔。</p>
+<p>持久影响，比如写文件、换默认或发出通知，叫<strong>副作用（side effect）</strong>。一次用户要做的事叫逻辑操作。</p><p data-ce-break>打电话、重连、超时和回读可以有很多次尝试，只要还是那次意图，每次尝试应能找到同一操作身份。幂等（idempotency）关注重复时的预期业务效果。</p><p data-ce-break>服务端若没守唯一与核对边界，客户端单方面发送相同字符串并不能实现它。<a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS · Making retries safe with idempotent APIs</a></p>
+<p>先学会给报错归类。格式写错、当前权限不足、确定性坏网格，需要换输入或请能处理的人。暂时服务拥堵，在条件允许时可以延后试。</p><p data-ce-break>结果未知先查回执。已经成功后组织另择旧版本叫补偿或条件回退，程序在本事务内撤销尚未提交的修改是另一条边界。找到证据以后才选动作。</p>
+<h3 id="section-2">一条错误提示背后，先分三种故障</h3>
+<p>三维项目遇到“操作未完成”，可以先问输入可否完成、请求到底做了没有、用户交付是否满足。一个 OBJ 格式确定损坏，同一工具拿原文件运行十次仍会读不出，应该修输入。</p><p data-ce-break>排队服务返回暂态错误，且明确还没进入计费或写入，按预算等待后可发。响应到执行器之前断了，权威端可能已提交，必须先查原键和目标。这些情形都在日志上叫失败，却需要不同动作。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>发现的事实</th>
+<th>恢复需要的额外依据</th>
+<th>第一个适当动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数指向不存在的材质文件</td>
+<td>验证被冻结的引用及依赖</td>
+<td>退回补依赖或使用合同许可的备选</td>
+</tr>
+<tr>
+<td>渲染服务说未受理、稍后再试</td>
+<td>可重试错误类别、剩余配额和截止</td>
+<td>放回队列延迟重试</td>
+</tr>
+<tr>
+<td>客户端读超时，服务端效果未知</td>
+<td>原意图键的权威记录、是否可安全重放</td>
+<td>按原键对账</td>
+</tr>
+<tr>
+<td>消息说成功，回读仍是旧快照</td>
+<td>提交事件、目标身份、读模型的新鲜度</td>
+<td>找事实来源检查提交与可见分别在哪一步</td>
+</tr>
+<tr>
+<td>已提交新版本但业务要求回旧</td>
+<td>回到旧件的批准，目标世代，原发布回执</td>
+<td>建新补偿意图并条件提交</td>
+</tr>
+</tbody>
+</table>
+</div><p>同一错误被多次看到，应按同一业务身份归组。报错是知识缺口，重试是可能的效果来源。先找知识缺口在哪，能用只读观察补回的场景先做观察。已明确失败时保留能帮助修复的图、规则和文件引用，让下一位同事有事情可做。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-3">
+<h2 id="section-3">二、幂等、重试与补偿条件</h2>
+<div class="ce-case"><p>幂等键标识的是一次业务意图。夹具把任务 B、动作 register_candidate 和修订 mesh-v1 一起算成键。服务端用键找到 R1，再核对候选一致后返回原结果。不同任务登记同一 mesh-v1 时，仍然有不同的操作键。</p>
+<p>对账可以得到三种证据。FOUND 证明登记已经发生，AUTHORITATIVELY_ABSENT 允许按上限重试，UNKNOWN 表示现有通道不足以判定。UNKNOWN 分支保留原操作键有助于后续人工核对。</p>
+</div>
+
+<h3 id="foundation-example">算例：提交超时后读到旧状态的解释</h3>
+<p>初值 A/7，斜杠后是世代，即每次合法更新加一。你用业务键 D27 发出“仅在仍为 A/7 时，将试用库改为 B”。</p><p data-ce-break>服务端保证同一键只绑定同一冻结意图、与效果在一笔数据库写入中登记。连接断了，先读回，得到 A/7且尚无 D27 回执。</p><p data-ce-break>读到 A/7 及空回执时，旧请求可能还在途中。原业务键与新编号承担的是不同的去重语义。</p>
+<div class="ce-solution"><p class="ce-conclusion"><strong>旧状态与无回执只能说明当前尚未确认</strong></p>
+<p>读取只说明截至那一刻没有确认提交。旧请求可能还在路上，或者队列里还没有执行。D28 是新动作，无法从相同业务键获得去重保证。若原授权仍有效、后端确有同键同请求的原子语义且尚在保留期内，可原样补发 D27。权威证据不足时保留未知。</p>
+</div>
+<p>把另外两种读回补齐。若库为 B/8，回执也说 D27 从 A/7 写成 B/8，取回原回执，不再改指针。若现在是 C/9，但 D27 的回执还在，同样证明这笔操作曾成功；C/9 只是后来别人也合法提交了。</p><p data-ce-break>看见当前 C，不能否定刚才的 B。看到历史 B，也不能告知同事现在还是 B。这三种结果都可能从同一条前端“超时”开始。</p>
+<h3 id="section-4">业务编号要绑定到什么？</h3>
+<p>一个注册系统可以令 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mo separator="true">,</mo><mi>a</mi><mo separator="true">,</mo><mi>r</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">k=H(j,a,r,c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span>，其中 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span></span></span></span></span> 是作业身份、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span></span> 是动作、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span> 是制品修订、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></span> 是冻结的目标、用户作用域与配置。</p><p data-ce-break>均为标识，不带单位，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span> 由规范化字节得到摘要。也可以使用宿主持久生成的随机意图 ID，并在权威账本绑定请求的摘要。</p><p data-ce-break>关键是同意图同参数返回原回执，旧键拿来改不同版本时报冲突。重试时每个网络联系仍有独立 attempt ID。去重条目过期，应到较长期权威库或转交；查不到不等同“从未执行”。</p>
+<p>先保存效果，再另发一条回执，会留下半完成的分裂。如果信息与目标同一数据库，可在一笔事务内共同写；提交和回执、指针要一起联动。</p><p data-ce-break>发通知需经过另一个系统时，可在同事务追加待发事件，再独立重送。在投递器已经送到但没来得及记成功的情况下，消费端仍要按事件身份处理重复。</p><p data-ce-break>回执不能“扩散”到存储之外，在不同系统里要分别说明幂等或人工和解能力。<a href="https://www.sqlite.org/lang_transaction.html">SQLite 事务</a> · <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">AWS Transactional Outbox</a></p>
+<h3 id="section-5">间隔什么时候影响安全，什么时候只影响负载？</h3>
+<p>两个重试者一律等 100 ms，会一起抢回刚恢复的系统。如果以 100、200、250 ms 为前三次等待上界，各调用者在自己的窗口抽取时间，同一次故障的唤醒点就不必完全重合。一般写成</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>b</mi><mi>max</mi><mo>⁡</mo></msub><mo separator="true">,</mo><msub><mi>b</mi><mn>0</mn></msub><mtext> </mtext><msup><mn>2</mn><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>d</mi><mi>i</mi></msub><mo>∼</mo><mi>U</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+b_i=\min(b_{\max},b_0\,2^{i-1}),\qquad d_i\sim U(0,b_i).
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1247em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8747em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span> 从 1 起，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>b</mi><mi>max</mi><mo>⁡</mo></msub><mo separator="true">,</mo><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">b_0,b_{\max},d_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mop mtight"><span class="mtight">m</span><span class="mtight">a</span><span class="mtight">x</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 均为毫秒，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span></span></span></span></span> 代表均匀抽样。上界本身不是实际睡了多久。随机撤开时序也不提供去重。</p><p data-ce-break>若一次查账 120 ms、下次请求允许等待 350 ms、等待上界 100 ms、随后的查账 120 ms，计划最坏走 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>690</mn></mrow><annotation encoding="application/x-tex">690</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">690</span></span></span></span></span> ms。</p><p data-ce-break>剩 800 ms 时留 110 ms，开不出另一项至少要 350 ms 的尝试。还要计入 SDK 内部重试，两层各最多 3 次会造成最多 9 次底层请求。真实环境遵守限速或重试通知，并检查取消和全链路截止。<a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS · 退避与抖动</a></p>
+<h3 id="section-6">同一个版本回来时，怎么知道它经历了新提交？</h3>
+<p>A/7 → B/8 → C/9 → B/10。你手里的旧补偿预期 B/8，当前内容又恰好叫 B。只比内容就会把 C 之后受批准的那次修改误当成自己。用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(r,g)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span></span></span></span></span> 比较，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span></span></span></span> 是内容修订，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span> 是每次实际提交递增的版本序号，没有量纲。这个旧值先消失又出现的情况叫 ABA。事件仍要防迟到工作者：租约本地到期并不证明旧人停止，服务端可通过单调 fencing token 拒绝过旧持有者。令牌判断谁有写入资格，世代判断对象有没有被改；不能相互替代。</p>
+<figure class="course-motion" id="motion-generation-prevents-aba" data-motion-anchor="section-6" aria-labelledby="motion-title-generation-prevents-aba">
+  <figcaption id="motion-title-generation-prevents-aba">内容回到 B，旧补偿为什么仍要停？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="内容回到 B，旧补偿为什么仍要停？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>读取初始世代</strong> · 当前发布指针指向 A，世代 7。世代记录对指针做过多少次受控替换。</li><li><strong>一次合法发布</strong> · 发布 B 后世代变为 8。如果此时登记了补偿，它期待当前仍是 B / 8。</li><li><strong>跨过中间修订</strong> · 先发布 C / 9，再一次合法发布 B / 10。内容恢复成 B，世代没有回退。</li><li><strong>拒绝过时的写入</strong> · 同时比较内容和世代，B / 10 不满足 B / 8。先把冲突提交给有权决定后续的人。</li></ol></noscript>
+</figure>
+
+<h3 id="section-7">怎么处理一次旧协议超时，服务里甚至没有原操作键</h3>
+<p>沿时间列举三个事实。先记请求发出，再记能否观察到目标变化，最后记有没有把变化归到这次请求的权威证据。</p><p data-ce-break>如果目标原来 A/7，此后是 B/8，且另一个请求也可发布 B，那么 B/8 只能证明有一次候选 B 可见，归属仍未知。</p><p data-ce-break>补证可用目标域已持久化的提交序号、完整请求指纹或事务日志；缺少归因时暂停会重复改变状态的动作。给老接口加适配器也要明确适配器的限度。</p><p data-ce-break>在适配器与目标分离时，调用者要看到「发送后待对账」；如果目标支持幂等键，才可以周期查询并安全重试同一个意图；如果目标不支持，需要业务端补上受控接口或由有权的人确认。传输层的至少一次投递会重复消息，业务域的去重才约束实际效果。</p>
+<h3 id="section-8">算例 · 截止还剩 9 秒，最多能安全尝试几次</h3>
+<p>把时钟设在故障入账的时刻。还有 9 秒，查询权威回执最多需要 1 秒；只有回执明确未提交，才继续。原操作每次尝试至多 3 秒，每次后的对账用 1 秒。</p><p data-ce-break>由此第一次对账在第 1 秒完成，第一次再试在第 4 秒完成，最迟第 5 秒拿到对账结果。若还需等 2 秒的退避，从第 7 秒开始再试需到第 10 秒，再对账到第 11 秒，已经超时。</p><p data-ce-break>这个上界协议最多给一次完整新尝试。即便第一次调用在第 4 秒很快报错，只要实际效果仍未知，就先查证，不能直接利用看似剩下的时间额度。</p>
+<p>一般给一笔外部动作预留执行、回读和可能的收费，而非只看程序启动时间。已经耗费的 1 秒或 1 点不会在重试时自动退回。</p><p data-ce-break>无法预留足够时间的任务可以交接待定并保留查询入口。教学算例假设对账有稳定上界。实际服务如果到期也查不到，控制路径应留下未知、正在处理或升级，而不能根据时钟认定原外部动作无效。</p>
+<h3 id="section-9">去重保留期短于失败处理期时会发生什么</h3>
+<p>恢复系统记录某键应用成功，约定在线回执只存 24 小时。第二天的队列故障刚恢复，客户端重发昨日意图，在线查询回“无”。</p><p data-ce-break>如果后台可能已删除旧账，回答的只是在可检索窗口内没见，不支持证明原来没做。应查归档账本与目标世代，或者人工确认；安全重发要求后端明确承诺的时间窗。</p><p data-ce-break>为防这类缺口，可以让长窗任务采用更长的回执保留、持久化业务状态或安全的幂等合约。体积与隐私保留要按项目数据规则再设计。</p>
+<p>反过来，发现回执也分两件事。昨天的切换成功可以确认为历史，今日指针已经更新时要说明现在展现的是新结果。若任务仍需要送当前旧资产，提出新的业务请求，使用当前世代和授权重新判断，不能把历史回执当作当前可见承诺。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-10">
+<h2 id="section-10">三、检查点、历史回执和现行指针</h2>
+<div class="ce-case"><p>报告保留操作键、尝试序号、对账结果和回执。以 d42d836e 开头的键关联了首次请求与重放，运行人员也能分开查看每一轮调用。回执中的候选字段用于再次确认登记对象。</p>
+<p>保存只读回执与保存当前发布指针是两种工作。R1 证明一项操作的结果，指针还可能被别的合法请求更新。补偿涉及当前值时应另核对世代和身份，不可只看候选名字。</p>
+</div>
+
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>最少保留什么</th>
+<th>观察用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逻辑操作</td>
+<td>操作键、规范请求摘要、授权范围、预期状态、保留期</td>
+<td>查同一意图并拦错配</td>
+</tr>
+<tr>
+<td>尝试</td>
+<td>ID、顺序、开始、结束、原因、是否到达并有副作用</td>
+<td>区分“打了几次电话”</td>
+</tr>
+<tr>
+<td>权威回执</td>
+<td>操作键、提交身份、新世代和候选摘要、观察来源</td>
+<td>找“过去做了什么”</td>
+</tr>
+<tr>
+<td>当前指针</td>
+<td>资源、当前版本、世代、观察时点、来源强度</td>
+<td>给下游现行事实</td>
+</tr>
+<tr>
+<td>检查点</td>
+<td>输入摘要、步骤版本、已完成制品索引、未决操作键</td>
+<td>重启查齐证据再继续</td>
+</tr>
+<tr>
+<td>补偿</td>
+<td>原回执、当前预期、新意图键、批准范围</td>
+<td>结果反向动作能去重</td>
+</tr>
+<tr>
+<td>交接材料</td>
+<td>缺失证据、影响范围、可选动作与责任人</td>
+<td>停止也能继续查</td>
+</tr>
+</tbody>
+</table>
+</div><p>若只写 stage=exported，下一班不知道四张贴图哪几张真正落盘。配上清单和 SHA-256，再打开核对大小与权限。</p><p data-ce-break>即使集齐四张图也未证明正式指针已切；对账链接保存至相应的权威入口。世代存整数或协议定义编码，字典序会让字符串“10”排在“9”之前。日志控制访问和保留范围，错误文本里的自由建议不具备发布权限。</p>
+<h3 id="section-11">检查点中要放线索和实际文件证明</h3>
+<p>想象进程刚把弓的四张贴图存到工作目录就退出。恢复者应能从检查点读到输入内容摘要、工具版本、输出清单及其哈希、未确认动作键。</p><p data-ce-break>只写 <code>stage=exported</code> 没有帮助，因为部分文件可能没有落盘。反之，目录里东西齐全也不能说明指针已经更新。可以按照下表逐项查找真相。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>证明什么</th>
+<th>继续前检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>event</td>
+<td>这一次尝试被记录</td>
+<td>检查顺序、去重和写入的实际时点</td>
+</tr>
+<tr>
+<td>manifest</td>
+<td>该版本预期包含哪些文件</td>
+<td>核对每个已落盘文件的摘要与大小</td>
+</tr>
+<tr>
+<td>check result</td>
+<td>对特定内容和规则执行过一项检查</td>
+<td>比对目标环境、合同和制品哈希</td>
+</tr>
+<tr>
+<td>receipt</td>
+<td>某个业务动作的权威外部结果</td>
+<td>对照操作键、版本、服务端提交身份</td>
+</tr>
+<tr>
+<td>snapshot / pointer</td>
+<td>现在读到的线上选择</td>
+<td>记录读取方、时间、版本；等待读后写一致时再报告</td>
+</tr>
+</tbody>
+</table>
+</div><p>检查点需要控制保留范围。保留用于对账的记录和引用，并给敏感资产路径或不必要的日志加访问控制。代理拿到了某条简短错误文本，不意味着它能够编辑线上指针。</p>
+<h3 id="section-12">给“完成”的三个时态各留一份证据</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>审查问题</th>
+<th>读哪份记录</th>
+<th>本例期望</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我改过正式指针吗？</td>
+<td>权威操作回执</td>
+<td>甲的原操作已把世代 17 改到 18</td>
+</tr>
+<tr>
+<td>正式目标现在引用谁？</td>
+<td>指针的当前读回</td>
+<td>实际是世代 20，内容恰好也是 r091</td>
+</tr>
+<tr>
+<td>我现在还能回滚吗？</td>
+<td>当前值、原回执、该环境的补偿审批与有效授权</td>
+<td>世代 18 已经不是当前状态，因此旧补偿不能提交</td>
+</tr>
+</tbody>
+</table>
+</div><p>读回记录附上查询来源、目标环境和权威版本。把世代写成字符串时数字排序可能出现 <code>&quot;9&quot; &gt; &quot;10&quot;</code>，用于比较的字段应保存整数或采用服务方明确规定的顺序。</p><p data-ce-break>幂等回执要覆盖系统允许自动重放的最长窗口。过期后查不到记录时，恢复者不能假定从未提交，应转向另一个有权威证据的日志或交接。</p><p data-ce-break>补偿以独立动作键登记，与原回执绑定。再次回读前回执解决“过去做了什么”，不代表当前目标仍引用同一版本。</p>
+<h3 id="section-13">一张恢复卡可以从哪三条记录拼起来</h3>
+<p>把尝试、效果和补偿当作三条流。日志的 trace ID 穿过网关和 DCC，适合按调用时序排查；业务操作键跨尝试不变，适合确认唯一效果；目标世代随权威状态变化，适合判定现在。</p><p data-ce-break>故障卡要足够让接手人找到原用权主体、预算余量、关联文件、未决效果和下次查询时间。以下表格中的值都是教学示意。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+<th>查依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意图</td>
+<td>D27，目标 sandbox/prop，期望世代 7</td>
+<td>准备送哪份包到哪儿</td>
+</tr>
+<tr>
+<td>第 1 次尝试</td>
+<td>请求 r11，应用没有收到回包</td>
+<td>超时发生在客户端等待</td>
+</tr>
+<tr>
+<td>权威效果</td>
+<td>D27 查询超时，结果未定</td>
+<td>保留原键与当前未知状态</td>
+</tr>
+<tr>
+<td>目标读视图</td>
+<td>缓存显示 A/7，来源为 idx-11</td>
+<td>只有当前缓存观察</td>
+</tr>
+<tr>
+<td>新调查</td>
+<td>t+2 s 到权威读，剩余额度 3 点</td>
+<td>在真实上界内安排有限查询</td>
+</tr>
+<tr>
+<td>补偿</td>
+<td>暂无，等待确认效果和需要</td>
+<td>未经授权或未确认目标不可建立</td>
+</tr>
+</tbody>
+</table>
+</div><p>这个结构也帮助处理一个操作跨多个目标。动作只是上传候选，是否已上传由对象存储答，是否成为使用版本由发布线读取。</p><p data-ce-break>交接员读到某个对象的生成日志，也许能关闭上传子问题，却还须查询发布子问题。三个读点的时间和证据来源要标明，截图或客户端回执不能掩盖其中未知。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-14">
+<h2 id="section-14">四、提交前后各自的恢复路径</h2>
+<figure class="course-motion" id="motion-recover-by-commit-side" data-motion-anchor="section-14" aria-labelledby="motion-title-recover-by-commit-side">
+  <figcaption id="motion-title-recover-by-commit-side">同样是超时，先找故障落在提交线哪边</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="4" value="1" aria-label="同样是超时，先找故障落在提交线哪边的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>提交前中断</strong> · 对照案例一：事务尚未提交。权威当前指针仍是 A / 7，原操作键没有回执。</li><li><strong>查询再决定能否重放</strong> · 缺回执还要确认查询读一致性、故障窗口和同键保证。无法确认时保留未知，交给后续核验。</li><li><strong>提交后中断</strong> · 对照案例二：指针与回执已经提交，客户端却仍超时。只看界面无法区分两个案例。</li><li><strong>取原回执并核对目标</strong> · 以 K8 读取当前权威回执，对照请求摘要、当时的提交范围与当前指针。这里无需再产生发布效果。</li></ol></noscript>
+</figure>
+<div class="ce-case"><p>收到超时后，先向权威记录查原键。after_commit_timeout 在一次超时和一次找到 R1 后结束，算法没有再新建一项注册。明确未提交的分支可以在预算内按设置延迟重试，同样复用原操作身份。</p>
+<p>可重试错误一再出现时，客户端按尝试上限终止。结果长期未知时进入 NEEDS_HUMAN。两种停法都保留之前的观测，便于接管时判断是额度用完，还是可见证据不足。</p>
+</div>
+
+
+<ol>
+<li>固定动作键和许可范围，记录本次所见失败。已确定是坏输入先报修，避免浪费重试。</li>
+<li>对可能已写入的请求，使用允许的查询读取权威回执。找到时核对请求摘要、提交范围和当前控制状态。缺失时记读一致性与证据窗。</li>
+<li>不能确认且缺可靠同键保障，交给接手者继续查。允许原样重放时先算剩余时间、次数和费用，遵守限速，再重复同意图。</li>
+<li>新开版本之前，对照检查点上的结果摘要。能验证的完成物复用，部分完成的根据当前计划增量补查。</li>
+<li>真正要业务反向操作时另开补偿意图，绑定原回执、当前世代和限制。回滚可在同一事务内撤销，已经发出的通知需要它自己的补偿流程。<a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction">Azure Compensating Transaction</a></li>
+</ol>
+<p>按崩溃位置做四次演习。准备前无从查效果；提交前查权威有没有收件及在途证据；提交后未收回应取同键回执；报告生成之前失去进程，只重建报告与确认目标。一个总的 error 状态无法告诉恢复者该从哪个点开始。</p>
+<h3 id="section-15">用四格表检查哪些记录必须同提交</h3>
+<ol>
+<li>在准备提交前崩溃：只有本地制品和意图。检查权威操作键的当前状态，服务未登记且仍有批准时才发起动作。</li>
+<li>事务提交前崩溃：原动作尚未提交，持久记录是否留下要看事务边界；客户端重放同键时由服务端拒绝冲突。</li>
+<li>事务已提交、回执未记录到本地：用同键查询并复用原回执，不生成新键。</li>
+<li>回执已取到、报告落盘前崩溃：重新生成报告，再读指针；不要因报告缺失走一遍外部提交。</li>
+</ol>
+<p>对于回滚，设 r084→r091 的 CAS（Compare-and-Swap，比较并交换）已经成功，随后另一支任务也合法地将 r091 切到 r092。</p><p data-ce-break>此时旧任务请求 rollback r084 必须提供 <code>expected_current=r091</code>。如果指针已经是 r092，就停止并交接，避免覆盖他人。</p><p data-ce-break>业务确实需要撤回 r091 时，查明它是否仍被任何发布引用、应当回滚哪个作用域，再提交独立审批的动作。数据库中 <code>deleted=true</code> 不能证明使用者从未收到版本。</p>
+<h3 id="section-16">先决定能不能重试，再决定等多久</h3>
+<p>可重试意味着存在正确语义。幂等只读操作、已证明尚未提交且仍持权限的动作、或服务明确保证相同意图只产生一个效果的调用，有各自的重试依据。</p><p data-ce-break>完成了这个判断才设置退避。对于确知不会因等待而改变的坏输入，排队重试消耗资源还会掩盖真正负责方。</p><p data-ce-break>连续暂态失败时用全局速率上限，避免一个下游恢复的瞬间被重试打满。服务端提供后续建议时间时，仍受业务交期与费用约束。</p>
+<p>可在纸上走下面的伪代码。它不代表可用发布器，只用于问清控制流。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">if durable_receipt_matches(intent):
+    return prior_effect_and_current_target_separately()
+if exact_status_is_unknown():
+    schedule_bounded_read_or_handoff_under_same_intent()
+elif failure_requires_new_input_or_authority():
+    stop_with_specific_fix_owner()
+elif retry_is_proven_safe_and_budget_allows():
+    wait_for_scheduled_slot_then_repeat_with_same_intent()
+else:
+    stop_with_verified_evidence_and_remaining_unknowns()
+</code></pre>
+</div><p>补偿不是调用原动作用相反参数就够了。一个场景包可能先创建临时候选，再切换引用，然后发送通知。引用回退不一定要删候选，通知系统也可能已经让接收者读了说明。</p><p data-ce-break>可对通知再发更正，文件保留到引用和审计期满足后再回收。补偿作为新操作也可能超时、没有应答；按原补偿键查询。</p><p data-ce-break>不同服务之间不能靠一个全局数据库事务承诺全有或全无时，记录每个已发生动作的可观测证据，把允许的反向动作与权限单独建模。</p>
+<h3 id="section-17">看图 · 上次超时后，从哪里恢复动作</h3>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-e86a1ab67a33b41e.svg" alt="上次超时后，从哪里恢复动作" loading="lazy"></div><figcaption><a href="assets/diagram-e86a1ab67a33b41e.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-e86a1ab67a33b41e.mmd">查看图示源文件</a></figcaption></figure><p>超时揭示的是客户端没有及时收到响应，结果状态由受控证据确认。补偿与重试的选择也依赖这一步，尤其当产物可能已对外可见。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-18">
+<h2 id="section-18">五、合成故障矩阵与 SQLite 实验</h2>
+<div class="ce-case"><p>留存报告中，提交后超时查到 R1，原请求重放也得到 R1，两段合看实际生效次数为 1。提交前超时是另一个隔离场景，它先查到权威缺席，再以模拟的 100 毫秒退避重试成功。两个场景各有独立状态。</p>
+<p>第三个分支把回执隐藏，客户端只可报告 NEEDS_HUMAN，而测试夹具的内部计数表明确实有一次提交。这个观察展示了为什么等待人工时不能由客户端补写一个确定结果。</p>
+</div>
+
+<p>仓库根目录下，Python 3.10+ 标准库。可以往新文件写结果，再与<a href="downloads/examples/lesson49/example-report.json">留档报告</a>比较。它使用合成消息和内存账本，不需要凭据，不访问网络或真实发布服务。<a href="downloads/examples/lesson49/README.md">实验说明</a></p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson49/recovery_lab.py --self-test --output lesson49-replay.json
+</code></pre>
+</div><p>打开两条最容易看反的行。before_commit_timeout 的第一次查账能证明没有效果，在夹具许可下第 2 次沿原键运行，最终 DONE。</p><p data-ce-break>after_commit_timeout 第 1 次已经提交，查询 FOUND 后终点是 DONE_RECONCILED。</p><p data-ce-break>看 replay，回执相同，effects.after_and_replay 为 1。unknown_receipt 进入 NEEDS_HUMAN，夹具内部已有一次效果，调用方却拿不到证据。</p><p data-ce-break>另两行耗尽预算和确定失败各有状态。补偿的三次返回依次 COMPENSATION_RECORDED、ALREADY_COMPENSATED、CONFLICT。它们告诉你取消动作也需要绑定身份。</p>
+<p>下面用 Python 3 的 SQLite 标准库写一个新探针，存为 receipt_demo.py 后运行。</p><p data-ce-break>只创建临时目录，退出时清理；用关闭连接模拟调用者丢掉返回值，实际程序有无断电容错还需要独立测试。</p><p data-ce-break>预期旧操作提交之后再查仍得 B/8，之后新操作将其改为 C/9，另一事务将其改回 B/10，过时回退不会更新任何行。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">from contextlib import closing
+from pathlib import Path
+import sqlite3
+import tempfile
+
+def submit(db, key, expected, desired):
+    db.execute(&quot;BEGIN IMMEDIATE&quot;)
+    try:
+        record = db.execute(
+            &quot;SELECT expected, desired, result FROM receipt WHERE key=?&quot;, (key,)
+        ).fetchone()
+        if record is not None:
+            db.commit()
+            return (&quot;reused&quot;, record[2]) if record[:2] == (expected, desired) else (&quot;conflict&quot;, None)
+        changed = db.execute(
+            &quot;UPDATE pointer SET version=?, epoch=epoch+1 WHERE slot=1 AND epoch=?&quot;,
+            (desired, expected),
+        ).rowcount
+        if changed != 1:
+            db.rollback()
+            return &quot;stale&quot;, None
+        epoch = expected + 1
+        db.execute(&quot;INSERT INTO receipt VALUES (?, ?, ?, ?)&quot;, (key, expected, desired, epoch))
+        db.commit()
+        return &quot;committed&quot;, epoch
+    except BaseException:
+        db.rollback()
+        raise
+
+with tempfile.TemporaryDirectory() as folder:
+    db_path = Path(folder) / &quot;demo.db&quot;
+    with closing(sqlite3.connect(db_path)) as first:
+        first.executescript(&quot;&quot;&quot;
+            CREATE TABLE pointer(slot INTEGER PRIMARY KEY, version TEXT, epoch INTEGER);
+            INSERT INTO pointer VALUES(1, 'A', 7);
+            CREATE TABLE receipt(key TEXT PRIMARY KEY, expected INTEGER, desired TEXT, result INTEGER);
+        &quot;&quot;&quot;)
+        assert submit(first, &quot;D27&quot;, 7, &quot;B&quot;) == (&quot;committed&quot;, 8)
+
+    with closing(sqlite3.connect(db_path)) as second:
+        print(submit(second, &quot;D27&quot;, 7, &quot;B&quot;))     # ('reused', 8)
+        assert submit(second, &quot;D27&quot;, 7, &quot;C&quot;) == (&quot;conflict&quot;, None)
+        assert submit(second, &quot;D28&quot;, 8, &quot;C&quot;) == (&quot;committed&quot;, 9)
+        assert submit(second, &quot;D29&quot;, 9, &quot;B&quot;) == (&quot;committed&quot;, 10)
+        print(submit(second, &quot;undo-D27&quot;, 8, &quot;A&quot;)) # ('stale', None)
+        print(second.execute(&quot;SELECT version, epoch FROM pointer&quot;).fetchone())  # ('B', 10)
+</code></pre>
+</div><p>在这个探针里若不同环境和动作共用数据库，要把它们也约束到键及查询的分区中。一个读事务可以看到旧快照，BEGIN IMMEDIATE 争不到写锁可能返回 SQLITE_BUSY。</p><p data-ce-break>实际抗崩溃由数据库模式与存储假设保障，不由打印语句保障。解释查账时记清在什么连接、什么时刻、读到什么。<a href="https://www.sqlite.org/atomiccommit.html">SQLite 原子提交</a></p>
+<h3 id="section-19">在故障注入表上把整组实验重新走一遍</h3>
+<p>给诊断员同一条从 A/7 改到 B/8 的任务。以下各行在独立沙盒重新开始。故障点在落盘事务边界两侧，预期输出可读，方便助手做负控。</p><figure class="cv-figure" id="visual-49-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-49-1.svg" data-cv-zoom aria-label="查看大图 · 同样超时后的三条对账路径"><img src="assets/course-visual/visual-49-1.svg" alt="提交前、提交后丢应答、回执不可查询三种路径分别选择同键重试、回读已知回执、转人工处理。" loading="lazy" decoding="async" width="760" height="346"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>实验输出</span><strong class="cv-figure-title">同样超时后的三条对账路径</strong><p>合成实验中，提交后丢响应仍可回读 R1，同键重放后的副作用累计一次。查询失败时，调用方只能记录未知。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-49-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson49/example-report.json</span></details></div></figcaption></figure>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>截断点</th>
+<th>权威指针首次对账</th>
+<th>回执首次对账</th>
+<th>同键恢复应做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>还没调用提交服务</td>
+<td>A/7</td>
+<td>无</td>
+<td>校验授权与世代后发首次提交</td>
+</tr>
+<tr>
+<td>指针新值在未提交的事务中，进程退出</td>
+<td>A/7</td>
+<td>无，事务回滚</td>
+<td>同键重试，相同输入再经过门禁</td>
+</tr>
+<tr>
+<td>事务已提交，客户端无应答</td>
+<td>B/8</td>
+<td>有，指向 B/8</td>
+<td>读回历史回执，不进行第二次写</td>
+</tr>
+<tr>
+<td>B/8 之后又有人提交 C/9</td>
+<td>C/9</td>
+<td>原回执仍在，指向 B/8</td>
+<td>保持历史记录，报告现在是 C/9</td>
+</tr>
+<tr>
+<td>权威服务暂时不可查询</td>
+<td>未知</td>
+<td>未知</td>
+<td>保留未决并按预算对账，禁止换键追写</td>
+</tr>
+</tbody>
+</table>
+</div><p>逐行观察「写过几次」「是否覆盖了下一件」「客户端给出的状态能否从目标证实」。为重试加 full jitter 时，若同一秒有 100 个任务待重试，第一轮均匀分布在 10 秒，每秒期望约 10 次；这只描述均值，实际有峰值，仍需服务端准入和全局预算。任何案例在回执保留期之后重放，都应额外测试幂等键到底还能确认什么。</p>
+<p>对照<a href="downloads/archive/lessons/49/execution-verification.json">实验执行记录</a>查看实际命令、运行环境和复现范围。</p>
+<h3 id="section-20">独立试验 · 对照两个读源来复盘一次掉线</h3>
+<p>现有 SQLite 观察者可看到真正的持久提交。接着补一张模拟界面的图，构造刻意滞后的快照 A/7。用探针的第一个提交执行 D27，数据库指向 B/8；仅将模拟界面保持在 A/7。</p><p data-ce-break>写下两个问题：“界面目前告诉用户什么？”和“权威端会把哪个版本交给新请求？”第一问答案是缓存值 A/7，第二问是在我们假定真实读取由数据库决定时交 B/8。</p><p data-ce-break>让界面追到世代 8 后，再做新的切换。验证仪表不会因为展示慢而再发一次网络写。</p><figure class="cv-figure" id="visual-49-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-49-2.svg" data-cv-zoom aria-label="查看大图 · 旧界面与权威记录的两条时间线"><img src="assets/course-visual/visual-49-2.svg" alt="同一时刻缓存仍显示A/7，数据库已是B/8并有D27回执。查到回执后刷新界面，只有权威确认无效果才可同键重试。" loading="lazy" decoding="async" width="760" height="325"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg>教学示意</span><strong class="cv-figure-title">旧界面与权威记录的两条时间线</strong><p>SQLite 教学探针另设故意滞后的界面投影。提交后先对照两份读源，刷新显示不增加提交次数。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-49-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/lessons/lesson-49-exception-recovery.md，第五节「独立试验」与同节 SQLite 探针。</span></details></div></figcaption></figure>
+<p>可以加一个前提交的对照。从活动数据库复制出独立教学初始库，运行条件更新前终止；再次读到 A/7，且回执不存在。</p><p data-ce-break>由本地事务边界证明先前未改。这一次同键重试的结果和后提交断网不同，外部表象携带同一个“失联”字样。</p><p data-ce-break>给每个案例从同一初始值独立运行，避免上次测试的真实数据库状态污染下一次。强杀、跨机器对象存储和异步投影实测分别说明环境，不直接推断生产网络和磁盘保证。</p>
+<p>把“恢复成功”改写成复读的检查表：当前指针、原意图对应的有效回执、逻辑写次数、是否有另一位的后续更改、调用方显示。四项都检查，才容易抓住“UI 好了、状态实际被覆盖”的深层问题。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-21">
+<h2 id="section-21">六、恢复时延与重复效果</h2>
+<div class="ce-case"><p>对账收敛率应以进入对账的操作为分母，并分开列出找到结果、证实缺席和仍然未知。额外记录调用次数和实际生效次数，可以捕捉界面显示一次成功、后台却重复写入的情况。</p>
+<p>耗尽场景用 3 次尝试和 100、200 毫秒两个模拟延迟验证预算停止。它与 after_commit_timeout 的一次生效计数衡量不同性质，也没有测出实际网络时延。</p>
+</div>
+
+<p>建立故障矩阵，每次保留注入位置、预期状态、真实终态、幂等效果数与恢复所需时间。8 个本应自动恢复的事件中有 7 个到达正确终态，恢复率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>87.5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">7/8=87.5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">7/8</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord">87.5%</span></span></span></span></span>。</p><p data-ce-break>另有两个设计为人工决定的未知事件，应检查两条交接证据和后续时点；不把它们塞进自动率，也不从全部事件表抹掉。</p>
+<p><strong>重复效果</strong>直接在权威服务按每次意图的提交个数核对。一项任务应生成一个提交事件，若得到两个，算真实问题；多次读回同一回执不算重复效果。</p><p data-ce-break><strong>恢复延迟</strong>从首次观察异常到达到预期终态与读回。另列仍待定的持续时长，不能只算很快修好的记录。<strong>废弃支出</strong>纳入无用计算、重跑、补偿、工件传输，和已经清点的实付分别给出。</p><p data-ce-break><strong>补偿成功率</strong>以适用且经授权的补偿请求为分母，继续统计冲突及时停的正确情况。</p>
+<p>分别测提交前网络中断、提交之后失去应答、晚补偿、权威库暂缺、过期去重窗和异机并发。需标明模拟覆盖范围，内存账与数据库争用测试得到的承诺不同。</p>
+<h3 id="section-22">把故障注入按断点和目标状态统计</h3>
+<p>只做一次断网，很难知道演练覆盖了哪个危险时序。下面是教学用期望表。复盘时把确实观察到的结果填进新列，仍在处理或环境无法注入的格子单独列出。表中 “0 或 1” 指当前逻辑操作发生的效果次数，重复的网络请求不直接计作重复效果。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>确切故障点</th>
+<th>独立回读</th>
+<th>目标结局</th>
+<th>要记录的量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>部分文件上传后中断</td>
+<td>清单存在但一项摘要缺失</td>
+<td>补齐或废弃候选。未达到可发布条件</td>
+<td>未完成上传、重传字节、残留制品数</td>
+</tr>
+<tr>
+<td>接收提交前退出</td>
+<td>权威查询确认未登记</td>
+<td>同键重试后出现最多一次效果</td>
+<td>查证时间、重试次数</td>
+</tr>
+<tr>
+<td>事务成功，返回前丢包</td>
+<td>权威回执和提交世代一致</td>
+<td>返回旧提交结果，新增效果为 0</td>
+<td>对账延迟、读回次数</td>
+</tr>
+<tr>
+<td>发布已被其他任务推进</td>
+<td>旧回执存在，当前世代更大</td>
+<td>保留当前发布，补偿冲突并交接</td>
+<td>被拒的陈旧提交数、交接耗时</td>
+</tr>
+<tr>
+<td>查询超出预算仍未知</td>
+<td>只有副本快照与请求开始时间</td>
+<td>保留 unknown，工具不再提交</td>
+<td>未知数及等待时间分布</td>
+</tr>
+</tbody>
+</table>
+</div><p>有了这些格子，才可以判断看到的效果来自哪一处。“恢复至目标时间”还需要明确目标：自动完成应看真实目标读回时刻；预期交接应看可操作的证据是否到达有权限的人；仍不确定应保存年龄，不能计算成零秒恢复或删出指标。比较策略前固定故障分布，否则高覆盖率可能只来自大量易恢复的传输前故障。</p>
+<h3 id="section-23">评价“恢复质量”时，人工接管可以是正确答案</h3>
+<p>给 20 条合成故障预先定义正确处置。12 条可以在预算内安全自动完成，5 条必须送人，3 条应因为确定坏输入而直接终止。</p><p data-ce-break>实际观察自动期望组 10 条恢复，1 条待人工，1 条误写；人工组 4 条带完整证据交接，1 条错误续跑；坏输入三条都停止。</p><p data-ce-break>自动组恢复率 10/12≈83.3%。业务符合预期 17/20=85%，由 10+4+3 得到。把所有未自动恢复都归失败会忽略正确的人机路由，把自动之外的所有动作都归过又看不到误写和错误续跑。</p>
+<p>尾部等待同样需看。假设截止时已经完成恢复的事项全部在 10 秒内，但还有两个未知已过 5 分钟，把平均报作 10 秒以下会遮住仍在等待者。</p><p data-ce-break>对它们写当前经过时间、最后一次权威读取与具体影响。选择终止、等待或升级，取决于独立的业务截止与判断标准。</p><p data-ce-break>值班看板按故障相位、影响范围和原证据保留，便于比较修复是否改善了可恢复性和错判率。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-24">
+<h2 id="section-24">七、部分上传、迟到通知与回退</h2>
+<div class="ce-case"><p>处置 mesh-v1 的原工单要附上操作键、R1、最终对账状态和候选身份。若事后还需撤回或换版本，创建具有自己身份的补偿操作，把原回执作为引用，使用当前世代做并发校验。</p>
+<p>留存的 SQLite 小实验把同名 B 放在第 8 和第 10 世代，中间经过 C/9。它补充说明了为何恢复人员不能凭名称回到旧状态。mesh-v1 的报告负责证明原注册收敛，指针世代由补偿时的权威记录给出。</p>
+</div>
+
+<p>一个开放世界区块有 20 个片段。上传到第 15 个时，网络断了。旧版本指针仍是功能性的。先对照不可变 manifest 的摘要与对象状态，确认 15 个有效片段；继续补缺 5 个，只有完整清单和运行校验后才切换。</p><p data-ce-break>写回指针成功后通知服务超时，不能靠旧指针判断通知。查原逻辑消息键，通知服务若无权威读回且可能已发，报未知给值班者，避免再无条件发一次。</p>
+<p>如果新候选不合格，旧指针可继续用；未发布的片段由作用域管理、待明确没有引用与仍保存证据需要后再清。</p><p data-ce-break>假如另一组先发布另一版，补偿必须检查最新世代，不能用带版本名称的命令覆盖别人的新内容。交接只报告确认质量、提交结果及当前指针，留一栏列未观测的通知效果。同一条流程的三个子系统都要自己的事实来源。</p>
+<h3 id="section-25">案例延伸 · 相同版本在回退前后出现三次</h3>
+<p>组织上线了一个庭院包。工程师知道 A 稳定，先把指针从 A/7 改到 B/8。测试发现光照问题，另一位获准切到 C/9。</p><p data-ce-break>之后调色修正，服务发布 B/10。第一位昨天准备了“B 退回 A”的脚本。在今天只比对字符串 B 会悄悄覆盖另一个人的新状态。</p><p data-ce-break>正确动作是旧补偿只以 B/8 和对应发布回执为适用前提，观察 B/10 时停止并请求新的明确决定。两次 B 的字节可以恰好相同，也可以需要再读一次清单，世代区别对并发保护一样重要。</p>
+<p>如果新版本问题涉及两个地方，保持处理范围。内容组可能要回退移动端指针，桌面端可继续；发布账本分别维护作用域。</p><p data-ce-break>先把当前的两个目标、权威回执和设备证据列出来。若只能确定移动端真正卡死，补偿决定不要扩大到所有使用方。</p><p data-ce-break>成功回退后重读移动目标与所需资源，留新世代和说明。原有 B 曾被发布的事实依旧存在，权限合法的审计者可用来复盘。</p>
+<span id="interview-answers"></span></section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-26">
+<h2 id="section-26">八、面试追问</h2>
+<p><strong>超时了第一件事做什么？</strong></p><details class="interview-answer" data-interview-question="超时了第一件事做什么？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先判断请求是否可能产生写入、收费或消息等副作用。保留原幂等键、请求指纹和作用域，向权威服务查询受理、在途、已完成或明确失败。已完成就取回原回执。</p><p>如果暂时查不到，确认权威记录的一致性、事务边界和保留期。只有契约保证同键重放不会重复效果时才重试。高风险且结果未知的操作保留未知并对账或升级。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先区分纯读取和可能有副作用的调用，固定原请求和有效许可。用原键查权威记录，写明是否有在途。找到原回执就复用，查不到时还要看交易边界和保留期。</p></details></div></details>
+<p><strong>同键重放能保证分布式恰好一次吗？</strong></p><details class="interview-answer" data-interview-question="同键重放能保证分布式恰好一次吗？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>同键重放可以在同一服务、同一作用域和保留期内让合规重复请求复用原效果。业务状态变更和去重记录要用同一提交边界，并处理同键不同参及并发重放。</p><p>多个系统仍可能重复交付消息。事务发件箱让业务结果和待发送事件一致，但下游需要自己的去重或幂等处理。把「消息可能重复，某个权威副作用最多出现一次」按实际边界表述。</p><p class="interview-sources"><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" rel="noreferrer">AWS Builders’ Library 幂等重试</a></p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>只能承诺写入方契约内的效果次数。用账本约束原子提交，事件投递需在接收端去重，并按规定时间窗理解保留证据。</p></details></div></details>
+<p><strong>补偿出错是不是再撤一次？</strong></p><details class="interview-answer" data-interview-question="补偿出错是不是再撤一次？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>先读原效果、当前业务世代和对应补偿操作的权威状态。补偿也可能已受理但回包丢失，所以同样要有独立幂等键、请求指纹和回执。</p><p>例如撤回路径只有在当前指针还指向原错误制品和预期世代时才执行。其他人已经合法推进版本就重新决策；无法逆转的效果转人工处置并保留已观察事实、补偿限度和受影响对象。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>先读原效果与当前预期，再问补偿本身有没有受理。把补偿也当一个意图事实，再选择是否重放或升级。对于不可逆副作用要保留记录和人工说明。</p></details></div></details>
+<p><strong>两个恢复者都觉得自己持有租约怎么办？</strong></p><details class="interview-answer" data-interview-question="两个恢复者都觉得自己持有租约怎么办？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>租约用于确定调度权；权威写入方还需要拒绝陈旧执行者。每次转移执行权给出递增的隔离令牌，提交时在事务内比较令牌和对象版本。后到的旧工人携带较小令牌，不能覆盖接手者。</p><p>用故障注入暂停旧工人直到租约过期，等新工人提交后释放旧工人。验证只有正确世代实际生效、回执一致并能恢复，不依赖客户端时钟来判断写入合法性。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>在权威提交验证单调令牌或版本条件，且至少一次重新读取。单工作者内存缓存和客户端计时不足以排除迟到执行。</p></details></div></details>
+<p><strong>如何证明这套做法真的更稳？</strong></p><details class="interview-answer" data-interview-question="如何证明这套做法真的更稳？"><summary><span class="interview-show">查看参考答案</span><span class="interview-hide">收起参考答案</span></summary><div class="interview-answer-body"><p>在真实提交边界前后注入故障，例如写前崩溃、写后丢回包、重复投递、旧工人迟到、补偿中断和回执服务暂不可用。冻结候选、故障脚本、预算和测试窗口，与基线做配对。</p><p>每个测试同时查回执、权威目标版本、实际效果数、恢复时间和待人工处置状态。成功返回率和重试次数可作为辅助，违规写入、重复收费和恢复错误应单独作为安全指标。</p><details class="interview-original-note"><summary>原讲义答题提示</summary><p>给真实边界逐项注入故障，比较回执、实际效果数和当前版本。没有对照就不能用重试成功率证明业务没有重复。</p></details></div></details>
+<h3 id="section-27">追问到副作用边界</h3>
+<p><strong>你如何保证系统只有一次业务效果？</strong> 给出作用域、稳定键、请求内容校验、服务端唯一约束及回执。在跨系统事件中，还要定义生产者事务与消费者去重窗口。讲清哪些接口只有至少一次投递，以及如何检测去重窗口外的迟到事件。</p>
+<p><strong>所有错都要自动恢复吗？</strong> 参数不合法、授权不足和质量门明确拒绝时，应让原问题可见。临时失败可在剩余预算允许时重试。结果未知先查，查不动走人工，用正在验证的操作和资产证据做交接。这样既不无限重跑，也不给人一个没有上下文的空告警。</p>
+<p><strong>回滚为什么也可能报冲突？</strong> 因为旧指针之后可能已有他人的提交。回滚 CAS 必须声明它预期要替换谁，当前版本已变化则停止。重置历史与恢复一个作用域的当前引用是两个不同动作，影响范围和授权分别处理。</p>
+<h3 id="section-28">怎样回答“两个工作者都以为自己是赢家”</h3>
+<p>先说明一次逻辑动作的幂等和针对共享指针的并发控制分别约束什么。同键同请求被送到两次时，系统应返回一个持久的原回执。</p><p data-ce-break>两个不同操作键都想从世代 17 开始发布时，单靠幂等键根本不会让二者竞争同一对象，应在写入端用 expected epoch 做原子条件更新，最多一个操作从 17 前进到 18。</p><p data-ce-break>接下来说明进程晚到怎么办：在作业具有可续期授权的系统中，服务端还要按其承诺检查有效授权或防止持旧令牌的工作者写入。</p><p data-ce-break>最后把答案落到两项验证：同键只产生一个效果；不同键竞争同一世代时，输的一方得到冲突并保留当时指针证据。</p>
+<h3 id="section-29">面试推演 · 重试、回滚和补偿说到哪条证据</h3>
+<p><strong>为什么不为每个超时换一个任务 ID？</strong> 表明“同一次业务意图”需要稳定身份，传输尝试才变编号。给提交后无应答的反例。原键可取回唯一效果或继续等候，换键可能在权威端制造另一笔。</p>
+<p><strong>怎样说明某动作真的没执行？</strong> 界面无状态、缓存未更新或日志报超时都不充分。查权威端对旧意图的确认、服务约定所覆盖的读取范围和当前目标世代。如果该服务只能给不可靠的无记录，就保留未知，说明下一权威读或交接。</p>
+<p><strong>做完补偿还能告诉用户已经恢复吗？</strong> 分开讲旧操作已证明、补偿操作已计入、当前目标已回读、缓存与外部收件人的变化。每个实体有不同证据。已恢复运行不一定已通知所有人。</p>
+</section><!--ce-end-->
+<!--ce-start--><section class="ce-chapter" aria-labelledby="section-30">
+<h2 id="section-30">九、小测与开放题</h2>
+<h3 id="foundation-check">十个不同位置的故障</h3>
+<ol>
+<li>只收到 TIMEOUT 能否说未写入？<strong>未知。</strong> 提交和收应答分开。</li>
+<li>原键同参数读回了唯一回执。下一步？<strong>复用，确认实际目标。</strong> 不触发新写入。</li>
+<li>同键传新候选，应替换旧回执吗？<strong>应冲突。</strong> 键已绑定原请求。</li>
+<li>补偿期望 B/8，实际 B/10。是否允许？<strong>不允许。</strong> 名称相同但当前世代并非原动作结果。</li>
+<li>未确认时查到滞后副本空。怎样记？<strong>结果未知。</strong> 读强度不能授权重跑。</li>
+<li>2 层各至多 3 次尝试。最多多少底层请求？<strong>9 次。</strong> 注意尝试与“额外重试”的口径。</li>
+<li>模板缺必需字段，退避后还原样发吗？<strong>先修可证错误。</strong> 等待不会生出缺字段。</li>
+<li>同一数据库顺序写回执和指针但分两次提交。是否原子？<strong>不是。</strong> 中间状态可被观察。</li>
+<li>当前 C/9，历史 D27 回执证明 B/8。怎样答？<strong>曾写 B，现为 C。</strong> 两份结果各保留。</li>
+<li>原生通知已经送到，删本地事件有何影响？<strong>本地证据消失。</strong> 对方已收到的通知仍在。</li>
+</ol>
+<h3 id="section-31">开放题与参考解法</h3>
+<p><strong>重放表怎么画？</strong> 先用“外部有没有提交”“本地有没有回执”做两列，填准备前、已受理在途、已提交丢应答和报告丢失。对于提交后再退出，用同键读权威账本，若回执条件相符复用。报告丢失只重建报告。为等待中加入截止及人工接管，不创一个新意图。</p>
+<p><strong>算剩余时间。</strong> 还剩 500 ms，预定查账 120 ms、退避上界 100 ms、下一次尝试 350 ms。总计 570 ms 已超，先用预算允许的轻量查询或安全结束。没有足够时间并不能取消第一次已在途的效果，交接它的申请身份。</p>
+<p><strong>写一条部分上传恢复记录。</strong> 标明旧版本指针仍生效，新候选已通过的分片及摘要、缺的分片、下一次仅补缺路径。提交前重新核完整清单与质量和授权，提交后读回目标。通知未知要给事件键和外部查询限制。好答案能让下一班继续，即使他没看到之前的对话。</p>
+<p>至于哪些未决要交给人、批准如何绑定到这一次重放，下一讲具体展开。<a href="lesson-50.html">第 50 讲</a></p>
+<h3 id="section-32">迁移练习 · 内容已回到原件，为什么先别撤销</h3>
+<p>同事拿到任务 K 的历史效果 A/7→B/8，又看见数据库现值也是 A/11。他判断“当前是 A，K 从来没写过”。请写出一种使两个观察都是真的时间线，说明要不要补偿。</p>
+<p><strong>解答。</strong> K 已提交 B/8，另两笔合法写入可去到 C/9 和 D/10，再到 A/11。历史回执和当前读回同时为真；仅凭内容恢复为 A，不能推断 K 从未发生。</p><p data-ce-break>当前作用域不符合原补偿的 B/8 条件，因此旧补偿不生效。若业务还要调查使用方是否曾读到 B，查看版本化订阅或访问证据；不要用今日内容替代昨天的观察。</p>
+</section><!--ce-end-->
+</article>
+<div class="depth-lesson-resources">
+    <section class="depth-chapter" id="chapter-flow" aria-labelledby="chapter-flow-heading">
+      <h2 id="chapter-flow-heading">把发布超时定位到提交边界的一侧</h2>
+      <p class="depth-lead">资产库里的当前版本要从 A 更新到 B，调用超时后沿操作账和目标版本重新确认真实结果。</p>
+      <ol class="depth-chapter-steps" aria-label="本讲流程">
+      <li><details><summary><strong>保存发布意图</strong>
+        <span>操作键、预期版本与候选摘要</span></summary><p>把这次更新绑定到原版本 A、候选 B、参数摘要和同一操作键，方便超时后判断查到的是否是本次尝试。</p></details></li>
+      <li><details><summary><strong>读取历史与当前目标</strong>
+        <span>操作回执、资产库当前版本及修订序号</span></summary><p>用原操作键查提交历史，再独立读当前资产指针。回到同一版本名时，仍比较修订序号以识别中间提交。</p></details></li>
+      <li><details><summary><strong>根据提交边界选择恢复</strong>
+        <span>重用结果、续做或人工核对的决定</span></summary><p>已有匹配回执就回放；确认未提交且前置条件仍满足时按原意图重试；无法证实状态时保留未知并升级。</p></details></li>
+      <li><details><summary><strong>复读结果并留痕</strong>
+        <span>一次发布效果与可复验恢复轨迹</span></summary><p>核对最终指针、写入计数和工件摘要，记录哪些动作发生在超时前后，让下一次同键重试仍能得到一致结论。</p></details></li></ol>
+      <nav class="depth-lesson-links" aria-label="跨讲流程"><a href="lesson-51.html#flow-agent-to-delivery-stage-4">同一份 3D 道具请求，从执行到可重试交付 · 异常恢复</a></nav>
+    </section></div>
+<nav class="sequential" aria-label="相邻讲次"><a href="lesson-48.html"><span><svg class="cv-icon" data-cv-icon="arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg>上一讲</span><strong>第 48 讲 · 自动验收</strong></a><a href="lesson-50.html"><span><svg class="cv-icon" data-cv-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>下一讲</span><strong>第 50 讲 · Human-in-the-loop</strong></a></nav></div></div></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog id="original-image-viewer" aria-label="查看大图"><button type="button">关闭</button><img alt=""></dialog><script type="application/json" id="lesson-motion-data">[{"lesson":49,"id":"generation-prevents-aba","anchor":"section-6","title":"内容回到 B，旧补偿为什么仍要停？","frames":[{"label":"读取初始世代","note":"当前发布指针指向 A，世代 7。世代记录对指针做过多少次受控替换。","marks":[{"kind":"line","id":"timeline","geometry":[48,83,576,83],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"revision-0","geometry":[85,83,21],"tone":"blue","text":"A","align":"middle"},{"kind":"label","id":"version-0","geometry":[85,123],"tone":"ink","text":"世代 7","align":"middle"},{"kind":"circle","id":"revision-1","geometry":[234,83,21],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"version-1","geometry":[234,123],"tone":"muted","text":"—","align":"middle"},{"kind":"circle","id":"revision-2","geometry":[383,83,21],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"version-2","geometry":[383,123],"tone":"muted","text":"—","align":"middle"},{"kind":"circle","id":"revision-3","geometry":[532,83,21],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"version-3","geometry":[532,123],"tone":"muted","text":"—","align":"middle"},{"kind":"label","id":"head-caption","geometry":[85,38],"tone":"blue","text":"当前指针","align":"middle"},{"kind":"arrow","id":"head","geometry":[85,46,85,59],"tone":"blue","text":"","align":"middle"}]},{"label":"一次合法发布","note":"发布 B 后世代变为 8。如果此时登记了补偿，它期待当前仍是 B / 8。","marks":[{"kind":"line","id":"timeline","geometry":[48,83,576,83],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"revision-0","geometry":[85,83,21],"tone":"blue","text":"A","align":"middle"},{"kind":"label","id":"version-0","geometry":[85,123],"tone":"ink","text":"世代 7","align":"middle"},{"kind":"circle","id":"revision-1","geometry":[234,83,21],"tone":"blue","text":"B","align":"middle"},{"kind":"label","id":"version-1","geometry":[234,123],"tone":"ink","text":"世代 8","align":"middle"},{"kind":"circle","id":"revision-2","geometry":[383,83,21],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"version-2","geometry":[383,123],"tone":"muted","text":"—","align":"middle"},{"kind":"circle","id":"revision-3","geometry":[532,83,21],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"version-3","geometry":[532,123],"tone":"muted","text":"—","align":"middle"},{"kind":"label","id":"head-caption","geometry":[234,38],"tone":"blue","text":"当前指针","align":"middle"},{"kind":"arrow","id":"head","geometry":[234,46,234,59],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"saved-stem","geometry":[234,134,234,154],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"compensate","geometry":[234,176],"tone":"orange","text":"旧补偿 · B / 8","align":"middle"}]},{"label":"跨过中间修订","note":"先发布 C / 9，再一次合法发布 B / 10。内容恢复成 B，世代没有回退。","marks":[{"kind":"line","id":"timeline","geometry":[48,83,576,83],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"revision-0","geometry":[85,83,21],"tone":"blue","text":"A","align":"middle"},{"kind":"label","id":"version-0","geometry":[85,123],"tone":"ink","text":"世代 7","align":"middle"},{"kind":"circle","id":"revision-1","geometry":[234,83,21],"tone":"blue","text":"B","align":"middle"},{"kind":"label","id":"version-1","geometry":[234,123],"tone":"ink","text":"世代 8","align":"middle"},{"kind":"circle","id":"revision-2","geometry":[383,83,21],"tone":"blue","text":"C","align":"middle"},{"kind":"label","id":"version-2","geometry":[383,123],"tone":"ink","text":"世代 9","align":"middle"},{"kind":"circle","id":"revision-3","geometry":[532,83,21],"tone":"blue","text":"B","align":"middle"},{"kind":"label","id":"version-3","geometry":[532,123],"tone":"ink","text":"世代 10","align":"middle"},{"kind":"label","id":"head-caption","geometry":[532,38],"tone":"blue","text":"当前指针","align":"middle"},{"kind":"arrow","id":"head","geometry":[532,46,532,59],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"saved-stem","geometry":[234,134,234,154],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"compensate","geometry":[234,176],"tone":"orange","text":"旧补偿 · B / 8","align":"middle"}]},{"label":"拒绝过时的写入","note":"同时比较内容和世代，B / 10 不满足 B / 8。先把冲突提交给有权决定后续的人。","marks":[{"kind":"line","id":"timeline","geometry":[48,83,576,83],"tone":"muted","text":"","align":"middle"},{"kind":"circle","id":"revision-0","geometry":[85,83,21],"tone":"blue","text":"A","align":"middle"},{"kind":"label","id":"version-0","geometry":[85,123],"tone":"ink","text":"世代 7","align":"middle"},{"kind":"circle","id":"revision-1","geometry":[234,83,21],"tone":"blue","text":"B","align":"middle"},{"kind":"label","id":"version-1","geometry":[234,123],"tone":"ink","text":"世代 8","align":"middle"},{"kind":"circle","id":"revision-2","geometry":[383,83,21],"tone":"blue","text":"C","align":"middle"},{"kind":"label","id":"version-2","geometry":[383,123],"tone":"ink","text":"世代 9","align":"middle"},{"kind":"circle","id":"revision-3","geometry":[532,83,21],"tone":"blue","text":"B","align":"middle"},{"kind":"label","id":"version-3","geometry":[532,123],"tone":"ink","text":"世代 10","align":"middle"},{"kind":"label","id":"head-caption","geometry":[532,38],"tone":"blue","text":"当前指针","align":"middle"},{"kind":"arrow","id":"head","geometry":[532,46,532,59],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"saved-stem","geometry":[234,134,234,154],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"compensate","geometry":[234,176],"tone":"orange","text":"旧补偿 · B / 8","align":"middle"},{"kind":"arrow","id":"attempt","geometry":[303,171,464,171],"tone":"orange","text":"","align":"middle"},{"kind":"line","id":"match-a","geometry":[474,164,488,178],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"match-b","geometry":[474,178,488,164],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"now","geometry":[532,177],"tone":"blue","text":"B / 10","align":"middle"},{"kind":"label","id":"status","geometry":[378,225],"tone":"red","text":"B = B，8 ≠ 10","align":"middle"}]}]},{"lesson":49,"id":"recover-by-commit-side","anchor":"section-14","title":"同样是超时，先找故障落在提交线哪边","frames":[{"label":"提交前中断","note":"对照案例一：事务尚未提交。权威当前指针仍是 A / 7，原操作键没有回执。","marks":[{"kind":"label","id":"boundary-label","geometry":[327,37],"tone":"orange","text":"提交边界","align":"middle"},{"kind":"line","id":"boundary","geometry":[327,46,327,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"write-label","geometry":[44,87],"tone":"blue","text":"写入 K8","align":"start"},{"kind":"line","id":"write-timeline","geometry":[142,80,565,80],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"write-attempt","geometry":[142,80,251,80],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"failure-a","geometry":[255,73,269,87],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"failure-b","geometry":[255,87,269,73],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"record-label","geometry":[43,143],"tone":"ink","text":"权威记录","align":"start"},{"kind":"rect","id":"record","geometry":[372,107,193,71],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"record-divider","geometry":[372,143,565,143],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,132],"tone":"ink","text":"指针：A / 7","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,166],"tone":"muted","text":"回执：—","align":"middle"},{"kind":"label","id":"timeout-label","geometry":[44,225],"tone":"orange","text":"客户端一直显示超时","align":"start"}]},{"label":"查询再决定能否重放","note":"缺回执还要确认查询读一致性、故障窗口和同键保证。无法确认时保留未知，交给后续核验。","marks":[{"kind":"label","id":"boundary-label","geometry":[327,37],"tone":"orange","text":"提交边界","align":"middle"},{"kind":"line","id":"boundary","geometry":[327,46,327,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"write-label","geometry":[44,87],"tone":"blue","text":"写入 K8","align":"start"},{"kind":"line","id":"write-timeline","geometry":[142,80,565,80],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"write-attempt","geometry":[142,80,251,80],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"failure-a","geometry":[255,73,269,87],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"failure-b","geometry":[255,87,269,73],"tone":"red","text":"","align":"middle"},{"kind":"label","id":"record-label","geometry":[43,143],"tone":"ink","text":"权威记录","align":"start"},{"kind":"rect","id":"record","geometry":[372,107,193,71],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"record-divider","geometry":[372,143,565,143],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,132],"tone":"ink","text":"指针：A / 7","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,166],"tone":"muted","text":"回执：—","align":"middle"},{"kind":"arrow","id":"lookup","geometry":[138,222,535,222],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"lookup-text","geometry":[339,213],"tone":"blue","text":"同键查询 K8","align":"middle"},{"kind":"label","id":"reply","geometry":[550,247],"tone":"orange","text":"未找到","align":"end"}]},{"label":"提交后中断","note":"对照案例二：指针与回执已经提交，客户端却仍超时。只看界面无法区分两个案例。","marks":[{"kind":"label","id":"boundary-label","geometry":[327,37],"tone":"orange","text":"提交边界","align":"middle"},{"kind":"line","id":"boundary","geometry":[327,46,327,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"write-label","geometry":[44,87],"tone":"blue","text":"写入 K8","align":"start"},{"kind":"line","id":"write-timeline","geometry":[142,80,565,80],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"write-attempt","geometry":[142,80,403,80],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"failure-a","geometry":[407,73,421,87],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"failure-b","geometry":[407,87,421,73],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"committed-dot","geometry":[327,80,6],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"record-label","geometry":[43,143],"tone":"ink","text":"权威记录","align":"start"},{"kind":"rect","id":"record","geometry":[372,107,193,71],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"record-divider","geometry":[372,143,565,143],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,132],"tone":"teal","text":"指针：B / 8","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,166],"tone":"teal","text":"回执：K8","align":"middle"},{"kind":"label","id":"timeout-label","geometry":[44,225],"tone":"orange","text":"客户端一直显示超时","align":"start"}]},{"label":"取原回执并核对目标","note":"以 K8 读取当前权威回执，对照请求摘要、当时的提交范围与当前指针。这里无需再产生发布效果。","marks":[{"kind":"label","id":"boundary-label","geometry":[327,37],"tone":"orange","text":"提交边界","align":"middle"},{"kind":"line","id":"boundary","geometry":[327,46,327,175],"tone":"orange","text":"","align":"middle"},{"kind":"label","id":"write-label","geometry":[44,87],"tone":"blue","text":"写入 K8","align":"start"},{"kind":"line","id":"write-timeline","geometry":[142,80,565,80],"tone":"muted","text":"","align":"middle"},{"kind":"arrow","id":"write-attempt","geometry":[142,80,403,80],"tone":"blue","text":"","align":"middle"},{"kind":"line","id":"failure-a","geometry":[407,73,421,87],"tone":"red","text":"","align":"middle"},{"kind":"line","id":"failure-b","geometry":[407,87,421,73],"tone":"red","text":"","align":"middle"},{"kind":"circle","id":"committed-dot","geometry":[327,80,6],"tone":"teal","text":"","align":"middle"},{"kind":"label","id":"record-label","geometry":[43,143],"tone":"ink","text":"权威记录","align":"start"},{"kind":"rect","id":"record","geometry":[372,107,193,71],"tone":"neutral","text":"","align":"middle"},{"kind":"line","id":"record-divider","geometry":[372,143,565,143],"tone":"muted","text":"","align":"middle"},{"kind":"label","id":"pointer","geometry":[469,132],"tone":"teal","text":"指针：B / 8","align":"middle"},{"kind":"label","id":"receipt","geometry":[469,166],"tone":"teal","text":"回执：K8","align":"middle"},{"kind":"arrow","id":"lookup","geometry":[138,222,535,222],"tone":"blue","text":"","align":"middle"},{"kind":"label","id":"lookup-text","geometry":[339,213],"tone":"blue","text":"同键查询 K8","align":"middle"},{"kind":"label","id":"reply","geometry":[550,247],"tone":"teal","text":"原回执","align":"end"}]}]}]</script><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

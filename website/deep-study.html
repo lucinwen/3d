@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>进阶学习 · 3D AI Data Academy</title>
+<link rel="stylesheet" href="assets/reader.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><script src="assets/course-visual/reader.js" defer></script></head><body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉">
+<a href="index.html#course-map"><svg class="cv-icon" data-cv-icon="route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg>课程地图</a><a href="visual-labs.html#connected-visuals"><svg class="cv-icon" data-cv-icon="circle-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></svg>交互图解</a>
+</nav></div></header>
+<main id="main" class="depth-study">
+  <header class="depth-study-hero">
+    <h1>进阶学习</h1>
+    <p>按主题找公开课程、原作者文章和项目文档。先做本课的图解，再按每条资源下的练习检查理解。外部资源需要联网。</p>
+    <p data-role-workbench><a href="role-map.html">岗位知识地图</a> · <a href="hairdeck.html">发片拟合与 HairDeck</a></p><nav aria-label="进阶路线"><a href="#learn-rendering">从三维顶点到一帧画面</a><a href="#learn-mesh-to-material">从网格、UV 到 PBR 材质</a><a href="#learn-camera-to-novel-view">从相机投影到多视图与新视角合成</a><a href="#learn-diffusion-for-3d">从扩散模型到文本与单图生成 3D</a><a href="#learn-reproducible-3d-data">从 3D 数据采集到可复跑的发布包</a><a href="#learn-evaluation-evidence">从单项指标到可解释的评测结论</a><a href="#learn-character-to-engine">从角色骨架与形变到引擎验收</a><a href="#learn-procedural-scene">从程序化摆放到场景可达性</a><a href="#learn-reliable-agent-workflow">从工具调用到可恢复的资产验收流程</a></nav>
+  </header>
+        <section class="depth-path" id="learn-rendering">
+          <h2>从三维顶点到一帧画面</h2><p class="depth-lead">用 GAMES101 第 8 讲建立整张管线地图，再回看第 3–7、9 讲补齐推导。每看一段，就回到第 5 讲的同一场景检查一个中间结果。</p><a class="cv-preview-link" href="lesson-05.html#visual-05-1"><img src="assets/course-visual/visual-05-1.svg" alt="" loading="lazy" decoding="async"><span>三种阴影缺陷从固定机位对照</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-02.html">第 2 讲</a><a href="lesson-03.html">第 3 讲</a><a href="lesson-04.html">第 4 讲</a><a href="lesson-05.html">第 5 讲</a><a href="lesson-06.html">第 6 讲</a><a href="lesson-05.html#pipeline-walkthrough">打开整条渲染管线</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">B 站 · 中文</p>
+          <h3><a href="https://www.bilibili.com/video/BV1X7411F744/?p=8&amp;t=2017" rel="noreferrer">GAMES101 第 8 讲 · 图形管线与纹理映射</a></h3>
+          <p>约 33:37 进入管线总图。记下顶点流、三角形流、片元流和帧缓冲之间的交接，再看后半段的纹理映射。</p><p><strong>动手</strong> 关掉实验的深度测试，观察哪些中间结果仍然相同，以及最终像素为何换了归属。</p></li>
+          <li><p class="depth-resource-kind">公开课 · 课件</p>
+          <h3><a href="https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html" rel="noreferrer">闫令琪 · GAMES101 官方课程主页</a></h3>
+          <p>按第 3–4 讲变换、第 5–6 讲光栅化与 Z-buffer、第 7–9 讲着色与纹理的顺序补课。第 8 讲第 23 页是汇总流程。</p><p><strong>动手</strong> 为同一个顶点写下模型、世界、相机、裁剪、NDC 和屏幕位置，标出何时做透视除法。</p></li>
+          <li><p class="depth-resource-kind">B 站 · 中文</p>
+          <h3><a href="https://www.bilibili.com/video/BV1X7411F744/?p=9" rel="noreferrer">GAMES101 第 9 讲 · 重心坐标与纹理采样</a></h3>
+          <p>关注三角形内属性插值、纹理放大与缩小。联系第 5 讲的 UV 读数，以及几何边缘和纹理内部两种走样。</p><p><strong>动手</strong> 画一张倾斜的棋盘格，分别用屏幕线性插值和透视正确插值算一个 UV，比较采样位置。</p></li>
+          <li><p class="depth-resource-kind">YouTube · 英文</p>
+          <h3><a href="https://www.youtube.com/watch?v=yyJ-hdISgnw" rel="noreferrer">Sebastian Lague · Coding Adventure: Software Rasterizer</a></h3>
+          <p>从 15:34 看透视和视野角，19:22 看深度缓冲，40:35 看近平面裁剪。视频以软件光栅化器串起实现。</p><p><strong>动手</strong> 在本课实验保存深度开关两种结果。再用视频的配套光栅化器让三角形穿过近平面，记录裁剪生成的顶点。</p></li>
+          <li><p class="depth-resource-kind">技术教程 · 英文</p>
+          <h3><a href="https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/perspective-correct-interpolation-vertex-attributes.html" rel="noreferrer">Scratchapixel · 透视正确插值</a></h3>
+          <p>走完属性除以深度、插值倒数、再做除法的推导。对照本讲齐次坐标形式，确认文中的相机深度与实验中 w 的对应约定。</p><p><strong>动手</strong> 先令三个顶点的 w 相同，再改其中一个，验证透视正确 UV 何时退化为屏幕线性 UV。</p></li>
+          <li><p class="depth-resource-kind">编程作业</p>
+          <h3><a href="https://games-cn.org/forums/topic/graphics-intro-hw2/" rel="noreferrer">GAMES101 作业 2 · 三角形光栅化</a></h3>
+          <p>用课程提供的框架练像素覆盖、重叠三角形和深度比较。写作业前先明确当前实现中的深度量和比较方向。</p><p><strong>动手</strong> 列出中心像素的两条候选片元记录，写下深度值、比较结果、颜色缓冲写入值。</p></li>
+          <li><p class="depth-resource-kind">B 站 · 中文</p>
+          <h3><a href="https://www.bilibili.com/video/BV1YK4y1T7yY/?p=3" rel="noreferrer">GAMES202 · 实时阴影</a></h3>
+          <p>有了单趟管线再看第 3 讲的 Shadow Mapping 和软阴影，区分光源空间投影与相机空间投影。</p><p><strong>动手</strong> 画两趟渲染的资源依赖，给相机着色阶段读取的阴影贴图标出生产者。</p></li>
+          <li><p class="depth-resource-kind">官方文档 · 英文</p>
+          <h3><a href="https://github.com/baldurk/renderdoc/blob/v1.x/docs/how/how_inspect_pixel.rst" rel="noreferrer">RenderDoc · 检查一个像素</a></h3>
+          <p>看 Pixel Context 与 Pixel History，理解如何从渲染目标上的一个异常像素回查影响它的事件。功能可用性取决于图形 API。</p><p><strong>动手</strong> 对一次本地帧捕获，记下目标像素的绘制事件、深度测试结果及写入前后颜色。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-mesh-to-material">
+          <h2>从网格、UV 到 PBR 材质</h2><p class="depth-lead">用同一个模型追踪接缝、贴图坐标和着色参数，练习判断一个外观问题应该回到哪份数据检查。</p><a class="cv-preview-link" href="lesson-02.html#visual-02-1"><img src="assets/course-visual/visual-02-1.svg" alt="" loading="lazy" decoding="async"><span>共用网格边、UV 接缝与棋盘拉伸</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-01.html">第 1 讲</a><a href="lesson-02.html">第 2 讲</a><a href="lesson-03.html">第 3 讲</a><a href="lesson-04.html">第 4 讲</a><a href="lesson-07.html">第 7 讲</a><a href="lesson-16.html">第 16 讲</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">YouTube 视频</p>
+          <h3><a href="https://www.youtube.com/watch?v=Y7M-B6xnaEM" rel="noreferrer">Blender 官方 · UV Unwrapping</a></h3>
+          <p>看 Blender 2.80 基础课里标记接缝和展开的演示，也可在较新版本里用同名操作跟做。观察一条 3D 边如何成为两条 UV 岛边界。</p><p><strong>动手</strong> 给圆柱分别做有侧缝和无侧缝的展开，贴上棋盘格，标出接缝和最明显的拉伸区域。</p></li>
+          <li><p class="depth-resource-kind">行业规范</p>
+          <h3><a href="https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material" rel="noreferrer">Khronos · glTF 2.0 Specification</a></h3>
+          <p>对读 Meshes 和 Metallic-Roughness Material，追踪 primitive 上的 TEXCOORD_n 如何被材质的 texCoord 引用，以及基础色和金属粗糙度贴图各自的编码。</p><p><strong>动手</strong> 导出一个带贴图的 .gltf，在 JSON 里沿 primitive → material → texture → image 找到图像，核对粗糙度在 G 通道、金属度在 B 通道。</p></li>
+          <li><p class="depth-resource-kind">技术文档</p>
+          <h3><a href="https://google.github.io/filament/main/filament.html" rel="noreferrer">Google Filament · Physically Based Rendering</a></h3>
+          <p>读第 4 节 Material system 的标准材质，配合第 4.6 节的 GLSL 看 GGX 分布、可见性项和 Fresnel 项分别负责什么。</p><p><strong>动手</strong> 固定光源、曝光和基色，渲染两行材质球。第一行固定金属度只改粗糙度，第二行固定粗糙度只改金属度，分别比较高光宽度和高光颜色。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-camera-to-novel-view">
+          <h2>从相机投影到多视图与新视角合成</h2><p class="depth-lead">从图像测量、相机位姿和稀疏点出发，再看 NeRF、3DGS 各自存什么、怎样渲染、怎样评测。</p><a class="cv-preview-link" href="lesson-10.html#visual-10-1"><img src="assets/course-visual/visual-10-1.svg" alt="" loading="lazy" decoding="async"><span>重复纹理的候选对应如何被 RANSAC 筛选</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-06.html">第 6 讲</a><a href="lesson-10.html">第 10 讲</a><a href="lesson-11.html">第 11 讲</a><a href="lesson-12.html">第 12 讲</a><a href="lesson-29.html">第 29 讲</a><a href="lesson-10.html#flow-reconstruction-to-mesh">同一把木椅，从照片到可编辑网格 · 图解</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">开放教材</p>
+          <h3><a href="https://szeliski.org/Book/" rel="noreferrer">Richard Szeliski · Computer Vision: Algorithms and Applications（第 2 版）</a></h3>
+          <p>先读第 2 章的投影相机，再看第 11 章的三角化与运动恢复结构（SfM）。重点区分标定相机时的已知量、从图像估计的未知量和尺度自由度。</p><p><strong>动手</strong> 画一对平行针孔相机，用同一个三维点算两幅图的横坐标。把基线和场景坐标同时乘 2，再检查横坐标是否变化。</p></li>
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://colmap.github.io/format.html#images-txt" rel="noreferrer">COLMAP · Output Format</a></h3>
+          <p>联读 cameras.txt、images.txt 和 points3D.txt。确认四元数及平移定义世界到相机的变换，区分平移向量和世界坐标中的相机中心。</p><p><strong>动手</strong> 从示例中的一个已注册相机求相机中心 C = −Rᵀt，再把 C 代回 R C + t，检查输出是否为零向量。</p></li>
+          <li><p class="depth-resource-kind">原作者项目与视频</p>
+          <h3><a href="https://www.matthewtancik.com/nerf" rel="noreferrer">Mildenhall 等 · NeRF（含 ECCV 技术报告）</a></h3>
+          <p>从 Overview Video 区打开 ECCV Technical Talk，再对照 Method 图看 3D 位置、视线方向、密度和颜色如何进入体渲染。</p><p><strong>动手</strong> 手算一条射线上两个样点的颜色权重。令第一个样点完全不透明，再检查第二个样点对输出的贡献。</p></li>
+          <li><p class="depth-resource-kind">原作者项目与视频</p>
+          <h3><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" rel="noreferrer">Inria GraphDeco · 3D Gaussian Splatting</a></h3>
+          <p>先看原作者演示，再从论文的模型与快速光栅化部分追踪稀疏点初始化、各向异性高斯投影、按可见性顺序合成颜色。</p><p><strong>动手</strong> 画出两个重叠的半透明高斯足迹，交换它们的前后顺序，手算中心像素的颜色，解释哪些输入决定两次输出的差异。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-diffusion-for-3d">
+          <h2>从扩散模型到文本与单图生成 3D</h2><p class="depth-lead">比较生成过程里能直接约束的观测信息，以及由模型先验补全的部分。</p><a class="cv-preview-link" href="lesson-14.html#visual-14-1"><img src="assets/course-visual/visual-14-1.svg" alt="" loading="lazy" decoding="async"><span>用固定输入和噪声对照两种加噪调度</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-08.html">第 8 讲</a><a href="lesson-09.html">第 9 讲</a><a href="lesson-13.html">第 13 讲</a><a href="lesson-14.html">第 14 讲</a><a href="lesson-15.html">第 15 讲</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">原始论文与作者视频</p>
+          <h3><a href="https://openaccess.thecvf.com/content_CVPR_2019/html/Park_DeepSDF_Learning_Continuous_Signed_Distance_Functions_for_Shape_Representation_CVPR_2019_paper.html" rel="noreferrer">Park 等 · DeepSDF</a></h3>
+          <p>看论文的 SDF 表示与 auto-decoder 部分，区分潜向量、待查询三维点、预测距离和零等值面。论文页附作者视频。</p><p><strong>动手</strong> 给半径为 1 的球选球内、球面、球外三点，分别写出距离符号；再画一条采样边，标出正负值之间的零交叉。</p></li>
+          <li><p class="depth-resource-kind">原始论文</p>
+          <h3><a href="https://arxiv.org/abs/2006.11239" rel="noreferrer">Ho 等 · Denoising Diffusion Probabilistic Models</a></h3>
+          <p>读第 2 节 Background 和第 3.2 节关于反向过程的推导，配合算法 1 和算法 2 看训练时如何构造带噪图像、采样时怎样反复去噪。</p><p><strong>动手</strong> 画两条箭头链，一条从真实样本加噪，另一条从随机噪声采样出图。分别写下每条链里已知的量和网络预测的量。</p></li>
+          <li><p class="depth-resource-kind">原作者项目</p>
+          <h3><a href="https://dreamfusion3d.github.io/" rel="noreferrer">Poole 等 · DreamFusion</a></h3>
+          <p>看 How does DreamFusion work 和 Mesh exports。把可微渲染、二维扩散先验给出的梯度、三维表示更新、网格提取连起来。</p><p><strong>动手</strong> 沿一个训练步标出相机、渲染器、扩散模型和三维参数，分别圈出固定的部分与会被更新的部分。</p></li>
+          <li><p class="depth-resource-kind">原作者项目</p>
+          <h3><a href="https://zero123.cs.columbia.edu/" rel="noreferrer">Liu 等 · Zero-1-to-3</a></h3>
+          <p>对照 Method 图的左右两半，区分条件扩散生成新视角和利用先验优化三维表示的两个任务。</p><p><strong>动手</strong> 选择一张只见正面的输入图，列出两种都说得通的背面结构，并写明还需要哪种新观测才能区分。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-reproducible-3d-data">
+          <h2>从 3D 数据采集到可复跑的发布包</h2><p class="depth-lead">沿一批资产补齐原始证据、使用条件、派生关系和渲染样本的对应键，再检查另一人能否复现同一批结果。</p><a class="cv-preview-link" href="lesson-25.html#visual-25-1"><img src="assets/course-visual/visual-25-1.svg" alt="" loading="lazy" decoding="async"><span>三个样本的流水线证据分别落到哪里</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-17.html">第 17 讲</a><a href="lesson-18.html">第 18 讲</a><a href="lesson-19.html">第 19 讲</a><a href="lesson-20.html">第 20 讲</a><a href="lesson-21.html">第 21 讲</a><a href="lesson-22.html">第 22 讲</a><a href="lesson-23.html">第 23 讲</a><a href="lesson-24.html">第 24 讲</a><a href="lesson-25.html">第 25 讲</a><a href="lesson-25.html#flow-dataset-release">同一件资产，从原始采集到可追溯数据集 · 图解</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">数据项目</p>
+          <h3><a href="https://objaverse.allenai.org/docs/objaverse-1.0/" rel="noreferrer">Allen AI 与 UW · Objaverse 1.0 API</a></h3>
+          <p>看 Loading Annotations 和 Filtering 示例，观察源标识、文字标签与文件之间的关系，逐条核对许可字段和来源地址。</p><p><strong>动手</strong> 为 5 个对象做小清单，保留原始 UID、来源、许可字段和待核对项，并标出描述与实际模型需要人工复核的位置。</p></li>
+          <li><p class="depth-resource-kind">原始论文</p>
+          <h3><a href="https://arxiv.org/abs/1803.09010" rel="noreferrer">Gebru 等 · Datasheets for Datasets</a></h3>
+          <p>选读 Composition、Collection Process、Preprocessing/Cleaning/Labeling。把论文的问题转换成发布前必须能追到证据的字段。</p><p><strong>动手</strong> 为同一批数据写一页 datasheet，给每条清洗规则配一个保留样本和一个剔除样本，注明规则版本。</p></li>
+          <li><p class="depth-resource-kind">官方规范</p>
+          <h3><a href="https://openlineage.io/docs/spec/object-model/" rel="noreferrer">OpenLineage · Object Model</a></h3>
+          <p>读 Dataset、Job、Run 和 Facets，区分逻辑任务定义、一次运行和数据版本，也看输入输出如何在运行事件里连接。</p><p><strong>动手</strong> 为一次去重重跑画输入集 → Run → 输出集，分别标出数据快照、规则版本、运行 ID 和被剔除资产的记录位置。</p></li>
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://dlr-rm.github.io/BlenderProc/docs/tutorials/writer.html" rel="noreferrer">BlenderProc · Writer</a></h3>
+          <p>对比 HDF5 每帧打包、COCO 实例分割和 BOP 输出，找到 RGB、深度、实例标注及相机内外参分别存放在哪里。</p><p><strong>动手</strong> 为三帧测试数据建立帧 ID、相机 ID 和资产 ID 的对应表。人为调换两帧深度文件，设计一项能抓到错配的校验。</p></li>
+          <li><p class="depth-resource-kind">原始论文</p>
+          <h3><a href="https://arxiv.org/abs/1604.03540" rel="noreferrer">Shrivastava 等 · Online Hard Example Mining</a></h3>
+          <p>读以当前模型损失挑候选的在线采样步骤。把检测论文里的候选区域和本课的 3D 资产家族一一写明，再设计人工复核。</p><p><strong>动手</strong> 对一份高损失记录标出同物变体、错标和真正模型缺陷。分别计算筛选前条数和去重后可补采的家族数。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-evaluation-evidence">
+          <h2>从单项指标到可解释的评测结论</h2><p class="depth-lead">用同一组候选结果分别审视几何、图文匹配和配对统计，说明每项分数能支撑哪条结论。</p><a class="cv-preview-link" href="lesson-27.html#visual-27-1"><img src="assets/course-visual/visual-27-1.svg" alt="" loading="lazy" decoding="async"><span>完整椅、缺横梁和多碎片各要查哪一边</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-26.html">第 26 讲</a><a href="lesson-27.html">第 27 讲</a><a href="lesson-28.html">第 28 讲</a><a href="lesson-29.html">第 29 讲</a><a href="lesson-30.html">第 30 讲</a><a href="lesson-31.html">第 31 讲</a><a href="lesson-32.html">第 32 讲</a><a href="lesson-33.html">第 33 讲</a><a href="lesson-26.html#flow-benchmark-to-decision">同一批模型输出，从评测到上线决策 · 图解</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">原始论文</p>
+          <h3><a href="https://storage.googleapis.com/t2-downloads/paper/tanks-and-temples.pdf" rel="noreferrer">Knapitsch 等 · Tanks and Temples 评测协议</a></h3>
+          <p>读 Alignment、Cropping 和 Measures。检查重建与参考如何对齐和裁剪，以及怎样用距离阈值定义 precision、recall 和 F-score。</p><p><strong>动手</strong> 从预测点云抹去椅子的一根支撑梁，固定对齐、采样和距离阈值，再分别预测 precision、recall 会怎么变化。</p></li>
+          <li><p class="depth-resource-kind">研究博客</p>
+          <h3><a href="https://openai.com/index/clip/" rel="noreferrer">OpenAI · CLIP: Connecting text and images</a></h3>
+          <p>看图文对比学习图和局限性中的系统性计数困难，分辨图文整体匹配与约束逐项满足。</p><p><strong>动手</strong> 给同一张椅子图打两次图文匹配分，描述分别要求四条腿和三条腿，再按图人工点数，写出各自可以回答的问题。</p></li>
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html" rel="noreferrer">SciPy · Bootstrap confidence interval</a></h3>
+          <p>看 paired 参数和配对样本示例，理解同一资产上的两种方法为何应共享重采样索引。如果多个视角属于同一个资产，先确定资产层的统计单元。</p><p><strong>动手</strong> 用同一批资产的旧、新方法分数求每个资产的差值，按资产重采样差值均值，报告区间并记录种子。</p></li>
+          <li><p class="depth-resource-kind">工程教材</p>
+          <h3><a href="https://sre.google/workbook/implementing-slos/" rel="noreferrer">Google SRE Workbook · Implementing SLOs</a></h3>
+          <p>读如何定义可计数的好事件、有效事件和目标窗口。用第 33 讲的请求、尝试、验收三类记录分别定义业务和工具指标。</p><p><strong>动手</strong> 取五张含重试、未到期和超时的工单，以同一观察时刻计算首次通过率、到期按时率和总交付率，给出各自分母。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-character-to-engine">
+          <h2>从角色骨架与形变到引擎验收</h2><p class="depth-lead">沿同一个角色检查骨架、蒙皮、动画和形态目标如何从制作端传到 Unreal，再用可重现的极限姿势验收。</p><a class="cv-preview-link" href="lesson-35.html#visual-35-1"><img src="assets/course-visual/visual-35-1.svg" alt="" loading="lazy" decoding="async"><span>同一姿态的三种袖口</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-34.html">第 34 讲</a><a href="lesson-35.html">第 35 讲</a><a href="lesson-36.html">第 36 讲</a><a href="lesson-37.html">第 37 讲</a><a href="lesson-38.html">第 38 讲</a><a href="lesson-39.html">第 39 讲</a><a href="lesson-42.html">第 42 讲</a><a href="lesson-39.html#flow-character-to-engine">同一个持剑角色，从绑定到引擎验收 · 图解</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine" rel="noreferrer">Epic Games · FBX Skeletal Mesh Pipeline</a></h3>
+          <p>聚焦三角化、蒙皮网格、骨架、LOD 与导入部分。按实际使用的 Unreal 版本确认导出和导入选项。</p><p><strong>动手</strong> 导入一个两骨骼长条，核对骨骼层级和默认姿势，在 0°、45°、90° 截图标记折弯处的形变差异。</p></li>
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine" rel="noreferrer">Epic Games · FBX Morph Target Pipeline</a></h3>
+          <p>重点看形态目标命名、同骨骼网格一并导入、引擎里预览和验证结果的步骤。</p><p><strong>动手</strong> 导入一个单独的眨眼目标，分别检查权重 0、0.5、1 时的局部顶点位置，再叠加转头动画看闭眼形变是否稳定。</p></li>
+          <li><p class="depth-resource-kind">行业规范</p>
+          <h3><a href="https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.md" rel="noreferrer">VRM · Spring Bone 1.0</a></h3>
+          <p>看 joints、colliders 与 colliderGroups 的关系，追踪发束各关节如何引用一组肩部碰撞代理。</p><p><strong>动手</strong> 画一条双关节发束，把肩部球体和躯干胶囊分到不同组，列出发束引用的组及漏挂代理后可能出现的穿插。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-procedural-scene">
+          <h2>从程序化摆放到场景可达性</h2><p class="depth-lead">沿同一座庭院，追踪候选物体、碰撞几何和导航数据。再为关卡里的钥匙门记录任务状态。</p><a class="cv-preview-link" href="lesson-41.html#visual-41-1"><img src="assets/course-visual/visual-41-1.svg" alt="" loading="lazy" decoding="async"><span>路网搜索与平面视线各有输入</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-40.html">第 40 讲</a><a href="lesson-41.html">第 41 讲</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine" rel="noreferrer">Epic Games · Unreal PCG 框架</a></h3>
+          <p>看 PCG Points 与 Graph，沿采样、过滤和实例化读调试数据。将地面候选与最终带碰撞的实例逐个对应。</p><p><strong>动手</strong> 给庭院放几只花盆，保留候选点、过滤前后数量和最终实例位置。只改禁放区，核对哪些点被排除。</p></li>
+          <li><p class="depth-resource-kind">官方文档</p>
+          <h3><a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/navigation-system-in-unreal-engine" rel="noreferrer">Epic Games · Unreal Navigation System</a></h3>
+          <p>先读碰撞几何生成导航网格和导航多边形成本，再看非连续区域间的连接。关卡钥匙状态由游戏规则另行加入搜索。</p><p><strong>动手</strong> 分别绘制窄门的导航连通图和带钥匙条件的状态图，找出空间连通却暂时无法通行的边。</p></li></ol>
+        </section>
+        <section class="depth-path" id="learn-reliable-agent-workflow">
+          <h2>从工具调用到可恢复的资产验收流程</h2><p class="depth-lead">拿一次网格验收任务串起工具契约、独立核验、超时重试和人工接手。</p><a class="cv-preview-link" href="lesson-49.html#visual-49-1"><img src="assets/course-visual/visual-49-1.svg" alt="" loading="lazy" decoding="async"><span>同样超时后的三条对账路径</span></a>
+          <nav class="depth-lesson-links" aria-label="对应讲次与图解"><a href="lesson-43.html">第 43 讲</a><a href="lesson-44.html">第 44 讲</a><a href="lesson-45.html">第 45 讲</a><a href="lesson-46.html">第 46 讲</a><a href="lesson-47.html">第 47 讲</a><a href="lesson-48.html">第 48 讲</a><a href="lesson-49.html">第 49 讲</a><a href="lesson-50.html">第 50 讲</a><a href="lesson-51.html">第 51 讲</a><a href="lesson-51.html#flow-agent-to-delivery">同一份 3D 道具请求，从执行到可重试交付 · 图解</a></nav>
+          <ol class="depth-resources">
+          <li><p class="depth-resource-kind">官方规范</p>
+          <h3><a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools" rel="noreferrer">Model Context Protocol · Tools（2025-11-25 版）</a></h3>
+          <p>对照工具发现和调用、输入输出 Schema、结构化结果与错误示例，理解未知工具与工具执行失败会怎样返回。</p><p><strong>动手</strong> 给网格校验工具写最小输入输出 Schema，准备正常结果、文件不能读取和工具名拼写错误三组测试，分别断言响应类型。</p></li>
+          <li><p class="depth-resource-kind">工程博客</p>
+          <h3><a href="https://www.anthropic.com/research/building-effective-agents" rel="noreferrer">Anthropic · Building effective AI agents</a></h3>
+          <p>先读 workflows 与 agents 的定义，再读 prompt chaining 和 evaluator-optimizer，把每一跳的输入、退出条件和评价信号标进自己的流程。</p><p><strong>动手</strong> 把一次资产验收画成三步流程，标出可用程序规则核验的字段，以及规则通过后仍需要人工判断的外观项。</p></li>
+          <li><p class="depth-resource-kind">工程博客 PDF</p>
+          <h3><a href="https://d1.awsstatic.com/builderslibrary/pdfs/making-retries-safe-with-idempotent-apis-malcolm-featonby.pdf" rel="noreferrer">AWS Builders’ Library · Making retries safe with idempotent APIs</a></h3>
+          <p>读 Retries and semantic equivalence 与同一请求 ID 表示不同意图的讨论，梳理调用方超时和真实写入状态的关系。</p><p><strong>动手</strong> 模拟发布成功但返回超时，用相同请求 ID 和参数重试并检查只有一份成品，再用相同 ID 提交不同参数验证冲突。</p></li></ol>
+        </section>
+</main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer>
+<dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

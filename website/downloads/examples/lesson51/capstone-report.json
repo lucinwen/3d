@@ -1,0 +1,119 @@
+{
+  "alternate": {
+    "status": "POINTER_CONFLICT"
+  },
+  "fixture": "synthetic bow blank as an OBJ file with independent contract",
+  "phase_exit_codes": {
+    "commit_without_ack": 75,
+    "new_process_resume": 0,
+    "prepare": 0
+  },
+  "prior_approval": {
+    "status": "APPROVAL_MISMATCH"
+  },
+  "readback": {
+    "artifact_sha256": "5d204de72de3ed66dd00bf56aebda5eb8e05ebef9f466aeb7881e23005e9d033",
+    "epoch": 1,
+    "receipt_count": 1,
+    "scope": "local-stage/bow-blank"
+  },
+  "repaired": {
+    "artifact_sha256": "5d204de72de3ed66dd00bf56aebda5eb8e05ebef9f466aeb7881e23005e9d033",
+    "axes": "right-handed XYZ, Z up",
+    "contract_sha256": "ec7d209b982d55d56fc19ea672c717673a9cfbefe47613be96e778c2e7ceee7b",
+    "landmarks": {
+      "grip": {
+        "error_m": 0.0007,
+        "position_m": [
+          0.0007,
+          0.0,
+          0.0
+        ]
+      },
+      "lower_tip": {
+        "error_m": 0.0007,
+        "position_m": [
+          -0.0793,
+          0.0,
+          -0.65
+        ]
+      },
+      "upper_tip": {
+        "error_m": 0.0007,
+        "position_m": [
+          -0.0793,
+          0.0,
+          0.65
+        ]
+      }
+    },
+    "pass": true,
+    "rules": {
+      "closed_oriented_fixture": true,
+      "grip": true,
+      "span": true,
+      "tip_positions": true
+    },
+    "ruleset": "bow-local-qa/1",
+    "span_m": 1.3,
+    "triangles": 36,
+    "units": "m",
+    "vertices": 20
+  },
+  "replay": {
+    "receipt": {
+      "after_epoch": 1,
+      "approval_sha256": "e9557245daefe232fd4008f8cadbca3f2c4df88099c2dc3813f68decf622e8e1",
+      "artifact_sha256": "5d204de72de3ed66dd00bf56aebda5eb8e05ebef9f466aeb7881e23005e9d033",
+      "before_epoch": 0,
+      "contract_sha256": "ec7d209b982d55d56fc19ea672c717673a9cfbefe47613be96e778c2e7ceee7b",
+      "op_key": "691b29fb190e877eac4f75d2c92bdc9e7e5f8bb548805b74d00ad0237da65675",
+      "qa_sha256": "62601e153d76f4609cb18db22b12cd68b21c32de9742bf6b4bf9100b64c392ea",
+      "scope": "local-stage/bow-blank"
+    },
+    "status": "REUSED_RECEIPT"
+  },
+  "source": {
+    "artifact_sha256": "4d84f7502c7f7e701d02c272d093964fbe067137ced4a2d67d51e31085955989",
+    "axes": "right-handed XYZ, Z up",
+    "contract_sha256": "ec7d209b982d55d56fc19ea672c717673a9cfbefe47613be96e778c2e7ceee7b",
+    "landmarks": {
+      "grip": {
+        "error_m": 0.019,
+        "position_m": [
+          0.019,
+          0.0,
+          0.0
+        ]
+      },
+      "lower_tip": {
+        "error_m": 0.019,
+        "position_m": [
+          -0.061,
+          0.0,
+          -0.65
+        ]
+      },
+      "upper_tip": {
+        "error_m": 0.019,
+        "position_m": [
+          -0.061,
+          0.0,
+          0.65
+        ]
+      }
+    },
+    "pass": false,
+    "rules": {
+      "closed_oriented_fixture": true,
+      "grip": false,
+      "span": true,
+      "tip_positions": false
+    },
+    "ruleset": "bow-local-qa/1",
+    "span_m": 1.3,
+    "triangles": 36,
+    "units": "m",
+    "vertices": 20
+  }
+}

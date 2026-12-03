@@ -1,0 +1,9 @@
+flowchart LR
+  accTitle: 同一份脸部网格在关卡中被两次使用
+  mesh["mesh_466 · 一份脸部网格"]
+  face["StaticMeshActor_33"]
+  outline["StaticMeshActor_0"]
+  faceMat["MI_Fufu_Face → M_CharacterFace"]
+  outlineMat["MI_Fufu_OL_Face → M_Outline"]
+  mesh --> face --> faceMat
+  mesh --> outline --> outlineMat

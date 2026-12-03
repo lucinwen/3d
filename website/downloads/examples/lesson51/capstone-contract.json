@@ -1,0 +1,17 @@
+{
+  "fixture_id": "bow-local-051/v1",
+  "scope": "local-stage/bow-blank",
+  "units": "m",
+  "axes": "right-handed XYZ, Z up",
+  "ruleset": "bow-local-qa/1",
+  "grip_tolerance_m": 0.001,
+  "expected_span_m": 1.3,
+  "span_tolerance_m": 0.000001,
+  "landmarks": {
+    "lower_tip": {"indices_one_based": [1, 2, 3, 4], "reference_m": [-0.08, 0, -0.65]},
+    "grip": {"indices_one_based": [9, 10, 11, 12], "reference_m": [0, 0, 0]},
+    "upper_tip": {"indices_one_based": [17, 18, 19, 20], "reference_m": [-0.08, 0, 0.65]}
+  },
+  "allowed_repair_translation_m": [-0.0183, 0, 0],
+  "expected_initial_epoch": 0
+}

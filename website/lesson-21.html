@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="面向 3D AI Data、模型评测与技术美术的系统课程。"><title>第二十一讲：Data Versioning &amp; Data Lineage · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/reader.css"><script src="assets/reader.js" defer></script><link rel="stylesheet" href="assets/course-motion.css"><link rel="stylesheet" href="assets/course-depth.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/math-lab/reader.css"><script src="assets/course-motion.js" defer></script><script src="assets/course-visual/reader.js" defer></script><link rel="stylesheet" href="assets/web-archive.css"></head><body class="lesson-page"><a class="skip" href="#main">跳到主要内容</a><header class="topbar"><div><a class="brand" href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#course-map">课程地图</a><a href="fundamentals.html">基础手册</a><a href="visual-labs.html">交互图解</a><a href="https://github.com/lucinwen/3d" rel="noreferrer">课程仓库</a></nav></div></header><main id="main" data-lesson="21" data-lesson-title="Data Versioning &amp; Data Lineage"><header class="lesson-hero" data-course="3"><div class="reading-meta"><nav aria-label="所在位置"><a href="index.html#course-map">课程地图</a><span aria-hidden="true">/</span><a href="index.html#course-3">数据生产与 QA</a></nav><label class="lesson-navigator"><span>跳转到讲次</span><select aria-label="跳转到讲次"><option value="">请选择讲次</option><optgroup label="计算机图形学与 3D 资产"><option value="lesson-01.html">第 1 讲 · Mesh、Geometry、Topology</option><option value="lesson-02.html">第 2 讲 · UV 与纹理映射</option><option value="lesson-03.html">第 3 讲 · Material 与 PBR</option><option value="lesson-04.html">第 4 讲 · Shader 与 NPR</option><option value="lesson-05.html">第 5 讲 · Rendering Pipeline</option><option value="lesson-06.html">第 6 讲 · Camera 与 Coordinate System</option><option value="lesson-07.html">第 7 讲 · 3D Asset 综合质量评测</option></optgroup><optgroup label="3D 生成模型与重建"><option value="lesson-08.html">第 8 讲 · Text-to-3D</option><option value="lesson-09.html">第 9 讲 · Image-to-3D</option><option value="lesson-10.html">第 10 讲 · Multi-view Reconstruction</option><option value="lesson-11.html">第 11 讲 · NeRF</option><option value="lesson-12.html">第 12 讲 · 3D Gaussian Splatting</option><option value="lesson-13.html">第 13 讲 · SDF</option><option value="lesson-14.html">第 14 讲 · Diffusion</option><option value="lesson-15.html">第 15 讲 · Shape Generation</option><option value="lesson-16.html">第 16 讲 · Retopology</option></optgroup><optgroup label="3D 数据生产与质量管理"><option value="lesson-17.html">第 17 讲 · 3D Data Acquisition &amp; Dataset Construction</option><option value="lesson-18.html">第 18 讲 · Data Cleaning &amp; Deduplication</option><option value="lesson-19.html">第 19 讲 · Semantic Annotation &amp; Part Labeling</option><option value="lesson-20.html">第 20 讲 · Data Quality Scoring</option><option value="lesson-21.html" selected>第 21 讲 · Data Versioning &amp; Data Lineage</option><option value="lesson-22.html">第 22 讲 · Training Dataset Construction</option><option value="lesson-23.html">第 23 讲 · Hard Sample Mining</option><option value="lesson-24.html">第 24 讲 · Synthetic Data &amp; Data Augmentation</option><option value="lesson-25.html">第 25 讲 · 3D Data Pipeline &amp; Automated QA</option></optgroup><optgroup label="模型评测与 Benchmark"><option value="lesson-26.html">第 26 讲 · Benchmark 设计</option><option value="lesson-27.html">第 27 讲 · 几何指标</option><option value="lesson-28.html">第 28 讲 · 视觉/语义指标</option><option value="lesson-29.html">第 29 讲 · 相机/重建指标</option><option value="lesson-30.html">第 30 讲 · 人工盲测</option><option value="lesson-31.html">第 31 讲 · 一致性统计</option><option value="lesson-32.html">第 32 讲 · 统计分析</option><option value="lesson-33.html">第 33 讲 · 生产指标</option></optgroup><optgroup label="游戏生产与技术美术"><option value="lesson-34.html">第 34 讲 · Rigging</option><option value="lesson-35.html">第 35 讲 · Skinning</option><option value="lesson-36.html">第 36 讲 · Animation</option><option value="lesson-37.html">第 37 讲 · BlendShape</option><option value="lesson-38.html">第 38 讲 · Spring Bone / Physics</option><option value="lesson-39.html">第 39 讲 · Unreal Engine 资产管线</option><option value="lesson-40.html">第 40 讲 · PCG</option><option value="lesson-41.html">第 41 讲 · 场景空间理解</option><option value="lesson-42.html">第 42 讲 · TA 质量与生产验收</option></optgroup><optgroup label="Agent Harness 与工程落地"><option value="lesson-43.html">第 43 讲 · Tool Calling</option><option value="lesson-44.html">第 44 讲 · MCP</option><option value="lesson-45.html">第 45 讲 · Agent 架构</option><option value="lesson-46.html">第 46 讲 · 状态管理</option><option value="lesson-47.html">第 47 讲 · 任务规划</option><option value="lesson-48.html">第 48 讲 · 自动验收</option><option value="lesson-49.html">第 49 讲 · 异常恢复</option><option value="lesson-50.html">第 50 讲 · Human-in-the-loop</option><option value="lesson-51.html">第 51 讲 · 端到端 3D Agent Harness</option></optgroup></select></label></div><p class="lesson-position">第 21 讲 <span aria-hidden="true">/</span> 51</p><h1>第二十一讲：Data Versioning &amp; Data Lineage</h1><p>资产/文件/配方/运行/发布身份、快照、点面标签绑定、依赖图、差异分析、复现与回滚</p><div class="lesson-tools"><span class="state state-unverified">网页原文待取得</span><a href="downloads/examples/lesson21/README.md">工程实验</a><a href="downloads/lessons/lesson-21-data-versioning-and-lineage.md">下载仓库留存讲义</a></div><nav class="foundation-steps" aria-label="从底层开始的阅读路径"><a href="#foundation-entry"><b aria-hidden="true">01</b><span>先懂概念</span></a><a href="#foundation-example"><b aria-hidden="true">02</b><span>跟着算一遍</span></a><a href="#foundation-check"><b aria-hidden="true">03</b><span>检查是否理解</span></a></nav><details class="math-lesson-links"><summary>本讲数学图解（3）</summary><ul><li><a href="math-lab.html#dedup-distance">近重复、Jaccard、Hamming 与版本差异</a></li><li><a href="math-lab.html#group-leakage">同源样本泄漏概率</a></li><li><a href="math-lab.html#versioned-state">状态更新、版本条件与幂等</a></li></ul></details></header><div class="reader"><aside class="lesson-outline"><h2>本讲目录</h2><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 能回答「这份模型从哪来」才算有血缘</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 按面编号作一次重排证明</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 看到相同数字，先问它绑定在哪一版</a></li><li class="depth-2"><a href="#section-1">数据版本管理与血缘追踪：让每次训练的数据都能被解释、核验和恢复</a></li><li class="depth-2"><a href="#section-2">一、概念：我们究竟在给什么做版本管理？</a></li><li class="depth-3"><a href="#section-3">1.1 从一个具体事故开始</a></li><li class="depth-3"><a href="#section-4">1.2 六个基本概念</a></li><li class="depth-3"><a href="#section-5">1.3 最容易混淆的七种身份</a></li><li class="depth-2"><a href="#section-6">二、原理：不可变内容、版本依赖与可复现性</a></li><li class="depth-3"><a href="#section-7">2.1 内容摘要：固定“这些字节”</a></li><li class="depth-3"><a href="#section-8">2.2 不可变：修改产生新对象</a></li><li class="depth-3"><a href="#section-9">2.3 给清单计算摘要前，先确定序列化规则</a></li><li class="depth-3"><a href="#section-10">2.4 一个数据集版本是一组相互绑定的版本</a></li><li class="depth-3"><a href="#section-11">2.5 依赖闭包：清单中的对象能否完整取回？</a></li><li class="depth-3"><a href="#section-12">2.6 血缘中的三个角色</a></li><li class="depth-3"><a href="#section-13">2.7 保存版本，不等于保证 GPU 训练逐位重现</a></li><li class="depth-2"><a href="#section-14">三、数据结构：怎样设计能长期维护的记录？</a></li><li class="depth-3"><a href="#section-15">3.1 建议分成四类记录</a></li><li class="depth-3"><a href="#section-16">3.2 面级标签必须绑定确切网格</a></li><li class="depth-3"><a href="#section-17">3.3 发布清单示例</a></li><li class="depth-3"><a href="#section-18">3.4 运行记录应保留“意图”和“事实”</a></li><li class="depth-2"><a href="#section-19">四、算法：发布、比较、追查和回滚怎么做？</a></li><li class="depth-3"><a href="#section-20">4.1 发布算法：先完成候选，再切换入口</a></li><li class="depth-3"><a href="#section-21">4.2 差异比较：不能只看样本数量</a></li><li class="depth-3"><a href="#section-22">4.3 增量重算：由真实依赖决定</a></li><li class="depth-3"><a href="#section-23">4.4 影响追踪：从问题对象找下游</a></li><li class="depth-3"><a href="#section-24">4.5 回滚、停用和删除分别处理</a></li><li class="depth-2"><a href="#section-25">五、工程实现：构建一个最小版本与血缘实验</a></li><li class="depth-3"><a href="#section-26">5.1 实验范围</a></li><li class="depth-3"><a href="#section-27">5.2 运行方法</a></li><li class="depth-3"><a href="#section-28">5.3 为什么这些检查有价值？</a></li><li class="depth-3"><a href="#section-29">5.4 从实验到实际系统，还需要什么？</a></li><li class="depth-3"><a href="#section-30">5.5 Git、DVC、lakeFS、MLflow 如何分工？</a></li><li class="depth-2"><a href="#section-31">六、评价指标：怎样证明版本系统确实可靠？</a></li><li class="depth-3"><a href="#section-32">6.1 对象恢复率与内容完整率</a></li><li class="depth-3"><a href="#section-33">6.2 标签绑定有效率</a></li><li class="depth-3"><a href="#section-34">6.3 血缘完整度</a></li><li class="depth-3"><a href="#section-35">6.4 数据划分隔离</a></li><li class="depth-3"><a href="#section-36">6.5 重建一致率与回滚恢复时间</a></li><li class="depth-2"><a href="#section-37">七、实际案例：排查一次 3D 部件数据更新事故</a></li><li class="depth-3"><a href="#section-38">7.1 初始发布</a></li><li class="depth-3"><a href="#section-39">7.2 一次更新包含三类变化</a></li><li class="depth-3"><a href="#section-40">7.3 发现效果下降后的排查顺序</a></li><li class="depth-3"><a href="#section-41">7.4 正确恢复</a></li><li class="depth-3"><a href="#section-42">7.5 怎样写一份让其他 AI 能接续的变更记录？</a></li><li class="depth-2"><a href="#section-43">八、面试追问：从定义到系统设计</a></li><li class="depth-3"><a href="#section-44">Q1：Git 已经有版本管理，为什么还要做数据版本管理？</a></li><li class="depth-3"><a href="#section-45">Q2：SHA-256 能不能作为 asset_id？</a></li><li class="depth-3"><a href="#section-46">Q3：面数没变，为什么旧标签不能直接用？</a></li><li class="depth-3"><a href="#section-47">Q4：保存随机种子为什么不能保证复现？</a></li><li class="depth-3"><a href="#section-48">Q5：质量阈值改了，几何没变，要不要发新版本？</a></li><li class="depth-3"><a href="#section-49">Q6：两个标注员同时修改同一个资产，直接合并 JSON 可以吗？</a></li><li class="depth-3"><a href="#section-50">Q7：发现某个来源有问题，怎样找出受影响模型？</a></li><li class="depth-3"><a href="#section-51">Q8：你如何证明数据版本系统不是“只存了日志”？</a></li><li class="depth-2"><a href="#section-52">九、小测：检查你能否独立设计和排障</a></li><li class="depth-3"><a href="#section-53">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-54">9.2 答案与解释</a></li><li class="depth-3"><a href="#section-55">9.3 开放题一：给“面顺序变化”设计修复方案</a></li><li class="depth-3"><a href="#section-56">9.4 开放题二：为什么样本数相同，发布仍然不同？</a></li><li class="depth-3"><a href="#section-57">9.5 开放题三：设计一个可回滚的发布系统</a></li><li class="depth-3"><a href="#section-58">9.6 实践验收与补课路径</a></li><li class="depth-2"><a href="#section-59">参考资料与进一步阅读</a></li><li class="depth-2"><a href="#section-60">本讲保存与课程进度</a></li></ol></nav></aside><div class="lesson-content"><details class="mobile-toc"><summary>本讲目录</summary><nav aria-label="本讲目录"><ol><li class="depth-2"><a href="#foundation-entry">入门导览 · 能回答「这份模型从哪来」才算有血缘</a></li><li class="depth-2"><a href="#foundation-example">跟算示例 · 按面编号作一次重排证明</a></li><li class="depth-2"><a href="#foundation-check">检查点 · 看到相同数字，先问它绑定在哪一版</a></li><li class="depth-2"><a href="#section-1">数据版本管理与血缘追踪：让每次训练的数据都能被解释、核验和恢复</a></li><li class="depth-2"><a href="#section-2">一、概念：我们究竟在给什么做版本管理？</a></li><li class="depth-3"><a href="#section-3">1.1 从一个具体事故开始</a></li><li class="depth-3"><a href="#section-4">1.2 六个基本概念</a></li><li class="depth-3"><a href="#section-5">1.3 最容易混淆的七种身份</a></li><li class="depth-2"><a href="#section-6">二、原理：不可变内容、版本依赖与可复现性</a></li><li class="depth-3"><a href="#section-7">2.1 内容摘要：固定“这些字节”</a></li><li class="depth-3"><a href="#section-8">2.2 不可变：修改产生新对象</a></li><li class="depth-3"><a href="#section-9">2.3 给清单计算摘要前，先确定序列化规则</a></li><li class="depth-3"><a href="#section-10">2.4 一个数据集版本是一组相互绑定的版本</a></li><li class="depth-3"><a href="#section-11">2.5 依赖闭包：清单中的对象能否完整取回？</a></li><li class="depth-3"><a href="#section-12">2.6 血缘中的三个角色</a></li><li class="depth-3"><a href="#section-13">2.7 保存版本，不等于保证 GPU 训练逐位重现</a></li><li class="depth-2"><a href="#section-14">三、数据结构：怎样设计能长期维护的记录？</a></li><li class="depth-3"><a href="#section-15">3.1 建议分成四类记录</a></li><li class="depth-3"><a href="#section-16">3.2 面级标签必须绑定确切网格</a></li><li class="depth-3"><a href="#section-17">3.3 发布清单示例</a></li><li class="depth-3"><a href="#section-18">3.4 运行记录应保留“意图”和“事实”</a></li><li class="depth-2"><a href="#section-19">四、算法：发布、比较、追查和回滚怎么做？</a></li><li class="depth-3"><a href="#section-20">4.1 发布算法：先完成候选，再切换入口</a></li><li class="depth-3"><a href="#section-21">4.2 差异比较：不能只看样本数量</a></li><li class="depth-3"><a href="#section-22">4.3 增量重算：由真实依赖决定</a></li><li class="depth-3"><a href="#section-23">4.4 影响追踪：从问题对象找下游</a></li><li class="depth-3"><a href="#section-24">4.5 回滚、停用和删除分别处理</a></li><li class="depth-2"><a href="#section-25">五、工程实现：构建一个最小版本与血缘实验</a></li><li class="depth-3"><a href="#section-26">5.1 实验范围</a></li><li class="depth-3"><a href="#section-27">5.2 运行方法</a></li><li class="depth-3"><a href="#section-28">5.3 为什么这些检查有价值？</a></li><li class="depth-3"><a href="#section-29">5.4 从实验到实际系统，还需要什么？</a></li><li class="depth-3"><a href="#section-30">5.5 Git、DVC、lakeFS、MLflow 如何分工？</a></li><li class="depth-2"><a href="#section-31">六、评价指标：怎样证明版本系统确实可靠？</a></li><li class="depth-3"><a href="#section-32">6.1 对象恢复率与内容完整率</a></li><li class="depth-3"><a href="#section-33">6.2 标签绑定有效率</a></li><li class="depth-3"><a href="#section-34">6.3 血缘完整度</a></li><li class="depth-3"><a href="#section-35">6.4 数据划分隔离</a></li><li class="depth-3"><a href="#section-36">6.5 重建一致率与回滚恢复时间</a></li><li class="depth-2"><a href="#section-37">七、实际案例：排查一次 3D 部件数据更新事故</a></li><li class="depth-3"><a href="#section-38">7.1 初始发布</a></li><li class="depth-3"><a href="#section-39">7.2 一次更新包含三类变化</a></li><li class="depth-3"><a href="#section-40">7.3 发现效果下降后的排查顺序</a></li><li class="depth-3"><a href="#section-41">7.4 正确恢复</a></li><li class="depth-3"><a href="#section-42">7.5 怎样写一份让其他 AI 能接续的变更记录？</a></li><li class="depth-2"><a href="#section-43">八、面试追问：从定义到系统设计</a></li><li class="depth-3"><a href="#section-44">Q1：Git 已经有版本管理，为什么还要做数据版本管理？</a></li><li class="depth-3"><a href="#section-45">Q2：SHA-256 能不能作为 asset_id？</a></li><li class="depth-3"><a href="#section-46">Q3：面数没变，为什么旧标签不能直接用？</a></li><li class="depth-3"><a href="#section-47">Q4：保存随机种子为什么不能保证复现？</a></li><li class="depth-3"><a href="#section-48">Q5：质量阈值改了，几何没变，要不要发新版本？</a></li><li class="depth-3"><a href="#section-49">Q6：两个标注员同时修改同一个资产，直接合并 JSON 可以吗？</a></li><li class="depth-3"><a href="#section-50">Q7：发现某个来源有问题，怎样找出受影响模型？</a></li><li class="depth-3"><a href="#section-51">Q8：你如何证明数据版本系统不是“只存了日志”？</a></li><li class="depth-2"><a href="#section-52">九、小测：检查你能否独立设计和排障</a></li><li class="depth-3"><a href="#section-53">9.1 十道客观题</a></li><li class="depth-3"><a href="#section-54">9.2 答案与解释</a></li><li class="depth-3"><a href="#section-55">9.3 开放题一：给“面顺序变化”设计修复方案</a></li><li class="depth-3"><a href="#section-56">9.4 开放题二：为什么样本数相同，发布仍然不同？</a></li><li class="depth-3"><a href="#section-57">9.5 开放题三：设计一个可回滚的发布系统</a></li><li class="depth-3"><a href="#section-58">9.6 实践验收与补课路径</a></li><li class="depth-2"><a href="#section-59">参考资料与进一步阅读</a></li><li class="depth-2"><a href="#section-60">本讲保存与课程进度</a></li></ol></nav></details><p class="source-notice">当前显示仓库留存讲义。网页 GPT 回复的完整原文尚未取得。</p><section class="lesson-body foundation-sheet" aria-labelledby="lesson-foundation-title"><div class="supplement-notice"><b id="lesson-foundation-title">从底层开始 · 第 21 讲导读</b></div><h2 id="foundation-entry">入门导览 · 能回答「这份模型从哪来」才算有血缘</h2>
+<p>同一个角色可以更新很多次。资产身份（asset ID）用于持续识别这件角色，制品身份（artifact ID）指认某个具体文件或内容摘要。处理运行（run）记录一次用哪些输入、参数和工具得到哪些制品。发布版本（release）保存消费方说「用这一整套固定东西」时的清单。血缘（lineage）则是由这些事件连起来的来源和影响路径，方向写清「父制品被什么操作变成子制品」。</p>
+<p>点和面标签离不开具体拓扑。给文件和标签都加版本号，还需加上它们实际引用的制品 ID。标签上的「面 2」只对相应网格的索引有意义。数字 2 代表位置编号，本身没有几何单位。版本字符串 <code>v2</code> 也不会证明两个文件字节相同，要回到确切的摘要与合同。</p>
+<h2 id="foundation-example">跟算示例 · 按面编号作一次重排证明</h2>
+<p>某合成角色网格 M1 的三个面 0、1、2 标成「眼、鼻、耳」。假设一次无几何变化的排序将旧面 0→新面 2、旧面 1→新面 0、旧面 2→新面 1，得到 M2。为了给 M2 重新绑标签，以接收方次序读旧索引：新 0 来自旧 1，写鼻；新 1 来自旧 2，写耳；新 2 来自旧 0，写眼。故新数组是「鼻、耳、眼」。旧数组在长度上也等于 3，却会错三个面。</p>
+<p>记录这次处理的输入网格哈希、输出网格哈希、置换表和脚本版本。若训练发布 R1 正在引用 M1 和旧标签，保留它的引用；新发布 R2 才引用 M2 和派生标签。删除或重拓扑可能不再是一一置换，如新单面跨越了旧面两个部件，此时改为表面对应并对歧义标志转人工。报告中写明谁重新确认过，方便复现与回滚。</p>
+<h2 id="foundation-check">检查点 · 看到相同数字，先问它绑定在哪一版</h2>
+<ol>
+<li>新版拓扑仍有三个面。没有置换表能沿用旧标签吗？</li>
+<li>R2 发布旧网格可成功加载，但用了新版标签。回滚时只把文件名从 v2 改为 v1 有用吗？</li>
+</ol>
+<p><strong>解 1。</strong> 不足以。长度相同不能建立对应；应验证网格顺序和面身份，再从可靠映射迁移。</p>
+<p><strong>解 2。</strong> 需要回滚到经批准的一组制品引用，网格和标签须一起匹配。读取清单中摘要并实际回读目标端，可证明引用已一致。</p>
+</section><article class="lesson-body"><h2 id="section-1">数据版本管理与血缘追踪：让每次训练的数据都能被解释、核验和恢复</h2>
+<p>这一讲承接第 20 讲的质量评分。上一讲回答“这份资产为什么可以进入数据集”，这一讲要进一步回答：</p>
+<blockquote>
+<p><strong>哪一个资产版本，在什么标签体系、检查器和筛选规则下，被放进了哪一份数据集，又被哪一次训练使用？</strong></p>
+</blockquote>
+<p>学完后，你应能设计一个可追溯的数据发布清单，识别几何与标签错配，定位一次规则变更的下游影响，并解释“保存了版本”与“能够复现结果”的差别。</p>
+<p>本讲按 <strong>概念 → 原理 → 数据结构 → 算法 → 工程实现 → 评价指标 → 实际案例 → 面试追问 → 小测</strong> 展开。除注明的本次代码执行结果，案例、编号和业务数字均为教学设定，不是用户项目或腾讯内部实测。</p>
+<hr>
+<h2 id="section-2">一、概念：我们究竟在给什么做版本管理？</h2>
+<h3 id="section-3">1.1 从一个具体事故开始</h3>
+<p>假设你维护一个椅子部件分割数据集：</p>
+<ol>
+<li>昨天使用 2,000 个网格训练，效果正常。</li>
+<li>今天更新了清洗工具，重新导出了部分网格。</li>
+<li>标注文件没有更新，因为“面数没变”。</li>
+<li>同时，把质量筛选阈值从 80 改成了 85。</li>
+<li>晚上模型对椅腿的分割变差了。</li>
+</ol>
+<p>这时，“今天的数据有问题”没有提供足够的信息。你需要查清：</p>
+<ul>
+<li>哪些网格的字节、面顺序或坐标发生了变化？</li>
+<li>标签对应的是导出前还是导出后的网格？</li>
+<li>入选样本变了，还是同一批样本的内容变了？</li>
+<li>质量阈值、标注本体、划分规则各用了哪个版本？</li>
+<li>哪些训练任务读到了这次更新？</li>
+</ul>
+<p><strong>版本管理让当时的数据状态能够被确定；血缘追踪让状态之间的产生和使用关系能够被追查。</strong></p>
+<h3 id="section-4">1.2 六个基本概念</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>中文解释</th>
+<th>在 3D 数据中的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data Versioning</td>
+<td>数据版本管理：保存、标识、比较和恢复明确的数据状态</td>
+<td>椅子几何修订 r3、部件标签 a2</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>快照：某一时刻被固定的数据集合及依赖引用</td>
+<td>某次训练实际使用的 2,000 个样本</td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td>清单：描述快照包含什么、引用什么版本的结构化文件</td>
+<td>每条样本的网格、标签、split、校验值</td>
+</tr>
+<tr>
+<td>Provenance</td>
+<td>来源与产生证据</td>
+<td>采集来源、制作活动、责任主体、处理记录</td>
+</tr>
+<tr>
+<td>Data Lineage</td>
+<td>数据血缘：数据经过变换及被下游使用的关系</td>
+<td>原始扫描 → 清洗网格 → 标签 → 训练集</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>发布：经过验收、可供下游消费的明确版本</td>
+<td><code>chair-parts-1.1.0</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>“每天复制一份文件夹”可以提供备份，但如果没有明确成员、版本绑定和处理关系，仍然很难回答上面的事故问题。</p>
+<p>“保存日志”也不自动等于血缘：日志中的 <code>input=chair.obj</code> 没有说明究竟是哪一份内容。</p>
+<h3 id="section-5">1.3 最容易混淆的七种身份</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>标识</th>
+<th>回答的问题</th>
+<th>是否会随变化而改变？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asset_id</code></td>
+<td>这是哪一个逻辑资产？</td>
+<td>同一椅子的连续修订通常保持不变</td>
+</tr>
+<tr>
+<td><code>asset_family_id</code></td>
+<td>哪些数据来自同一身份或派生家族？</td>
+<td>按版本化分组规则维护</td>
+</tr>
+<tr>
+<td><code>artifact_hash</code></td>
+<td>这份文件的确切字节是什么？</td>
+<td>字节改变，摘要通常改变</td>
+</tr>
+<tr>
+<td><code>revision_id</code></td>
+<td>这个资产的哪一个不可变状态？</td>
+<td>几何、标签或相关状态改变时生成新修订</td>
+</tr>
+<tr>
+<td><code>recipe_id</code></td>
+<td>使用什么输入和计算配方？</td>
+<td>输入、代码、配置等改变时改变</td>
+</tr>
+<tr>
+<td><code>run_id</code></td>
+<td>具体是哪一次执行？</td>
+<td>每次真实执行分别记录</td>
+</tr>
+<tr>
+<td><code>release_id</code></td>
+<td>下游使用哪一份发布快照？</td>
+<td>发布内容或受版本管理的依赖改变时改变</td>
+</tr>
+</tbody>
+</table>
+</div><p>这里的具体命名是本课程的工程建议，不是某个标准强制规定的字段。</p>
+<p>**同一文件可以被两个来源提交。**它们的内容摘要相同，物理存储可以复用，但来源、采集记录与可用范围不能因此被合并丢失。</p>
+<p>**同一椅子也可以有不同文件摘要。**转换格式、改变压缩、重排顶点，都可能改变字节；这些文件仍可能属于同一家族。</p>
+<p>所以，第 18 讲的几何近重复判断、这里的内容完整性检查，以及资产身份管理，要分别维护。</p>
+<hr>
+<h2 id="section-6">二、原理：不可变内容、版本依赖与可复现性</h2>
+<h3 id="section-7">2.1 内容摘要：固定“这些字节”</h3>
+<p>对于文件字节序列 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>，定义：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>h</mi><mi>B</mi></msub><mo>=</mo><mi mathvariant="normal">SHA256</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+h_B=\operatorname{SHA256}(B)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">SHA256</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mclose">)</span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span> 是文件完整字节；<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">h_B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 是 256 位摘要，通常写成 64 个十六进制字符。摘要没有几何单位。</p>
+<p>在通常的工程完整性校验中，我们把摘要一致作为内容一致的强证据；哈希碰撞在数学上仍然可能，因此不把它说成绝对的一一映射。</p>
+<p>它可以检查：</p>
+<ul>
+<li>文件是否被意外修改；</li>
+<li>下载是否得到预期内容；</li>
+<li>同一对象是否已经存储；</li>
+<li>某个发布引用的是否仍是原来的文件。</li>
+</ul>
+<p>它不能单独证明：</p>
+<ul>
+<li>这个模型是同一现实物体；</li>
+<li>两个网格几何等价；</li>
+<li>标签是正确的；</li>
+<li>来源记录可信；</li>
+<li>文件现在还取得到。</li>
+</ul>
+<p>如果文件与清单都被一起替换，单纯重新计算哈希也无法证明历史真实性。可信发布记录、访问控制和必要的签名属于另一层保障。</p>
+<h3 id="section-8">2.2 不可变：修改产生新对象</h3>
+<p>推荐的约束是：</p>
+<blockquote>
+<p>已发布对象的内容保持不变；更新通过创建新对象、新修订和新发布来表达。</p>
+</blockquote>
+<p>例如，<code>geometry_r1</code> 修复后产生 <code>geometry_r2</code>。旧训练仍然引用 r1，新训练可以选择 r2。</p>
+<p>这不要求每次复制全部资产。若 100 GB 数据中只改变了一个 10 MB 文件，未改变的对象可以在多个快照间共享；具体存储增量还取决于文件或分块粒度、压缩和元数据开销。</p>
+<p>内容存储路径可以使用摘要；供人阅读的“版本名”则映射到确定的清单。<strong>训练记录应保存已经解析出的不可变标识，不能只留下会变化的 <code>latest</code>。</strong></p>
+<p>lakeFS 的官方数据模型同样区分不可变提交与会推进的分支引用。[R2]</p>
+<h3 id="section-9">2.3 给清单计算摘要前，先确定序列化规则</h3>
+<p>下面两段 JSON 对象表达相同的键值映射，但原始字节不同：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{"asset_id":"chair-7","split":"train"}
+</code></pre>
+</div><div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{"split":"train", "asset_id":"chair-7"}
+</code></pre>
+</div><p>如果希望同一逻辑清单稳定得到同一摘要，就要约定：</p>
+<ol>
+<li>字符编码；</li>
+<li>字段排序；</li>
+<li>空格和换行；</li>
+<li>数字表示；</li>
+<li>哪些列表有顺序意义；</li>
+<li>哪些字段参与内容身份。</li>
+</ol>
+<p>例如，成员集合可以按稳定的 <code>record_id</code> 排序；网格面数组和标签数组具有索引意义，不能为了“稳定哈希”随意排序。</p>
+<p>跨语言系统可以采用明确的规范化方案。RFC 8785 的 JSON Canonicalization Scheme（JCS）规定了相关序列化与属性排序规则；Python 的 <code>sort_keys=True</code> 本身不等于完整实现 JCS。[R3]</p>
+<h3 id="section-10">2.4 一个数据集版本是一组相互绑定的版本</h3>
+<p>对部件分割任务，可以把发布状态写为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>v</mi></msub><mo>=</mo><mrow><mo fence="true">(</mo><msub><mi>M</mi><mi>v</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>O</mi><mi>v</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>Q</mi><mi>v</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>T</mi><mi>v</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>S</mi><mi>v</mi></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>P</mi><mi>v</mi></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+D_v=
+\left(
+M_v,\,
+O_v,\,
+Q_v,\,
+T_v,\,
+S_v,\,
+P_v
+\right)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span></span></div><p>其中：</p>
+<ul>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">M_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：实际入选样本清单，包含几何和标签的确切引用；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">O_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：标注本体版本，例如 <code>leg</code> 的定义；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">Q_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：检查器、评分规则及必要的校准器版本；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">T_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：任务配置，例如分类还是部件分割；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">S_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：实际数据划分及资产家族分组版本；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">P_v</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">v</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：产生这次发布的处理配方和来源证据引用。</li>
+</ul>
+<p>这些是结构化对象或引用，没有物理单位。</p>
+<p>**仅仅改了权重、阈值或缺失值处理，也可能改变数据集版本。**网格没变，不代表“这个数据集为什么包含这些网格”的依据没变。</p>
+<p>甚至入选名单恰好没有改变，也应保存新的决策记录。实践中可以分别维护“样本内容快照”和“含策略证据的发布快照”，清楚说明各自摘要覆盖哪些字段。</p>
+<h3 id="section-11">2.5 依赖闭包：清单中的对象能否完整取回？</h3>
+<p>假设一个发布引用网格，网格还引用纹理，标签还引用本体。仅检查最外层清单存在是不够的。</p>
+<p>记：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Closure</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{Closure}(D)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">Closure</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mclose">)</span></span></span></span></span></div><p>为按照本系统声明的依赖边，从发布 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span></span> 递归访问到的全部必需对象集合。</p>
+<p>发布前应验证：闭包中的必需对象都可取得，摘要符合预期，关联关系通过检查。</p>
+<p>这里有一个边界：**系统只能遍历已声明的依赖。**漏报了一张纹理、一个私有预处理脚本或一个外部数据库状态，遍历程序无法凭空发现它。因此，依赖声明本身也需要审核。</p>
+<h3 id="section-12">2.6 血缘中的三个角色</h3>
+<p>W3C PROV 用 Entity、Activity、Agent 描述实体、活动和责任主体，并提供使用、生成、派生等关系。[R1]</p>
+<p>在我们的课程中：</p>
+<ul>
+<li><strong>实体 Entity</strong>：一个确定的原始网格、标签修订或发布快照；</li>
+<li><strong>活动 Activity</strong>：一次清洗、标注、评分或训练；</li>
+<li><strong>责任主体 Agent</strong>：执行或负责该活动的人、程序或组织；这里不是专指大语言模型 Agent。</li>
+</ul>
+<p>下面展示一个简化的处理血缘。代码、参数和环境还需绑定到相应活动，图中省略以保持可读。</p>
+<figure class="lesson-diagram"><div class="diagram-scroll" role="region" aria-label="流程图" tabindex="0"><img src="assets/diagram-2b3abd24303d6aca.svg" alt="课程流程图" loading="lazy"></div><figcaption><a href="assets/diagram-2b3abd24303d6aca.svg" target="_blank" rel="noreferrer">查看大图</a><a href="assets/diagram-2b3abd24303d6aca.mmd">查看图示源文件</a></figcaption></figure><p>本讲把<strong>具体修订之间的计算依赖</strong>组织为有向无环图（Directed Acyclic Graph，DAG）。这是一项设计约束，不意味着所有 PROV 关系天然都只能构成 DAG。</p>
+<p>为什么不直接把所有节点设成文件摘要？因为一次“检查但不修改”的运行，输入和输出可能字节相同。若把内容存储身份和处理活动身份混为一谈，就可能错误地产生自环。</p>
+<h3 id="section-13">2.7 保存版本，不等于保证 GPU 训练逐位重现</h3>
+<p>至少区分四种能力：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>需要证明什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可定位</td>
+<td>知道当时使用了哪些对象和配置</td>
+</tr>
+<tr>
+<td>可恢复</td>
+<td>能取得这些对象，且字节摘要一致</td>
+</tr>
+<tr>
+<td>可重执行</td>
+<td>程序、依赖、参数、必要服务仍可用</td>
+</tr>
+<tr>
+<td>结果可复现</td>
+<td>重执行结果满足预先声明的一致性标准</td>
+</tr>
+</tbody>
+</table>
+</div><p>“一致性标准”可以是逐字节相同，也可以是规定容差内的数值一致，或者多次运行下符合统计验收协议。三者不能混写。</p>
+<p>PyTorch 官方明确说明，相同随机种子不能保证跨版本、平台或 CPU/GPU 执行的完全一致。[R4]</p>
+<p>因此，记录种子之外，还应保存软件环境、代码状态、数据加载顺序、模型权重和必要的硬件/算法配置；对关键中间结果直接保留实际产物。</p>
+<hr>
+<h2 id="section-14">三、数据结构：怎样设计能长期维护的记录？</h2>
+<h3 id="section-15">3.1 建议分成四类记录</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>记录</th>
+<th>主要字段</th>
+<th>负责解释什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对象登记 Artifact</td>
+<td>hash、size、media_type、storage_locator</td>
+<td>文件是什么、到哪里取</td>
+</tr>
+<tr>
+<td>资产与标注修订 Revision</td>
+<td>asset_id、geometry_ref、annotation_ref、ontology_ref</td>
+<td>这个资产当前具体状态</td>
+</tr>
+<tr>
+<td>运行记录 Run</td>
+<td>run_id、recipe_id、inputs、outputs、code、environment、status</td>
+<td>哪次操作产生了什么</td>
+</tr>
+<tr>
+<td>发布清单 Release Manifest</td>
+<td>members、policy_ref、split_ref、schema_version</td>
+<td>下游固定使用哪份集合</td>
+</tr>
+</tbody>
+</table>
+</div><p>其中：</p>
+<ul>
+<li><code>storage_locator</code> 是位置，不是身份；迁移存储后位置可以变化。</li>
+<li><code>schema_version</code> 是记录结构的版本，不是资产内容版本。</li>
+<li>人类可读的 <code>v1.2.0</code> 是发布名称，不能替代校验值。</li>
+<li><code>run_id</code> 对应执行事件，时间、耗时和操作人放在这里；不要把每次变化的时间随意混入希望稳定复用的内容身份。</li>
+</ul>
+<p>对大型网格，还要记录单位、坐标约定、轴向、变换矩阵约定、纹理依赖、图元/子网格定位方式。否则文件能打开，仍可能被错误解释。</p>
+<h3 id="section-16">3.2 面级标签必须绑定确切网格</h3>
+<p>设：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false">[</mo><msub><mi>f</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>f</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>f</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+F=[f_0,f_1,\ldots,f_{m-1}]
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span></span></div><p>是有序面数组，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">[</mo><mi>i</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">L[i]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">L</span><span class="mopen">[</span><span class="mord mathnormal">i</span><span class="mclose">]</span></span></span></span></span> 表示第 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span></span> 个面的类别。</p>
+<p>如果新网格只是重新排列：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">[</mo><mi>p</mi><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+F_{\mathrm{new}}[j]=F_{\mathrm{old}}[p(j)]
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">new</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)]</span></span></span></span></span></div><p>那么相应标签必须满足：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo stretchy="false">[</mo><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">[</mo><mi>p</mi><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+L_{\mathrm{new}}[j]=L_{\mathrm{old}}[p(j)]
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">new</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0572em;">j</span><span class="mclose">)]</span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 是索引置换，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 是面数；索引和类别编号都没有物理单位。</p>
+<p>例如：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">原面顺序： [椅面, 椅腿]
+原标签：   [seat, leg]
+
+新面顺序： [椅腿, 椅面]
+正确标签： [leg, seat]
+</code></pre>
+</div><p>面数仍然是 2，标签长度也仍然是 2，但直接沿用原标签就错了。</p>
+<p>推荐至少绑定：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "annotation_id": "chair-7-parts-a4",
+  "asset_id": "chair-7",
+  "geometry_sha256": "&lt;exact mesh digest&gt;",
+  "primitive_id": "mesh0/primitive0",
+  "granularity": "face",
+  "index_basis": "stored_face_order",
+  "element_count": 2,
+  "ontology_ref": "&lt;ontology digest&gt;",
+  "labels": [3, 1],
+  "review_status": "approved"
+}
+</code></pre>
+</div><p>这是字段示例，尖括号内为占位说明，不能当成已存在的摘要使用。</p>
+<p>精确文件摘要是一种保守绑定。如果只是无关元数据改变，也会触发不匹配；生产系统可以额外定义几何和索引顺序的指纹来证明兼容，但不能用“看起来一样”绕过验证。</p>
+<p>重拓扑、简化、切割通常不再是简单排列。必须创建标签转移活动，保留对应关系或投影算法，并重新审核边界、不确定区域与覆盖率。</p>
+<p>同一原则适用于：</p>
+<ul>
+<li>点级标签与点顺序；</li>
+<li>顶点蒙皮权重与顶点、骨骼索引；</li>
+<li>Face Corner UV 与角点索引；</li>
+<li>BlendShape 位移与基础网格顶点顺序。</li>
+</ul>
+<h3 id="section-17">3.3 发布清单示例</h3>
+<p>下面展示更接近实际系统的结构；真实实验使用较小的同类 schema。</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-json">{
+  "schema_version": "dataset-release/1",
+  "dataset_name": "chair-parts",
+  "task_profile_ref": "&lt;task profile digest&gt;",
+  "ontology_ref": "&lt;ontology digest&gt;",
+  "quality_policy_ref": "&lt;quality policy digest&gt;",
+  "family_registry_ref": "&lt;grouping registry digest&gt;",
+  "split_spec_ref": "&lt;split specification digest&gt;",
+  "members": [
+    {
+      "record_id": "chair-7/main",
+      "asset_id": "chair-7",
+      "asset_family_id": "chair-family-7",
+      "geometry_ref": "&lt;mesh digest&gt;",
+      "annotation_ref": "&lt;annotation digest&gt;",
+      "quality_evidence_ref": "&lt;decision evidence digest&gt;",
+      "split": "train"
+    }
+  ],
+  "build_recipe_ref": "&lt;build recipe digest&gt;"
+}
+</code></pre>
+</div><p>几个容易遗漏的要求：</p>
+<p><strong>第一，保存实际成员。</strong><code>SELECT ... WHERE score &gt;= 85</code> 是筛选配方；它查询的表会变，不能替代当时选中的清单。</p>
+<p>**第二，保存 split 的结果。**只有随机种子不够：候选名单、排序、分组算法或库版本变化，都可能改变划分。</p>
+<p>**第三，保存分组的版本。**后来发现两个原本不同的家族其实来自同一资产，要新增分组修订，并检查旧评测是否已经存在泄漏。</p>
+<p>**第四，检查成员唯一性。**同一逻辑资产可能有多个视图或表示，因此选择一个定义明确的 <code>record_id</code>，不要默认 <code>asset_id</code> 在所有任务中都只出现一次。</p>
+<h3 id="section-18">3.4 运行记录应保留“意图”和“事实”</h3>
+<p>配方记录用于表达预期计算：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">operation + exact inputs + code identity + parameters
++ environment identity + relevant random seeds
+</code></pre>
+</div><p>运行记录用于表达实际执行：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">run_id + recipe_id + actual inputs/outputs
++ start/end + actor + status + error/evidence
+</code></pre>
+</div><p>同一配方运行两次，可能得到相同输出，也可能因未控制的随机性得到不同输出。两种情况都要记录实际输出摘要。</p>
+<p>如果代码工作区有未提交改动，仅保存 Git 提交号不够；需要保存实际执行源码或补丁摘要，并明确其可恢复位置。</p>
+<hr>
+<h2 id="section-19">四、算法：发布、比较、追查和回滚怎么做？</h2>
+<h3 id="section-20">4.1 发布算法：先完成候选，再切换入口</h3>
+<p>一个基本发布流程如下：</p>
+<ol>
+<li>**固定候选输入。**解析当前资产、标签、本体、任务与规则的确切引用。</li>
+<li>**校验记录结构。**必需字段缺失属于失败，不能当作默认通过。</li>
+<li>**验证文件。**取得依赖对象，重新计算摘要，检查大小和格式。</li>
+<li>**验证关联。**标签绑定、粒度、元素数量、本体类别和值域相互一致。</li>
+<li>**执行任务门禁。**使用固定策略，保留原始测量、决策和理由。</li>
+<li>**冻结成员与划分。**检查重复 record、家族跨集合与不允许的派生关系。</li>
+<li>**保存候选清单。**写入不可变对象，并计算发布内容标识。</li>
+<li>**生成差异和验收报告。**说明增加、移除、修改及策略变化。</li>
+<li>**发布。**全部成功后才更新当前发布引用。</li>
+<li>**记录事件。**保存谁、什么时候、基于哪份验证结果进行了发布。</li>
+</ol>
+<p>核心顺序是：<strong>对象与清单完整就绪 → 验证通过 → 当前引用切换。</strong></p>
+<p>如果第 6 步失败，下游仍然读取旧的有效发布，不能看到半成品。</p>
+<p>并发写入时，还需要比较并交换（Compare-and-Set，CAS）或事务：只有当前引用仍等于任务开始时观察到的版本，才允许推进。lakeFS 的并发提交设计也采用条件更新解决类似问题。[R2]</p>
+<p>注意两个不同的 CAS 缩写：</p>
+<ul>
+<li><strong>Content-Addressable Storage</strong>：内容寻址存储；</li>
+<li><strong>Compare-and-Set</strong>：比较并交换。</li>
+</ul>
+<p>它们解决的是不同问题。</p>
+<h3 id="section-21">4.2 差异比较：不能只看样本数量</h3>
+<p>设旧、新发布的样本键集合分别为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span>：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>B</mi><mo>∖</mo><mi>A</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mi>A</mi><mo>∖</mo><mi>B</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mo stretchy="false">{</mo><mi>k</mi><mo>∈</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>∣</mo><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mi>A</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">d</mi></mrow><mi>B</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\mathrm{Added} &amp;= B\setminus A\\
+\mathrm{Removed} &amp;= A\setminus B\\
+\mathrm{Changed} &amp;=
+\{k\in A\cap B\mid \mathrm{record}_A(k)\ne\mathrm{record}_B(k)\}
+\end{aligned}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:4.2em;vertical-align:-1.85em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-4.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">Added</span></span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">Removed</span></span></span></span><span style="top:-1.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">Changed</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-4.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∖</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">A</span></span></span><span style="top:-3.01em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∖</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span><span style="top:-1.51em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">record</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord katex-vbox"><span class="katex-thinbox"><span class="rlap"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="katex-inner"><span class="mord"><span class="mrel"></span></span></span><span class="katex-fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">record</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0502em;">B</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mclose">)}</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span></span></span></span></span></span></div><p>样本数都为 2,000，仍然可能全部内容已经变化。</p>
+<p>建议分别报告：</p>
+<ul>
+<li>几何变化；</li>
+<li>标签与本体变化；</li>
+<li>质量证据及准入理由变化；</li>
+<li>split 或家族归属变化；</li>
+<li>策略、任务配置及运行环境变化。</li>
+</ul>
+<p>比较平均质量分时，也要检查评分策略是否相同。两套规则算出的 90 分，不能直接解释成同一种质量水平。</p>
+<p>如果清单按稳定键排序，可以用线性归并比较；未排序时，哈希映射比较通常需要 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n+m)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">m</span><span class="mclose">)</span></span></span></span></span> 的预期时间和相应内存。这里的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo separator="true">,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n,m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">n</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span></span></span></span></span> 是两份清单的记录数。</p>
+<h3 id="section-22">4.3 增量重算：由真实依赖决定</h3>
+<p>可以为一次计算定义配方键：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo>=</mo><mi>H</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mi mathvariant="normal">Serialize</mi><mo>⁡</mo><mo stretchy="false">(</mo><mtext>operation</mtext><mo separator="true">,</mo><mtext>inputs</mtext><mo separator="true">,</mo><mtext>code</mtext><mo separator="true">,</mo><mtext>parameters</mtext><mo separator="true">,</mo><mtext>environment</mtext><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+K=H\!\left(
+\operatorname{Serialize}(
+\text{operation},
+\text{inputs},
+\text{code},
+\text{parameters},
+\text{environment}
+)\right)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;">(</span><span class="mop"><span class="mord mathrm">Serialize</span></span><span class="mopen">(</span><span class="mord text"><span class="mord">operation</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">inputs</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">code</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">parameters</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">environment</span></span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;">)</span></span></span></span></span></span></div><p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span></span> 是哈希函数；Serialize 使用已声明的确定性规则。输入依赖如果按角色区分，序列化也必须保留角色；不能把有顺序含义的输入任意排序。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>变化</th>
+<th>通常需要重算</th>
+<th>满足明确依赖条件时可复用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>质量阈值改变</td>
+<td>准入决策、发布清单</td>
+<td>原始几何检测值</td>
+</tr>
+<tr>
+<td>面标签修正</td>
+<td>标注检查、相关评分、训练数据</td>
+<td>未变化的网格文件</td>
+</tr>
+<tr>
+<td>面索引重排</td>
+<td>标签绑定与转移、索引相关缓存</td>
+<td>经证明与索引无关的结果</td>
+</tr>
+<tr>
+<td>拓扑修复或重拓扑</td>
+<td>几何检查、标签转移、相关派生</td>
+<td>不受影响的来源记录</td>
+</tr>
+<tr>
+<td>本体类别合并</td>
+<td>标签映射、统计和任务输出定义</td>
+<td>适用范围内的原始几何</td>
+</tr>
+</tbody>
+</table>
+</div><p>这里的“可复用”必须由依赖契约支持。</p>
+<p>如果某个阶段偷偷读取 <code>latest_model.pt</code>，但缓存键里没有对应权重摘要，就可能错误复用旧结果。<strong>缓存命中不是结果正确的证明。</strong></p>
+<p>DVC 的 <code>dvc.lock</code> 会保存阶段依赖、输出内容校验值和参数实际值，帮助跟踪这些关系；它仍依赖用户完整声明计算依赖。[R5]</p>
+<h3 id="section-23">4.4 影响追踪：从问题对象找下游</h3>
+<p>假设发现 <code>annotation_a4</code> 有错误。建立“上游 → 下游”的邻接表后，用广度优先搜索或深度优先搜索访问后代，可以找出：</p>
+<ul>
+<li>使用该标签的评分记录；</li>
+<li>包含它的数据发布；</li>
+<li>使用这些发布的训练运行；</li>
+<li>由这些运行生成的检查点与报告。</li>
+</ul>
+<p>若访问的图包含 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span> 个节点、<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span></span></span></span></span> 条边，遍历复杂度为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>V</mi><mo>+</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(V+E)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mclose">)</span></span></span></span></span>。需维护 visited，防止重复访问；导入记录时还应检查悬空引用与不允许的循环。</p>
+<p>但“依赖了错误标签”只表示<strong>可能受影响</strong>，不证明某次指标下降完全由它造成。归因还需要对照实验和分层分析。</p>
+<h3 id="section-24">4.5 回滚、停用和删除分别处理</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>改变什么？</th>
+<th>不自动完成什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回滚 Rollback</td>
+<td>当前发布引用指向旧的有效快照</td>
+<td>不撤销已经完成的训练</td>
+</tr>
+<tr>
+<td>停用/撤销使用</td>
+<td>某对象或发布不再供新的任务采用</td>
+<td>不自动清除所有副本</td>
+</tr>
+<tr>
+<td>删除 Delete</td>
+<td>物理删除指定对象或副本</td>
+<td>不自动移除其对已训练模型的影响</td>
+</tr>
+</tbody>
+</table>
+</div><p>旧版本有问题时，应保留问题记录和修复关系；需要清除数据时，则按独立的保留与删除流程处理，不能把“不可变”理解为“永远不能删除”。</p>
+<p>如果某个源已被停用，回滚入口还要检查旧发布是否继续引用它。<strong>不是越旧的版本就越安全。</strong></p>
+<p>存储清理也不能只看“当前版本未引用”：历史保留版本、活动训练、运行记录或待审核候选可能仍然需要这些对象。</p>
+<hr>
+<h2 id="section-25">五、工程实现：构建一个最小版本与血缘实验</h2>
+<h3 id="section-26">5.1 实验范围</h3>
+<p>配套实验使用 <strong>Python 3.10+ 和标准库</strong>，无需 GPU、Blender、数据库或第三方 Python 包。</p>
+<p>输入是两个明确生成的微型网格，每个包含两个三角面；采用右手坐标系、Z 向上、单位米。实验坐标为整数，JSON 序列化只支持所声明的类型并拒绝浮点数。它们只用于验证数据管理逻辑，不是几何质量或真实训练 Benchmark。</p>
+<p>完整代码、输入构造和结果保存在：</p>
+<ul>
+<li><a href="https://github.com/lucinwen/3d/blob/main/examples/lesson21/versioning_lineage_lab.py">versioning_lineage_lab.py</a></li>
+<li><a href="https://github.com/lucinwen/3d/blob/main/examples/lesson21/README.md">实验 README</a></li>
+<li><a href="https://github.com/lucinwen/3d/blob/main/examples/lesson21/example-report.json">example-report.json</a></li>
+</ul>
+<h3 id="section-27">5.2 运行方法</h3>
+<p>从课程仓库根目录运行：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-bash">python examples/lesson21/versioning_lineage_lab.py --output examples/lesson21/example-report.json
+</code></pre>
+</div><p>实验不是只打印“发布成功”，而是主动制造错误，验证错误是否被挡住。</p>
+<p>**下面是脚本中的发布函数原文。**它依赖同文件的校验器和序列化函数，需与完整脚本一起运行：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-python">def publish(store, release, opaque_hashes):
+    cid, closure, edges = validate_release(store, release, opaque_hashes)
+    current = store.root / "current.json"
+    # Single-writer demo: same-filesystem rename exposes a whole pointer file.
+    with tempfile.NamedTemporaryFile(dir=store.root, delete=False) as file:
+        staged = Path(file.name)
+        file.write(canonical_bytes({"release_hash": cid}))
+        file.flush()
+        os.fsync(file.fileno())
+    try:
+        os.replace(staged, current)
+    finally:
+        staged.unlink(missing_ok=True)
+    return cid, closure, edges
+</code></pre>
+</div><p>先看第一行：完整校验发生在指针切换之前。只要验证抛出错误，后面的替换就不会发生。</p>
+<p>**本次实际运行结果：Python 3.12.14，退出码 0。**整合时又独立复跑一次，发布清单与配方标识一致；报告中的运行 UUID 随新执行而变化。完整标准输出与保存的 JSON 报告逐字一致。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>实验观察</th>
+<th>本次结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合成输入</td>
+<td>2 个资产，共 4 个三角面</td>
+</tr>
+<tr>
+<td>不同发布快照</td>
+<td>2 个</td>
+</tr>
+<tr>
+<td>每份发布的依赖闭包</td>
+<td>11 个对象，包含发布清单本身</td>
+</tr>
+<tr>
+<td>两份有效发布合并的去重依赖边</td>
+<td>40 条</td>
+</tr>
+<tr>
+<td>网格 A 的下游对象</td>
+<td>5 个：1 份标签、2 个配方、2 份发布</td>
+</tr>
+<tr>
+<td>相同配置再次执行</td>
+<td>相同发布内容标识，不同 run UUID</td>
+</tr>
+<tr>
+<td>回滚</td>
+<td>恢复第一份发布引用，两份发布对象仍保留</td>
+</tr>
+</tbody>
+</table>
+</div><p>七项实际故障注入如下：</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>注入的故障</th>
+<th>实际阻断原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本缺少家族字段</td>
+<td><code>missing_sample_fields</code></td>
+</tr>
+<tr>
+<td>同一家族跨训练与测试集</td>
+<td><code>family_split_leakage</code></td>
+</tr>
+<tr>
+<td>面数不变但面顺序改变，沿用旧标签</td>
+<td><code>annotation_mesh_binding_mismatch</code></td>
+</tr>
+<tr>
+<td>引用了不存在的来源对象</td>
+<td><code>missing_object</code></td>
+</tr>
+<tr>
+<td>配方漏记实际输入</td>
+<td><code>recipe_input_or_config_mismatch</code></td>
+</tr>
+<tr>
+<td>发布本体改变，标签仍绑定旧本体</td>
+<td><code>annotation_ontology_mismatch</code></td>
+</tr>
+<tr>
+<td>文件字节被直接破坏</td>
+<td><code>hash_mismatch</code></td>
+</tr>
+</tbody>
+</table>
+</div><p>七种错误均被挡住，每次失败后的当前发布指针都保持不变。执行证据保存在 <a href="https://github.com/lucinwen/3d/blob/main/archive/lessons/21/execution-verification.json">execution-verification.json</a>。</p>
+<p>实验中，质量阈值从 80 改为 85 <strong>只用于演示策略身份变化</strong>；没有实际质量评分，也没有根据阈值删除样本。</p>
+<p>另外，实验实现的是<strong>内容对象依赖图</strong>，没有记录源文件到规范网格的实际转换活动，也不是完整的 Entity/Activity/Agent 生产血缘系统；运行记录另行保存。临时对象库在运行结束后清理，交付的是可重建实验的代码和完整报告，不是一个已部署的对象服务。</p>
+<h3 id="section-28">5.3 为什么这些检查有价值？</h3>
+<p>**第一类：内容变化。**文件路径不变但内容被改，摘要检查应发现。</p>
+<p>**第二类：关系错误。**网格和标签各自都是合法文件，但彼此不匹配；这只能靠绑定检查发现。</p>
+<p>**第三类：集合错误。**每条样本单独都合法，但同一家族进入训练与测试；这只能靠集合级检查发现。</p>
+<p>**第四类：发布错误。**候选数据有问题时，不能把当前可用版本一起破坏。</p>
+<p>这四类错误说明：单文件校验、样本关联校验、数据集校验与发布一致性，分别承担不同职责。</p>
+<h3 id="section-29">5.4 从实验到实际系统，还需要什么？</h3>
+<p>本实验的对象库是本地单写者教学实现。不能把一次文件替换解释为已经实现跨进程事务、并发 CAS、断电持久性或分布式存储一致性。</p>
+<p>生产化还需要：</p>
+<ul>
+<li>大文件流式哈希与上传，避免全部读入内存；</li>
+<li>完整的几何、标签与本体 schema 验证；</li>
+<li>可恢复的失败状态、访问控制及审核事件；</li>
+<li>多写者并发控制；</li>
+<li>远端对象可用性、备份和恢复演练；</li>
+<li>任务级依赖与训练运行的真实接入；</li>
+<li>明确的对象保留、停用与清理策略。</li>
+</ul>
+<p><strong>实验通过，只证明被实现并执行的这些行为；不等于真实模型训练已完成复现。</strong></p>
+<h3 id="section-30">5.5 Git、DVC、lakeFS、MLflow 如何分工？</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>工具或层</th>
+<th>适合管理什么？</th>
+<th>使用时仍要保证什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>代码、schema、配置、小型清单、文档</td>
+<td>真正执行的代码与记录一致</td>
+</tr>
+<tr>
+<td>Git LFS</td>
+<td>用 Git 中的指针追踪大文件</td>
+<td>指针指向的对象实际可取回</td>
+</tr>
+<tr>
+<td>对象存储</td>
+<td>网格、纹理、点云、权重等大对象</td>
+<td>身份、摘要、保留、访问与恢复</td>
+</tr>
+<tr>
+<td>DVC</td>
+<td>数据文件、管线依赖、参数及输出状态</td>
+<td>依赖声明完整，远端对象可用</td>
+</tr>
+<tr>
+<td>lakeFS</td>
+<td>对象集合的提交、分支和版本读取</td>
+<td>业务标签绑定与质量规则正确</td>
+</tr>
+<tr>
+<td>MLflow</td>
+<td>训练运行、输入元数据、参数、指标与模型关联</td>
+<td>实际训练快照及变换被准确记录</td>
+</tr>
+</tbody>
+</table>
+</div><p>Git LFS 在仓库中保存的是指针，实际大文件存放在其他位置。因此，“提交了指针”不等于“验证了资产已经备份”。[R6]</p>
+<p>MLflow 的官方 API 也指出，经过筛选或变换后的数据特征与目标可以不同于原始 Source。记录源 URL 后，仍需明确实际训练输入。[R7]</p>
+<p>对当前课程，先掌握清单、摘要、绑定、运行记录与发布契约即可。选用工具之后，这些要求依然存在。</p>
+<hr>
+<h2 id="section-31">六、评价指标：怎样证明版本系统确实可靠？</h2>
+<h3 id="section-32">6.1 对象恢复率与内容完整率</h3>
+<p>对某个发布依赖闭包中的 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span></span> 个必需对象，设：</p>
+<ul>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">N_{\mathrm{fetch}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">fetch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：实际能够取回的对象数；</li>
+<li><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">N_{\mathrm{match}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">match</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>：成功取回且摘要匹配的对象数。</li>
+</ul>
+<p>定义：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mi>N</mi></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>R</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">y</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub><mi>N</mi></mfrac></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{fetch}}=\frac{N_{\mathrm{fetch}}}{N},
+\qquad
+R_{\mathrm{integrity}}=\frac{N_{\mathrm{match}}}{N}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">fetch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">fetch</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3175em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">integrity</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">match</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>两者范围为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span>，越高越好。</p>
+<p>完整率的分母包含所有必需对象，不能先删掉取不回来的对象，再对剩余对象报告“100% 正确”。</p>
+<p>关键依赖的任何缺失，都可能使发布不可用；高平均比例不能替代发布门禁。若 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span>，应报告不适用或配置错误，不能默认 100%。</p>
+<h3 id="section-33">6.2 标签绑定有效率</h3>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mfrac><mtext>通过规定绑定检查的样本数</mtext><mtext>需要标签绑定的样本数</mtext></mfrac></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{binding}}
+=
+\frac{\text{通过规定绑定检查的样本数}}
+{\text{需要标签绑定的样本数}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">binding</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">需要标签绑定的样本数</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">通过规定绑定检查的样本数</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>协议至少说明检查了哪些关系：几何摘要、图元、粒度、数量、本体、标签值域等。</p>
+<p>“数组长度一致率”只是其中一个子检查，不能命名为完整的标签正确率。绑定正确也不代表人工标注的语义一定正确。</p>
+<h3 id="section-34">6.3 血缘完整度</h3>
+<p>可以在独立审核的运行样本中计算：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><mtext>拥有全部必需输入、输出、配方及责任记录的运行数</mtext><mtext>被审核的运行总数</mtext></mfrac></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{lineage}}
+=
+\frac{\text{拥有全部必需输入、输出、配方及责任记录的运行数}}
+{\text{被审核的运行总数}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">lineage</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">被审核的运行总数</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">拥有全部必需输入、输出、配方及责任记录的运行数</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>关键是先定义“全部必需记录”，并检查真实依赖。</p>
+<p>只对数据库里已经存在的边计数，不能证明没有漏记边。对于不可取得的来源或外部依赖，应如实标注未知或缺失。</p>
+<h3 id="section-35">6.4 数据划分隔离</h3>
+<p>对分组表中每个家族 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></span>，定义它出现的 split 集合：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">{</mo><mtext>该家族样本出现的 split</mtext><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">
+S(g)=\{\text{该家族样本出现的 split}\}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord cjk_fallback">该家族样本出现的</span><span class="mord"> split</span></span><span class="mclose">}</span></span></span></span></span></div><p>若任务要求家族隔离，那么出现 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>S</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|S(g)|&gt;1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 的家族就是跨集合冲突。</p>
+<p>可报告：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mi mathvariant="normal">∣</mi><mo stretchy="false">{</mo><mi>g</mi><mo>:</mo><mi mathvariant="normal">∣</mi><mi>S</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mn>1</mn><mo stretchy="false">}</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">
+N_{\mathrm{cross}}
+=
+|\{g:|S(g)|&gt;1\}|
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">cross</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">}</span><span class="mord">∣</span></span></span></span></span></div><p>以及受影响样本数、家族数和所依据的分组版本。</p>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">N_{\mathrm{cross}}=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">cross</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span></span> 只说明<strong>已知分组关系</strong>下没有冲突；未知的近重复、同一实物多次扫描或错误家族登记仍可能导致泄漏。第 22 讲会深入讨论这种划分设计。</p>
+<h3 id="section-36">6.5 重建一致率与回滚恢复时间</h3>
+<p>对声明“应逐字节确定”的阶段：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mfrac><mtext>重新计算后输出摘要一致的阶段数</mtext><mtext>实际重执行的适用阶段数</mtext></mfrac></mrow><annotation encoding="application/x-tex">
+R_{\mathrm{rebuild}}
+=
+\frac{\text{重新计算后输出摘要一致的阶段数}}
+{\text{实际重执行的适用阶段数}}
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">rebuild</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">实际重执行的适用阶段数</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">重新计算后输出摘要一致的阶段数</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div><p>非确定性训练应另设容差或统计协议，不能把不同检查点摘要直接解释为模型不可用。</p>
+<p>回滚恢复时间则从“决定恢复某个版本”计到“下游能读取并验证该版本”。它不仅包括修改指针，还包括对象恢复、缓存一致性和下游验证。</p>
+<p>指标报告必须说明：</p>
+<ul>
+<li>全量还是抽样；</li>
+<li>审核范围与样本数；</li>
+<li>本地还是远端；</li>
+<li>冷缓存还是热缓存；</li>
+<li>是否实际重执行；</li>
+<li>未覆盖的故障类型。</li>
+</ul>
+<p>一次本地演示成功，不能推导出生产环境的可用性承诺。</p>
+<hr>
+<h2 id="section-37">七、实际案例：排查一次 3D 部件数据更新事故</h2>
+<p>以下继续采用教学假设：一个椅子部件分割项目，训练集 2,000 个样本，固定测试集 400 个样本。</p>
+<h3 id="section-38">7.1 初始发布</h3>
+<p><code>release_A</code> 固定：</p>
+<ul>
+<li>几何清单 G1；</li>
+<li>标注修订集合 A1；</li>
+<li>本体 O1；</li>
+<li>评分策略 Q1；</li>
+<li>家族分组 F1；</li>
+<li>划分 S1；</li>
+<li>训练运行 T1。</li>
+</ul>
+<p>这使我们能够确定“旧模型实际上吃了什么数据”。</p>
+<h3 id="section-39">7.2 一次更新包含三类变化</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>更新</th>
+<th>表面上看</th>
+<th>实际需要保存和检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>导出器重排了 100 个网格的面</td>
+<td>模型外观看起来一样</td>
+<td>新网格摘要、排列映射、标签转移和验证</td>
+</tr>
+<tr>
+<td>将某类支撑结构从 leg 改为 support</td>
+<td>只是标签文字改动</td>
+<td>本体定义、编号映射和迁移记录</td>
+</tr>
+<tr>
+<td>质量阈值从 80 改为 85</td>
+<td>只是一个参数</td>
+<td>规则版本、准入变化、类别保留率</td>
+</tr>
+</tbody>
+</table>
+</div><p>这些变化不能合并成一句“更新了数据集”。</p>
+<p>第一项需要验证索引；第二项可能改变任务标签语义；第三项可能改变训练分布。它们影响的范围不同。</p>
+<h3 id="section-40">7.3 发现效果下降后的排查顺序</h3>
+<p>**第一步：固定比较对象。**确认旧、新模型是在同一测试输入、本体与评测协议下比较。如果测试标签也改了，应单独说明，不能直接把两个指标当作同一标尺。</p>
+<p>**第二步：查看 manifest diff。**区分样本增删、同一记录内容变化、策略变化和 split 变化。</p>
+<p>**第三步：检查硬性不变量。**先排除标签错绑、缺失对象、无效类别编号和家族泄漏。这些问题不需要先训练更多模型才能发现。</p>
+<p>**第四步：追查依赖。**从有问题的网格或标签查到受影响发布、训练任务和报告。</p>
+<p>**第五步：进行有控制的比较。**例如固定模型、测试集与训练协议，分别比较：</p>
+<ul>
+<li>只修正标签绑定；</li>
+<li>只调整质量阈值；</li>
+<li>两者同时更新。</li>
+</ul>
+<p>若训练本身有明显随机波动，还需要多次运行或合适的统计比较。单次指标改善不足以证明因果。</p>
+<h3 id="section-41">7.4 正确恢复</h3>
+<p>如果新发布存在错绑：</p>
+<ol>
+<li>停用有问题的发布入口；</li>
+<li>确认旧发布仍符合当前使用要求；</li>
+<li>将后续任务指向旧发布；</li>
+<li>标记已使用问题数据的运行和报告；</li>
+<li>修复产生新版本；</li>
+<li>重新验收后再发布。</li>
+</ol>
+<p>已经训练出的模型不会因为数据指针回滚而自动“恢复”。是否重训，取决于问题范围、风险和验证结果。</p>
+<h3 id="section-42">7.5 怎样写一份让其他 AI 能接续的变更记录？</h3>
+<p>建议明确写：</p>
+<div class="code-frame"><button type="button" class="copy-code">复制代码</button><pre><code class="language-text">变更对象：chair-7 的几何修订与面标签
+原因：导出器改变面顺序，旧标签绑定失效
+输入：旧网格摘要、旧标签摘要、本体版本
+处理：按显式面置换转移标签
+输出：新网格摘要、新标签摘要
+验证：摘要、元素数、绑定、本体值域与抽检
+影响：包含该样本的发布及使用这些发布的训练
+处置：停用问题发布，生成新候选并复验
+</code></pre>
+</div><p>这比“已优化数据质量”更能支持复查和协作。</p>
+<p>对于本课程本身，也采用相同原则：保留完整教学源、代码、实际执行报告、来源及交接记录；当前新编材料不被描述为已经恢复的历史聊天原文。</p>
+<hr>
+<h2 id="section-43">八、面试追问：从定义到系统设计</h2>
+<h3 id="section-44">Q1：Git 已经有版本管理，为什么还要做数据版本管理？</h3>
+<p>**参考回答：**Git 能管理代码、配置和清单的历史，但一次训练还依赖大资产、标签、本体、数据划分和远端对象。需要把这些对象与 Git 中的配置绑定到明确快照，并验证能够取回。</p>
+<p><strong>追问：用了 Git LFS 就完成了吗？</strong></p>
+<p>没有。还要验证大文件对象存在、标签关联正确、成员清单固定，并记录产生和使用它们的运行。</p>
+<h3 id="section-45">Q2：SHA-256 能不能作为 asset_id？</h3>
+<p>**参考回答：**可以用来标识确切内容，但不适合作为唯一的逻辑资产身份。同一资产修订后摘要改变；不同来源可能提交相同字节。应分开维护逻辑资产、内容摘要和来源记录。</p>
+<p><strong>追问：两个文件摘要不同，是否就不重复？</strong></p>
+<p>不是。重新编码、格式转换或索引重排都可能改变字节；几何近重复需要另行判断。</p>
+<h3 id="section-46">Q3：面数没变，为什么旧标签不能直接用？</h3>
+<p>**参考回答：**面级标签依赖有序面索引。数量相同不代表位置相同。纯置换时可按明确映射同步重排标签；重拓扑时需要标签转移与审核。</p>
+<p><strong>追问：如果只是改了文件里的注释？</strong></p>
+<p>精确文件摘要可能变，但标签可能仍然兼容。需要通过已定义的几何和索引指纹证明这种兼容，并记录验证结果。</p>
+<h3 id="section-47">Q4：保存随机种子为什么不能保证复现？</h3>
+<p>**参考回答：**还存在软件版本、数据顺序、硬件、并行执行和非确定性算子等因素。应区分输入快照恢复、重执行和结果一致，声明具体复现协议。</p>
+<p><strong>追问：那为什么还要保存种子？</strong></p>
+<p>它可以控制重要随机来源，是复现记录的一部分；不足以单独承担全部保证。</p>
+<h3 id="section-48">Q5：质量阈值改了，几何没变，要不要发新版本？</h3>
+<p>**参考回答：**要记录新策略与决策。如果选中成员改变，内容快照也改变；即使成员恰好不变，含决策依据的发布记录仍应体现新策略。原始检测值能否复用取决于依赖是否改变。</p>
+<p><strong>追问：旧评分能不能直接复制过去？</strong></p>
+<p>只有依赖、归一化、任务和标注版本都兼容时才可以。否则应重算受影响部分。</p>
+<h3 id="section-49">Q6：两个标注员同时修改同一个资产，直接合并 JSON 可以吗？</h3>
+<p>**参考回答：**文本合并成功不代表语义兼容。一个人可能修改几何，另一个人依据旧几何修改标签；也可能使用不同本体。需要比较共同基线，检查绑定与冲突，必要时仲裁，产生新修订。</p>
+<p><strong>追问：谁的版本时间更晚就用谁的？</strong></p>
+<p>时间不能替代正确性。应按任务规则、证据和审核结果决定，并保留被取代的修订。</p>
+<h3 id="section-50">Q7：发现某个来源有问题，怎样找出受影响模型？</h3>
+<p>**参考回答：**从源实体开始，沿使用、派生和训练输入关系查询后代，得到候选受影响发布和模型。然后核对实际运行输入并评估影响。</p>
+<p><strong>追问：把这个源删掉，模型是否就没问题了？</strong></p>
+<p>不能这样推断。物理删除不撤销已发生的训练；模型处置需要独立验证。</p>
+<h3 id="section-51">Q8：你如何证明数据版本系统不是“只存了日志”？</h3>
+<p>**参考回答：**做恢复和故障注入：取回指定发布并校验全部依赖；修改对象应被发现；重排面应使旧标签失效；家族跨 split 应被拦截；失败候选不得改变当前发布；回滚后下游确实能使用旧快照。</p>
+<p><strong>追问：血缘数据库中显示关系完整，就足够了吗？</strong></p>
+<p>还不够。要抽查真实输入与记录是否一致，发现漏声明的依赖，并验证对象实际可取得。</p>
+<hr>
+<h2 id="section-52">九、小测：检查你能否独立设计和排障</h2>
+<p>先做题，再看答案。这里的测验和实践尚未经过你的个人提交验收。</p>
+<h3 id="section-53">9.1 十道客观题</h3>
+<ol>
+<li>把 <code>chair.obj</code> 重命名但不修改文件字节，内容摘要是否应改变？</li>
+<li>两个网格 SHA-256 不同，能否据此断言它们不属于同一资产家族？</li>
+<li>面数与标签数组长度相同，是否足以证明面级标签绑定正确？</li>
+<li>两次执行使用相同配方，并得到相同输出摘要，是否应共用一个 run_id？</li>
+<li>保存筛选 SQL 和随机种子，是否等价于保存实际训练清单？</li>
+<li>质量阈值更新后，入选名单恰好没变，是否可以不记录策略变化？</li>
+<li>当前指针回滚到旧发布，是否自动撤销已经完成的训练？</li>
+<li>某发布有 100 个必需对象，取回 98 个，其中 97 个摘要正确。恢复率和完整率分别是多少？</li>
+<li>已知家族冲突数为 0，是否证明不存在任何未知近重复泄漏？</li>
+<li>一个候选发布存在标签错绑，应先切换当前指针再慢慢修复，还是拒绝切换？</li>
+</ol>
+<h3 id="section-54">9.2 答案与解释</h3>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>不应改变</td>
+<td>此处摘要只覆盖文件字节，不包含路径；若摘要对象是含路径的清单，清单摘要会改变</td>
+</tr>
+<tr>
+<td>2</td>
+<td>不能</td>
+<td>内容差异不等于身份无关，需使用来源与家族关系</td>
+</tr>
+<tr>
+<td>3</td>
+<td>不足以</td>
+<td>索引顺序、图元、本体等仍可能不一致</td>
+</tr>
+<tr>
+<td>4</td>
+<td>不应共用</td>
+<td>配方和产物可相同，两次执行事件仍应分别追踪</td>
+</tr>
+<tr>
+<td>5</td>
+<td>不等价</td>
+<td>数据源、排序、代码和分组都可能变化，必须保存实际成员与划分</td>
+</tr>
+<tr>
+<td>6</td>
+<td>不可以</td>
+<td>决策依据已经改变，应保留新策略与运行记录</td>
+</tr>
+<tr>
+<td>7</td>
+<td>不会</td>
+<td>回滚控制后续引用，不改变已经生成的模型</td>
+</tr>
+<tr>
+<td>8</td>
+<td>98%、97%</td>
+<td>分母均为 100 个必需对象，不能把缺失对象从完整率分母去掉</td>
+</tr>
+<tr>
+<td>9</td>
+<td>不能</td>
+<td>结论受已知分组和检测覆盖范围限制</td>
+</tr>
+<tr>
+<td>10</td>
+<td>拒绝切换</td>
+<td>候选未通过验收，旧的有效发布应继续可用</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="section-55">9.3 开放题一：给“面顺序变化”设计修复方案</h3>
+<p>已知旧网格有四个面，标签为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+L_{\mathrm{old}}=[0,1,1,2]
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mclose">]</span></span></span></span></span></div><p>新面顺序为：</p>
+<div class="math-scroll"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mo stretchy="false">[</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">[</mo><mn>2</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">[</mo><mn>0</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">[</mo><mn>3</mn><mo stretchy="false">]</mo><mo separator="true">,</mo><msub><mi>F</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">[</mo><mn>1</mn><mo stretchy="false">]</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+F_{\mathrm{new}}=[F_{\mathrm{old}}[2],
+F_{\mathrm{old}}[0],
+F_{\mathrm{old}}[3],
+F_{\mathrm{old}}[1]]
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight" style="margin-right:0.0139em;">new</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">2</span><span class="mclose">]</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">0</span><span class="mclose">]</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">3</span><span class="mclose">]</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">old</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord">1</span><span class="mclose">]]</span></span></span></span></span></div><p>请回答：</p>
+<ol>
+<li>新标签应是什么？</li>
+<li>哪些内容产生新版本？</li>
+<li>需要哪些证据才能允许发布？</li>
+</ol>
+<p><strong>参考答案：</strong></p>
+<p>新标签为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[1,0,2,1]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">]</span></span></span></span></span>。</p>
+<p>新网格文件产生新内容标识；新标签修订绑定新网格；记录置换映射、本体版本和标签转移活动；随后更新受影响评分与发布清单。</p>
+<p>验证至少包括：置换范围及一一对应性、面与标签数量、精确绑定、类别值域和适用的抽检。若不是纯置换而是几何结构改变，不能继续套用这个公式。</p>
+<p>**评分：20 分。**新标签 6 分；版本与运行记录 6 分；验证与适用边界 8 分。</p>
+<h3 id="section-56">9.4 开放题二：为什么样本数相同，发布仍然不同？</h3>
+<p>两个版本各有 10,000 条记录。新版本中：</p>
+<ul>
+<li>200 条记录换了几何；</li>
+<li>100 条记录修正了标签；</li>
+<li>质量策略也更新了；</li>
+<li>所有 record_id 都保持不变。</li>
+</ul>
+<p>请设计差异报告，并说明哪些处理应该重算。</p>
+<p><strong>参考答案：</strong></p>
+<p>新增和移除记录数可以均为 0，但 Changed 绝不能据此记为 0。</p>
+<p>应按 record_id 比较几何、标签、质量证据、split 与家族关联。若 200 条几何变化与 100 条标签变化之间的重叠未知，涉及至少这两类内容变化的唯一记录数介于 200 与 300；不能直接断言正好 300。</p>
+<p>几何变更触发相关检查与标签绑定复核；标签变更触发标签质量及依赖它的检查；规则更新触发准入重算或兼容性证明。两版质量分的比较必须明确是否使用同一规则。</p>
+<p>**评分：20 分。**差异分解 8 分；正确处理重叠计数 4 分；依赖驱动重算与可比性 8 分。</p>
+<h3 id="section-57">9.5 开放题三：设计一个可回滚的发布系统</h3>
+<p>一个团队有两条流水线同时准备发布。它们都从当前版本 V1 开始：</p>
+<ul>
+<li>流水线 A 产生 V2，并成功发布；</li>
+<li>流水线 B 随后试图发布 V3；</li>
+<li>B 没有包含 A 新增的有效资产。</li>
+</ul>
+<p>请说明怎样避免覆盖，以及发布后发现问题怎样恢复。</p>
+<p><strong>参考答案：</strong></p>
+<p>B 应携带“预期当前版本为 V1”的条件。发现当前版本已经是 V2 后，拒绝直接推进；读取新状态，合并或重新构建候选，并重新验证。这不是简单重试覆盖写入。</p>
+<p>新候选通过后，先保证所有对象与清单完整，再条件更新发布引用。若发布后发现问题，确认旧版本仍适用，执行带记录的回滚；标记已使用问题版本的下游运行，按影响决定是否重新执行。</p>
+<p>本地单写者的 <code>os.replace</code> 不能独自解决这个多写者竞争问题。</p>
+<p>**评分：20 分。**并发冲突处理 8 分；发布一致性 6 分；回滚及下游影响 6 分。</p>
+<h3 id="section-58">9.6 实践验收与补课路径</h3>
+<p>十道客观题每题 4 分，共 40 分；三道开放题共 60 分。分数只用于本课程练习定位薄弱点，不代表行业认证。</p>
+<p>实践请完成：</p>
+<ol>
+<li>运行本讲实验，解释每项故障为何被拒绝。</li>
+<li>增加一个派生资产，并保持它与原资产处于同一 split。</li>
+<li>修改一条标签，创建新修订与新发布，保留旧版本。</li>
+<li>从这条标签追查受影响的发布。</li>
+<li>说明你的实现验证了哪些行为，尚未保证哪些生产能力。</li>
+</ol>
+<p>若你混淆资产与文件身份，复习 1.3、2.1；若你认为“面数相同就能沿用标签”，复习 3.2；若你只会复制文件夹，复习 4.1、4.2；若你认为有种子就一定复现，复习 2.7、6.5。</p>
+<hr>
+<h2 id="section-59">参考资料与进一步阅读</h2>
+<p>以下资料支持标准概念和工具行为；本讲的字段设计、教学案例及实验结构属于课程工程设计。</p>
+<ol>
+<li><strong><a href="https://www.w3.org/TR/prov-dm/">R1｜W3C PROV-DM</a></strong>：实体、活动、责任主体、生成、使用与派生关系。</li>
+<li><strong><a href="https://docs.lakefs.io/concepts/internals/">R2｜lakeFS Internals</a></strong>：不可变提交、可变引用、对象复用与并发条件更新。</li>
+<li><strong><a href="https://www.rfc-editor.org/rfc/rfc8785">R3｜RFC 8785：JSON Canonicalization Scheme</a></strong>：用于可重复哈希和签名的 JSON 规范化。</li>
+<li><strong><a href="https://docs.pytorch.org/docs/2.15/notes/randomness.html">R4｜PyTorch Reproducibility</a></strong>：随机性、确定性算法与跨环境复现限制。</li>
+<li><strong><a href="https://doc.dvc.org/user-guide/project-structure/dvcyaml-files">R5｜DVC：dvc.yaml 与 dvc.lock</a></strong>：阶段、依赖、输出校验值与参数记录。</li>
+<li><strong><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage">R6｜GitHub：Git Large File Storage</a></strong>：大文件指针及实际对象的关系。</li>
+<li><strong><a href="https://mlflow.org/docs/latest/api_reference/python_api/mlflow.data.html">R7｜MLflow：mlflow.data</a></strong>：训练输入元数据、数据摘要与来源追踪。</li>
+</ol>
+<h2 id="section-60">本讲保存与课程进度</h2>
+<p>本讲的完整教学源、面试问答、小测题目与答案、图示源码、实验代码和实际运行报告已同步至 <a href="https://github.com/lucinwen/3d/blob/main/lessons/lesson-21-data-versioning-and-lineage.md">GitHub 第 21 讲目录入口</a>，接续规范和课程状态也已更新。图示使用可编辑 Mermaid 源码，本讲没有另外引用未取得原文件的图片。</p>
+<p><a href="https://github.com/lucinwen/3d/blob/main/archive/lessons/21/source-manifest.json">归档来源清单</a>区分本次完整新编教学源与历史聊天导出；<a href="https://github.com/lucinwen/3d/blob/main/archive/lessons/21/delivery-verification.json">远程核验记录</a>记录实际回读范围。第 13、17 讲及历史原文、原图的恢复缺口仍保留，没有因本讲发布而被标记为解决。</p>
+<p><strong>当前进度：第 21 讲已讲解，个人练习与测验待验收。下一讲为第 22 讲：Training Dataset Construction——如何构建训练、验证与测试集，控制分布、划分偏差和数据泄漏。</strong></p>
+</article><nav class="sequential" aria-label="相邻讲次"><a href="lesson-20.html"><span>上一讲</span><strong>第 20 讲 · Data Quality Scoring</strong></a><a href="lesson-22.html"><span>下一讲</span><strong>第 22 讲 · Training Dataset Construction</strong></a></nav></div></div><section class="depth-lesson-resources" aria-label="本讲图解与动画"><figure class="course-motion" id="motion-face-index-version" aria-labelledby="motion-title-face-index-version">
+  <figcaption id="motion-title-face-index-version">网格看起来一样，面标签为什么会错位？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="网格看起来一样，面标签为什么会错位？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>g1 标签已绑定</strong> · 两片三角形的形状固定。g1 文件先保存面 A、再保存面 B，标签按这两个索引写入。</li><li><strong>重排面顺序</strong> · g2 把 B 排到行 0、A 排到行 1。沿用 g1 的按行标签，两行都错位。</li><li><strong>重新映射</strong> · 用可验证的面对应关系重排标签，再把结果绑定到 g2 摘要。无法建立可靠对应时要重新标注。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-21-1" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-21-1.svg" data-cv-zoom aria-label="查看大图 · 发布清单怎样把标签绑定到确切的网格"><img src="assets/course-visual/visual-21-1.svg" alt="小型parts实验的一条发布清单，asset A连接原件摘要、标准化网格摘要、面标注摘要与训练划分。四项随发布摘要可按依赖回读。" loading="lazy" decoding="async" width="780" height="400"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">发布清单怎样把标签绑定到确切的网格</strong><p>本讲实验的 tiny-parts 首次发布记录。图上显示摘要前缀，完整 SHA-256 可从报告的 releases manifest 中核对。文件原始字节和规范化网格分别记录。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-21-1.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson21/example-report.json · releases[0]、source_vs_canonical</span></details></div></figcaption></figure><figure class="course-motion" id="motion-release-pointer-switch" aria-labelledby="motion-title-release-pointer-switch">
+  <figcaption id="motion-title-release-pointer-switch">候选版本缺件时，读者会读到哪个版本？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="候选版本缺件时，读者会读到哪个版本？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>候选并存</strong> · 入口 current 解析到完整的 R1。R2 已有候选清单，其依赖对象仍在校验。</li><li><strong>校验发现缺件</strong> · R2 引用的一个对象缺失，入口保持指向 R1。下游不会从 current 读到半成品。</li><li><strong>验证后切换</strong> · 依赖齐备且验证通过后，把 current 一次切到 R2。R1 的不可变清单仍可供审计和回滚。</li></ol></noscript>
+</figure><figure class="course-motion" id="motion-lineage-impact" aria-labelledby="motion-title-lineage-impact">
+  <figcaption id="motion-title-lineage-impact">一条源数据出问题时，沿血缘找到哪些下游？</figcaption>
+  <div class="motion-interactive" hidden>
+    <div class="motion-stage"></div>
+    <div class="motion-pan-hint" hidden>左右滑动查看整张图</div>
+    <div class="motion-meta">
+      <div class="motion-readout" aria-live="polite" aria-atomic="true">
+        <div class="motion-step-heading"><strong class="motion-step-name"></strong><span class="motion-position" aria-hidden="true"></span></div>
+        <p class="motion-description"></p>
+      </div>
+      <div class="motion-controls">
+        <div class="motion-actions">
+          <button type="button" data-move="prev">上一步</button>
+          <button type="button" data-move="play">播放</button>
+          <button type="button" data-move="next">下一步</button>
+          <button type="button" data-move="zoom" aria-pressed="false">放大图</button>
+        </div>
+        <input type="range" min="1" max="3" value="1" aria-label="一条源数据出问题时，沿血缘找到哪些下游？的步骤">
+      </div>
+    </div>
+  </div>
+  <noscript><ol><li><strong>定位源对象</strong> · 从源 X 的稳定标识和内容摘要出发，冻结这次排查的证据。</li><li><strong>枚举派生对象</strong> · 沿记录的输入依赖顺向找到规范网格和绑定该源的面级标签。红色表示待核影响。</li><li><strong>追到发布和运行</strong> · 看哪些清单引用了这些派生对象，并查使用该清单的训练运行，由证据决定停用、替换或重训。</li></ol></noscript>
+</figure><figure class="cv-figure" id="visual-21-2" data-course-visual><a class="cv-figure-image" href="assets/course-visual/visual-21-2.svg" data-cv-zoom aria-label="查看大图 · 失败候选不改变读者能取回的发布"><img src="assets/course-visual/visual-21-2.svg" alt="实验小图显示v1先发布，面标注绑错版本时拦截候选；另一个经核验的v2可发布，回滚后权威指针重新回到v1，两版对象仍可读取。" loading="lazy" decoding="async" width="780" height="400"></a><figcaption><span class="cv-figure-kind"><svg class="cv-icon" data-cv-icon="file-text" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path> <path d="M14 2v5a1 1 0 0 0 1 1h5"></path> <path d="M10 9H8"></path> <path d="M16 13H8"></path> <path d="M16 17H8"></path></svg>教学补图 · 实验输出</span><strong class="cv-figure-title">失败候选不改变读者能取回的发布</strong><p>本讲报告分别提供两个发布、错绑阻断与回滚记录。画面按这些可核验状态组织，不把不同故障注入视为同一次真实事故日志。</p><div class="cv-figure-actions"><a href="assets/course-visual/visual-21-2.svg" data-cv-zoom><svg class="cv-icon" data-cv-icon="zoom-in" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle> <line x1="21" x2="16.65" y1="21" y2="16.65"></line> <line x1="11" x2="11" y1="8" y2="14"></line> <line x1="8" x2="14" y1="11" y2="11"></line></svg>查看大图</a><details class="cv-source"><summary>素材出处</summary><span>3d-ai-data-academy/examples/lesson21/example-report.json · releases、fault_injection_checks.same_face_count_wrong_binding、rollback</span></details></div></figcaption></figure></section></main><footer class="footer"><span>3D AI Data Academy</span><a href="index.html#catalog">课程目录</a></footer><dialog class="cv-viewer" id="cv-viewer" aria-label="教学图大图"><div class="cv-viewer-head"><strong data-cv-title>教学图</strong><button type="button" data-cv-close>关闭</button></div><div class="cv-viewer-body" tabindex="0" role="region" aria-label="大图，可滚动查看细节"><p class="cv-viewer-hint">横向滚动可查看细节</p><img alt=""></div></dialog></body></html>

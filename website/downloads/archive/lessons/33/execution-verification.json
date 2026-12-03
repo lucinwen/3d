@@ -1,0 +1,24 @@
+{
+  "schema_version": "lesson-execution-verification/1",
+  "lesson": 33,
+  "execution_status": "local-run-passed",
+  "runtime": {
+    "python": "3.12.10",
+    "dependencies": "standard library",
+    "exit_code": 0
+  },
+  "command": "python examples/lesson33/production_metrics_lab.py --self-test --output examples/lesson33/example-report.json",
+  "checks": [
+    "two generated JSON reports are identical",
+    "solved and failed latency computed separately",
+    "past-due pending counted as an SLO miss",
+    "pending not yet due excluded from mature deadline denominator",
+    "attempt failure counts distinct from job terminal failure",
+    "rejects duplicate ID or future event"
+  ],
+  "report_sha256": "17e74e82144d652829f998cfc288f85d60ca183e24d9af47078053b97672ffea",
+  "limitations": [
+    "synthetic cohort with 6 eligible jobs and modeled costs",
+    "not production telemetry or user skill evidence"
+  ]
+}
