@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+<title id="title">同域插值与跨域错配</title><desc id="desc">左图：目标点投影到 A、B、C 三角面内部。右图：在 z 方向，查询点更靠近邻束而非目标发束。</desc>
+<rect width="720" height="300" rx="16" fill="#edf4f0"/>
+<g font-family="sans-serif" fill="#193c38" font-size="21"><text x="34" y="38">先看面内：H07 的重心位置</text><text x="380" y="38">再看侧面：几何近不等于同一束</text></g>
+<g stroke="#24716a" stroke-width="3"><path fill="#c2e0d3" d="M83 239V81l158 158Z"/><path stroke-dasharray="5 4" d="M122.5 199.5v39.5m-39.5-39.5h39.5"/></g>
+<g fill="#193c38" font-family="sans-serif" font-size="19"><text x="62" y="260">A</text><text x="247" y="243">B</text><text x="66" y="77">C</text><text x="139" y="195">q*</text><text x="405" y="238">H07 · z = 0</text><text x="407" y="149">邻束 · z = 0.15 cm</text><text x="547" y="95">q · z = 0.18 cm</text><text x="595" y="219">0.18 cm</text></g>
+<path d="M390 215H669" stroke="#24716a" stroke-width="4"/><path d="M390 125H669" stroke="#b26339" stroke-width="4"/><path d="M534 108v107" stroke="#647975" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="122.5" cy="199.5" r="6" fill="#ad542d"/><circle cx="534" cy="108" r="6" fill="#ad542d"/>
+<path d="M571 108v17" stroke="#ad542d" stroke-width="3"/><text x="582" y="123" fill="#7d3923" font-family="sans-serif" font-size="17">0.03 cm</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="title desc">
+<title id="title">剖面一条路径与三条路径</title><desc id="desc">左图单一开放路径有对应中心。右图三条独立路径的均值可能落在间隙中。</desc>
+<rect width="720" height="270" rx="16" fill="#edf4f0"/>
+<g font-family="sans-serif" fill="#193c38" font-size="21"><text x="32" y="42">单条开放路径：可以跟踪</text><text x="382" y="42">多条独立路径：先分束</text><text x="94" y="210">沿每个剖面记录一条路径</text><text x="455" y="210">均值落在束与束之间</text></g>
+<path d="M49 142Q175 95 302 142" fill="none" stroke="#24716a" stroke-width="7" stroke-linecap="round"/>
+<path d="M387 125q34-21 69 0m34 44q34-21 69 0m50-44q34-21 69 0" fill="none" stroke="#24716a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="175" cy="118.5" r="7" fill="#ad542d"/><path d="M531 123l14 14m0-14l-14 14" stroke="#ad542d" stroke-width="4"/>
+<path d="M360 57v177" stroke="#ccddd5" stroke-width="2"/>
+</svg>

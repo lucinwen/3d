@@ -59,3 +59,7 @@ Core paths for the continuation are [the lesson index](../lessons/README.md), pe
 - Lesson content and supporting files were committed at 32ede3f576990ce9c05239ba7b6d04f0fd677b34.
 - Readback evidence: archive/lessons/25/delivery-verification.json. Inspect the exact paths and blob SHAs there.
 - Lab scope: synthetic toy records only; no production 3D parsing, full geometry QA, distributed orchestration or model training.
+
+## 继续维护工程补课
+
+[专题构建与验收](../site/supplements/README.md) 独立于原课程构建。修改源稿后重建补课页，重跑链接检查，不覆盖历史课文。以 `catalog.json` 管理稳定编号及入口；用 `progress.md` 记录待核验项。不要把教学设例或历史公开归档升级为本次实测。

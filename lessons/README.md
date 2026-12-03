@@ -86,3 +86,7 @@
 第 22 讲保留九段教学链、面试问答、小测题目/答案及评分、图示源码和合成数据划分实验。来源与精确性以[第 22 讲来源清单](../archive/lessons/22/source-manifest.json)为准；执行及发布证据分别见对应 execution-verification.json 与[远程回读记录](../archive/lessons/22/delivery-verification.json)。固定划分与检查通过不能替代真实泛化评测。
 
 第 23 讲已在此前聊天授课，但当前 main 分支尚无其课程文件；需从原聊天补齐归档。第 24 讲教学源和工程实验已保存。当前单元为第 25 讲，下一讲为课程 4 第 26 讲 Benchmark Design。未提交的测验保持待验收。
+
+## 原课之外的工程补课
+
+[13 篇独立专题](../website/supplements/index.html) 按知识缺口组织，作为第 1–51 讲的交叉入口，不另占原课程编号。可核对 [源稿与验收说明](../site/supplements/README.md)。

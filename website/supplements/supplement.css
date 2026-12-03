@@ -1,0 +1,25 @@
+.wb .sup-kicker { color: var(--wb-link); font-size: .875rem; letter-spacing: .075em; font-weight: 700; margin: 0 0 .45rem; }
+.wb .sup-dek { max-width: 44rem; margin: .65rem 0 0; color: var(--wb-muted); font-size: 1.05rem; }
+.sup-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.sup-group { background: var(--wb-paper); border: 1px solid var(--wb-line); border-radius: .65rem; padding: clamp(.9rem, 3vw, 1.55rem); }
+.sup-group h2 { margin: .1rem 0 .65rem; font-size: clamp(1.12rem, 2.4vw, 1.4rem); }
+.sup-group ol { list-style: none; padding: 0; margin: 0; }
+.sup-group li { border-top: 1px solid var(--wb-line); padding: .7rem 0 .58rem; }
+.sup-group li p { color: var(--wb-muted); margin: .2rem 0 0; }
+.sup-group li a { font-weight: 700; }
+.sup-num { color: var(--wb-muted); font-variant-numeric: tabular-nums; margin-right: .5rem; }
+.sup-meta { margin: .85rem 0 1rem; display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; color: var(--wb-muted); }
+.wb-article.sup-article { padding-inline: clamp(1rem, 4vw, 3.5rem); }
+.sup-article pre { overflow-x: auto; max-width: 100%; padding: .85rem; background: #edf3f0; border: 1px solid var(--wb-line); border-radius: .35rem; font-size: .91rem; line-height: 1.55; }
+.sup-article code { font-family: ui-monospace, Consolas, monospace; }
+.sup-article .math-inline { max-width: 100%; overflow-x: auto; vertical-align: middle; }
+.sup-article li { margin-block: .24rem; }
+.sup-article img { display: block; max-width: 100%; height: auto; }
+.sup-figure { margin: 1rem 0; border: 1px solid var(--wb-line); border-radius: .55rem; background: #f0f5f2; padding: .65rem .85rem; }
+.sup-figure figcaption { margin-block: .1rem .5rem; font-weight: 700; }
+.sup-steps { padding-left: 1.35rem; }
+.sup-steps li { padding-left: .25rem; }
+.sup-links { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; }
+.sup-rail { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; color: var(--wb-muted); margin-block: 1rem; }
+@media (max-width: 700px) { .sup-index { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .sup-rail { display: grid; } .wb-sidebar ol { display: block; } }

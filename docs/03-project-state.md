@@ -56,3 +56,7 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 - Each continuation is a separate knowledge unit. The repository includes these materials for future sequential study. Individual coursework remains unassessed.
 - Review experiment scope per lesson. The labs use synthetic fixtures to demonstrate engineering and evaluation protocols.
 - The [continuation verification](../archive/verification/lessons-26-51.json) records CLI replays and retained report comparisons. The [chapter verification](../archive/verification/continuation-rewrite.json) records newly authored prose, worked case order and byte-identical manuscript copies. The [reader](../site/README.md) generates its ordered catalog from the roadmap.
+
+## 工作台增量：13 篇补课讲义
+
+独立补课分支从 `codex/learning-workbench` 起步。正文见 `site/supplements/topics/`，静态输出见 `website/supplements/`；依旧保留 51 讲原课序及未评估状态。验收和证据边界见 [补课交接](../site/supplements/README.md)。

@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "topics": [
+    {
+      "id": "01",
+      "file": "01-attribute-transfer.html",
+      "source": "01-attribute-transfer.md",
+      "sha256": "e93ed06dda194b6d2d3359274739e0977e0daf7d2a34adbba578343bd784eb3e",
+      "formulas": 19,
+      "headings": 7,
+      "relatedLessons": [
+        1,
+        2,
+        16
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "02",
+      "file": "02-coordinates-registration.html",
+      "source": "02-coordinates-registration.md",
+      "sha256": "788a49f05e7eb693b7340e39c644411ca039e74ae8dd025dd689ea958e780008",
+      "formulas": 46,
+      "headings": 7,
+      "relatedLessons": [
+        6,
+        10,
+        27,
+        29
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "03",
+      "file": "03-curves-surfaces-optimization.html",
+      "source": "03-curves-surfaces-optimization.md",
+      "sha256": "51bc654ae05553e831c55c89840877a293255e9a7c19702956c873cc96c2ac57",
+      "formulas": 53,
+      "headings": 6,
+      "relatedLessons": [
+        13,
+        27
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "04",
+      "file": "04-tensors-training-inference.html",
+      "source": "04-tensors-training-inference.md",
+      "sha256": "0eeef2cc0eacb97158b4b08805b4c92bd92ce3383320b8654f755bcbca51df2b",
+      "formulas": 30,
+      "headings": 8,
+      "relatedLessons": [
+        14,
+        15
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "05",
+      "file": "05-observations-representations.html",
+      "source": "05-observations-representations.md",
+      "sha256": "dcf0c111b3315259975a614051f6574c4144ed044d4d249877b44bfbcc21c53c",
+      "formulas": 28,
+      "headings": 8,
+      "relatedLessons": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "06",
+      "file": "06-retopology-baking.html",
+      "source": "06-retopology-baking.md",
+      "sha256": "b2a384a17b6b01d8203336da7793db75305074c0ff6a4d7baee597215675c4c2",
+      "formulas": 30,
+      "headings": 10,
+      "relatedLessons": [
+        2,
+        3,
+        16,
+        39
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "07",
+      "file": "07-hair-cards-groom.html",
+      "source": "07-hair-cards-groom.md",
+      "sha256": "36dede3e27e53b695e2854392e1e402ac03c2ca7193e92080ec52e74368d8406",
+      "formulas": 47,
+      "headings": 8,
+      "relatedLessons": [
+        2,
+        6,
+        27,
+        35,
+        38,
+        39
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "08",
+      "file": "08-lighting-npr-inverse.html",
+      "source": "08-lighting-npr-inverse.md",
+      "sha256": "324d0d19e57f69e3cf00a4e25a79df67f7faa76125f68be3867c77a1853692db",
+      "formulas": 53,
+      "headings": 10,
+      "relatedLessons": [
+        3,
+        4,
+        5,
+        33
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "09",
+      "file": "09-rigging-deformation.html",
+      "source": "09-rigging-deformation.md",
+      "sha256": "ce97ed2a87e1df5d176871c1963e3aefdabea8414c74256b320cb2928355031a",
+      "formulas": 36,
+      "headings": 6,
+      "relatedLessons": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "10",
+      "file": "10-dcc-engine-contract.html",
+      "source": "10-dcc-engine-contract.md",
+      "sha256": "a165fba5e32a85927ad4931e714591336bb58b8ed7f64ec1752fbfd458490e0f",
+      "formulas": 18,
+      "headings": 6,
+      "relatedLessons": [
+        38,
+        39,
+        42
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "11",
+      "file": "11-reproducible-dcc-tool.html",
+      "source": "11-reproducible-dcc-tool.md",
+      "sha256": "cdc3a280af470a8af10ee814b1301a6c705b37cc2c01135e02535e9da69e1c12",
+      "formulas": 10,
+      "headings": 6,
+      "relatedLessons": [
+        43,
+        48
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "12",
+      "file": "12-agent-state-recovery.html",
+      "source": "12-agent-state-recovery.md",
+      "sha256": "50db0621bd70504917eaaa53c5c70ff9c4666295a8eeec67673afe25947aa24f",
+      "formulas": 9,
+      "headings": 6,
+      "relatedLessons": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "localFigure": true
+    },
+    {
+      "id": "13",
+      "file": "13-evaluation-model-feedback.html",
+      "source": "13-evaluation-model-feedback.md",
+      "sha256": "f723a9e5843b89e6c5c7902288f4c9c601a78d00f09ce163f1c3bbea41d7b084",
+      "formulas": 9,
+      "headings": 6,
+      "relatedLessons": [
+        21,
+        26,
+        27,
+        30,
+        33
+      ],
+      "localFigure": true
+    }
+  ]
+}

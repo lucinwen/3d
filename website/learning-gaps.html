@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知识缺口与补课顺序 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/role-workbench/workbench.css"><script defer src="assets/course-visual/reader.js"></script></head><body class="wb"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html#catalog">51 讲课程</a><a href="deep-study.html">进阶学习</a></nav></header><main id="main"><header class="wb-hero"><h1>知识缺口与补课顺序</h1><a class="wb-button" href="role-map.html">返回岗位知识地图</a></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#learning-gaps-1">三个案例暴露的底层缺口</a></li>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知识缺口与补课顺序 · 3D AI Data Academy</title><link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="assets/course-visual/reader.css"><link rel="stylesheet" href="assets/role-workbench/workbench.css"><script defer src="assets/course-visual/reader.js"></script></head><body class="wb"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="index.html">3D AI Data Academy</a><nav aria-label="页眉"><!-- academy-supp:hub --><a href="supplements/index.html">13 篇补课讲义</a><!-- /academy-supp:hub --><a href="index.html#catalog">51 讲课程</a><a href="deep-study.html">进阶学习</a></nav></header><main id="main"><header class="wb-hero"><h1>知识缺口与补课顺序</h1><a class="wb-button" href="role-map.html">返回岗位知识地图</a></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#learning-gaps-1">三个案例暴露的底层缺口</a></li>
 <li><a href="#learning-gaps-5">需要补全的共同基础</a></li>
 <li><a href="#learning-gaps-11">从生成结果到专业资产还缺什么</a></li>
 <li><a href="#learning-gaps-17">怎样把方法变成可运行系统</a></li>
-<li><a href="#learning-gaps-21">补课顺序和边界</a></li></ol></nav></aside><article class="wb-article" data-workbench-page="learning-gaps"><p>这份学习清单帮助读者把候选生成、模型加工和引擎验收连在一起。每个条目列出先修内容、需要补的原理和一个具体排查场景。</p>
+<li><a href="#learning-gaps-21">补课顺序和边界</a></li></ol></nav></aside><article class="wb-article" data-workbench-page="learning-gaps"><!-- academy-supp:article --><p><strong>开始补课：</strong><a href="supplements/index.html">13 篇补课讲义</a>。每项下方可直达正文。</p><!-- /academy-supp:article --><p>这份学习清单帮助读者把候选生成、模型加工和引擎验收连在一起。每个条目列出先修内容、需要补的原理和一个具体排查场景。</p>
 <h2 id="learning-gaps-1">三个案例暴露的底层缺口</h2>
 <h3 id="learning-gaps-2">单束发片能拟合，整块头发却切出五条路径</h3>
 <p>现有 Blender 实验中，已选出的开放薄片可以用曲线、截面和 roll 还原，保存重开也通过了。包含五个发梢的命名块却在一些剖面里切出多条独立路径。沿一个方向取平均会把新曲线放到束与束之间。因此，全头扩展要先解决<strong>观测里有什么、怎么分束、什么能约束根梢对应</strong>。这比再背一个拟合网络的名字更能解释当前瓶颈。把全头分解为若干具备可解释路径的发束，和把已分好的单束拟合成曲线，是前后两个问题。</p>
@@ -12,33 +12,33 @@
 <h3 id="learning-gaps-4">工具各自能跑，组合起来仍要检验收益</h3>
 <p>应用研发需要比较直接生成、Agent 工作流和两者结合，并判断哪一层适合解决问题。眼下最值得练的是把美术判断翻译成可以交给程序的输入、输出、失败原因和证据。比如多路径截面应返回结构拒绝，带上下文请人确认分束。远程任务超时要先查原任务号和既有产物。两种情况用同一个重试机制，会把技术限制变成重复加工甚至重复提交。</p>
 <h2 id="learning-gaps-5">需要补全的共同基础</h2>
-<h3 id="learning-gaps-6">1 · 三维数据结构与属性迁移</h3>
+<h3 id="learning-gaps-6">1 · 三维数据结构与属性迁移</h3><!-- academy-supp:gap-01 --><p class="sup-gap-link"><a href="supplements/01-attribute-transfer.html">阅读补课 01：三维数据结构与属性迁移</a></p><!-- /academy-supp:gap-01 -->
 <p><a href="lesson-01.html">第 1–2 讲</a> 已经涵盖索引网格、拓扑、角点 UV 和接缝。需要补一讲连起来说，<strong>网格切开、重拓扑、简化或重新采样后，原来的属性如何映射到新表面</strong>。要理解连通分量、边界环、半边邻接、每面属性与每角点属性，再到重心坐标、最近三角面插值、材质分区和权重传递。像头发与鬓角紧挨着，向整个网格查最近点容易跨到邻束。要先有语义或局部表面限制，再讨论距离。典型诊断是形状没变，导出后只在 UV 接缝处跳色或跳亮。你需要能指出是哪种数据在重建时被合并或丢失。</p>
-<h3 id="learning-gaps-7">2 · 坐标、相机、配准与空间查询</h3>
+<h3 id="learning-gaps-7">2 · 坐标、相机、配准与空间查询</h3><!-- academy-supp:gap-02 --><p class="sup-gap-link"><a href="supplements/02-coordinates-registration.html">阅读补课 02：坐标、相机、配准与空间查询</a></p><!-- /academy-supp:gap-02 -->
 <p><a href="lesson-06.html">第 6 讲</a>、<a href="lesson-10.html">第 10 讲</a>、<a href="lesson-27.html">第 27 讲</a> 和 <a href="lesson-29.html">第 29 讲</a> 已讲坐标、投影、配准和几何指标。要补的是<strong>怎样在两个具体资产之间建立可靠对应</strong>。依次理解局部到世界、父子变换、单位和轴约定，已知地标时的刚体或相似配准，缺少对应时的 ICP、错误匹配的拒绝，最后是 BVH 上的点到三角面最近点和射线查询。举例来说，把左右对称头部单纯送进最近点配准，可能得到一个表面距离很小却左右不符的解。有脸部地标与姿态初值，再限制允许的变换，才有理由进一步优化。这个单元同时服务发根落位、头身装配、姿态对齐和高低模投射。</p>
-<h3 id="learning-gaps-8">3 · 曲线、曲面与约束优化</h3>
+<h3 id="learning-gaps-8">3 · 曲线、曲面与约束优化</h3><!-- academy-supp:gap-03 --><p class="sup-gap-link"><a href="supplements/03-curves-surfaces-optimization.html">阅读补课 03：曲线、曲面与约束优化</a></p><!-- /academy-supp:gap-03 -->
 <p>补向量投影、弧长、切线和局部标架之后，再学截面扫掠、宽厚变化、缝合及曲线拟合。数学只学到能回答这些问题的深度。数据项怎么测形状，平滑项防什么抖动，根梢是硬约束还是软惩罚，权重与单位改变时谁会主导，解为什么依赖初值？一个例子是最近点误差小却把两片重叠在同一块源表面。增加反向覆盖、根梢位置、排斥或分束条件，各有不同的约束作用。最后再学鲁棒损失、Gauss–Newton 一类最小二乘求解和可微渲染，解释什么地方需要梯度，什么地方用确定性剖面就能解决。<a href="lesson-13.html">第 13 讲 SDF</a> · <a href="lesson-27.html">第 27 讲几何距离</a> · <a href="hairdeck.html">现有发片算例</a></p>
-<h3 id="learning-gaps-9">4 · 看懂模型的张量、监督和推理</h3>
+<h3 id="learning-gaps-9">4 · 看懂模型的张量、监督和推理</h3><!-- academy-supp:gap-04 --><p class="sup-gap-link"><a href="supplements/04-tensors-training-inference.html">阅读补课 04：模型的张量、监督与推理</a></p><!-- /academy-supp:gap-04 -->
 <p>Dora 和 DINOv3 可用来理解点云条件和图像条件的区别。先补特征、张量维度和批次，理解图像 patch 与点云采样如何表示空间。随后学 ViT 的 self-attention、cross-attention、自监督和冻结特征，再学 AE/VAE 中编码、潜空间、重建与正则各做什么。最后把条件扩散和 flow matching 接到这条线上。这里的学习目标是读一张论文架构图时，能指出每个箭头是什么数据、训练时监督来自哪里、谁在推理时算、最后能否解码成可编辑对象。比如在 HairDeck 里应能解释三个表示空间，图像或点云条件、单卡潜变量、整套输出卡片。以后遇到陌生生成论文仍然用同一套读法。<a href="lesson-14.html">第 14 讲</a> · <a href="lesson-15.html">第 15 讲</a> · <a href="hairdeck.html#hairdeck-3">HairDeck 编码器</a></p>
-<h3 id="learning-gaps-10">5 · 三维观测、表示和生成边界</h3>
+<h3 id="learning-gaps-10">5 · 三维观测、表示和生成边界</h3><!-- academy-supp:gap-05 --><p class="sup-gap-link"><a href="supplements/05-observations-representations.html">阅读补课 05：三维观测、表示与生成边界</a></p><!-- /academy-supp:gap-05 -->
 <p>需要补的是为什么一张图、校准的多视图、带法线点云、融合 Mesh 和有序 Groom 各自只保住一部分结构。顺着证据学相机、深度、遮挡、姿态与尺度，比较显式网格、点、曲线、SDF 和用于新视角的表示；再回答什么时候用几何算法、检索、生成候选或人工标注。比如正面图看起来很像却不能说明后脑形状可信，渲染一致的 Gaussian 场景导出以后也可能缺少部件拓扑。对岗位最有用的判断，是指出问题出在<strong>输入信息、生成先验、表示转换或下游控制</strong>的哪一层。<a href="lesson-09.html">第 9–13 讲</a></p>
 <h2 id="learning-gaps-11">从生成结果到专业资产还缺什么</h2>
-<h3 id="learning-gaps-12">6 · 高低模、重拓扑与烘焙</h3>
+<h3 id="learning-gaps-12">6 · 高低模、重拓扑与烘焙</h3><!-- academy-supp:gap-06 --><p class="sup-gap-link"><a href="supplements/06-retopology-baking.html">阅读补课 06：高低模、重拓扑与烘焙</a></p><!-- /academy-supp:gap-06 -->
 <p>这项值得和发片并行。第 16 讲已讲过重拓扑、投射笼与切线空间。需要补一条从同资产高低模到引擎读回的诊断链，把射线投射范围、部件匹配、UV 与角点法线、切线空间与镜像 UV、贴图边缘留白和 mipmap 放到一起来看。比如装饰件的浅划痕能进法线贴图，侧面可见的凸缘通常需要低模保住形状。同一个烘焙结果若只在镜像 UV 一侧翻光，先查切线和法线贴图约定。衣服内侧突然烘进身体纹样，则要检查投射是否击中了错误部件。<a href="lesson-02.html">第 2–3 讲</a> · <a href="lesson-16.html">第 16 讲</a></p>
-<h3 id="learning-gaps-13">7 · 发片与 Groom 的生产结构</h3>
+<h3 id="learning-gaps-13">7 · 发片与 Groom 的生产结构</h3><!-- academy-supp:gap-07 --><p class="sup-gap-link"><a href="supplements/07-hair-cards-groom.html">阅读补课 07：发片与 Groom 的生产结构</a></p><!-- /academy-supp:gap-07 -->
 <p>补头皮坐标与锚点、发流场、发束分层、发片的 UV 和 Alpha、双面法线和发向高光、骨链绑定与 LOD。几何拟合只解决其中一部分。短发、头顶贴头皮的基底层和长马尾要分别考虑可动范围、遮盖与预算。一个典型问题是正面轮廓合格，转头后鬓角漏出头皮。可能是分层覆盖问题，也可能是 Alpha 在低 mip 下变薄，或者导入中法线、之前的材质绑定变了。排查时要区分白模、透明遮罩、光照和动画四类证据。<a href="hairdeck.html">发片专题</a> · <a href="lesson-38.html">第 38–39 讲</a></p>
-<h3 id="learning-gaps-14">8 · 光照、色彩、专业 NPR 与反推</h3>
+<h3 id="learning-gaps-14">8 · 光照、色彩、专业 NPR 与反推</h3><!-- academy-supp:gap-08 --><p class="sup-gap-link"><a href="supplements/08-lighting-npr-inverse.html">阅读补课 08：光照、色彩、NPR 与反推</a></p><!-- /academy-supp:gap-08 -->
 <p>在 <a href="lesson-03.html">第 3–5 讲</a> 的材质、Shader 与渲染基础上，补 Base Color 与预烘阴影的分离、sRGB 与线性计算、Alpha 合成和边缘污染、漫反射色阶、描边、头发各向异性，以及逆渲染中参数不可辨识的原因。比如简化模型里像素亮度等于表面反照率乘照明强度。只看这一张亮度图，降低反照率并提高照明可能得到同样结果。固定相机、曝光与几何，再换灯角或视角，用留出的渲染检查参数，才有依据说拟合落在某个可编辑控制上。现阶段重点是诊断和可解释的参数搜索，之后再拓展可微渲染、材质分解或跨引擎移植。</p>
-<h3 id="learning-gaps-15">9 · 角色变形、绑定和二级运动</h3>
+<h3 id="learning-gaps-15">9 · 角色变形、绑定和二级运动</h3><!-- academy-supp:gap-09 --><p class="sup-gap-link"><a href="supplements/09-rigging-deformation.html">阅读补课 09：角色变形、绑定与二级运动</a></p><!-- /academy-supp:gap-09 -->
 <p><a href="lesson-34.html">第 34–38 讲</a> 已覆盖骨架、蒙皮、动画、表情和弹簧骨。需要补制作环节的串接，重点是绑定姿态与逆绑定变换、权重迁移与修形、IK 与重定向、具有固定拓扑的表情目标、服装跟骨和碰撞。物理部分继续学时间步、积分和约束，先区分骨链可以表达的摆动与需要布料面约束、自碰撞的衣物。典型诊断是静止时的手和腕能接上，握拳后腕缝拉开。需要先对比骨骼姿态和绑定空间，再看台阶权重与关节边流，才能定位是哪一个环节变坏。非标准体型和衣服迁移适合在这条基础上扩展。</p>
-<h3 id="learning-gaps-16">10 · DCC 与引擎之间的资产合同</h3>
+<h3 id="learning-gaps-16">10 · DCC 与引擎之间的资产合同</h3><!-- academy-supp:gap-10 --><p class="sup-gap-link"><a href="supplements/10-dcc-engine-contract.html">阅读补课 10：DCC 与引擎之间的资产合同</a></p><!-- /academy-supp:gap-10 -->
 <p>学清 Blender 中可编辑的曲线、材质节点和控制器，导出时如何求值、烘焙或变成引擎可读的数据。再学 glTF/VRM/FBX 的适用范围、单位和变换、纹理通道、骨架和形态的保留，以及 UE 中导入资源、运行时用到的资源和编辑器预览的区别。现有角色审阅里，同一角色的 VRM 能读到骨和表情，静态审阅 FBX 缺少权重和形态键。这说明接手资产时需要认清文件的用途。把 DCC 新进程重开、引擎导入核对和目标设备运行作为三个读回位置。实时性能至少会看透明面过度绘制、材质槽带来的提交、骨骼和动画成本、LOD 切换。<a href="lesson-39.html">第 39 讲</a> · <a href="lesson-42.html">第 42 讲</a></p>
 <h2 id="learning-gaps-17">怎样把方法变成可运行系统</h2>
-<h3 id="learning-gaps-18">11 · 可独立验证的 DCC 工具</h3>
+<h3 id="learning-gaps-18">11 · 可独立验证的 DCC 工具</h3><!-- academy-supp:gap-11 --><p class="sup-gap-link"><a href="supplements/11-reproducible-dcc-tool.html">阅读补课 11：可复跑的 DCC 工具</a></p><!-- /academy-supp:gap-11 -->
 <p>补 Python 操作数据与 DCC API 的基础、文件与进程、序列化、异常分类、库与 CLI 的分离、依赖和二进制版本固定、DCC 选择/上下文与后台执行的差异。再把几何约束落入输入合同。一个发片拟合输入至少有源资产和几何版本、发束 ID、根梢、坐标与单位。输出区分可编辑源、预览网格、诊断和已知限制。加入最小正反例、回读和输入输出摘要，准备好给别人独立复跑。程序驱动和可分发的样板都依赖这层能力。<a href="lesson-43.html">第 43 讲</a> · <a href="lesson-48.html">第 48 讲</a></p>
-<h3 id="learning-gaps-19">12 · Agent 的状态、恢复和人机边界</h3>
+<h3 id="learning-gaps-19">12 · Agent 的状态、恢复和人机边界</h3><!-- academy-supp:gap-12 --><p class="sup-gap-link"><a href="supplements/12-agent-state-recovery.html">阅读补课 12：Agent 状态、恢复与人机边界</a></p><!-- /academy-supp:gap-12 -->
 <p><a href="lesson-43.html">第 43–51 讲</a> 已有系统原理。要补的是将这些原理迁到实际 Studio 和引擎流程。把模型理解意图、候选选择、确定性工具、人工审阅拆开；记录输入版本、作业号、尝试、配置与产物关系；通过异步回执、去重、阶段恢复和写入保护避免重复操作。比如 API 超时后进程可能已经保存了新文件，Agent 先根据任务号和产物摘要确认状态，再决定恢复哪一步。对设计风格、分束歧义和不可逆替换则保留人工确认，记录是谁基于什么证据决定了哪一版。最后才是把稳定的环节串成自动化样板。</p>
-<h3 id="learning-gaps-20">13 · 应用研发判断、评测和向模型团队反馈</h3>
+<h3 id="learning-gaps-20">13 · 应用研发判断、评测和向模型团队反馈</h3><!-- academy-supp:gap-13 --><p class="sup-gap-link"><a href="supplements/13-evaluation-model-feedback.html">阅读补课 13：应用研究、评测与模型反馈</a></p><!-- /academy-supp:gap-13 -->
 <p>这块保留生产真正用到的评测。要学建立对照组、隔离单个变化、用固定条件检查结果、定义返工与失败，并知道多大范围的证据能支持结论。三种路线可用同样的源和预算比较，分别记录直接生成、仅专业工具、混合路线的质量、可编辑性、耗时与人工干预。画面更接近意图、有可编辑的拓扑和在引擎可用要拆开看。反馈研发时用输入、版本、最小失败例、失败条件与影响说明应用侧已做哪些尝试。日常优先学协议、版本血缘、指标含义和失败归因。大规模标注生产、测评统计、训练集配比在需要上下游协作时再展开。<a href="lesson-21.html">第 21 讲</a> · <a href="lesson-26.html">第 26 讲</a> · <a href="lesson-33.html">第 33 讲</a></p>
 <h2 id="learning-gaps-21">补课顺序和边界</h2>
 <p><strong>眼下先补第 1–3 项和第 4 项的前半。</strong> 用同一个发片案例消化数据表示、坐标、根梢、截面、对应、损失和输入特征。区分一个陌生模型的问题是工具接口不对、输出坐标不对、输入缺失结构，还是拟合目标和期望不同。先恢复这条解释链，再花时间看网络训练细节。</p>

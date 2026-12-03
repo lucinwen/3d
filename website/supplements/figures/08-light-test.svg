@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-labelledby="title desc">
+<title id="title">换灯向前后的线性漫反射读回</title><desc id="desc">A 从 0.480 降到 0.168；B 从 0.384 增到 0.480。图中不含 Ramp 和显示编码。</desc>
+<rect width="720" height="260" rx="16" fill="#edf4f0"/>
+<g font-family="sans-serif" fill="#193c38" font-size="21"><text x="32" y="36">只换灯向 · 线性漫反射相对强度</text><text x="36" y="88">A</text><text x="36" y="173">B</text></g>
+<g fill="#24716a"><path d="M75 65h432v23H75zM75 150h345.6v23H75z"/></g>
+<g fill="#ac5e39"><path d="M75 94h151.2v23H75zM75 179h432v23H75z"/></g>
+<g fill="#193c38" font-family="sans-serif" font-size="18"><text x="518" y="83">0.480</text><text x="237" y="112">0.168</text><text x="432" y="168">0.384</text><text x="518" y="197">0.480</text><text x="99" y="236">原灯</text><text x="213" y="236">换灯</text><text x="414" y="236">固定相机、几何、曝光与材质</text></g><path d="M75 222h15v15H75z" fill="#24716a"/><path d="M189 222h15v15h-15z" fill="#ac5e39"/>
+</svg>

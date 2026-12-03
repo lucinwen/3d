@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>验收与复跑 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="supplement.css"></head><body class="wb"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">补课目录</a><a href="../role-map.html">岗位地图</a><a href="../learning-gaps.html">知识缺口</a><a href="../hairdeck.html">HairDeck 专题</a></nav></header><main id="main"><header class="wb-hero"><div><p class="sup-kicker">学习工作台 · 公开课程材料</p><h1>复审与验收</h1><p class="sup-dek">已核实的阅读功能，以及没有冒充实测的部分。</p></div></header><article class="wb-article sup-article"><p>A、B 先统一几何与证据术语；C、E 独立起稿；D 以单束和多路径证据串联；F 定稿时区分几何拒绝、作业未知与评估失败。六包分别交稿，统一复审和集成后核对实际网页。每项的正文区分了手算／公开证据／待做验证。</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>工作包</th>
+<th>逐篇复审确认</th>
+<th>状态</th>
+<th>可执行的后续实练（不阻塞讲义）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>A</td>
+<td>角点、UV 岛、重心权重、跨束负例</td>
+<td>已验收</td>
+<td>在复制网格保留面 ID，独立读回角点和权重</td>
+</tr>
+<tr>
+<td>02</td>
+<td>A</td>
+<td>投影与逆变换手算、ICP 对称陷阱、三角面与射线</td>
+<td>已验收</td>
+<td>留出一颗非对称锚点查左右</td>
+</tr>
+<tr>
+<td>03</td>
+<td>A</td>
+<td>弧长、标架、扫掠、多路径拒绝、双向误差</td>
+<td>已验收</td>
+<td>分束后比较局部发梢残差与轮廓</td>
+</tr>
+<tr>
+<td>04</td>
+<td>B</td>
+<td>DINOv3 / Dora 条件与 Card VAE 输出；流匹配训练标签</td>
+<td>已验收</td>
+<td>以授权模型记录输入张量和中间形状</td>
+</tr>
+<tr>
+<td>05</td>
+<td>B</td>
+<td>双目视差、表示对照、观测与先验边界</td>
+<td>已验收</td>
+<td>扩大基线，再检查参考外的遮挡与编辑性</td>
+</tr>
+<tr>
+<td>06</td>
+<td>C</td>
+<td>串烘、Cage、mip 边距、TBN 镜像与读回</td>
+<td>已验收</td>
+<td>在目标引擎以固定灯复查镜像 UV 岛</td>
+</tr>
+<tr>
+<td>07</td>
+<td>D</td>
+<td>根锚、发流、公开单束与多路径、Alpha/骨链/LOD</td>
+<td>已验收</td>
+<td>增加转头、低 LOD、目标设备验证</td>
+</tr>
+<tr>
+<td>08</td>
+<td>C</td>
+<td>sRGB 与 Alpha、固定机位换灯、反推不可辨识</td>
+<td>已验收</td>
+<td>另存无光底色、方向灰阶和最终渲染</td>
+</tr>
+<tr>
+<td>09</td>
+<td>E</td>
+<td>绑定空间、腕缝 LBS 算例、IK、表情和二级运动</td>
+<td>已验收</td>
+<td>用同一握物、转头姿态逐层禁用求解</td>
+</tr>
+<tr>
+<td>10</td>
+<td>E</td>
+<td>四种制品、坐标单位、三次读回及设备预算</td>
+<td>已验收</td>
+<td>用锁定版本的 DCC、目标项目及打包设备复验</td>
+</tr>
+<tr>
+<td>11</td>
+<td>F</td>
+<td>输入合同、正负例、后台执行、独立重开</td>
+<td>已验收</td>
+<td>将接口示意落实为工具，在新 Blender 进程复跑</td>
+</tr>
+<tr>
+<td>12</td>
+<td>F</td>
+<td>同键去重、回执丢失、权威账本、审批与指针回退</td>
+<td>已验收</td>
+<td>在测试服务注入丢回执与旧世代写入</td>
+</tr>
+<tr>
+<td>13</td>
+<td>F</td>
+<td>同输入三路盲测、返工与资源、最小复现和回归</td>
+<td>已验收</td>
+<td>先以四个授权资产族验测协议，再扩样</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="review-1">实际运行范围</h2>
+<ul>
+<li>静态：13 篇、51 原讲、26 份原实验 ZIP。关联原讲、缺口、HairDeck、下载与本地资源引用通过自动校验。旧数学图解的虚拟 hash 由 JavaScript 路由处理，不要求物理锚点同名。</li>
+<li>浏览器：通过课程首页逐篇进入 13 篇，核对公式和图解；实际点击 07 正文锚点、HairDeck 双向链接、缺口页第 13 项、关联原讲，下载讲义源稿及原第 26 讲 ZIP。375 px 窄框：13 篇及四个导航入口无页面级横向溢出，3 张自绘 SVG 解码成功。</li>
+<li>离线：正文字体、图解和实验文件均随站点；验证无必需的外部资源，下载包保持同一目录结构。云浏览器阻止 <code>file:</code>，未在此次浏览器会话直接打开解压文件，也不声称实测用户设备断网。可按 README 从本地文件自查。</li>
+<li>脚本：纯 Python H07 8 条合成案例断言通过。文中 DCC 命令和恢复接口按标识为规程或示意，不冒充资产生产实测。</li>
+</ul>
+<h2 id="rebuild">复跑命令</h2><p>在 Git 工作分支的仓库根目录运行。专题产物只写入 <code>website/supplements/</code>，不覆盖原课程构建。</p><pre><code>npm --prefix site ci
+node site/supplements/build.mjs
+node site/supplements/connect.mjs
+python site/supplements/verify.py
+python site/supplements/h07-checks.py</code></pre><p><a href="build-report.json">查看逐页构建报告（JSON）</a> · <a href="downloads/h07-checks.py" download>下载 H07 小例脚本</a></p></article></main><footer class="wb-footer"><a href="../index.html#catalog">返回 51 讲</a><a href="index.html">补课目录</a><a href="verification.html">验收与复跑</a><a href="../learning-gaps.html">查看原始缺口</a></footer></body></html>
