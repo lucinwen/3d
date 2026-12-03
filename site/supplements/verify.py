@@ -66,7 +66,7 @@ def local_target(page, url):
 bad = []
 for name, page in sorted(pages.items()):
     base_refs = set()
-    if not name.startswith("supplements/"):
+    if not name.startswith("supplements/") and name != "learning-library.html":
         old = subprocess.check_output(["git", "show", BASE + ":website/" + name], cwd=ROOT).decode()
         old_page = Page(old)
         base_refs = old_page.refs

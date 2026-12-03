@@ -63,3 +63,7 @@ Core paths for the continuation are [the lesson index](../lessons/README.md), pe
 ## 继续维护工程补课
 
 [专题构建与验收](../site/supplements/README.md) 独立于原课程构建。修改源稿后重建补课页，重跑链接检查，不覆盖历史课文。以 `catalog.json` 管理稳定编号及入口；用 `progress.md` 记录待核验项。不要把教学设例或历史公开归档升级为本次实测。
+
+## 导航层
+
+学习导航独立从原课程大纲和补课清单生成。改路线、检索词或页面前先阅读 [学习导航维护说明](../site/library/README.md)。阅读状态在浏览器本地，不回写课程评估。

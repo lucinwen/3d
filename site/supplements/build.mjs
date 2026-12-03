@@ -58,7 +58,7 @@ export async function build(root = path.join(web, 'supplements')) {
     reports.push({id:x.id, file:fileOf(x), source:filename, sha256:createHash('sha256').update(raw).digest('hex'), formulas:env.formulaCount, headings:toc.length, relatedLessons:x.lessons, localFigure:Boolean(figure || /class="language-text"/.test(html))});
   }
   const groups = Object.entries(packs).map(([key, label]) => `<section class="sup-group" id="pack-${key}"><h2>${key} · ${e(label)}</h2><ol>${catalog.filter(x=>x.pack===key).map(x=>`<li>${fromTopic(x)}<p>${e(x.question)}</p></li>`).join('')}</ol></section>`).join('');
-  const pathGuide = '<nav class="sup-rail" aria-label="建议阅读顺序"><a href="#pack-A">基础：01–05</a><a href="#pack-C">生产：06–10</a><a href="#pack-F">工具和评测：11–13</a>'+verification+'</nav>';
+  const pathGuide = '<nav class="sup-rail" aria-label="建议阅读顺序"><a href="#pack-A">基础：01–05</a><a href="#pack-C">生产：06–10</a><a href="#pack-F">工具和评测：11–13</a><a href="../learning-library.html">跨课程查找</a>'+verification+'</nav>';
   const intro = '从一束头发怎样保形、怎么验证，到一个工具任务怎样安全复跑。13 篇独立讲义补在原 51 讲旁边，含手算、故障对照和原始来源。';
   rendered.push(['index.html',wrap('知识补全 · 13 篇讲义','<main id="main">'+hero('学习工作台 · 知识补全','13 篇工程补课讲义',intro)+pathGuide+'<div class="sup-index">'+groups+'</div></main>')]);
   const progress = (await readFile(path.join(here,'progress.md'),'utf8')).replace(/^# [^\n]+\n+/,'');
