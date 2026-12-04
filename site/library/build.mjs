@@ -16,13 +16,13 @@ const topics = [
   ['1','根梢 旋转最小标架 弧长 曲线 扫掠 多路径 发片 拟合'],
   ['2','HairDeck DINOv3 Dora-VAE Card VAE Flow Matching patch attention 条件 监督'],
   ['2','单图 多视角 视差 点云 隐式场 SDF NeRF 3DGS 生成先验'],
-  ['5','低模 轮廓 Cage 烘焙 串烘 MikkTSpace 切线法线 镜像'],
-  ['5','HairDeck 发片 发束 Groom 发流 Alpha 高光 骨链 过绘'],
+  ['5','低模 高模烘焙 高模 烘焙失败 法线接缝 法线翻了 轮廓 Cage 烘焙 串烘 MikkTSpace 切线法线 镜像'],
+  ['5','HairDeck 发片 发片穿模 穿模 远处漏头皮 发束 Groom 发流 Alpha 高光 骨链 过绘'],
   ['5','光照 Shader sRGB Alpha 预乘 色阶 去光 逆渲染 toon'],
-  ['5','手腕 绑定 LBS IK 重定向 服装 碰撞 变形 穿插'],
+  ['5','手腕 绑定 发片穿模 发片 穿模 肩部穿插 LBS IK 重定向 服装 碰撞 变形 穿插'],
   ['5','Blender Unreal glTF VRM FBX 坐标 导入 运行时 LOD 产线'],
   ['6','DCC 工具 命令行 Blender 后台执行 正例 负例 合同 回读'],
-  ['6','超时 重试 幂等 异步 回执 去重 审批 版本 回滚'],
+  ['6','超时 重试 重试重复写入 回执丢了 幂等 异步 回执 去重 审批 版本 回滚'],
   ['4','评测 三路对照 返工 成本 失败归因 最小复现 模型反馈 数据 QA']
 ];
 const supplemental=catalog.map((item,i)=>({

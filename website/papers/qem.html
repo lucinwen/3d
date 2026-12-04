@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>QEM：为什么减面结果不能直接当角色低模 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="../supplements/supplement.css"><link rel="stylesheet" href="papers.css"></head>
+<body class="wb paper"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../learning-library.html">学习导航</a></nav></header>
+<main id="main"><header class="wb-hero"><div><p class="sup-kicker">生产调研 · 公开资料</p><h1>QEM：为什么减面结果不能直接当角色低模</h1></div></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#read-1">图 1：一次折叠改了什么</a></li><li><a href="#read-2">式子：手算两个平面上的误差</a></li><li><a href="#read-3">图 4/6/7：证据支持到哪</a></li><li><a href="#read-4">生产实作：同预算比较雕刻衣袖</a></li></ol></nav></aside>
+<article class="wb-article sup-article"><figure class="sup-figure"><figcaption>先看输入和输出</figcaption><ol class="sup-steps"><li>原始输入：带连通关系的高模</li><li>几何目标：累计平面误差</li><li>输出：较少三角形；不默认保住骨骼边流</li></ol></figure><p>读 Garland 与 Heckbert 的 <a href="https://www.cs.cmu.edu/~garland/Papers/quadrics.pdf">SIGGRAPH 1997 原文</a> §4–5。搭配<a href="../lesson-16.html">第 16 讲：重拓扑</a>和<a href="../supplements/06-retopology-baking.html">补课 06：高低模和烘焙</a>。</p>
+<h2 id="read-1">图 1：一次折叠改了什么</h2>
+<p>把一对顶点合成一个新顶点，邻接三角形要更新，退化三角形要处理。新点放哪里不必等于中点。论文用二次误差度量（Quadric Error Metrics, QEM）给候选折叠打分：平坦面内移动通常代价低，垂直离开平面代价高。累计误差表达了一个几何近似目标，不知道哪个边环要绕肘、哪个角点是 UV 接缝。论文还讨论了非边顶点对收缩，可能将原本分离的部件聚合；游戏道具和服装里不一定希望这种结果。</p>
+<h2 id="read-2">式子：手算两个平面上的误差</h2>
+<p>平面写成 ax+by+cz+d=0；法向量 (a,b,c) 为单位向量。p=(a,b,c,d)，v=(x,y,z,1) 是齐次坐标列向量；单个平面的矩阵 Q=ppᵀ。于是 vᵀQv=(pᵀv)²，就是点到该平面的有符号距离的平方，单位是长度平方。多个面把矩阵加起来，两个候选顶点也可累加已有 Q，再找代价低的新顶点。最小化可能遇到奇异矩阵；例如只有平行面时，沿平面移动不影响这一项，不能假定总有唯一解。查看原文 §4 对不可逆情形的备选点处理。</p>
+<p><strong>手算例，非论文数据。</strong> 两平面 x=0 与 y=0，点 A=(0.1,0.2,0) 的代价为 0.01+0.04=0.05；B=(0.3,0,0) 为 0.09，A 代价更低。但把 A 改为 (0.1,0.2,10) 得分仍相同，因此轮廓边、材质缝、分离部件要靠额外约束。原论文 §5 另讨论用穿过边的约束平面来保护不连续边界；仍不能直接推出适合动画。</p>
+<h2 id="read-3">图 4/6/7：证据支持到哪</h2>
+<p>牛模型的减面序列让你看随预算降低哪些轮廓先消失；顶点放置的对照表明同一对象上放置策略会改变近似误差；脚骨合并的案例则提醒几何近似目标和部件语义会冲突。它们没有控制或报告人体蒙皮、袖口、贴图烘焙误差。读论文时把“某些形体减面有效”的结论留在它的测试问题里。</p>
+<h2 id="read-4">生产实作：同预算比较雕刻衣袖</h2>
+<p>固定一份自有高模衣袖、同一骨架、贴图分辨率和目标引擎，让 A 只减面，B 保护领口/袖口/UV 边界后减面，C 保留预算人工或半自动拉出肘部变形边环。验收时分四次：统一三角预算看轮廓；同切线与三角化看烘焙接缝；相同骨权重转移和弯曲范围看夹扁/穿插；最后看引擎 LOD。区分“贴图假细节可以保留”和“改变轮廓或受力走向的结构必须留几何”。工程变量如 cage、padding 和切线算法逐次只改一个，别把所有错误都归减面。</p>
+<p><strong>自测。</strong> A 的平均几何误差更低，90° 弯肘却折出尖刺。A 是否更优？任务优先级是可变形资产，低几何误差不足以覆盖弯肘不过验。提供截图、局部变形误差、预算和最小工程文件，关联<a href="../supplements/09-rigging-deformation.html">绑定变形</a>。</p>
+</article></div></main><footer class="wb-footer"><a href="index.html">回到论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../supplements/index.html">13 篇工程补课</a></footer></body></html>

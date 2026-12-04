@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>InstantMesh：从论文网格到可交付资产 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="../supplements/supplement.css"><link rel="stylesheet" href="papers.css"></head>
+<body class="wb paper"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../learning-library.html">学习导航</a></nav></header>
+<main id="main"><header class="wb-hero"><div><p class="sup-kicker">生产调研 · 公开资料</p><h1>InstantMesh：从论文网格到可交付资产</h1></div></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#read-1">主图怎么读：先圈出猜出来的图</a></li><li><a href="#read-2">式 4：为什么要监督深度和法线</a></li><li><a href="#read-3">表 2：别被最亮的单元格带走</a></li><li><a href="#read-4">实习任务：用一件道具拆出责任边界</a></li></ol></nav></aside>
+<article class="wb-article sup-article"><figure class="sup-figure"><figcaption>先看输入和输出</figcaption><ol class="sup-steps"><li>原始观测：一张物体图</li><li>生成条件：六张合成视图</li><li>三维表示：特征平面与重建</li><li>生产端另做：网格回读与验收</li></ol></figure><p>结合 <a href="https://arxiv.org/html/2404.07191">arXiv v2 原文</a> §3–4 和 <a href="https://github.com/TencentARC/InstantMesh">作者代码</a>。先理解<a href="../supplements/05-observations-representations.html">单图观测与三维表示</a>，需要时查<a href="../lesson-27.html">几何指标第 27 讲</a>。</p>
+<h2 id="read-1">主图怎么读：先圈出猜出来的图</h2>
+<p>原输入是一张物体图；多视角扩散模型生成六个视图，再由稀疏视图重建网络聚合。中间的 triplane 是沿三个坐标平面存放的可查询特征，同一三维点可投影到这些平面查值，它不是 UV、贴图或三张真实照片。重建有 InstantNeRF 和 InstantMesh 两类；Mesh 路线借助 FlexiCubes 提取表面。作者在训练中使用带真值的深度/法线以及相机扰动。推理没有真实背面的真值。如果六张生成图自己不一致，重建阶段可能折中或产生伪几何。</p>
+<p>把迁移失败拆成三次保存：原图＋生成视图拼图，提取出的网格与切片，最后的引擎回读。假如后两张生成图都漏掉杯把，就不能用导入器来找原因；若导出文件中仍有杯把，引擎回读才消失，则先排除导入或自动简化。</p>
+<h2 id="read-2">式 4：为什么要监督深度和法线</h2>
+<p>先记第 i 个监督视角上：预测深度与真值深度是标量图，法线是每像素三维向量，前景掩码决定是否计入。论文在已有图像与掩码监督基础上，附加深度绝对差、法线方向误差与 FlexiCubes 正则。为便于手算，只摘一个前景像素，不假设原式具体归约方式：若深度值 0.60 与 0.75，差是 0.15（示例单位，非厘米）；若单位法线夹角为 60°，点积是 0.5，方向损失 1−0.5=0.5。用文中 0.5 和 0.2 的权重，这两项合计 0.175。背景掩码为 0 时这两个像素项不计，图像项和正则并未消失。</p>
+<p>强制复述一遍：深度监督告诉网络表面离相机多远；法线约束局部朝向；两者都没直接约束 UV 接缝位置、关节边流或遮挡背面与真实对象相同。</p>
+<h2 id="read-3">表 2：别被最亮的单元格带走</h2>
+<p>GSO 环绕视图中作者的 Mesh 路线 CD 为 0.180、FS 为 0.880，NeRF 路线分别是 0.177 与 0.882。Mesh 并没有因可导出而在这些指标上自动更好。TripoSR 的 PSNR 23.373 高于 Mesh 22.794，而 LPIPS 0.213 高于 Mesh 的 0.120（LPIPS 越低越好）。视觉与几何指标可能给出不同排序。作者对齐并将网格放进 [-1,1]³，均匀采样 16K 表面点，以 0.2 为 F-score 阈值；不要把这个阈值读成厘米或用于不同协议的横比。Fig. 3 的展示仰角也不完全一样，不能从那张图测等视角的轮廓差。</p>
+<h2 id="read-4">实习任务：用一件道具拆出责任边界</h2>
+<p>使用一件自有带把手的硬表面道具。正面是统一输入，独立侧背参考用于盲评不喂给模型。另设一组同角度多图输入，只在明确对比“增加真实观测”时改输入。输出统一单位和朝向，检查薄结构/空洞、非流形、UV 重叠、贴图缺失、引擎导入与 LOD，再记从生成到美术签收的时间和失败总数。没有参考真值网格就不算 CD。工具适合修法线翻转与引用路径等可确定故障；若输入与配置一致却多次把杯把封死，用旋转图、导出网格、版本和最小输入交研发。</p>
+<p><strong>自测。</strong> 某法网格指标好，能否直接作为可动角色低模？不能。几何相似不证明边流、权重、UV 或引擎表现，补看<a href="../supplements/06-retopology-baking.html">高低模与烘焙</a>和<a href="../supplements/10-dcc-engine-contract.html">引擎交付</a>。</p>
+</article></div></main><footer class="wb-footer"><a href="index.html">回到论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../supplements/index.html">13 篇工程补课</a></footer></body></html>

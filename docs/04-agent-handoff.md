@@ -67,3 +67,7 @@ Core paths for the continuation are [the lesson index](../lessons/README.md), pe
 ## 导航层
 
 学习导航独立从原课程大纲和补课清单生成。改路线、检索词或页面前先阅读 [学习导航维护说明](../site/library/README.md)。阅读状态在浏览器本地，不回写课程评估。
+
+## 扩展论文调研
+
+在 `site/papers/` 改 Markdown，依次运行 `node site/supplements/build.mjs`、`node site/supplements/connect.mjs`、`node site/library/build.mjs`、`node site/papers/build.mjs`、`python site/supplements/verify.py` 和 `python site/papers/checks.py`。原文图表只引用与解释，新增资料先核版本和协议。对外仓库只存抽象的生产任务与公开来源，不存个人材料。相关课程位置不变。

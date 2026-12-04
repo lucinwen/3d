@@ -60,3 +60,7 @@ The chat delivered Lesson 23 Hard Sample Mining, but its matching lesson source 
 ## 工作台增量：13 篇补课讲义
 
 独立补课分支从 `codex/learning-workbench` 起步。正文见 `site/supplements/topics/`，静态输出见 `website/supplements/`；依旧保留 51 讲原课序及未评估状态。验收和证据边界见 [补课交接](../site/supplements/README.md)。
+
+## 工作台增量：论文与生产调研
+
+研究区独立于 51 讲和 13 篇工程补课。包括通用读法、四篇深读（五篇原文）、15 项生产问题矩阵和一页调研卡。公式数值为教学例，论文表格数值来自公开原文；没有声称实验室模型或引擎复现。未改变课次或掌握状态。

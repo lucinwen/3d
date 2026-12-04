@@ -1,0 +1,13 @@
+.paper .wb-header nav { flex-wrap:wrap; gap:.5rem 1rem; }
+.paper .wb-hero h1 { font-size:clamp(2rem,5.4vw,3.5rem); line-height:1.15; overflow-wrap:anywhere; }
+.paper .wb-grid { min-width:0; }
+.paper .wb-article { min-width:0; overflow-wrap:anywhere; }
+.paper-table { max-width:100%; overflow:auto; margin:1.15rem 0; }
+.paper-table:focus-visible { outline:2px solid #007679; outline-offset:2px; }
+.paper-table table { margin:0; }
+.paper .sup-links a { margin-block:.3rem; }
+.paper .sup-steps li { min-width:0; }
+@media(max-width:700px){
+  .paper .wb-hero { padding-inline:1rem; }
+  .paper-table table { min-width:560px; }
+}

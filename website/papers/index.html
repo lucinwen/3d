@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>3D 生产调研工作台 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="../supplements/supplement.css"><link rel="stylesheet" href="papers.css"></head>
+<body class="wb paper"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../learning-library.html">学习导航</a></nav></header>
+<main id="main"><header class="wb-hero"><div><p class="sup-kicker">生产调研 · 公开资料</p><h1>3D 生产调研工作台</h1><p class="sup-links"><a href="cases.html">按生产故障查</a><a href="research-card.md" download>下载一页调研卡</a><a href="checks.py" download>下载手算核对脚本</a></p></div></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#read-1">两条工作主线</a></li><li><a href="#read-2">你现在可以从哪开始</a></li><li><a href="#read-3">拿到任何新论文：先做四次回读</a></li><li><a href="#read-4">调研卡从哪拿</a></li></ol></nav></aside>
+<article class="wb-article sup-article"><p>从一个真实故障出发，读一篇原文，做一组最小对照，最后给出下一步：交给确定性工具、交给 Agent 编排、继续人工处理，还是带着证据反馈模型研发。</p>
+<h2 id="read-1">两条工作主线</h2>
+<ul>
+<li><strong>调研专业资产的生产瓶颈。</strong> 从发片、标准人体、衣服、高模和道具入手。读论文和看开源仓库时，先问它输出什么、能接上哪一段、还缺哪些证据，再判断是否值得接入。</li>
+<li><strong>用现有模型做成可复跑的样板。</strong> 对比整件直接生成、Agent 主导合成、模型与确定性工具协作三条路线；同一输入、同一预算、同一交付门槛。默认先试无需新增训练的办法；限制稳定复现后再反馈研发。站内样例不代表团队的内部排期，也不含内部资料。</li>
+</ul>
+<h2 id="read-2">你现在可以从哪开始</h2>
+<div class="table-scroll" tabindex="0"><div class="paper-table" tabindex="0" role="region" aria-label="可横向滚动的对照表"><table>
+<thead>
+<tr>
+<th>此刻的问题</th>
+<th>推荐入口</th>
+<th>读完应能拿出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单张肖像做出来像头发，但背面不对、接不上发片</td>
+<td><a href="hairstep.html">HairStep 深读</a></td>
+<td>画出数据流，区分可见证据和补全；列出三项发片验收</td>
+</tr>
+<tr>
+<td>一张参考图转的 3D 正面挺像，背面和引擎却翻车</td>
+<td><a href="instantmesh.html">InstantMesh 深读</a></td>
+<td>分层归因到生成视图、3D 表示、网格提取或导入</td>
+</tr>
+<tr>
+<td>高模单体细节很漂亮，降面后布料变形、烘焙漏边</td>
+<td><a href="qem.html">QEM 深读</a></td>
+<td>算一次折叠代价，分开测轮廓、烘焙和变形</td>
+</tr>
+<tr>
+<td>想用标准体做角色、衣服独立生成又不想穿模</td>
+<td><a href="body-cloth.html">SMPL × TailorNet 深读</a></td>
+<td>说清模板、衣服位移、蒙皮和碰撞各自负责什么</td>
+</tr>
+<tr>
+<td>要把一轮追问变成实习前可以做的任务</td>
+<td><a href="cases.html">生产问题矩阵</a></td>
+<td>一张任务卡：输入、预期、最小对照、验收、下一步</td>
+</tr>
+<tr>
+<td>手里拿到没读过的论文</td>
+<td><a href="#read-2">通用读法</a> · <a href="research-card.md">下载调研卡</a></td>
+<td>一页可发给同事的证据说明，而非摘要</td>
+</tr>
+</tbody>
+</table></div>
+</div><h2 id="read-3">拿到任何新论文：先做四次回读</h2>
+<p><strong>第一遍，追输出。</strong> 摘要只用来找问题。打开主图，在纸上画出输入、每个模块的中间产物和最终输出。每条箭头写数据类型和坐标：原照片像素、相机空间深度、归一化三维坐标、带 UV 的网格、还是贴图？圈出训练才需要的真值，另一种颜色标推理时真实可得的输入。比如真实背面没有拍到，就不能把合成背面记成观测。</p>
+<p><strong>第二遍，拆一条式子。</strong> 给每个符号写类型、形状、单位和来源，标出谁能被梯度更新。先用两三个数手算，再对照论文定义、求和与平均的维度。看到损失权重，先问各项量纲、前景掩码、是否归一化；看到矩阵乘法，先问变换方向，不把行向量和列向量混用。看不懂时按路标去补 <a href="../supplements/04-tensors-training-inference.html">张量与训练</a> 或 <a href="../supplements/02-coordinates-registration.html">几何配准</a>，读完立即回原式，不从头刷所有课。</p>
+<p><strong>第三遍，复述实验。</strong> 写清样本来自哪里、划分是否泄漏、基线如何对齐、能否验证背面或新分布、失败样本有没有被剔除。消融要问同时变了什么，别把结构、训练预算和输入分辨率的联动写成单一因果。F-score 要记阈值和坐标归一化，平均值要看困难样本和失败率。没有真实几何时用可观测证据和盲评，不伪造 Chamfer。</p>
+<p><strong>第四遍，换一道生产题。</strong> 保持同一输入与尝试预算，先冻结输出合同。分开记渲染好看、可导入、有正确比例、可编辑、可绑定、可烘焙、动起来不穿帮。给每项写证据：原文报告、你在 CPU 做的小实验、真实模型复跑、生产端验收。后一层没做就写没做。</p>
+<h2 id="read-4">调研卡从哪拿</h2>
+<p><a href="research-card.md">下载可复用调研卡</a>。读完一篇，把一句可验证结论、一个不能外推的点、一个最便宜的反例写满。先用四篇导读试一次，再套同一张卡读人体、布料、绑定、材质和场景论文。补知识不要求先学完整套 51 讲。</p>
+<p>脚本复跑：下载后用 Python 3.10+ 执行 <code>python checks.py</code>，无第三方依赖。预期输出 9 项手算核对通过。它只检查本页导读里的合成数值，不会下载权重或启动模型。</p>
+</article></div></main><footer class="wb-footer"><a href="index.html">回到论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../supplements/index.html">13 篇工程补课</a></footer></body></html>

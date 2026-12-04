@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>生产问题矩阵：每个卡点怎么收证据 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="../supplements/supplement.css"><link rel="stylesheet" href="papers.css"></head>
+<body class="wb paper"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../learning-library.html">学习导航</a></nav></header>
+<main id="main"><header class="wb-hero"><div><p class="sup-kicker">生产调研 · 公开资料</p><h1>生产问题矩阵：每个卡点怎么收证据</h1></div></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#read-1">专业角色生产</a></li><li><a href="#read-2">视觉支线与批量生产</a></li><li><a href="#read-3">自动化、样板和反馈</a></li><li><a href="#read-4">第一次怎么跑</a></li><li><a href="#read-5">一页能交给模型研发的示例</a></li></ol></nav></aside>
+<article class="wb-article sup-article"><p>以下是学习与自测任务，不是已完成的团队项目或已确认的入职排期。优先做发片拟合、标准体加衣、高低模烘焙三题；道具批次作为并行度高的小样板。每题只做一个最小资产，把可重复失败留下，比一次做出能看的大场景更有用。</p>
+<h2 id="read-1">专业角色生产</h2>
+<div class="table-scroll" tabindex="0"><div class="paper-table" tabindex="0" role="region" aria-label="可横向滚动的对照表"><table>
+<thead>
+<tr>
+<th>卡点</th>
+<th>补原理／读什么</th>
+<th>最小验证与验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多视图手掌方向、比例或遮挡冲突</td>
+<td><a href="../supplements/02-coordinates-registration.html">配准</a>、<a href="instantmesh.html">InstantMesh</a></td>
+<td>同一参考的正侧背，标左右和手掌局部坐标；故意混入一张镜像，验证门禁拦下。比例目标由资产规范定义，不把七头身当通用标准。</td>
+</tr>
+<tr>
+<td>哪些局部该修、要不要拆头身和手</td>
+<td><a href="../supplements/01-attribute-transfer.html">属性迁移</a>、<a href="body-cloth.html">标准体和衣服</a></td>
+<td>同一个角色比较整件、分件两法；记录部件各自收益、颈腕接缝误差、材质对齐和返工时长。</td>
+</tr>
+<tr>
+<td>自动挑候选与何时让美术确认</td>
+<td><a href="../supplements/13-evaluation-model-feedback.html">模型反馈</a>、<a href="../lesson-31.html">一致性评估</a></td>
+<td>先过滤错误朝向、缺件和预算超限；库内两名评审独立盲排，检查是否接受前 2 项；低信心或风格取舍时给出带证据的人工二选一。</td>
+</tr>
+<tr>
+<td>头发参考如何接专门系统、拟合失败如何调</td>
+<td><a href="hairstep.html">HairStep</a>、<a href="../supplements/03-curves-surfaces-optimization.html">曲线与拟合</a></td>
+<td>固定头模和发根分区，限制少量拟合变量，比较重跑日志；轮廓、遮挡和头转肩部交叉分别记。当背面缺真值时留多候选。</td>
+</tr>
+<tr>
+<td>眼眉、张嘴和眨眼怎么控制</td>
+<td><a href="../supplements/09-rigging-deformation.html">绑定变形</a></td>
+<td>同一眼直接测开、半闭、闭；纹理换图与几何形变分开检查。记录表情参数与目标顶点，测试左右独立控制和叠加。</td>
+</tr>
+<tr>
+<td>骨骼、人体比例、衣服模板与服装穿插</td>
+<td><a href="body-cloth.html">SMPL × TailorNet</a></td>
+<td>固定骨架与静止姿态，用同一次抬手比较整件 vs. 标准体加衣；按身体和服装的不同预算报告、分开测手和腋下。特型体和兽类别沿用标准人假设。</td>
+</tr>
+<tr>
+<td>高模如何生成、细节该进几何还是纹理</td>
+<td><a href="qem.html">QEM</a>、<a href="../supplements/06-retopology-baking.html">高低模与烘焙</a></td>
+<td>自有衣袖分别保留轮廓褶和表面织纹；轮廓褶留几何，远看不改轮廓的织纹先试法线。相同角度／变形／三角预算盲比。</td>
+</tr>
+<tr>
+<td>低模布线、UV、正反面和烘焙接缝</td>
+<td><a href="../supplements/06-retopology-baking.html">高低模与烘焙</a>、<a href="../supplements/10-dcc-engine-contract.html">引擎交付</a></td>
+<td>固定同一高模、贴图分辨率；改一项 cage、切线或三角化，逐级记录第一处接缝；留近远景与 UV 截图。</td>
+</tr>
+</tbody>
+</table></div>
+</div><h2 id="read-2">视觉支线与批量生产</h2>
+<div class="table-scroll" tabindex="0"><div class="paper-table" tabindex="0" role="region" aria-label="可横向滚动的对照表"><table>
+<thead>
+<tr>
+<th>卡点</th>
+<th>补原理／读什么</th>
+<th>最小验证与验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>去光、重打光和材质通道</td>
+<td><a href="../supplements/08-lighting-npr-inverse.html">光照与逆渲染</a>、<a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Hunyuan3D 2.1 公共源码</a></td>
+<td>同一几何换两组已知灯，分看 Base Color、Normal、Roughness；检查旧高光有没有留在反照率。公开 2.1 只用于研究接口，不假设生产团队部署这个版本。</td>
+</tr>
+<tr>
+<td>三视图转贴图重影、遮挡补画、2D 透明边</td>
+<td><a href="../supplements/05-observations-representations.html">多视图证据</a>、<a href="../supplements/08-lighting-npr-inverse.html">Alpha 与色彩</a></td>
+<td>固定两个可见视图和一个遮挡区域，分别看投影一致性与新补内容。黑白底回读边缘；检查预乘约定、颜色空间和源 mask。</td>
+</tr>
+<tr>
+<td>Live2D 局部动画到底用了什么</td>
+<td><a href="../supplements/09-rigging-deformation.html">绑定变形</a>、<a href="https://docs.live2d.com/en/cubism-editor-manual/">Live2D Cubism 官方手册</a></td>
+<td>一只眼复现一条链：分层 PNG 或序列帧、变形参数、导出回放。把每步工具与版本写清楚，不凭最后的动图猜中间用了什么模型。该项是视觉支线，不等于 3D 主线。</td>
+</tr>
+<tr>
+<td>硬表面道具、场景吞吐与坏件</td>
+<td><a href="instantmesh.html">InstantMesh</a>、<a href="../lesson-40.html">第 40 讲：场景模块化</a></td>
+<td>做薄把手、镂空和分离零件三道测试；固定同输入、预算、统一导入，记录通过数／尝试总数、碰撞、LOD 和单件可用成本。</td>
+</tr>
+</tbody>
+</table></div>
+</div><h2 id="read-3">自动化、样板和反馈</h2>
+<div class="table-scroll" tabindex="0"><div class="paper-table" tabindex="0" role="region" aria-label="可横向滚动的对照表"><table>
+<thead>
+<tr>
+<th>卡点</th>
+<th>补原理／读什么</th>
+<th>最小验证与验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一键到底哪里要人干预、失败能否复跑</td>
+<td><a href="../supplements/11-reproducible-dcc-tool.html">可复跑 DCC</a>、<a href="../supplements/12-agent-state-recovery.html">Agent 状态回执</a></td>
+<td>节点写清输入输出与失败码；注入导入失败或超时，恢复时只重跑失效节点，不重复写。需审美或缺证据时保留人工确认。</td>
+</tr>
+<tr>
+<td>成本、效果和稳定性怎样公平比</td>
+<td><a href="../lesson-26.html">Benchmark</a>、<a href="../supplements/13-evaluation-model-feedback.html">三路对照</a></td>
+<td>固定同一批角色或道具、同一时间或调用上限、同一验收人。指标包括全量通过率、每件签收成本、待返工和无法交付案例；不能只平均成功样本。</td>
+</tr>
+<tr>
+<td>如何交样板，如何向模型团队提问题</td>
+<td><a href="../supplements/13-evaluation-model-feedback.html">研发反馈</a> · <a href="research-card.md">调研卡</a></td>
+<td>交一份可重跑样板、固定代码和模型版本、合格与失败样本、触发条件和复现比例。先排除坐标／导出／采样设置。何时确实是模型边界、何时只是一项假设，分开写。</td>
+</tr>
+</tbody>
+</table></div>
+</div><h2 id="read-4">第一次怎么跑</h2>
+<ol>
+<li>取一组你有权使用的头型参考、一件衣袖、一件有薄结构的小道具。锁输入和验收顺序。</li>
+<li>把论文方法分解为可替换节点。未跑权重就写「原文报告／待试」，不要误把本页教学例当复现。</li>
+<li>优先产出一次漂亮失败：有中间对照、能指出首个错点。只有这样才能决定该改模型、换参数、上工具还是给人选。</li>
+</ol>
+<h2 id="read-5">一页能交给模型研发的示例</h2>
+<p><strong>以下为虚构报告，不是任何模型的实测。</strong> 问题：细杯把在 3D 输出中与杯身粘连。统一输入、版本、采样配置和候选数，用同一份侧面真值图验收。A 路直接生成，B 路由 Agent 按同一预算选候选，C 路加真实侧图与连通性检查。三个版本统一记录失败分母；另单跑一条只改变「是否加侧图」的诊断测试，避免把不同预算和工具的联合作用误认作根因。</p>
+<ul>
+<li><strong>先验明现象：</strong> 正面渲染看不出，侧视角闭孔，网格切片也显示闭合；如果只在引擎出现，就另查自动 LOD 或导入步骤。</li>
+<li><strong>给正负例：</strong> 保留同类成功杯和失败杯；优先反复验证相同失败输入，记录成功／全部尝试、随机条件和能否复现。没有同样的基线先不说哪条更好。</li>
+<li><strong>可操作请求：</strong> 若失败首先出现在生成视图，问视角一致性或条件输入能否改善；若视图有开孔而网格没有，单独比较表面提取与解析度。把改动后应该改变的验收指标写成一句话。</li>
+</ul>
+<p>真正的任务完成标志是同事拿到文件、在相同条件下能复现并判断修复有没有效果。读懂论文只是进入这一环的准备。</p>
+</article></div></main><footer class="wb-footer"><a href="index.html">回到论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../supplements/index.html">13 篇工程补课</a></footer></body></html>

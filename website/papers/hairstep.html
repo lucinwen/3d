@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>HairStep：把一张图拆成发流与深度 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="../supplements/supplement.css"><link rel="stylesheet" href="papers.css"></head>
+<body class="wb paper"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../learning-library.html">学习导航</a></nav></header>
+<main id="main"><header class="wb-hero"><div><p class="sup-kicker">生产调研 · 公开资料</p><h1>HairStep：把一张图拆成发流与深度</h1></div></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#read-1">先裁定论文解决的是哪一级</a></li><li><a href="#read-2">图 2：别把标注和推理混在一起</a></li><li><a href="#read-3">表 2–3：改善了哪一种错误</a></li><li><a href="#read-4">接到生产：一套发片系统怎样拟合</a></li></ol></nav></aside>
+<article class="wb-article sup-article"><figure class="sup-figure"><figcaption>先看输入和输出</figcaption><ol class="sup-steps"><li>原始观测：一张肖像</li><li>中间表示：带方向的发流＋深度</li><li>输出：三维发丝，尚未转成发片</li></ol></figure><p>先读 <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Zheng_HairStep_Transfer_Synthetic_to_Real_Using_Strand_and_Depth_Maps_CVPR_2023_paper.pdf">CVPR 原文 PDF</a> Fig. 2，再读 §5.4–5.5 的表 2–3。卡在头皮、发束和发片的区别时，先开<a href="../supplements/07-hair-cards-groom.html">补课 07</a>。</p>
+<h2 id="read-1">先裁定论文解决的是哪一级</h2>
+<p>输入是一张真实肖像，输出是显式三维发丝重建。单图既缺背面观测，又很难拿到配对真实三维发丝作为标签。作者用两种图表示缩小合成训练素材和真实肖像的差异：strand map 提供有方向的发流，depth map 提供深度结构。它没有直接给头皮分区、带 Alpha 的游戏发片、绑定或跨动作不穿模的角色。想交付引擎发片，还要有曲线分束、头皮根锚、纹理、LOD 和变形验证。</p>
+<h2 id="read-2">图 2：别把标注和推理混在一起</h2>
+<p>先只走图例中的推理箭头：肖像 → 方向与深度的两张图 → 三维重建模块 → 三维丝束。再盖住推理箭头，追训练数据：HiSa 对应真实图的发丝方向线索，HiDa 提供标注的相对深度线索；合成三维发丝数据提供可直接监督的几何和深度先验。真实图有相对深度标签，不等于每个像素都有物理尺度深度。两个分支各自减少一种歧义：一条没有箭头的纹理线只能说明轴向，箭头才能区分根向和梢向；两根投影重叠的发丝即使方向都对，也可能前后判反。</p>
+<p>回图做三个标记：① 找到真实肖像输入；② 给训练时的标注打叉，确认换一张自拍不必人工画标签；③ 圈出最后数据格式，确认它不是低模发片。从这三个点就能判断，Agent 能编排模块与检查产物，但不能把输入中缺失的背面变成真值。</p>
+<h2 id="read-3">表 2–3：改善了哪一种错误</h2>
+<p>表 3 固定 strand map，换深度来源。C₀ 的 HairRida 是 73.57%，Full 是 76.79%，提高 3.22 <strong>个百分点</strong>；同一比较的 IoU 从 77.75% 变成 77.22%，没有一起变好。HairRida 看标注端点之间的相对深度顺序，IoU 在这里是二维掩码重叠，不能当全头三维准确率。表 2 换到 DynamicHair，单独用 strand map 的 HairRida 为 73.42%，完整 HairStep 为 73.58%，两者仍低于该架构使用原 orientation map 的 74.08%。这提醒你，换一套输入表示的收益依赖下游架构和指标。</p>
+<p><strong>教学手算，非论文数据。</strong> 相机前向距离越小越近。真值说 A 比 B 近；预测 A=0.40、B=0.55 与预测 A=4、B=9 都答对前后顺序。后者的绝对距离可以完全错误。另取两个各 4 像素的发型掩码，交集 3，IoU=3/(4+4−3)=0.6；这个数完全不知道遮挡顺序。</p>
+<h2 id="read-4">接到生产：一套发片系统怎样拟合</h2>
+<p>建议先固定无需训练的输入合同：同一头模坐标、同一发根分区、正侧背参考（真实与生成分开标）、输出曲线或发片。先用已标注发根/头部标志点完成对齐，再在每个分区求根到梢的曲线距离和切向差，加入曲率、头皮穿插和铺片覆盖约束。先不要让 Agent 每次自由改所有参数；确定性优化只调有限变量，Agent 负责选模板、安排重跑、呈现失败。遮挡区无证据时可展示多候选，交给人选。</p>
+<p><strong>实作验收，尚未跑真实模型。</strong> 固定三个案例：短直发、遮脸刘海、卷发；每例同头模、输入、尝试上限。A 直接得到发型，B 只靠 Agent 迭代候选，C 使用发流参考和确定性发片拟合。保存正侧背轮廓、头皮穿插比例、近中远漏底情况、头转与低头时的肩部交叉和人工修复时间。单图的背面只检查合理性；有独立照片才比较真实外形。把验收输出接到<a href="../supplements/07-hair-cards-groom.html">发片生产</a>和<a href="../supplements/13-evaluation-model-feedback.html">三路对照</a>。</p>
+<p><strong>自测。</strong> 正面轮廓合格、左右发流也对，头转时肩部穿模。该先换深度网络吗？先检查静态几何穿插、变形权重和碰撞开关，隔离首个出错阶段；训练与否留给证据。</p>
+</article></div></main><footer class="wb-footer"><a href="index.html">回到论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../supplements/index.html">13 篇工程补课</a></footer></body></html>

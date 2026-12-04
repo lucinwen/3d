@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>SMPL × TailorNet：把身体、衣服和动作拆开 · 3D AI Data Academy</title><link rel="stylesheet" href="../assets/role-workbench/workbench.css"><link rel="stylesheet" href="../supplements/supplement.css"><link rel="stylesheet" href="papers.css"></head>
+<body class="wb paper"><a class="wb-skip" href="#main">跳到正文</a><header class="wb-header"><a href="../index.html">3D AI Data Academy</a><nav aria-label="页眉"><a href="index.html">论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../learning-library.html">学习导航</a></nav></header>
+<main id="main"><header class="wb-hero"><div><p class="sup-kicker">生产调研 · 公开资料</p><h1>SMPL × TailorNet：把身体、衣服和动作拆开</h1></div></header><div class="wb-grid"><aside class="wb-sidebar"><nav aria-label="本页目录"><p>本页目录</p><ol><li><a href="#read-1">图上画两条数据流</a></li><li><a href="#read-2">式 3：展开一个顶点，而不是背模型全名</a></li><li><a href="#read-3">读论文实验：褶皱和穿插是不同题</a></li><li><a href="#read-4">先做不训练的对照</a></li></ol></nav></aside>
+<article class="wb-article sup-article"><figure class="sup-figure"><figcaption>先看输入和输出</figcaption><ol class="sup-steps"><li>标准体形状与骨架</li><li>未摆姿态时的衣服位移</li><li>蒙皮后的服装位置</li><li>生产端另做：动态穿插测试</li></ol></figure><p>两篇原文配对读：<a href="https://smpl.is.tuebingen.mpg.de/">SMPL 作者项目</a>的方法图与公式；<a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Patel_TailorNet_Predicting_Clothing_in_3D_as_a_Function_of_Human_CVPR_2020_paper.pdf">TailorNet CVPR 原文</a> §3–5。先看<a href="../lesson-35.html">第 35 讲：蒙皮</a>。</p>
+<h2 id="read-1">图上画两条数据流</h2>
+<p>SMPL 从固定连通关系的人体模板出发，用体型参数改变顶点与骨架关节位置，用姿态相关修正处理仅靠线性蒙皮难以表达的局部形状，再骨骼变形。固定拓扑是它能复用顶点对应的前提，并不等于角色模型一键适配任何引擎，也不意味着兽类或超常比例能可靠套进去。</p>
+<p>TailorNet 的主线是体型、姿态、服装款式 → 预测非刚性服装形变 → 随骨架运动。训练用物理模拟生成的衣服配对；推理给定参数时预测形变。它的款式表示依赖服装与人体模板的对应关系，读它不是为了把任意新生成的服装直接丢进去。先在图上标出「模板空间里的衣服位移」和「最终姿态下的世界顶点」，两处的空间不同。</p>
+<h2 id="read-2">式 3：展开一个顶点，而不是背模型全名</h2>
+<p>按 TailorNet §3，把式 3 先理解为模板人体形状加衣服位移，再交给蒙皮。教学简化：在统一静止空间里，袖口顶点为 (0.30, 0.40, 0) 米，某方向衣服位移为 (0, 0.02, 0) 米；蒙皮前得到 (0.30, 0.42, 0) 米。若两个骨骼对该点给出 (0.35, 0.42, 0) 与 (0.25, 0.42, 0)，权重 0.75、0.25，则线性混合后的 x=0.325 米。数值只为帮你顺流程，不是论文单位或训练结果。顶点对应失配、位移空间用错、或权重跨错关节，都会出错，肉眼只看最终图无法区分。</p>
+<h2 id="read-3">读论文实验：褶皱和穿插是不同题</h2>
+<p>TailorNet 比较了不同预测方式对衣服高频细节的保留。读 §5 时记清每张表的划分（哪项在训练见过）和测量对象（例如用了对应顶点误差时，哪些点是同一个点）。平均顶点误差小，可能局部腋下依然穿插；静态抓住褶皱也不代表跨帧平滑。论文不能替你承诺任意长裙、开放衣襟、不同引擎或跑跳动画不穿。</p>
+<h2 id="read-4">先做不训练的对照</h2>
+<p>先固定一份授权的标准体和目标骨架。A 每次生成整件穿衣角色；B 身体模板固定，单独做衣服后做标志点配准、权重转移与碰撞检查；C 在 B 的基础上为一处失败增加人工校正或确定性约束。不要说 C 有进步就自动归功模型。锁定参考姿态与体型，测静止、抬手、弯肘、跨步，报告穿插帧与局部误差、返工分钟数、引擎回读差异，同时记录分件多耗费了什么。用相同预算和尝试上限才能讨论哪条路划算。</p>
+<p><strong>自测。</strong> 只在引擎抬手后出错，先查训练数据还是工具？先对比 DCC 和引擎的同一骨架、静止姿态、单位与权重，找首次分叉。如两端同样穿插，再查衣身比例、碰撞、约束与模型缺失。</p>
+</article></div></main><footer class="wb-footer"><a href="index.html">回到论文调研</a><a href="cases.html">生产问题矩阵</a><a href="../supplements/index.html">13 篇工程补课</a></footer></body></html>
